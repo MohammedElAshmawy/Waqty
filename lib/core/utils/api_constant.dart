@@ -1,0 +1,28 @@
+
+
+class KApiConstant {
+ ///
+ static  String? userToken="eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJodHRwczovL2JhY2tlbmQud2FxdHkubWwvYXBpL2F1dGgvbG9naW4iLCJpYXQiOjE2NzkyNjQ0NTUsImV4cCI6MTY4MTg1NjQ1NSwibmJmIjoxNjc5MjY0NDU1LCJqdGkiOiI4RDhzOUhjTGJpQm4wSGZEIiwic3ViIjoiNTEiLCJwcnYiOiIyM2JkNWM4OTQ5ZjYwMGFkYjM5ZTcwMWM0MDA4NzJkYjdhNTk3NmY3In0.ZlCjjKoPTobgxF2lhooPsh78-210VorRg1rYmnWPOp0";
+  static const baseUrl="https://backend.waqty.ml";
+  static const loginUrl="/api/auth/login";
+  static const registerUrl="/api/auth/register";
+  static const genderUrl="/api/auth/register/final";
+  static const verifyCodeUrl="/api/auth/register/verify";
+ static const forgetPasswordUrl="/api/auth/password/forget";
+ static const resetPasswordUrl="/api/auth/password/reset";
+ static const homeCategoriesUrl="/api/category";
+ static const subCategoriesUrl="/api/category/sub/";
+ static const providersUrl="/api/providers/";
+ static const providersDetailsUrl="/api/provider/details/";
+ static const allReviewsUrl="/api/feedback/provider/get/one/7";
+ static const addReviewUrl="/api/feedback/provider/add";
+ static const providerTimesUrl="/api/provider/time";
+ static const getUserDataUrl="/api/setting/get/data";
+ static const updatePassword="/api/setting/update/password";
+ static const updateProfile="/api/setting/update/profile";
+
+
+
+
+
+}
