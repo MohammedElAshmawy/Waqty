@@ -1,14 +1,18 @@
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:hexcolor/hexcolor.dart';
 import 'package:wqty/core/theme/app_colors/app_colors_white_theme.dart';
+import 'package:wqty/core/utils/api_constant.dart';
 import 'package:wqty/core/utils/app_constant.dart';
 import 'package:wqty/core/utils/app_strings.dart';
 import 'package:wqty/home/domain/entities/categories/categories_response.dart';
 import 'package:wqty/home/presentation/controller/cuibit/home_cubit.dart';
 import 'package:wqty/home/presentation/controller/state/home_state.dart';
 import 'package:wqty/home/presentation/screens/providers_screen.dart';
+import 'package:wqty/home/presentation/screens/search_screen.dart';
 import 'package:wqty/home/presentation/screens/sub_category_screen.dart';
+import 'package:wqty/home/presentation/widgets/search.dart';
 
 class HomeBody extends StatelessWidget {
   const HomeBody({Key? key}) : super(key: key);
@@ -122,7 +126,65 @@ class HomeBody extends StatelessWidget {
           const SizedBox(
             height: 15,
           ),
-          buildPopular(),
+          Container(
+            height:250,
+            child: SingleChildScrollView(
+              child: Column(
+                children: [
+                  Container(
+                    height: 160,
+                    child: ListView.separated(
+                      scrollDirection:Axis.horizontal,
+                      separatorBuilder: (context, index) {
+                        return SizedBox(
+                          width: 10,
+                        );
+                      },
+                      itemBuilder: (context, index) {
+                        return buildPopular();
+                      },
+                      itemCount: 5,
+                    ),
+                  ),
+                  SizedBox(height: 15,),
+                  Container(
+                    height: 160,
+                    child: ListView.separated(
+                        scrollDirection:Axis.horizontal,
+                      separatorBuilder: (context, index) {
+                        return SizedBox(
+                          width: 10,
+                        );
+                      },
+                      itemBuilder: (context, index) {
+                        return buildPopular();
+                      },
+                      itemCount: 5,
+                    ),
+                  ),
+                  SizedBox(height: 15,),
+                  Container(
+                    height: 160,
+                    child: ListView.separated(
+                      scrollDirection:Axis.horizontal,
+                      separatorBuilder: (context, index) {
+                        return SizedBox(
+                          width: 10,
+                        );
+                      },
+                      itemBuilder: (context, index) {
+                        return buildPopular();
+                      },
+                      itemCount: 5,
+                    ),
+                  ),
+                  SizedBox(height: 15,),
+
+                ],
+              ),
+            ),
+          ),
+         SizedBox(height: 20,),
         ],
       ),
     );
@@ -132,14 +194,14 @@ class HomeBody extends StatelessWidget {
     return BlocConsumer<HomeCubit, HomeState>(
       listener: (context, state) {},
       builder: (context, state) {
+        ///
         if (state is OnGetCategoriesLoadingState) {
           return Center(
               child: CircularProgressIndicator(
             color: KColors.blackColor,
           ));
         } else {
-
-          return Container(
+          return  SizedBox(
             height: 90,
             child: ListView.separated(
                 separatorBuilder: (context, index) {
@@ -155,7 +217,6 @@ class HomeBody extends StatelessWidget {
                     .categories
                     .length,
                 itemBuilder: (context, index) {
-                  ///
                   return buildCategory(HomeCubit.get(context)
                       .dataOfAllCategories
                       .categories[index],context);
@@ -179,7 +240,6 @@ class HomeBody extends StatelessWidget {
           KConstant.navigateToNextScreen(
               context, const SubCategoriesScreen());
         }
-        print(category.title);
       },
       child: Container(
         width: 90,
@@ -191,12 +251,18 @@ class HomeBody extends StatelessWidget {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.spaceEvenly,
           children: [
-            // Image.asset(""),
-            const Icon(
-              Icons.hail,
-              color: Colors.black,
+            CachedNetworkImage(
+              imageUrl: KApiConstant.baseUrl+category.image,
+              placeholder: (context, url) => const CircularProgressIndicator(),
+              errorWidget: (context, url, error) => const Icon(Icons.error),
             ),
-            Text(category.title),
+            Text(
+              category.title,
+              style: Theme.of(context).textTheme.subtitle1!.copyWith(
+                fontSize: 15,
+                color: KColors.blackColorWithNotOpacity,
+              ),
+            ),
           ],
         ),
       ),
@@ -281,37 +347,14 @@ class HomeBody extends StatelessWidget {
   }
 
   Widget buildSearchWidget(context) {
-    return Form(
-      // key: gl,
-      child: TextFormField(
-        textInputAction: TextInputAction.done,
-        // controller: tx,
-        cursorColor: Colors.black45,
-        textAlign: TextAlign.start,
-        enableSuggestions: true,
-        keyboardType: TextInputType.text,
-        style: Theme.of(context).textTheme.headline4,
-        decoration: InputDecoration(
-          prefixIcon:const Icon(Icons.search),
-          suffixIcon: const Icon(Icons.filter_1_outlined),
-          hintText: "Search ",
-          hintStyle: Theme.of(context).textTheme.headline4,
-          contentPadding: const EdgeInsets.fromLTRB(20.0, 10.0, 20.0, 10.0),
-          filled: true,
-          fillColor: KColors.whiteColor,
-          enabledBorder: OutlineInputBorder(
-            borderSide: BorderSide(
-              color: KColors.greyOfWhite,
-            ),
-            borderRadius: BorderRadius.circular(50),
-          ),
-          focusedBorder: OutlineInputBorder(
-            borderSide: BorderSide(
-              color: KColors.greyOfWhite,
-            ),
-            borderRadius: BorderRadius.circular(50),
-          ),
-        ),
+    return GestureDetector(
+      onTap: (){
+        KConstant.navigateToNextScreen(context,const SearchScreen());
+      },
+      child:  Search(
+        globalKey: GlobalKey<FormState>(),
+        textController: TextEditingController(),
+        isSearch: false,
       ),
     );
   }

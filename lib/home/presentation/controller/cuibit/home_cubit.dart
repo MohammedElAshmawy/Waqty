@@ -230,6 +230,10 @@ class HomeCubit extends Cubit<HomeState> {
     emit(OnChangeTypeNameState());
   }
 
+  GlobalKey<FormState> searchGlobalKey = GlobalKey();
+  TextEditingController searchTextController = TextEditingController();
+
+
 
   static HomeCubit get(context) => BlocProvider.of(context);
 }
