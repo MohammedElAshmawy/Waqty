@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:toast/toast.dart';
 import 'package:wqty/core/theme/app_colors/app_colors_white_theme.dart';
+import 'package:wqty/home/presentation/widgets/home_body.dart';
 
 import '../../Authentication/presentation/Widgets/custom_on_boarding.dart';
 import 'app_strings.dart';
@@ -53,7 +54,12 @@ class KConstant {
     ),
   ];
 
-
+  static List bottomNavBarBodyList = const [
+    HomeBody(),
+    Text("data"),
+    Text("data"),
+    HomeBody(),
+  ];
 
   static bool isFirstOnBoardScreen = true;
   static String? userToken ;

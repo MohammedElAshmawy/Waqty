@@ -1,0 +1,44 @@
+
+abstract class HomeState {}
+class InitialState extends HomeState{}
+class OnBottomNavBarChangedState extends HomeState{}
+
+class OnGetCategoriesLoadingState extends HomeState{}
+class OnGetCategoriesErrorState extends HomeState{}
+class OnGetCategoriesSuccessState extends HomeState{}
+
+class OnGetSubCategoriesLoadingState extends HomeState{}
+class OnGetSubCategoriesErrorState extends HomeState{}
+class OnGetSubCategoriesSuccessState extends HomeState{}
+
+class OnGetProviderDetailsLoadingState extends HomeState{}
+class OnGetProviderDetailsErrorState extends HomeState{}
+class OnGetProviderDetailsSuccessState extends HomeState{}
+
+class OnGetProvidersLoadingState extends HomeState{}
+class OnGetProvidersErrorState extends HomeState{}
+class OnGetProvidersSuccessState extends HomeState{}
+
+class OnSelectedMonthState extends HomeState{}
+class OnSelectedDayState extends HomeState{}
+class OnSelectMonthAndChangeTheDayState extends HomeState{}
+
+class OnGetReviewsLoadingState extends HomeState{}
+class OnGetReviewsErrorState extends HomeState{}
+class OnGetReviewsSuccessState extends HomeState{}
+
+class OnChangeRecommendedYesOrNotState extends HomeState{}
+class OnChangeRateState extends HomeState{}
+
+class OnAddReviewLoadingState extends HomeState{}
+class OnAddReviewErrorState extends HomeState{}
+class OnAddReviewSuccessState extends HomeState{}
+
+class OnGetProviderTimesLoadingState extends HomeState{}
+class OnGetProviderTimesErrorState extends HomeState{}
+class OnGetProviderTimesSuccessState extends HomeState{}
+
+class OnChangeSlotsNameState extends HomeState{}
+class OnChangeTimeNameState extends HomeState{}
+class OnChangeTypeNameState extends HomeState{}
+
