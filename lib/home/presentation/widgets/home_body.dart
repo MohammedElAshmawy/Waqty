@@ -1,7 +1,9 @@
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:hexcolor/hexcolor.dart';
 import 'package:wqty/core/theme/app_colors/app_colors_white_theme.dart';
+import 'package:wqty/core/utils/api_constant.dart';
 import 'package:wqty/core/utils/app_constant.dart';
 import 'package:wqty/core/utils/app_strings.dart';
 import 'package:wqty/home/domain/entities/categories/categories_response.dart';
@@ -122,7 +124,65 @@ class HomeBody extends StatelessWidget {
           const SizedBox(
             height: 15,
           ),
-          buildPopular(),
+          Container(
+            height:250,
+            child: SingleChildScrollView(
+              child: Column(
+                children: [
+                  Container(
+                    height: 160,
+                    child: ListView.separated(
+                      scrollDirection:Axis.horizontal,
+                      separatorBuilder: (context, index) {
+                        return SizedBox(
+                          width: 10,
+                        );
+                      },
+                      itemBuilder: (context, index) {
+                        return buildPopular();
+                      },
+                      itemCount: 5,
+                    ),
+                  ),
+                  SizedBox(height: 15,),
+                  Container(
+                    height: 160,
+                    child: ListView.separated(
+                        scrollDirection:Axis.horizontal,
+                      separatorBuilder: (context, index) {
+                        return SizedBox(
+                          width: 10,
+                        );
+                      },
+                      itemBuilder: (context, index) {
+                        return buildPopular();
+                      },
+                      itemCount: 5,
+                    ),
+                  ),
+                  SizedBox(height: 15,),
+                  Container(
+                    height: 160,
+                    child: ListView.separated(
+                      scrollDirection:Axis.horizontal,
+                      separatorBuilder: (context, index) {
+                        return SizedBox(
+                          width: 10,
+                        );
+                      },
+                      itemBuilder: (context, index) {
+                        return buildPopular();
+                      },
+                      itemCount: 5,
+                    ),
+                  ),
+                  SizedBox(height: 15,),
+
+                ],
+              ),
+            ),
+          ),
+         SizedBox(height: 20,),
         ],
       ),
     );
@@ -132,14 +192,14 @@ class HomeBody extends StatelessWidget {
     return BlocConsumer<HomeCubit, HomeState>(
       listener: (context, state) {},
       builder: (context, state) {
+        ///
         if (state is OnGetCategoriesLoadingState) {
           return Center(
               child: CircularProgressIndicator(
             color: KColors.blackColor,
           ));
         } else {
-
-          return Container(
+          return  SizedBox(
             height: 90,
             child: ListView.separated(
                 separatorBuilder: (context, index) {
@@ -155,7 +215,6 @@ class HomeBody extends StatelessWidget {
                     .categories
                     .length,
                 itemBuilder: (context, index) {
-                  ///
                   return buildCategory(HomeCubit.get(context)
                       .dataOfAllCategories
                       .categories[index],context);
@@ -179,7 +238,6 @@ class HomeBody extends StatelessWidget {
           KConstant.navigateToNextScreen(
               context, const SubCategoriesScreen());
         }
-        print(category.title);
       },
       child: Container(
         width: 90,
@@ -191,12 +249,18 @@ class HomeBody extends StatelessWidget {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.spaceEvenly,
           children: [
-            // Image.asset(""),
-            const Icon(
-              Icons.hail,
-              color: Colors.black,
+            CachedNetworkImage(
+              imageUrl: KApiConstant.baseUrl+category.image,
+              placeholder: (context, url) => const CircularProgressIndicator(),
+              errorWidget: (context, url, error) => const Icon(Icons.error),
             ),
-            Text(category.title),
+            Text(
+              category.title,
+              style: Theme.of(context).textTheme.subtitle1!.copyWith(
+                fontSize: 15,
+                color: KColors.blackColorWithNotOpacity,
+              ),
+            ),
           ],
         ),
       ),
