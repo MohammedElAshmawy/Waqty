@@ -1,0 +1,17 @@
+import 'package:wqty/authentication/domain/entities/login/reset_password_request.dart';
+
+class ResetPasswordRequestModel extends ResetPasswordRequest {
+ const ResetPasswordRequestModel({
+    required super.email,
+    required super.code,
+    required super.password,
+    required super.passwordConfirmation,
+  });
+
+  Map<String, dynamic> toJson() => {
+        "email": email,
+        "code": code,
+        "password": password,
+        "password_confirmation": passwordConfirmation,
+      };
+}

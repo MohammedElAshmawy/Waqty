@@ -1,0 +1,152 @@
+class KString{
+  static const appName="Waqty";
+  static const textSkipOnBoarding="Skip";
+
+
+  static const onBoarding1Title = "Find nearby Places";
+  static const onBoarding2Title = "Book Appointment";
+  static const onBoarding3Title = "Get notified about your visit";
+  static const onBoarding1Image = "assets/images/OnBoard1.png";
+  static const onBoarding2Image = "assets/images/OnBoard2.png";
+  static const onBoarding3Image = "assets/images/OnBoard3.png";
+  static const errorImage=  "assets/images/error_image.png";
+  static const PopularImage=  "assets/images/popular_image.png";
+  static const defaultImageAccountInfo=  "assets/images/male.png";
+
+  static const onBoarding1Description = "Explore Hundreds of salons, barber and clinics around you.";
+  static const onBoarding2Description = "Book free appointments and save your time.";
+  static const onBoarding3Description = "Using our application, you will never miss a booked appointment.";
+
+  static const boardingImage = "assets/images/sign_register.png";
+  static const textTitleBoarding = "Book a visit\n easy & fast";
+  static const textForBoarding = "Find best services for your best \nday routine ";
+  static const textSignIn = "Sign In";
+  static const textRegister = "Register";
+  static const textStartSearch="Or Start to ";
+  static const textSearchNow="Search Now";
+
+  static const error404="Error 404";
+  static const backToHome="Back to Home";
+  static const checkYourInternet="please check your internet connection and try again";
+
+  static const  signInScreenTitle = "Let's sign you in";
+ static const  signInScreenText = "Welcome back.\nyou have been missed!";
+ static const  signInFormFieldText= "Phone or email ";
+ static const  signInFormFieldPassword = "Password";
+ static const  signInForgetPassword = "Forget Password?";
+ static const  signInHaveAccount = "Don't have an account? ";
+
+ static const registerScreenTitle = "Let’s Create a account!";
+ static const registerScreenText = "Hope your’re doing well!";
+ static const registerFormFieldFirstName = "First Name";
+ static const registerFormFieldLastName = "Last Name";
+ static const registerFormFieldEmail = "email";
+ static const registerFormFieldCode = "+20";
+ static const registerFormFieldPhone = "phone number";
+ static const registerFormFieldPassword = "Password";
+ static const textNext = "Next";
+ static const  registerHaveAccount = "Already have account? ";
+
+  static const verificationTitle = "Verification!";
+  static const verificationTextHey = "Hey ";
+  static const verificationTextVerify = "Let's verify your account!";
+  static const verificationSubTextVerification = "verification code sent on ";
+  static const textConfirm = "Confirm";
+
+  static const genderTitle = "What’s your gender";
+  static const maleGender = "Male";
+  static const femaleGender = "Female";
+  static const maleGenderImage = "assets/images/male.png";
+  static const femaleGenderImage = "assets/images/female.png";
+
+  static const  forgetPasswordTitle= "Forget Password?";
+  static const  forgetPasswordText= "Hello There. \nyou forget your password?";
+
+
+  static const  resetPasswordTitle="Reset Password";
+  static const  resetPasswordText="Hey ahmed\nRemember this time!";
+
+  static const  confirmPassword="Confirm Password";
+
+
+  static const  homeText1="How are you today?" ;
+  static const  homeCategoriesText="Categories" ;
+  static const  homeComingAppointmentText="Upcoming appointment" ;
+  static const  homePopularText="Popular " ;
+  static const  homeSeeAllText="See all" ;
+
+  static const  subCategoryTitle="Search for a Doctor" ;
+  static const  subCategoryMajorText="Most Chosen Majors" ;
+  static const  subCategoryOtherMajorText="Other Majors" ;
+  static const  subCategoryComingSoonText="Coming Soon" ;
+
+  static const  providersDateAndTimeText="Date & Time" ;
+
+  static const  appointmentSlotsText="Slots" ;
+  static const  appointmentMorningText="Morning" ;
+  static const  appointmentAfternoonText="Afternoon" ;
+  static const  appointmentEveningText="Evening" ;
+  static const  appointmentTimeText="Time" ;
+  static const  appointmentTypeText="Appointment Type" ;
+  static const  appointmentTypeExaminationText="Examination" ;
+  static const  appointmentTypeReExaminationText="Re-Examination" ;
+  static const  makeAppointmentButtonText="Confirm Appointment" ;
+
+
+  static const  providerDetailsButtonText="Make Appointment" ;
+  static const  oldPassword="Old Password" ;
+  static const  newPassword="New Password" ;
+
+
+  static const  allReviewsText="All Review" ;
+  static const  allReviewsTodayText="Today" ;
+  static const  allReviewsDayAgoText="Day Ago" ;
+  static const  allReviewsDaysAgoText="Days Ago" ;
+  static const  allReviewsButtonAgoText="Write a Review" ;
+  static const  passwordUpdatedSuccessfully="Password updated Successfully" ;
+
+  static const  writeReviewsHintControllerText="Write review...." ;
+  static const  writeReviewsRecommendText="Would you recommend Dr. Peter Wells to your friends?" ;
+  static const  writeReviewsYesText="Yes" ;
+  static const  writeReviewsNoText="No" ;
+  static const  writeReviewsRateText="How would you rate your overall experience with Dr. Peter Wells service?" ;
+  static const  writeReviewsButtonText="Send Review" ;
+  static const  giveUsFeedback="Give us Feedback" ;
+  static const  submit="Submit" ;
+  static const  settings="Settings" ;
+  static const  appRelated="App Related" ;
+  static const  messageUs="Message us" ;
+  static const  allReviews="All Reviews" ;
+  static const  inviteFriends="Invite Friends" ;
+  static const  writeReview="Write a review" ;
+  static const  otherSettings="Other Settings" ;
+  static const  uploadImage="Upload image" ;
+  static const  name="Name";
+  static const  email="Email";
+  static const  phone="Phone";
+  static const  gender="Gender";
+  static const  location="Location";
+  static const  one="1";
+  static const  save="Save";
+  static const  accountInfo="Account info" ;
+  static const  changePassword="Change password" ;
+  static const  logout="Log out" ;
+  static const  typeHere="Type here" ;
+  static const  feedbackText="Your feedback will apper on AppStore & PlayStore feedback section" ;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}

@@ -1,0 +1,15 @@
+
+import 'package:wqty/authentication/domain/entities/Register/base_Register_Response.dart';
+
+class VerifyCodeResponse extends BaseRegisterResponse {
+  const VerifyCodeResponse({
+    required super.status,
+    required super.message,
+  });
+
+  @override
+  List<Object> get props => [
+    super.status,
+    super.message,
+  ];
+}
