@@ -9,6 +9,17 @@ import 'package:wqty/authentication/domain/use_cases/register_use_case.dart';
 import 'package:wqty/authentication/domain/use_cases/reser_password_use_case.dart';
 import 'package:wqty/authentication/domain/use_cases/verify_code_use_case.dart';
 import 'package:wqty/authentication/presentation/controller/authentication_cubit.dart';
+import 'package:wqty/home/date/data_source/home_data_source.dart';
+import 'package:wqty/home/date/repository/home_repository.dart';
+import 'package:wqty/home/domain/repository/base_home_repository.dart';
+import 'package:wqty/home/domain/use_cases/add_review_use_case.dart';
+import 'package:wqty/home/domain/use_cases/categories_use_case.dart';
+import 'package:wqty/home/domain/use_cases/get_provider_times_use_case.dart';
+import 'package:wqty/home/domain/use_cases/provider_details_use_case.dart';
+import 'package:wqty/home/domain/use_cases/providers_use_case.dart';
+import 'package:wqty/home/domain/use_cases/sub_categories_use_case.dart';
+import 'package:wqty/home/presentation/controller/cuibit/bottom_nav_bar_cubit.dart';
+import 'package:wqty/home/presentation/controller/cuibit/home_cubit.dart';
 
 final getIt = GetIt.instance;
 
@@ -17,18 +28,21 @@ class ServicesLocator {
     ///
     getIt.registerFactory<AuthenticationCubit>(
             () => AuthenticationCubit(getIt(),getIt(),getIt(),getIt(),getIt(),getIt()));
-
-
+    getIt.registerFactory<HomeCubit>(
+            () => HomeCubit(getIt(),getIt(),getIt(),getIt(),getIt(),getIt()));
+    getIt.registerFactory<BottomNavBarCubit>(
+            () => BottomNavBarCubit());
 ///
     getIt.registerLazySingleton<BaseAuthenticationDataSource>(
         () => AuthenticationDataSource());
-
+    getIt.registerLazySingleton<BaseHomeDataSource>(
+            () => HomeDataSource());
 
 ///
     getIt.registerLazySingleton<BaseAuthenticationRepository>(
         () => AuthenticationRepository(getIt()));
-
-
+    getIt.registerLazySingleton<BaseHomeRepository>(
+            () => HomeRepository(getIt()));
     ///
 
     getIt.registerLazySingleton<LoginWithEmailAndPasswordUseCase>(
@@ -44,7 +58,17 @@ class ServicesLocator {
      getIt.registerLazySingleton<ResetPasswordUseCase>(
                 () => ResetPasswordUseCase(getIt()));
 
-
-
+    getIt.registerLazySingleton<CategoriesUseCase>(
+            () => CategoriesUseCase(getIt()));
+    getIt.registerLazySingleton<ProviderDetailsUseCase>(
+            () => ProviderDetailsUseCase(getIt()));
+    getIt.registerLazySingleton<AddReviewsForProviderUseCase>(
+            () => AddReviewsForProviderUseCase(getIt()));
+    getIt.registerLazySingleton<ProvidersUseCase>(
+            () => ProvidersUseCase(getIt()));
+    getIt.registerLazySingleton<SubCategoriesUseCase>(
+            () => SubCategoriesUseCase(getIt()));
+    getIt.registerLazySingleton<ProviderTimesUseCase>(
+            () => ProviderTimesUseCase(getIt()));
   }
 }

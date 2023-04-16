@@ -3,10 +3,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:wqty/authentication/presentation/controller/authentication_cubit.dart';
 import 'package:wqty/authentication/presentation/controller/observer.dart';
-import 'package:wqty/authentication/presentation/screens/splash_screen.dart';
 import 'package:wqty/core/services/services_Locator.dart';
 import 'package:wqty/core/theme/theme_data/theme_data_white_theme.dart';
 import 'package:wqty/core/utils/app_strings.dart';
+import 'package:wqty/home/presentation/controller/cuibit/bottom_nav_bar_cubit.dart';
+import 'package:wqty/home/presentation/controller/cuibit/home_cubit.dart';
+import 'package:wqty/home/presentation/screens/bottomNavigation_screen.dart';
 
 void main() async {
 
@@ -45,6 +47,13 @@ class MyApp extends StatelessWidget {
         BlocProvider<AuthenticationCubit>(
           create: (BuildContext context) => getIt(),
         ),
+        BlocProvider<BottomNavBarCubit>(
+          create: (BuildContext context) => getIt(),
+        ),
+        BlocProvider<HomeCubit>(
+          ///
+          create: (BuildContext context) => getIt()..getCategories(),
+        ),
       ],
       child: MaterialApp(
         debugShowCheckedModeBanner: false,
@@ -54,8 +63,8 @@ class MyApp extends StatelessWidget {
         title: KString.appName,
         theme: themeData(),
         // home: ScheduleDetailsScreen(),
-        // home: BottomNavigationScreen(),
-        home: const SplashScreen(),
+        home: BottomNavigationScreen(),
+        // home: const SplashScreen(),
       ),
     );
   }
