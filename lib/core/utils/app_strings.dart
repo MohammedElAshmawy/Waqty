@@ -74,6 +74,8 @@ class KString{
   static const  homeComingAppointmentText="Upcoming appointment" ;
   static const  homePopularText="Popular " ;
   static const  homeSeeAllText="See all" ;
+  static const  homeSearch="Search" ;
+
 
   static const  subCategoryTitle="Search for a Doctor" ;
   static const  subCategoryMajorText="Most Chosen Majors" ;

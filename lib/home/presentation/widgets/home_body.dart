@@ -10,7 +10,9 @@ import 'package:wqty/home/domain/entities/categories/categories_response.dart';
 import 'package:wqty/home/presentation/controller/cuibit/home_cubit.dart';
 import 'package:wqty/home/presentation/controller/state/home_state.dart';
 import 'package:wqty/home/presentation/screens/providers_screen.dart';
+import 'package:wqty/home/presentation/screens/search_screen.dart';
 import 'package:wqty/home/presentation/screens/sub_category_screen.dart';
+import 'package:wqty/home/presentation/widgets/search.dart';
 
 class HomeBody extends StatelessWidget {
   const HomeBody({Key? key}) : super(key: key);
@@ -345,37 +347,14 @@ class HomeBody extends StatelessWidget {
   }
 
   Widget buildSearchWidget(context) {
-    return Form(
-      // key: gl,
-      child: TextFormField(
-        textInputAction: TextInputAction.done,
-        // controller: tx,
-        cursorColor: Colors.black45,
-        textAlign: TextAlign.start,
-        enableSuggestions: true,
-        keyboardType: TextInputType.text,
-        style: Theme.of(context).textTheme.headline4,
-        decoration: InputDecoration(
-          prefixIcon:const Icon(Icons.search),
-          suffixIcon: const Icon(Icons.filter_1_outlined),
-          hintText: "Search ",
-          hintStyle: Theme.of(context).textTheme.headline4,
-          contentPadding: const EdgeInsets.fromLTRB(20.0, 10.0, 20.0, 10.0),
-          filled: true,
-          fillColor: KColors.whiteColor,
-          enabledBorder: OutlineInputBorder(
-            borderSide: BorderSide(
-              color: KColors.greyOfWhite,
-            ),
-            borderRadius: BorderRadius.circular(50),
-          ),
-          focusedBorder: OutlineInputBorder(
-            borderSide: BorderSide(
-              color: KColors.greyOfWhite,
-            ),
-            borderRadius: BorderRadius.circular(50),
-          ),
-        ),
+    return GestureDetector(
+      onTap: (){
+        KConstant.navigateToNextScreen(context,const SearchScreen());
+      },
+      child:  Search(
+        globalKey: GlobalKey<FormState>(),
+        textController: TextEditingController(),
+        isSearch: false,
       ),
     );
   }
