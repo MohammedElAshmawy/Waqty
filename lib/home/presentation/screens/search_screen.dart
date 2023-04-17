@@ -40,7 +40,6 @@ class SearchScreen extends StatelessWidget {
               isSearch: true,
             ),
 
-
           ],
         ),
       ),
