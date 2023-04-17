@@ -229,7 +229,7 @@ class HomeCubit extends Cubit<HomeState> {
     appointmentType=value;
     emit(OnChangeTypeNameState());
   }
-
+///
   GlobalKey<FormState> searchGlobalKey = GlobalKey();
   TextEditingController searchTextController = TextEditingController();
 

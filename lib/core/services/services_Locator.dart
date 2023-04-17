@@ -17,6 +17,7 @@ import 'package:wqty/home/domain/use_cases/categories_use_case.dart';
 import 'package:wqty/home/domain/use_cases/get_provider_times_use_case.dart';
 import 'package:wqty/home/domain/use_cases/provider_details_use_case.dart';
 import 'package:wqty/home/domain/use_cases/providers_use_case.dart';
+import 'package:wqty/home/domain/use_cases/search_use_case.dart';
 import 'package:wqty/home/domain/use_cases/sub_categories_use_case.dart';
 import 'package:wqty/home/presentation/controller/cuibit/bottom_nav_bar_cubit.dart';
 import 'package:wqty/home/presentation/controller/cuibit/home_cubit.dart';
@@ -70,5 +71,7 @@ class ServicesLocator {
             () => SubCategoriesUseCase(getIt()));
     getIt.registerLazySingleton<ProviderTimesUseCase>(
             () => ProviderTimesUseCase(getIt()));
+    getIt.registerLazySingleton<SearchUseCase>(
+            () => SearchUseCase(getIt()));
   }
 }

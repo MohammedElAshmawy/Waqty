@@ -6,6 +6,7 @@ import 'package:wqty/authentication/presentation/controller/observer.dart';
 import 'package:wqty/core/services/services_Locator.dart';
 import 'package:wqty/core/theme/theme_data/theme_data_white_theme.dart';
 import 'package:wqty/core/utils/app_strings.dart';
+import 'package:wqty/home/domain/use_cases/search_use_case.dart';
 import 'package:wqty/home/presentation/controller/cuibit/bottom_nav_bar_cubit.dart';
 import 'package:wqty/home/presentation/controller/cuibit/home_cubit.dart';
 import 'package:wqty/home/presentation/screens/bottomNavigation_screen.dart';
@@ -33,6 +34,13 @@ void main() async {
   //       }
   //
   // }));
+  // SearchUseCase(getIt())
+  //     .call(SearchParameter(name: "dentist"))
+  //     .then((value) => value.fold((l) {
+  //           print(l.message);
+  //         }, (r) {
+  //           print(r.data.categoriesSearch[0].categoryName);
+  //         }));
   runApp(const MyApp());
 }
 

@@ -14,9 +14,12 @@ class KApiConstant {
  static const subCategoriesUrl="api/category/sub/";
  static const providersUrl="api/providers/";
  static const providersDetailsUrl="api/provider/details/";
- static const allReviewsUrl="api/feedback/provider/get/one/7";
+ // static const allReviewsUrl="api/feedback/provider/get/one/7";
  static const addReviewUrl="api/feedback/provider/add";
  static const providerTimesUrl="api/provider/time";
+ ///
+ static const searchUrl="api/search/";
+
  static const getUserDataUrl="api/setting/get/data";
  static const updatePassword="api/setting/update/password";
  static const updateProfile="api/setting/update/profile";
