@@ -6,7 +6,6 @@ import 'package:wqty/home/date/models/provider_times_model/provider_times_reques
 import 'package:wqty/home/date/models/provider_times_model/provider_times_response_model.dart';
 import 'package:wqty/home/date/models/providers_details_models/provide_response.dart';
 import 'package:wqty/home/date/models/providers_models/provider_response.dart';
-import 'package:wqty/home/date/models/reviews_models/add_review_response_by_provider_model.dart';
 import 'package:wqty/home/date/models/reviews_models/get_all_reviews_by_provider_model.dart';
 import 'package:wqty/home/date/models/search_models/search_response_model.dart';
 import 'package:wqty/home/date/models/sub_categories_models/sub_categories_response_model.dart';
@@ -76,9 +75,17 @@ class HomeRepository extends BaseHomeRepository {
   }
 
   @override
-  Future<Either<ErrorResponse, SuccessResponse>> addAppointment(AppointmentRequest appointmentRequest) {
-    // TODO: implement addAppointment
-    throw UnimplementedError();
+  Future<Either<ErrorResponse, SuccessResponse>> addAppointment(
+      AppointmentRequest appointmentRequest) async {
+    return await baseHomeDataSource.addAppointment(
+        typeOfRequest: appointmentRequest.typeOfRequest,
+        name: appointmentRequest.name,
+        countryCode: appointmentRequest.countryCode,
+        phone: appointmentRequest.phone,
+        providerId: appointmentRequest.providerId,
+        date: appointmentRequest.date,
+        time: appointmentRequest.time,
+        slotId: appointmentRequest.slotId,
+        examinationType: appointmentRequest.examinationType);
   }
-
 }

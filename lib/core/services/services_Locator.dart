@@ -12,6 +12,7 @@ import 'package:wqty/authentication/presentation/controller/authentication_cubit
 import 'package:wqty/home/date/data_source/home_data_source.dart';
 import 'package:wqty/home/date/repository/home_repository.dart';
 import 'package:wqty/home/domain/repository/base_home_repository.dart';
+import 'package:wqty/home/domain/use_cases/add_appointment_use_case.dart';
 import 'package:wqty/home/domain/use_cases/add_review_use_case.dart';
 import 'package:wqty/home/domain/use_cases/categories_use_case.dart';
 import 'package:wqty/home/domain/use_cases/get_provider_times_use_case.dart';
@@ -73,5 +74,7 @@ class ServicesLocator {
             () => ProviderTimesUseCase(getIt()));
     getIt.registerLazySingleton<SearchUseCase>(
             () => SearchUseCase(getIt()));
+    getIt.registerLazySingleton<AddAppointmentUseCase>(
+            () => AddAppointmentUseCase(getIt()));
   }
 }

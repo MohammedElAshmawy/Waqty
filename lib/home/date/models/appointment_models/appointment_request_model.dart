@@ -1,39 +1,29 @@
-import 'package:equatable/equatable.dart';
+import 'package:wqty/home/domain/entities/appointment/appointment_request.dart';
 
-class AppointmentRequest extends Equatable {
-  final int typeOfRequest;
-  final String? name;
-  final String? countryCode;
-  final String? phone;
-  final int providerId;
-  final String date;
-  final String time;
-  final String slotId;
-  final int examinationType;
+class AppointmentRequestModel extends AppointmentRequest {
 
-  const AppointmentRequest({
-    required this.typeOfRequest,
-     this.name,
-     this.countryCode,
-     this.phone,
-    required this.providerId,
-    required this.date,
-    required this.time,
-    required this.slotId,
-    required this.examinationType,
+  const AppointmentRequestModel({
+    required super.typeOfRequest,
+     super.name,
+     super.countryCode,
+     super.phone,
+    required super.providerId,
+    required super.date,
+    required super.time,
+    required super.slotId,
+    required super.examinationType,
   });
+  Map<String, dynamic> toJson() => {
+    "type_of_request": typeOfRequest,
+    "name": name,
+    "country_code": countryCode,
+    "phone": phone,
+    "provider_id": providerId,
+    "date": date,
+    "time": time,
+    "slot_id": slotId,
+    "examination_type": examinationType,
+  };
 
-  @override
-  List<Object?> get props =>
-      [
-        typeOfRequest,
-        name,
-        countryCode,
-        phone,
-        providerId,
-        date,
-        time,
-        slotId,
-        examinationType,
-      ];
+
 }

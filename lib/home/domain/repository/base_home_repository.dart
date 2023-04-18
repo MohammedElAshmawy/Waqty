@@ -2,7 +2,6 @@
 import 'package:dartz/dartz.dart';
 import 'package:wqty/home/date/models/provider_times_model/provider_times_request_model.dart';
 import 'package:wqty/home/domain/entities/appointment/appointment_request.dart';
-import 'package:wqty/home/domain/entities/appointment/appointment_response.dart';
 import 'package:wqty/home/domain/entities/categories/categories_response.dart';
 import 'package:wqty/home/domain/entities/errors_response/error_response_unauthenticated.dart';
 import 'package:wqty/home/domain/entities/provider_times/provider_times_request.dart';

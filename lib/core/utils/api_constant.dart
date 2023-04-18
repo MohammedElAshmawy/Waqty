@@ -17,6 +17,8 @@ class KApiConstant {
  // static const allReviewsUrl="api/feedback/provider/get/one/7";
  static const addReviewUrl="api/feedback/provider/add";
  static const providerTimesUrl="api/provider/time";
+ static const addAppointmentUrl="api/request/appointment";
+
  ///
  static const searchUrl="api/search/";
 

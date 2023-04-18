@@ -3,15 +3,14 @@ import 'package:http/http.dart' as http;
 
 import 'package:dartz/dartz.dart';
 import 'package:wqty/core/utils/api_constant.dart';
+import 'package:wqty/home/date/models/appointment_models/appointment_request_model.dart';
 import 'package:wqty/home/date/models/categories_models/categories_response_model.dart';
 import 'package:wqty/home/date/models/errors_response_models/error_response_unauthenticated_model.dart';
 import 'package:wqty/home/date/models/provider_times_model/provider_times_request_model.dart';
 import 'package:wqty/home/date/models/provider_times_model/provider_times_response_model.dart';
 import 'package:wqty/home/date/models/providers_details_models/provide_response.dart';
 import 'package:wqty/home/date/models/providers_models/provider_response.dart';
-import 'package:wqty/home/date/models/reviews_models/add_review_response_by_provider_model.dart';
 import 'package:wqty/home/date/models/reviews_models/add_reviews_by_provider_model.dart';
-import 'package:wqty/home/date/models/reviews_models/get_all_reviews_by_provider_model.dart';
 import 'package:wqty/home/date/models/search_models/search_response_model.dart';
 import 'package:wqty/home/date/models/sub_categories_models/sub_categories_response_model.dart';
 import 'package:wqty/home/date/models/success_response_models/success_response_model.dart';
@@ -30,7 +29,18 @@ abstract class BaseHomeDataSource {
           int providerId, int rate, String review, int recommended);
   Future<Either<ErrorResponseModel, ProviderTimesResponseModel>> getProviderTimes(ProviderTimesRequest providerTimesRequest);
   Future<Either<ErrorResponseModel, SearchResponseModel>> searchNameOrCategory(String name);
-
+  Future<Either<ErrorResponseModel, SuccessResponseModel>>
+  addAppointment({
+     required int typeOfRequest,
+     String? name,
+     String? countryCode,
+     String? phone,
+     required int providerId,
+     required String date,
+     required String time,
+     required String slotId,
+     required int examinationType,
+  });
 
 }
 
@@ -198,4 +208,44 @@ class HomeDataSource implements BaseHomeDataSource {
     }
   }
 
+  @override
+  Future<Either<ErrorResponseModel, SuccessResponseModel>> addAppointment(
+      {required int typeOfRequest,
+      String? name,
+      String? countryCode,
+      String? phone,
+      required int providerId,
+      required String date,
+      required String time,
+      required String slotId,
+      required int examinationType}) async{
+
+    final url = KApiConstant.baseUrl + KApiConstant.addAppointmentUrl;
+    final response = await http.post(
+      Uri.parse(url),
+      headers: {
+        "Content-Type": "application/json",
+        "Authorization": "Bearer ${KApiConstant.userToken}",
+      },
+      body: json.encode(
+        AppointmentRequestModel(
+          typeOfRequest: typeOfRequest,
+          name: name,
+          countryCode: countryCode,
+          phone: phone,
+          providerId: providerId,
+          date: date,
+          time: time,
+          slotId: slotId,
+          examinationType: examinationType,
+        ).toJson(),
+      ),
+    );
+    if (response.statusCode == 200) {
+      return Right(SuccessResponseModel.fromJson(json.decode(response.body)));
+    } else {
+      print(response.body);
+      return Left(ErrorResponseModel.fromJson(json.decode(response.body)));
+    }
+  }
 }
