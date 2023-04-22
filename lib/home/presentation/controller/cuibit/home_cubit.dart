@@ -15,6 +15,7 @@ import 'package:wqty/home/domain/entities/sub_categories/sub_categories_response
     as subCat;
 import 'package:wqty/home/domain/entities/providers/provider_response.dart'
     as provs;
+import 'package:wqty/home/domain/use_cases/add_appointment_use_case.dart';
 import 'package:wqty/home/domain/use_cases/add_review_use_case.dart';
 
 import 'package:wqty/home/domain/use_cases/categories_use_case.dart';
@@ -31,7 +32,7 @@ class HomeCubit extends Cubit<HomeState> {
   final ProvidersUseCase providersUseCase;
   final AddReviewsForProviderUseCase addReviewsForProviderUseCase;
   final ProviderTimesUseCase providerTimesUseCase;
-
+  final AddAppointmentUseCase addAppointmentUseCase ;
   // final AllReviewsForProviderUseCase allReviewsForProviderUseCase;
 
   HomeCubit(
@@ -41,6 +42,7 @@ class HomeCubit extends Cubit<HomeState> {
     this.providersUseCase,
     this.addReviewsForProviderUseCase,
     this.providerTimesUseCase,
+      this.addAppointmentUseCase,
     // this.allReviewsForProviderUseCase,
   ) : super(InitialState());
 
@@ -51,9 +53,10 @@ class HomeCubit extends Cubit<HomeState> {
   getCategories() {
     emit(OnGetCategoriesLoadingState());
     print("categoris done");
-    categoriesUseCase(NoParameter()).then((value) {
+    categoriesUseCase(const NoParameter()).then((value) {
       value.fold((l) {
         print("hello ");
+        print(l.message);
         emit(OnGetCategoriesErrorState());
       }, (r) {
         dataOfAllCategories = r.data;
@@ -177,20 +180,24 @@ class HomeCubit extends Cubit<HomeState> {
   List<Time> timeMorningData=[];
   List<Time> timeAfternoonData=[];
   List<Time> timeEveningData=[];
+  String? appointmentDate;
   getSlotsAndTime(String date) {
     emit(OnGetProviderTimesLoadingState());
-    providerTimesUseCase(ProviderTimesParameter(providerId: 7, date: date))
+    providerTimesUseCase(ProviderTimesParameter(providerId: providerDetails.id, date: date))
         .then((value) {
       value.fold((l) {
         print(l.message);
         emit(OnGetProviderTimesErrorState());
       }, (r) {
         ///
+        appointmentDate = date;
         slotsData.clear();
         timeMorningData.clear();
         timeAfternoonData.clear();
         timeEveningData.clear();
+        ///
           if(r.data.day.morning != null){
+            ///
             slotsData.add(KString.appointmentMorningText);
             timeMorningData.addAll(r.data.day.morning!.map((time) =>time).toList());
             print(timeMorningData);
@@ -217,19 +224,61 @@ class HomeCubit extends Cubit<HomeState> {
     slotsChosenName=value;
     emit(OnChangeSlotsNameState());
   }
-   String timeChosenName="";
+   String? timeChosenName ;
   choseTime(String value){
     timeChosenName=value;
     emit(OnChangeTimeNameState());
   }
+  int? slotId;
+  choseSlotId(int value){
+    slotId=value;
+  }
+
   List<String> appointmentData=[KString.appointmentTypeExaminationText,KString.appointmentTypeReExaminationText];
   String appointmentType="";
-
+  int? appointmentIndexValue ;
   choseType(String value){
     appointmentType=value;
+    appointmentIndexValue=  appointmentData.indexOf(appointmentType);
+
     emit(OnChangeTypeNameState());
   }
-///
+  bool bookForAnother=true;
+  changeBookForAnother(bool value){
+    bookForAnother =value;
+    emit(OnChangeBookForMeState());
+  }
+  TextEditingController nameConfirmTextEditingController= TextEditingController();
+  TextEditingController phoneConfirmTextEditingController= TextEditingController();
+  GlobalKey<FormState> nameGlobalKey = GlobalKey();
+  GlobalKey<FormState> phoneGlobalKey = GlobalKey();
+
+  ///
+  confirmAppointment() {
+    addAppointmentUseCase(
+      AddAppointmentParameter(
+          typeOfRequest: bookForAnother ? 1 : 0,
+          providerId: providerDetails.id,
+          name: nameConfirmTextEditingController.text,
+          phone: phoneConfirmTextEditingController.text,
+          countryCode: "+20",
+          date: appointmentDate!,
+          time: timeChosenName!,
+          slotId: slotId!.toString(),
+          examinationType: appointmentIndexValue!),
+    ).then((value) {
+      value.fold((l) {
+        print(l.message);
+
+      }, (r) {
+        print(r.status);
+        print(r.message);
+        print("hello hello hello ");
+      });
+    });
+  }
+
+  ///
   GlobalKey<FormState> searchGlobalKey = GlobalKey();
   TextEditingController searchTextController = TextEditingController();
 

@@ -7,6 +7,7 @@ import 'package:wqty/core/utils/app_strings.dart';
 import 'package:wqty/home/domain/entities/provider_times/provider_times_response.dart';
 import 'package:wqty/home/presentation/controller/cuibit/home_cubit.dart';
 import 'package:wqty/home/presentation/controller/state/home_state.dart';
+import 'package:wqty/home/presentation/screens/appointment_confirmation_screen.dart';
 import 'package:wqty/home/presentation/widgets/button.dart';
 
 class MakeAppointmentScreen extends StatelessWidget {
@@ -20,7 +21,7 @@ class MakeAppointmentScreen extends StatelessWidget {
         backgroundColor: Colors.white,
         elevation: 0,
         leading: IconButton(
-          icon: Icon(
+          icon: const Icon(
             Icons.arrow_back_ios_new_rounded,
             size: 24,
             color: Colors.black,
@@ -35,13 +36,13 @@ class MakeAppointmentScreen extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            SizedBox(
+            const SizedBox(
               height: 20,
             ),
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                Text(
+                const Text(
                   "Schedule",
                   style: TextStyle(fontWeight: FontWeight.w700, fontSize: 20),
                 ),
@@ -67,57 +68,59 @@ class MakeAppointmentScreen extends StatelessWidget {
                 ),
               ],
             ),
-            SizedBox(
+            const SizedBox(
               height: 20,
             ),
             buildDatePicker(context),
-            SizedBox(
+            const SizedBox(
               height: 20,
             ),
-            Text(
+            const Text(
               KString.appointmentSlotsText,
               style: TextStyle(fontWeight: FontWeight.w700, fontSize: 20),
             ),
-            SizedBox(
+            const SizedBox(
               height: 20,
             ),
             slotsContainers(context),
-            SizedBox(
+            const SizedBox(
               height: 20,
             ),
-            Text(
+            const Text(
               KString.appointmentTimeText,
               style: TextStyle(fontWeight: FontWeight.w700, fontSize: 20),
             ),
-            SizedBox(
+            const SizedBox(
               height: 20,
             ),
-            Container(height: 40, child: timeContainers()),
-            SizedBox(
+             SizedBox(height: 40, child: timeContainers()),
+            const SizedBox(
               height: 20,
             ),
-            Text(
+            const Text(
               KString.appointmentTypeText,
               style: TextStyle(fontWeight: FontWeight.w700, fontSize: 20),
             ),
-            SizedBox(
+            const SizedBox(
               height: 20,
             ),
             appointmentTypeContainers(context),
-            Spacer(),
-            ///
+            const Spacer(),
             ButtonHome(
               state: "",
-              child: Text(KString.makeAppointmentButtonText),
+              child:const Text(KString.makeAppointmentButtonText),
+              ///
               onPressed: () {
-                print(111);
-                ///
-                ///
-                ///
-                ///
+                if(HomeCubit.get(context).appointmentDate ==null || HomeCubit.get(context).timeChosenName ==null ||
+                    HomeCubit.get(context).appointmentType=="" ||HomeCubit.get(context).appointmentIndexValue ==null){
+                  print(HomeCubit.get(context).appointmentIndexValue);
+                }else{
+                  KConstant.navigateToNextScreen(context,const AppointmentConfirmation());
+                  print(HomeCubit.get(context).appointmentIndexValue);
+                }
               },
             ),
-            SizedBox(
+            const SizedBox(
               height: 10,
             ),
           ],
@@ -149,11 +152,7 @@ class MakeAppointmentScreen extends StatelessWidget {
             print("hello ${dateTime.year}-${dateTime.month}-${dateTime.day}");
 
             ///
-//${dateTime.year}-${dateTime.month}-${dateTime.day}
-
             HomeCubit.get(context).getSlotsAndTime("${dateTime.year}-${dateTime.month}-${dateTime.day}");
-            // HomeCubit.get(context).getSlotsAndTime("2023-3-29");
-
           },
         );
       },
@@ -171,7 +170,7 @@ class MakeAppointmentScreen extends StatelessWidget {
             ),
           );
         }else{
-          return Container(
+          return SizedBox(
             height: 40,
             child: ListView.separated(
               shrinkWrap: true,
@@ -188,7 +187,7 @@ class MakeAppointmentScreen extends StatelessWidget {
                 );
               },
               separatorBuilder: (context, index) {
-                return SizedBox(
+                return const SizedBox(
                   width: 20,
                 );
               },
@@ -205,19 +204,18 @@ class MakeAppointmentScreen extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 9),
       decoration: BoxDecoration(
-        color: text == selectedName ? KColors.blackColorWithNotOpacity : KColors
-            .whiteColor,
+        color: text == selectedName
+            ? KColors.blackColorWithNotOpacity
+            : KColors.whiteColor,
         borderRadius: BorderRadius.circular(10),
       ),
       child: Center(
           child: Text(
-            text,
-            style: TextStyle(
-              color: text == selectedName
-                  ? KColors.whiteColor
-                  : KColors.blackColor,
-            ),
-          )),
+        text,
+        style: TextStyle(
+          color: text == selectedName ? KColors.whiteColor : KColors.blackColor,
+        ),
+      )),
     );
   }
 
@@ -234,10 +232,12 @@ class MakeAppointmentScreen extends StatelessWidget {
                 : HomeCubit.get(context).timeEveningData;
         return ListView.separated(
           scrollDirection: Axis.horizontal,
+
           ///
-          itemBuilder: (context, index) => item[index].isBooked==1
+          itemBuilder: (context, index) => item[index].isBooked == 1
               ? Container(
-                  padding: EdgeInsets.symmetric(horizontal: 24, vertical: 8),
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 24, vertical: 8),
                   decoration: BoxDecoration(
                     color: KColors.whiteColor,
                     borderRadius: BorderRadius.circular(10),
@@ -252,10 +252,15 @@ class MakeAppointmentScreen extends StatelessWidget {
                 )
               : InkWell(
                   onTap: () {
+
+
                     HomeCubit.get(context).choseTime(item[index].timeFrom);
+                    HomeCubit.get(context).choseSlotId(item[index].slotId);
+
                   },
                   child: Container(
-                    padding: EdgeInsets.symmetric(horizontal: 24, vertical: 8),
+                    padding:
+                        const EdgeInsets.symmetric(horizontal: 24, vertical: 8),
                     decoration: BoxDecoration(
                       color: HomeCubit.get(context).timeChosenName ==
                               item[index].timeFrom
@@ -275,47 +280,48 @@ class MakeAppointmentScreen extends StatelessWidget {
                     )),
                   ),
                 ),
-          separatorBuilder: (context, index) => SizedBox(
+          separatorBuilder: (context, index) => const SizedBox(
             width: 20,
           ),
           itemCount: item.length,
         );
       },
-);
+    );
   }
 
   Widget appointmentTypeContainers(context) {
     return BlocConsumer<HomeCubit, HomeState>(
       listener: (context, state) {},
       builder: (context, state) {
-        return Container(
+        return SizedBox(
           height: 40,
           child: ListView.separated(
             shrinkWrap: true,
             scrollDirection: Axis.horizontal,
             itemBuilder: (context, index) {
               return InkWell(
-            onTap: () {
-              HomeCubit.get(context).choseType(HomeCubit.get(context).appointmentData[index]);
-
+                onTap: () {
+                  HomeCubit.get(context)
+                      .choseType(HomeCubit.get(context).appointmentData[index]);
+                },
+                child: appointmentTypeContainer(
+                    HomeCubit.get(context).appointmentData[index],
+                    HomeCubit.get(context).appointmentType),
+              );
             },
-            child: appointmentTypeContainer( HomeCubit.get(context).appointmentData[index], HomeCubit.get(context).appointmentType),
-          );
-        },
-        separatorBuilder: (context, index) {
-          return SizedBox(
-            width: 20,
-          );
-        },
-        itemCount: HomeCubit.get(context).appointmentData.length,
-      ),
+            separatorBuilder: (context, index) {
+              return const SizedBox(
+                width: 20,
+              );
+            },
+            itemCount: HomeCubit.get(context).appointmentData.length,
+          ),
+        );
+      },
     );
-  },
-);
-
   }
 
-  Container appointmentTypeContainer(String text, String selectedName) {
+  Container appointmentTypeContainer(String text, String? selectedName) {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 9),
       decoration: BoxDecoration(

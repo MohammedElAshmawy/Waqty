@@ -14,7 +14,7 @@ class SearchUseCase extends BaseUseCase<ErrorResponse,
   @override
   Future<Either<ErrorResponse, SearchResponse>> call(
       SearchParameter parameter) async {
-    return await baseHomeRepository.searchNameOrCategory(parameter.name);
+    return await baseHomeRepository.searchNameOrCategory(parameter);
   }
 }
 

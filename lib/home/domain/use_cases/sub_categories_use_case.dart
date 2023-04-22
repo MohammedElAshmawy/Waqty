@@ -14,7 +14,7 @@ class SubCategoriesUseCase extends BaseUseCase<ErrorResponse,
   @override
   Future<Either<ErrorResponse, SubCategoriesResponse>> call(
       IdParameter parameter) async {
-    return await baseHomeRepository.getSubCategories(parameter.id);
+    return await baseHomeRepository.getSubCategories(parameter);
   }
 }
 

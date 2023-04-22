@@ -15,12 +15,7 @@ class AddReviewsForProviderUseCase
   @override
   Future<Either<ErrorResponse, SuccessResponse>> call(
       AddReviewParameter parameter) async {
-    return await baseHomeRepository.addReviewForProvider(AddReviewRequest(
-      providerId: parameter.providerId,
-      rate: parameter.rate,
-      review: parameter.review,
-      recommended: parameter.recommended,
-    ));
+    return await baseHomeRepository.addReviewForProvider(parameter);
   }
 }
 

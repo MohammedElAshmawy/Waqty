@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'package:http/http.dart' as http;
 
 import 'package:dartz/dartz.dart';
+import 'package:wqty/core/use_case/base_use_case.dart';
 import 'package:wqty/core/utils/api_constant.dart';
 import 'package:wqty/home/date/models/appointment_models/appointment_request_model.dart';
 import 'package:wqty/home/date/models/categories_models/categories_response_model.dart';
@@ -15,32 +16,25 @@ import 'package:wqty/home/date/models/search_models/search_response_model.dart';
 import 'package:wqty/home/date/models/sub_categories_models/sub_categories_response_model.dart';
 import 'package:wqty/home/date/models/success_response_models/success_response_model.dart';
 import 'package:wqty/home/domain/entities/provider_times/provider_times_request.dart';
+import 'package:wqty/home/domain/use_cases/add_appointment_use_case.dart';
+import 'package:wqty/home/domain/use_cases/add_review_use_case.dart';
+import 'package:wqty/home/domain/use_cases/get_provider_times_use_case.dart';
+import 'package:wqty/home/domain/use_cases/search_use_case.dart';
 
 abstract class BaseHomeDataSource {
   Future<Either<ErrorResponseModel, CategoriesResponseModel>> getCategories();
-  Future<Either<ErrorResponseModel, SubCategoriesResponseModel>> getSubCategories(int id);
+  Future<Either<ErrorResponseModel, SubCategoriesResponseModel>> getSubCategories(IdParameter idParameter);
   Future<Either<ErrorResponseModel, ProviderResponseModel>>
-  getProviders(int id);
+  getProviders(IdParameter idParameter);
   Future<Either<ErrorResponseModel, ProviderDetailsResponseModel>>
-      getProviderDetails(int id);
+      getProviderDetails(IdParameter idParameter);
 ///
   Future<Either<ErrorResponseModel, SuccessResponseModel>>
-      addReviewForProvider(
-          int providerId, int rate, String review, int recommended);
-  Future<Either<ErrorResponseModel, ProviderTimesResponseModel>> getProviderTimes(ProviderTimesRequest providerTimesRequest);
-  Future<Either<ErrorResponseModel, SearchResponseModel>> searchNameOrCategory(String name);
+      addReviewForProvider(AddReviewParameter addReviewParameter);
+  Future<Either<ErrorResponseModel, ProviderTimesResponseModel>> getProviderTimes(ProviderTimesParameter providerTimesParameter);
+  Future<Either<ErrorResponseModel, SearchResponseModel>> searchNameOrCategory(SearchParameter searchParameter);
   Future<Either<ErrorResponseModel, SuccessResponseModel>>
-  addAppointment({
-     required int typeOfRequest,
-     String? name,
-     String? countryCode,
-     String? phone,
-     required int providerId,
-     required String date,
-     required String time,
-     required String slotId,
-     required int examinationType,
-  });
+  addAppointment(AddAppointmentParameter addAppointmentParameter);
 
 }
 
@@ -65,8 +59,8 @@ class HomeDataSource implements BaseHomeDataSource {
   }
 
   @override
-  Future<Either<ErrorResponseModel, ProviderResponseModel>> getProviders(int id)async {
-    final url = KApiConstant.baseUrl + KApiConstant.providersUrl+"${id}";
+  Future<Either<ErrorResponseModel, ProviderResponseModel>> getProviders(IdParameter idParameter)async {
+    final url = KApiConstant.baseUrl + KApiConstant.providersUrl+"${idParameter.id}";
     final response = await http.get(
       Uri.parse(url),
       headers: {
@@ -83,8 +77,8 @@ class HomeDataSource implements BaseHomeDataSource {
   }
 
   @override
-  Future<Either<ErrorResponseModel, SubCategoriesResponseModel>> getSubCategories(int id)async {
-    final url = KApiConstant.baseUrl + KApiConstant.subCategoriesUrl+"${id}";
+  Future<Either<ErrorResponseModel, SubCategoriesResponseModel>> getSubCategories(IdParameter idParameter)async {
+    final url = KApiConstant.baseUrl + KApiConstant.subCategoriesUrl+"${idParameter.id}";
     final response = await http.get(
       Uri.parse(url),
       headers: {
@@ -102,8 +96,8 @@ class HomeDataSource implements BaseHomeDataSource {
 
   @override
   Future<Either<ErrorResponseModel, ProviderDetailsResponseModel>>
-      getProviderDetails(int id) async {
-    final url = KApiConstant.baseUrl + KApiConstant.providersDetailsUrl+"${id}";
+      getProviderDetails(IdParameter idParameter) async {
+    final url = KApiConstant.baseUrl + KApiConstant.providersDetailsUrl+"${idParameter.id}";
     final response = await http.get(
       Uri.parse(url),
       headers: {
@@ -140,8 +134,7 @@ class HomeDataSource implements BaseHomeDataSource {
 
   @override
   Future<Either<ErrorResponseModel, SuccessResponseModel>>
-      addReviewForProvider(
-          int providerId, int rate, String review, int recommended) async {
+      addReviewForProvider(AddReviewParameter addReviewParameter) async {
     final url = KApiConstant.baseUrl + KApiConstant.addReviewUrl;
     final response = await http.post(
       Uri.parse(url),
@@ -151,10 +144,11 @@ class HomeDataSource implements BaseHomeDataSource {
       },
       body: json.encode(
         AddReviewRequestModel(
-                providerId: providerId,
-                rate: rate,
-                review: review,
-                recommended: recommended)
+                providerId: addReviewParameter.providerId,
+                rate: addReviewParameter.rate,
+                review: addReviewParameter.review,
+                recommended: addReviewParameter.recommended,
+        )
             .toJson(),
       ),
     );
@@ -166,7 +160,7 @@ class HomeDataSource implements BaseHomeDataSource {
   }
   @override
   Future<Either<ErrorResponseModel, ProviderTimesResponseModel>>
-  getProviderTimes(ProviderTimesRequest providerTimesRequest) async {
+  getProviderTimes(ProviderTimesParameter providerTimesParameter) async {
     final url = KApiConstant.baseUrl + KApiConstant.providerTimesUrl;
     final response = await http.post(
       Uri.parse(url),
@@ -177,8 +171,8 @@ class HomeDataSource implements BaseHomeDataSource {
       ///
       body: json.encode(
         ProviderTimesRequestModel(
-         providerId: providerTimesRequest.providerId,
-         date: providerTimesRequest.date,
+         providerId: providerTimesParameter.providerId,
+         date: providerTimesParameter.date,
         ).toJson(),
       ),
     );
@@ -190,9 +184,9 @@ class HomeDataSource implements BaseHomeDataSource {
   }
 
   @override
-  Future<Either<ErrorResponseModel, SearchResponseModel>> searchNameOrCategory(String name) async{
+  Future<Either<ErrorResponseModel, SearchResponseModel>> searchNameOrCategory(SearchParameter searchParameter) async{
 
-    final url = KApiConstant.baseUrl + KApiConstant.searchUrl+"${name}";
+    final url = KApiConstant.baseUrl + KApiConstant.searchUrl+"${searchParameter.name}";
     final response = await http.get(
       Uri.parse(url),
       headers: {
@@ -209,16 +203,7 @@ class HomeDataSource implements BaseHomeDataSource {
   }
 
   @override
-  Future<Either<ErrorResponseModel, SuccessResponseModel>> addAppointment(
-      {required int typeOfRequest,
-      String? name,
-      String? countryCode,
-      String? phone,
-      required int providerId,
-      required String date,
-      required String time,
-      required String slotId,
-      required int examinationType}) async{
+  Future<Either<ErrorResponseModel, SuccessResponseModel>> addAppointment(AddAppointmentParameter addAppointmentParameter) async{
 
     final url = KApiConstant.baseUrl + KApiConstant.addAppointmentUrl;
     final response = await http.post(
@@ -229,15 +214,15 @@ class HomeDataSource implements BaseHomeDataSource {
       },
       body: json.encode(
         AppointmentRequestModel(
-          typeOfRequest: typeOfRequest,
-          name: name,
-          countryCode: countryCode,
-          phone: phone,
-          providerId: providerId,
-          date: date,
-          time: time,
-          slotId: slotId,
-          examinationType: examinationType,
+          typeOfRequest: addAppointmentParameter.typeOfRequest,
+          name: addAppointmentParameter.name,
+          countryCode: addAppointmentParameter.countryCode,
+          phone: addAppointmentParameter.phone,
+          providerId: addAppointmentParameter.providerId,
+          date: addAppointmentParameter.date,
+          time: addAppointmentParameter.time,
+          slotId: addAppointmentParameter.slotId,
+          examinationType: addAppointmentParameter.examinationType,
         ).toJson(),
       ),
     );

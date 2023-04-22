@@ -11,14 +11,9 @@ class ResetPasswordUseCase extends BaseUseCase<ErrorResetPasswordResponse,
   final BaseAuthenticationRepository baseAuthenticationRepository;
 
   ResetPasswordUseCase(this.baseAuthenticationRepository);
-
+  @override
   Future<Either<ErrorResetPasswordResponse, ResetPasswordResponse>> call(ResetParameter parameter) async {
-    return await baseAuthenticationRepository.resetPassword(
-        ResetPasswordRequest(
-            email: parameter.email,
-            code:parameter.code,
-            password: parameter.password,
-            passwordConfirmation: parameter.passwordConfirmation));
+    return await baseAuthenticationRepository.resetPassword(parameter);
   }
 }
 

@@ -41,4 +41,5 @@ class OnGetProviderTimesSuccessState extends HomeState{}
 class OnChangeSlotsNameState extends HomeState{}
 class OnChangeTimeNameState extends HomeState{}
 class OnChangeTypeNameState extends HomeState{}
+class OnChangeBookForMeState extends HomeState{}
 

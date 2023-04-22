@@ -14,17 +14,7 @@ class AddAppointmentUseCase
   @override
   Future<Either<ErrorResponse, SuccessResponse>> call(
       AddAppointmentParameter parameter) async {
-    return await baseHomeRepository.addAppointment(AppointmentRequest(
-      typeOfRequest: parameter.typeOfRequest,
-      name: parameter.name,
-      countryCode: parameter.countryCode,
-      phone: parameter.phone,
-      providerId: parameter.providerId,
-      date: parameter.date,
-      time: parameter.time,
-      slotId: parameter.slotId,
-      examinationType: parameter.examinationType,
-    ));
+    return await baseHomeRepository.addAppointment(parameter);
   }
 }
 

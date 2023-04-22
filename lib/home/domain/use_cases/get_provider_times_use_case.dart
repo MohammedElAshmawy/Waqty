@@ -14,10 +14,7 @@ class ProviderTimesUseCase extends BaseUseCase<ErrorResponse,
   @override
   Future<Either<ErrorResponse, ProviderTimesResponse>> call(
       ProviderTimesParameter parameter) async {
-    return await baseHomeRepository.getProviderTimes(ProviderTimesRequest(
-      providerId: parameter.providerId,
-      date: parameter.date,
-    ));
+    return await baseHomeRepository.getProviderTimes(parameter);
   }
 }
 

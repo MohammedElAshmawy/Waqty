@@ -79,7 +79,7 @@ class ProviderDetailsScreen extends StatelessWidget {
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            SizedBox(
+                           const SizedBox(
                               height: 20,
                             ),
                             Text(
@@ -373,13 +373,14 @@ class ProviderDetailsScreen extends StatelessWidget {
                                 return buildAllReviews(context);
                               },
                             ),
-                            SizedBox(
+                           const SizedBox(
                               height: 20,
                             ),
                             ButtonHome(
                               state: "",
-                              child: Text(KString.providerDetailsButtonText),
+                              child: const Text(KString.providerDetailsButtonText),
                               onPressed: () {
+                                HomeCubit.get(context).getSlotsAndTime("${DateTime.now().year}-${DateTime.now().month}-${DateTime.now().day}");
                                 KConstant.navigateToNextScreen(
                                     context, MakeAppointmentScreen());
                               },

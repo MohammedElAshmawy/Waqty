@@ -11,12 +11,10 @@ class VerifyCodeUseCAse extends BaseUseCase<ErrorVerifyCodeResponse,
   final BaseAuthenticationRepository baseAuthenticationRepository;
 
   VerifyCodeUseCAse(this.baseAuthenticationRepository);
-
+  @override
   Future<Either<ErrorVerifyCodeResponse, VerifyCodeResponse>> call(
       VerifyCodeParameter parameter) async {
-    return await baseAuthenticationRepository.verifyCodeTrueOrFalse(
-      VerifyCodeRequest(verifyCode: parameter.code),
-    );
+    return await baseAuthenticationRepository.verifyCodeTrueOrFalse(parameter);
   }
 }
 

@@ -12,7 +12,7 @@ class ProvidersUseCase extends BaseUseCase<ErrorResponse,
   @override
   Future<Either<ErrorResponse, ProviderResponse>> call(
       IdParameter parameter) async {
-    return await baseHomeRepository.getProviders(parameter.id);
+    return await baseHomeRepository.getProviders(parameter);
   }
 }
 

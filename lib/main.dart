@@ -6,8 +6,7 @@ import 'package:wqty/authentication/presentation/controller/observer.dart';
 import 'package:wqty/core/services/services_Locator.dart';
 import 'package:wqty/core/theme/theme_data/theme_data_white_theme.dart';
 import 'package:wqty/core/utils/app_strings.dart';
-import 'package:wqty/home/domain/use_cases/add_appointment_use_case.dart';
-import 'package:wqty/home/domain/use_cases/search_use_case.dart';
+
 import 'package:wqty/home/presentation/controller/cuibit/bottom_nav_bar_cubit.dart';
 import 'package:wqty/home/presentation/controller/cuibit/home_cubit.dart';
 import 'package:wqty/home/presentation/screens/bottomNavigation_screen.dart';
@@ -35,16 +34,16 @@ void main() async {
   //       }
   //
   // }));
-  AddAppointmentUseCase(getIt())
-      .call(AddAppointmentParameter(typeOfRequest: 0, providerId: 7,
-      date: "2023-03-21", time:"10:02" , slotId: "1", examinationType: 1))
-      .then((value) => value.fold((l) {
-        print(111);
-            print(l.message);
-          }, (r) {
-        print(222);
-        print(r.message);
-          }));
+  // AddAppointmentUseCase(getIt())
+  //     .call(AddAppointmentParameter(typeOfRequest: 0, providerId: 7,
+  //     date: "2023-03-21", time:"10:02" , slotId: "1", examinationType: 1))
+  //     .then((value) => value.fold((l) {
+  //       print(111);
+  //           print(l.message);
+  //         }, (r) {
+  //       print(222);
+  //       print(r.message);
+  //         }));
   runApp(const MyApp());
 }
 

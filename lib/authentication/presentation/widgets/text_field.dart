@@ -68,7 +68,7 @@ class TextFieldWidget extends StatelessWidget {
             ? obscureText
             : false,
         cursorColor: KColors.greyColorWithNotOpacityThink,
-        decoration: TextFormFieldInputDecoration(context),
+        decoration: textFormFieldInputDecoration(context),
         validator: (String? value) => validatorTextFormField(
           value: value,
           enumTextField: enumTextField,
@@ -83,6 +83,7 @@ class TextFieldWidget extends StatelessWidget {
     required EnumTextField enumTextField,
   }) {
     if (enumTextField == EnumTextField.phone) {
+      ///
       if (value!.isEmpty || (value.length != 11 && value.length != 10)) {
         return "Enter right Phone";
       }
@@ -128,7 +129,7 @@ class TextFieldWidget extends StatelessWidget {
     } else {}
   }
 
-  InputDecoration TextFormFieldInputDecoration(BuildContext context) {
+  InputDecoration textFormFieldInputDecoration(BuildContext context) {
     return InputDecoration(
       counterText: "",
       hintText: hintTextForTextFormField(enumTextField),
