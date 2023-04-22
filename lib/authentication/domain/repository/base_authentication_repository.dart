@@ -18,15 +18,21 @@ import 'package:wqty/authentication/domain/entities/login/forget_password_or_rec
 import 'package:wqty/authentication/domain/entities/login/forget_password_or_recent_code_response.dart';
 import 'package:wqty/authentication/domain/entities/login/reset_password_request.dart';
 import 'package:wqty/authentication/domain/entities/login/resetet_password_response.dart';
+import 'package:wqty/authentication/domain/use_cases/Login_use_case.dart';
+import 'package:wqty/authentication/domain/use_cases/forget_password_or_recent_code_use_case.dart';
+import 'package:wqty/authentication/domain/use_cases/gender_use_case.dart';
+import 'package:wqty/authentication/domain/use_cases/register_use_case.dart';
+import 'package:wqty/authentication/domain/use_cases/reser_password_use_case.dart';
+import 'package:wqty/authentication/domain/use_cases/verify_code_use_case.dart';
 
 abstract class BaseAuthenticationRepository{
 
-  Future<Either<ErrorLoginResponse,DataLogin>> loginWithEmailAndPassword(LoginRequest loginRequest);
-  Future<Either<ErrorRegisterResponse,DataRegister>> register(RegisterRequest register);
-  Future<Either<ErrorGenderResponse,GenderResponse>> genderMaleOrFemale(GenderRequest gender);
-  Future<Either<ErrorVerifyCodeResponse,VerifyCodeResponse>> verifyCodeTrueOrFalse(VerifyCodeRequest code);
-  Future<Either<ErrorForgetPasswordOrRecentCodeResponse,ForgetPasswordOrRecentCodeResponse>> forgetPasswordOrRecentCode(ForgetPasswordOrRecentCodeRequest email);
-  Future<Either<ErrorResetPasswordResponse,ResetPasswordResponse>> resetPassword(ResetPasswordRequest resetPasswordRequest);
+  Future<Either<ErrorLoginResponse,DataLogin>> loginWithEmailAndPassword(LoginParameter loginParameter);
+  Future<Either<ErrorRegisterResponse,DataRegister>> register(RegisterParameter registerParameter);
+  Future<Either<ErrorGenderResponse,GenderResponse>> genderMaleOrFemale(GenderParameter genderParameter);
+  Future<Either<ErrorVerifyCodeResponse,VerifyCodeResponse>> verifyCodeTrueOrFalse(VerifyCodeParameter verifyCodeParameter);
+  Future<Either<ErrorForgetPasswordOrRecentCodeResponse,ForgetPasswordOrRecentCodeResponse>> forgetPasswordOrRecentCode(ForgetPasswordParameter forgetPasswordParameter);
+  Future<Either<ErrorResetPasswordResponse,ResetPasswordResponse>> resetPassword(ResetParameter resetParameter);
 
 
 }

@@ -10,11 +10,9 @@ class GenderMaleOrFemaleUseCase extends BaseUseCase<ErrorGenderResponse,GenderRe
   final BaseAuthenticationRepository baseAuthenticationRepository;
 
   GenderMaleOrFemaleUseCase(this.baseAuthenticationRepository);
-
+  @override
   Future<Either<ErrorGenderResponse, GenderResponse>> call(GenderParameter parameter) async {
-    return await baseAuthenticationRepository.genderMaleOrFemale(
-      GenderRequest(gender: parameter.gender),
-    );
+    return await baseAuthenticationRepository.genderMaleOrFemale(parameter);
   }
 }
 

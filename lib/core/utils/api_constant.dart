@@ -2,7 +2,7 @@
 
 class KApiConstant {
  ///
- static  String? userToken="eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJodHRwczovL2JhY2tlbmQud2FxdHkubWwvYXBpL2F1dGgvbG9naW4iLCJpYXQiOjE2NzkyNjQ0NTUsImV4cCI6MTY4MTg1NjQ1NSwibmJmIjoxNjc5MjY0NDU1LCJqdGkiOiI4RDhzOUhjTGJpQm4wSGZEIiwic3ViIjoiNTEiLCJwcnYiOiIyM2JkNWM4OTQ5ZjYwMGFkYjM5ZTcwMWM0MDA4NzJkYjdhNTk3NmY3In0.ZlCjjKoPTobgxF2lhooPsh78-210VorRg1rYmnWPOp0";
+ static  String? userToken="eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJodHRwczovL2JhY2tlbmQud2FxdHkubWwvYXBpL2F1dGgvbG9naW4iLCJpYXQiOjE2ODE5MTg4OTksImV4cCI6MTY4NDUxMDg5OSwibmJmIjoxNjgxOTE4ODk5LCJqdGkiOiJ3Rnd4bkpSVng5UldiVFpFIiwic3ViIjoiNTEiLCJwcnYiOiIyM2JkNWM4OTQ5ZjYwMGFkYjM5ZTcwMWM0MDA4NzJkYjdhNTk3NmY3In0.t2c4yw80wvqiGvQUEWOsSbuOOeoCB75ZCuWLpmOzGuY";
   static const baseUrl="https://backend.waqty.ml/";
   static const loginUrl="api/auth/login";
   static const registerUrl="api/auth/register";

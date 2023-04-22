@@ -21,6 +21,12 @@ import 'package:wqty/authentication/domain/entities/login/forget_password_or_rec
 import 'package:wqty/authentication/domain/entities/login/reset_password_request.dart';
 import 'package:wqty/authentication/domain/entities/login/resetet_password_response.dart';
 import 'package:wqty/authentication/domain/repository/base_authentication_repository.dart';
+import 'package:wqty/authentication/domain/use_cases/Login_use_case.dart';
+import 'package:wqty/authentication/domain/use_cases/forget_password_or_recent_code_use_case.dart';
+import 'package:wqty/authentication/domain/use_cases/gender_use_case.dart';
+import 'package:wqty/authentication/domain/use_cases/register_use_case.dart';
+import 'package:wqty/authentication/domain/use_cases/reser_password_use_case.dart';
+import 'package:wqty/authentication/domain/use_cases/verify_code_use_case.dart';
 
 class AuthenticationRepository extends BaseAuthenticationRepository {
   BaseAuthenticationDataSource baseAuthenticationDataSource;
@@ -29,53 +35,41 @@ class AuthenticationRepository extends BaseAuthenticationRepository {
 
   @override
   Future<Either<ErrorLoginResponseModel, DataLoginModel>>
-  loginWithEmailAndPassword(LoginRequest loginRequest) async {
-    return await baseAuthenticationDataSource.loginWithEmailAndPassword(
-        loginRequest.email, loginRequest.password);
+  loginWithEmailAndPassword(LoginParameter loginParameter) async {
+    return await baseAuthenticationDataSource.loginWithEmailAndPassword(loginParameter);
   }
 
   @override
   Future<Either<ErrorRegisterResponseModel, DataRegisterModel>> register(
-      RegisterRequest register) async {
-    return await baseAuthenticationDataSource.register(
-      register.firstName,
-      register.lastName,
-      register.email,
-      register.countryCode,
-      register.phone,
-      register.password,
-    );
+      RegisterParameter registerParameter) async {
+    return await baseAuthenticationDataSource.register(registerParameter);
   }
 
   @override
   Future<Either<ErrorGenderResponseModel, GenderResponseModel>>
-  genderMaleOrFemale(GenderRequest gender) async {
-    return await baseAuthenticationDataSource.genderMaleOrFemale(gender.gender);
+  genderMaleOrFemale(GenderParameter genderParameter) async {
+    return await baseAuthenticationDataSource.genderMaleOrFemale(genderParameter);
   }
 
   @override
   Future<Either<ErrorVerifyCodeResponseModel, VerifyCodeResponseModel>>
-  verifyCodeTrueOrFalse(VerifyCodeRequest code) async {
+  verifyCodeTrueOrFalse(VerifyCodeParameter verifyCodeParameter) async {
     return await baseAuthenticationDataSource.verifyCodeTrueOrFalse(
-        code.verifyCode);
+        verifyCodeParameter);
   }
 
   @override
   Future<
       Either<ErrorForgetPasswordOrRecentCodeResponseModel,
           ForgetPasswordOrRecentCodeResponseModel>> forgetPasswordOrRecentCode(
-      ForgetPasswordOrRecentCodeRequest email) async {
-    return await baseAuthenticationDataSource.forgetPasswordOrRecentCode(
-        email.email);
+      ForgetPasswordParameter forgetPasswordParameter) async {
+    return await baseAuthenticationDataSource.forgetPasswordOrRecentCode(forgetPasswordParameter);
   }
 
   @override
   Future<Either<ErrorResetPasswordResponseModel,
       ResetPasswordResponseModel>> resetPassword(
-      ResetPasswordRequest resetPasswordRequest) async {
-    return await baseAuthenticationDataSource.resetPassword(
-        resetPasswordRequest.email, resetPasswordRequest.code,
-        resetPasswordRequest.password,
-        resetPasswordRequest.passwordConfirmation);
+      ResetParameter resetParameter) async {
+    return await baseAuthenticationDataSource.resetPassword(resetParameter);
   }
 }

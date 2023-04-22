@@ -31,7 +31,7 @@ class ServicesLocator {
     getIt.registerFactory<AuthenticationCubit>(
             () => AuthenticationCubit(getIt(),getIt(),getIt(),getIt(),getIt(),getIt()));
     getIt.registerFactory<HomeCubit>(
-            () => HomeCubit(getIt(),getIt(),getIt(),getIt(),getIt(),getIt()));
+            () => HomeCubit(getIt(),getIt(),getIt(),getIt(),getIt(),getIt(),getIt()));
     getIt.registerFactory<BottomNavBarCubit>(
             () => BottomNavBarCubit());
 ///

@@ -19,33 +19,39 @@ import 'package:wqty/authentication/data/models/Register/gender_request_model.da
 import 'package:wqty/authentication/data/models/Register/gender_response_model.dart';
 import 'package:wqty/authentication/data/models/Register/verify_code_request_model.dart';
 import 'package:wqty/authentication/data/models/Register/verify_code_response_model.dart';
+import 'package:wqty/authentication/domain/use_cases/Login_use_case.dart';
+import 'package:wqty/authentication/domain/use_cases/forget_password_or_recent_code_use_case.dart';
+import 'package:wqty/authentication/domain/use_cases/gender_use_case.dart';
+import 'package:wqty/authentication/domain/use_cases/register_use_case.dart';
+import 'package:wqty/authentication/domain/use_cases/reser_password_use_case.dart';
+import 'package:wqty/authentication/domain/use_cases/verify_code_use_case.dart';
 import 'package:wqty/core/utils/api_constant.dart';
 
 abstract class BaseAuthenticationDataSource {
   Future<Either<ErrorLoginResponseModel, DataLoginModel>>
-      loginWithEmailAndPassword(String email, String password);
+      loginWithEmailAndPassword(LoginParameter loginParameter);
 
   Future<Either<ErrorRegisterResponseModel,DataRegisterModel>> register(
-      firstName, lastName, email, countryCode, phone, password);
+      RegisterParameter registerParameter);
 
-  Future<Either<ErrorGenderResponseModel,GenderResponseModel>> genderMaleOrFemale(String gender);
+  Future<Either<ErrorGenderResponseModel,GenderResponseModel>> genderMaleOrFemale(GenderParameter genderParameter);
 
-  Future<Either<ErrorVerifyCodeResponseModel,VerifyCodeResponseModel>> verifyCodeTrueOrFalse(String code);
-  Future<Either<ErrorForgetPasswordOrRecentCodeResponseModel,ForgetPasswordOrRecentCodeResponseModel>> forgetPasswordOrRecentCode(String email);
-  Future<Either<ErrorResetPasswordResponseModel,ResetPasswordResponseModel>> resetPassword( email, code, password, passwordConfirmation);
+  Future<Either<ErrorVerifyCodeResponseModel,VerifyCodeResponseModel>> verifyCodeTrueOrFalse(VerifyCodeParameter verifyCodeParameter);
+  Future<Either<ErrorForgetPasswordOrRecentCodeResponseModel,ForgetPasswordOrRecentCodeResponseModel>> forgetPasswordOrRecentCode(ForgetPasswordParameter forgetPasswordParameter);
+  Future<Either<ErrorResetPasswordResponseModel,ResetPasswordResponseModel>> resetPassword(ResetParameter resetParameter);
 
 }
 
 
 class AuthenticationDataSource implements BaseAuthenticationDataSource {
   Future<Either<ErrorLoginResponseModel, DataLoginModel>>
-      loginWithEmailAndPassword(String email, String password) async {
+      loginWithEmailAndPassword(LoginParameter loginParameter) async {
     final url = KApiConstant.baseUrl + KApiConstant.loginUrl;
     final Response = await http.post(
       Uri.parse(url),
       headers: {"Content-Type": "application/json"},
       body: json.encode(
-        LoginRequestModel(email: email, password: password).toJson(),
+        LoginRequestModel(email: loginParameter.email, password: loginParameter.password).toJson(),
       ),
     );
     if (Response.statusCode == 200) {
@@ -57,19 +63,19 @@ class AuthenticationDataSource implements BaseAuthenticationDataSource {
 
   @override
   Future<Either<ErrorRegisterResponseModel,DataRegisterModel>> register(
-      firstName, lastName, email, countryCode, phone, password) async {
+      RegisterParameter registerParameter) async {
     final url = KApiConstant.baseUrl + KApiConstant.registerUrl;
     final Response = await http.post(
       Uri.parse(url),
       headers: {"Content-Type": "application/json"},
       body: json.encode(
         RegisterRequestModel(
-          firstName: firstName,
-          lastName: lastName,
-          email: email,
-          countryCode: countryCode,
-          phone: phone,
-          password: password,
+          firstName: registerParameter.firstName,
+          lastName: registerParameter.lastName,
+          email: registerParameter.email,
+          countryCode: registerParameter.countryCode,
+          phone: registerParameter.phone,
+          password: registerParameter.password,
         ).toJson(),
       ),
     );
@@ -81,7 +87,7 @@ class AuthenticationDataSource implements BaseAuthenticationDataSource {
   }
 
   @override
-  Future<Either<ErrorGenderResponseModel,GenderResponseModel>> genderMaleOrFemale(String gender) async {
+  Future<Either<ErrorGenderResponseModel,GenderResponseModel>> genderMaleOrFemale(GenderParameter genderParameter) async {
     final url = KApiConstant.baseUrl + KApiConstant.genderUrl;
     final Response = await http.post(
       Uri.parse(url),
@@ -91,7 +97,7 @@ class AuthenticationDataSource implements BaseAuthenticationDataSource {
         // "Authorization":"Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJodHRwczovL2JhY2tlbmQud2FxdHkubWwvYXBpL2F1dGgvbG9naW4iLCJpYXQiOjE2NzY2NjQ2MDUsImV4cCI6MTY3OTI1NjYwNSwibmJmIjoxNjc2NjY0NjA1LCJqdGkiOiJhN2JEcVVrVFJQZ2U0NUh6Iiwic3ViIjoiOCIsInBydiI6IjIzYmQ1Yzg5NDlmNjAwYWRiMzllNzAxYzQwMDg3MmRiN2E1OTc2ZjcifQ.41ETCHj13NwhYfa5LcSYUiuVv8KJp2ahD6ja2cpZM3I"
       },
       body: json.encode(
-        GenderRequestModel(gender: gender).toJson(),
+        GenderRequestModel(gender: genderParameter.gender).toJson(),
       ),
     );
     if (Response.statusCode == 200) {
@@ -102,7 +108,7 @@ class AuthenticationDataSource implements BaseAuthenticationDataSource {
   }
 
   @override
-  Future<Either<ErrorVerifyCodeResponseModel,VerifyCodeResponseModel>> verifyCodeTrueOrFalse(String code) async {
+  Future<Either<ErrorVerifyCodeResponseModel,VerifyCodeResponseModel>> verifyCodeTrueOrFalse(VerifyCodeParameter verifyCodeParameter) async {
     final url = KApiConstant.baseUrl + KApiConstant.verifyCodeUrl;
     final Response = await http.post(
       Uri.parse(url),
@@ -111,7 +117,7 @@ class AuthenticationDataSource implements BaseAuthenticationDataSource {
         "Authorization":"Bearer ${KApiConstant.userToken}",
       },
       body: json.encode(
-        VerifyCodeRequestModel(verifyCode: code).toJson(),
+        VerifyCodeRequestModel(verifyCode: verifyCodeParameter.code).toJson(),
       ),
     );
     if (Response.statusCode == 200) {
@@ -120,7 +126,7 @@ class AuthenticationDataSource implements BaseAuthenticationDataSource {
       return Left(ErrorVerifyCodeResponseModel.fromJson(json.decode(Response.body)));
     }
   }
-  Future<Either<ErrorForgetPasswordOrRecentCodeResponseModel,ForgetPasswordOrRecentCodeResponseModel>> forgetPasswordOrRecentCode(String email)async{
+  Future<Either<ErrorForgetPasswordOrRecentCodeResponseModel,ForgetPasswordOrRecentCodeResponseModel>> forgetPasswordOrRecentCode(ForgetPasswordParameter forgetPasswordParameter)async{
     final url = KApiConstant.baseUrl + KApiConstant.forgetPasswordUrl;
     final Response = await http.post(
       Uri.parse(url),
@@ -128,7 +134,7 @@ class AuthenticationDataSource implements BaseAuthenticationDataSource {
         "Content-Type": "application/json",
       },
       body: json.encode(
-        ForgetPasswordOrRecentCodeRequestModel(email: email).toJson(),
+        ForgetPasswordOrRecentCodeRequestModel(email: forgetPasswordParameter.email).toJson(),
       ),
     );
     if (Response.statusCode == 200) {
@@ -139,7 +145,7 @@ class AuthenticationDataSource implements BaseAuthenticationDataSource {
   }
 
   @override
-  Future<Either<ErrorResetPasswordResponseModel, ResetPasswordResponseModel>> resetPassword(email, code, password, passwordConfirmation)async {
+  Future<Either<ErrorResetPasswordResponseModel, ResetPasswordResponseModel>> resetPassword(ResetParameter resetParameter)async {
     final url = KApiConstant.baseUrl +KApiConstant.resetPasswordUrl ;
     final Response = await http.post(
       Uri.parse(url),
@@ -147,7 +153,7 @@ class AuthenticationDataSource implements BaseAuthenticationDataSource {
         "Content-Type": "application/json",
       },
       body: json.encode(
-        ResetPasswordRequestModel(email: email,code: code,password: password,passwordConfirmation: passwordConfirmation).toJson(),
+        ResetPasswordRequestModel(email: resetParameter.email,code: resetParameter.code,password: resetParameter.password,passwordConfirmation: resetParameter.passwordConfirmation).toJson(),
       ),
     );
     if (Response.statusCode == 200) {

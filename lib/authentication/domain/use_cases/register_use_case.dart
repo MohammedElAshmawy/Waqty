@@ -11,19 +11,10 @@ class RegisterUseCase extends BaseUseCase<ErrorRegisterResponse, DataRegister,
   final BaseAuthenticationRepository baseAuthenticationRepository;
 
   RegisterUseCase(this.baseAuthenticationRepository);
-
+ @override
   Future<Either<ErrorRegisterResponse, DataRegister>> call(
       RegisterParameter parameter) async {
-    return await baseAuthenticationRepository.register(
-      RegisterRequest(
-        firstName: parameter.firstName,
-        lastName: parameter.lastName,
-        email: parameter.email,
-        countryCode: parameter.countryCode,
-        phone: parameter.phone,
-        password: parameter.password,
-      ),
-    );
+    return await baseAuthenticationRepository.register(parameter);
   }
 }
 

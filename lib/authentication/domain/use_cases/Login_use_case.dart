@@ -11,12 +11,10 @@ class LoginWithEmailAndPasswordUseCase
   final BaseAuthenticationRepository baseAuthenticationRepository;
 
   LoginWithEmailAndPasswordUseCase(this.baseAuthenticationRepository);
-
+@override
   Future<Either<ErrorLoginResponse, DataLogin>> call(
       LoginParameter parameter) async {
-    return await baseAuthenticationRepository.loginWithEmailAndPassword(
-      LoginRequest(email: parameter.email, password: parameter.password),
-    );
+    return await baseAuthenticationRepository.loginWithEmailAndPassword(parameter);
   }
 }
 

@@ -12,6 +12,6 @@ class ProviderDetailsUseCase extends BaseUseCase<ErrorResponse,
   @override
   Future<Either<ErrorResponse, ProviderDetailsResponse>> call(
       IdParameter parameter) async {
-    return await baseHomeRepository.getProviderDetails(parameter.id);
+    return await baseHomeRepository.getProviderDetails(parameter);
   }
 }

@@ -13,13 +13,12 @@ class ForgetPasswordOrRecentCodeUseCase extends BaseUseCase<
   final BaseAuthenticationRepository baseAuthenticationRepository;
 
   ForgetPasswordOrRecentCodeUseCase(this.baseAuthenticationRepository);
-
+ @override
   Future<
       Either<ErrorForgetPasswordOrRecentCodeResponse,
           ForgetPasswordOrRecentCodeResponse>> call(
       ForgetPasswordParameter parameter) async {
-    return await baseAuthenticationRepository.forgetPasswordOrRecentCode(
-        ForgetPasswordOrRecentCodeRequest(email: parameter.email));
+    return await baseAuthenticationRepository.forgetPasswordOrRecentCode(parameter);
   }
 }
 

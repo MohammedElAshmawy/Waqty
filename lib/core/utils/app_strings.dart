@@ -93,6 +93,8 @@ class KString{
   static const  appointmentTypeExaminationText="Examination" ;
   static const  appointmentTypeReExaminationText="Re-Examination" ;
   static const  makeAppointmentButtonText="Confirm Appointment" ;
+  static const  confirmAppointmentAnotherOne="I book for another one" ;
+
 
 
   static const  providerDetailsButtonText="Make Appointment" ;

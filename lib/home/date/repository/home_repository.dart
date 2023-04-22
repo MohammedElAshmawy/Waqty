@@ -1,4 +1,5 @@
 import 'package:dartz/dartz.dart';
+import 'package:wqty/core/use_case/base_use_case.dart';
 import 'package:wqty/home/date/data_source/home_data_source.dart';
 import 'package:wqty/home/date/models/categories_models/categories_response_model.dart';
 import 'package:wqty/home/date/models/errors_response_models/error_response_unauthenticated_model.dart';
@@ -10,14 +11,13 @@ import 'package:wqty/home/date/models/reviews_models/get_all_reviews_by_provider
 import 'package:wqty/home/date/models/search_models/search_response_model.dart';
 import 'package:wqty/home/date/models/sub_categories_models/sub_categories_response_model.dart';
 import 'package:wqty/home/date/models/success_response_models/success_response_model.dart';
-import 'package:wqty/home/domain/entities/appointment/appointment_request.dart';
 import 'package:wqty/home/domain/entities/errors_response/error_response_unauthenticated.dart';
-import 'package:wqty/home/domain/entities/provider_times/provider_times_request.dart';
-import 'package:wqty/home/domain/entities/provider_times/provider_times_response.dart';
-import 'package:wqty/home/domain/entities/reviews_by_provider/add_reviews_by_provider.dart';
-import 'package:wqty/home/domain/entities/search/search_response.dart';
 import 'package:wqty/home/domain/entities/success_response/success_response.dart';
 import 'package:wqty/home/domain/repository/base_home_repository.dart';
+import 'package:wqty/home/domain/use_cases/add_appointment_use_case.dart';
+import 'package:wqty/home/domain/use_cases/add_review_use_case.dart';
+import 'package:wqty/home/domain/use_cases/get_provider_times_use_case.dart';
+import 'package:wqty/home/domain/use_cases/search_use_case.dart';
 
 class HomeRepository extends BaseHomeRepository {
   BaseHomeDataSource baseHomeDataSource;
@@ -30,21 +30,21 @@ class HomeRepository extends BaseHomeRepository {
     return await baseHomeDataSource.getCategories();
   }
   @override
-  Future<Either<ErrorResponseModel, SubCategoriesResponseModel>> getSubCategories(int id)async {
-    return await baseHomeDataSource.getSubCategories(id);
+  Future<Either<ErrorResponseModel, SubCategoriesResponseModel>> getSubCategories(IdParameter idParameter)async {
+    return await baseHomeDataSource.getSubCategories(idParameter);
   }
 
   @override
-  Future<Either<ErrorResponseModel, ProviderResponseModel>> getProviders(int id)async {
-    return await baseHomeDataSource.getProviders(id);
+  Future<Either<ErrorResponseModel, ProviderResponseModel>> getProviders(IdParameter idParameter)async {
+    return await baseHomeDataSource.getProviders(idParameter);
   }
 
 
 
   @override
   Future<Either<ErrorResponseModel, ProviderDetailsResponseModel>>
-      getProviderDetails(int id) async {
-    return await baseHomeDataSource.getProviderDetails(id);
+      getProviderDetails(IdParameter idParameter) async {
+    return await baseHomeDataSource.getProviderDetails(idParameter);
   }
 
   // @override
@@ -55,37 +55,23 @@ class HomeRepository extends BaseHomeRepository {
 
   @override
   Future<Either<ErrorResponseModel, SuccessResponseModel>>
-      addReviewForProvider(AddReviewRequest addReviewRequest) async {
-    return await baseHomeDataSource.addReviewForProvider(
-      addReviewRequest.providerId,
-      addReviewRequest.rate,
-      addReviewRequest.review,
-      addReviewRequest.recommended,
-    );
+      addReviewForProvider(AddReviewParameter addReviewParameter) async {
+    return await baseHomeDataSource.addReviewForProvider(addReviewParameter);
   }
 
   @override
-  Future<Either<ErrorResponseModel, ProviderTimesResponseModel>> getProviderTimes(ProviderTimesRequest providerTimesRequest) async {
-    return await baseHomeDataSource.getProviderTimes(providerTimesRequest);
+  Future<Either<ErrorResponseModel, ProviderTimesResponseModel>> getProviderTimes(ProviderTimesParameter providerTimesParameter) async {
+    return await baseHomeDataSource.getProviderTimes(providerTimesParameter);
   }
 
   @override
-  Future<Either<ErrorResponseModel, SearchResponseModel>> searchNameOrCategory(String name) async{
-    return await baseHomeDataSource.searchNameOrCategory(name);
+  Future<Either<ErrorResponseModel, SearchResponseModel>> searchNameOrCategory(SearchParameter searchParameter) async{
+    return await baseHomeDataSource.searchNameOrCategory(searchParameter);
   }
 
   @override
   Future<Either<ErrorResponse, SuccessResponse>> addAppointment(
-      AppointmentRequest appointmentRequest) async {
-    return await baseHomeDataSource.addAppointment(
-        typeOfRequest: appointmentRequest.typeOfRequest,
-        name: appointmentRequest.name,
-        countryCode: appointmentRequest.countryCode,
-        phone: appointmentRequest.phone,
-        providerId: appointmentRequest.providerId,
-        date: appointmentRequest.date,
-        time: appointmentRequest.time,
-        slotId: appointmentRequest.slotId,
-        examinationType: appointmentRequest.examinationType);
+      AddAppointmentParameter addAppointmentParameter) async {
+    return await baseHomeDataSource.addAppointment(addAppointmentParameter);
   }
 }
