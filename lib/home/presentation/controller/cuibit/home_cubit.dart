@@ -295,7 +295,8 @@ class HomeCubit extends Cubit<HomeState> {
   ///
   GlobalKey<FormState> searchGlobalKey = GlobalKey();
   TextEditingController searchTextController = TextEditingController();
-
+  List<SearchProvider> searchProviders=[];
+  List<SearchCategory> searchCategories=[];
   search(){
     emit(OnSearchLoadingState());
     searchUseCase(SearchParameter(name: searchTextController.text)).then((value){
@@ -303,9 +304,13 @@ class HomeCubit extends Cubit<HomeState> {
         print(l.message);
         emit(OnSearchErrorState());
       }, (r) {
+        searchProviders.clear();
+        searchCategories.clear();
+        searchProviders=r.data.providersSearch;
+        searchCategories=r.data.categoriesSearch;
         print(r.status);
-        print(r.data.providersSearch.length);
-        print(r.data.categoriesSearch.length);
+        print(searchProviders);
+        print(searchCategories);
         print("hello hello hello ");
 
         emit(OnSearchSuccessState());
@@ -313,8 +318,7 @@ class HomeCubit extends Cubit<HomeState> {
     } );
   }
 
-  List<SearchProvider> searchProviders=[];
-  List<SearchCategory> searchCategories=[];
+
 
 
 

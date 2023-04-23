@@ -36,48 +36,71 @@ class SearchScreen extends StatelessWidget {
       ),
       body: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 24.0),
-        child: Column(
-          children: [
-           const SizedBox(height: 20,),
-            BlocConsumer<HomeCubit, HomeState>(
-              listener: (context, state) {},
-              builder: (context, state) {
-                return Search(
-                  textController: HomeCubit.get(context).searchTextController,
-                  globalKey: HomeCubit.get(context).searchGlobalKey,
-                  isSearch: true,
-                  onSubmitted:(String? value){
-                    HomeCubit.get(context).search();
-                  }
-                );
-              },
-            ),
-            const SizedBox(height: 20,),
-            // BlocConsumer<HomeCubit, HomeState>(
-            //   listener: (context, state) {},
-            //   builder: (context, state) {
-            //     return ListView.separated(
-            //       shrinkWrap: true,
-            //       physics: const BouncingScrollPhysics(),
-            //       itemBuilder: (context, index) {
-            //         return buildProvider(context,
-            //             HomeCubit.get(context).searchProviders[index].id);
-            //       },
-            //       separatorBuilder: (context, index) {
-            //         return const SizedBox(
-            //           height: 15,
-            //         );
-            //       },
-            //       itemCount: HomeCubit.get(context).searchProviders.length,
-            //     );
-            //   },
-            // ),
-            // CircularProgressIndicator(),
-          ],
+        child: BlocConsumer<HomeCubit, HomeState>(
+          listener: (context, state) {},
+          builder: (context, state) {
+            return SingleChildScrollView(
+              physics: const NeverScrollableScrollPhysics(),
+              child: Column(
+                children: [
+                  const SizedBox(
+                    height: 20,
+                  ),
+                  Search(
+                      textController:
+                          HomeCubit.get(context).searchTextController,
+                      globalKey: HomeCubit.get(context).searchGlobalKey,
+                      isSearch: true,
+                      onSubmitted: (String? value) {
+                        HomeCubit.get(context).search();
+                      }),
+                  const SizedBox(
+                    height: 20,
+                  ),
+                  (HomeCubit.get(context).searchTextController.text.isEmpty ||
+                          HomeCubit.get(context).searchProviders.isEmpty)
+                      ? Container(
+                          height: 200,
+                          alignment: Alignment.bottomCenter,
+                          child: const Text("Not Item"),
+                        )
+                      : state is OnSearchLoadingState
+                          ? Container(
+                              height: 200,
+                              alignment: Alignment.bottomCenter,
+                              child: const CircularProgressIndicator(),
+                            )
+                          : SizedBox(
+                              height: 500,
+                              child: ListView.separated(
+                                shrinkWrap: true,
+                                physics: const BouncingScrollPhysics(),
+                                itemBuilder: (context, index) {
+                                  return buildProvider(
+                                      context,
+                                      HomeCubit.get(context)
+                                          .searchProviders[index]
+                                          .id);
+                                },
+                                separatorBuilder: (context, index) {
+                                  return const SizedBox(
+                                    height: 15,
+                                  );
+                                },
+                                itemCount: HomeCubit.get(context)
+                                    .searchProviders
+                                    .length,
+                              ),
+                            ),
+                ],
+              ),
+            );
+          },
         ),
       ),
     );
   }
+
   Widget buildProvider(context, int id) {
     return GestureDetector(
       onTap: () async {

@@ -68,14 +68,14 @@ class ProvidersScreen extends StatelessWidget {
                         ),
                       ],
                     ),
-                    SizedBox(
+                   const SizedBox(
                       height: 20,
                     ),
                     ListView.separated(
                         shrinkWrap: true,
                         physics: const BouncingScrollPhysics(),
                         separatorBuilder: (context, index) {
-                          return SizedBox(
+                          return const SizedBox(
                             height: 15,
                           );
                         },
@@ -97,7 +97,6 @@ class ProvidersScreen extends StatelessWidget {
   Widget buildPopular(context, int id) {
     return GestureDetector(
       onTap: () async {
-        print(id);
           HomeCubit.get(context).getProviderDetails(id);
         KConstant.navigateToNextScreen(
             context,
