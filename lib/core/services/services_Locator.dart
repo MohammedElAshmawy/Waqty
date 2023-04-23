@@ -9,8 +9,8 @@ import 'package:wqty/authentication/domain/use_cases/register_use_case.dart';
 import 'package:wqty/authentication/domain/use_cases/reser_password_use_case.dart';
 import 'package:wqty/authentication/domain/use_cases/verify_code_use_case.dart';
 import 'package:wqty/authentication/presentation/controller/authentication_cubit.dart';
-import 'package:wqty/home/date/data_source/home_data_source.dart';
-import 'package:wqty/home/date/repository/home_repository.dart';
+import 'package:wqty/home/data/data_source/home_data_source.dart';
+import 'package:wqty/home/data/repository/home_repository.dart';
 import 'package:wqty/home/domain/repository/base_home_repository.dart';
 import 'package:wqty/home/domain/use_cases/add_appointment_use_case.dart';
 import 'package:wqty/home/domain/use_cases/add_review_use_case.dart';
@@ -31,7 +31,7 @@ class ServicesLocator {
     getIt.registerFactory<AuthenticationCubit>(
             () => AuthenticationCubit(getIt(),getIt(),getIt(),getIt(),getIt(),getIt()));
     getIt.registerFactory<HomeCubit>(
-            () => HomeCubit(getIt(),getIt(),getIt(),getIt(),getIt(),getIt(),getIt()));
+            () => HomeCubit(getIt(),getIt(),getIt(),getIt(),getIt(),getIt(),getIt(),getIt()));
     getIt.registerFactory<BottomNavBarCubit>(
             () => BottomNavBarCubit());
 ///

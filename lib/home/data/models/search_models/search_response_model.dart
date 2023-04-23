@@ -1,4 +1,7 @@
+import 'dart:ffi';
+
 import 'package:wqty/core/utils/api_constant.dart';
+import 'package:wqty/core/utils/app_constant.dart';
 import 'package:wqty/home/domain/entities/search/search_response.dart';
 
 class SearchResponseModel extends SearchResponse {
@@ -23,7 +26,7 @@ class SearchDataModel extends SearchData {
   });
   factory SearchDataModel.fromJson(Map<String, dynamic> json) =>
       SearchDataModel(
-        providersSearch: List<SearchProviderModel>.from(json["provider"]
+        providersSearch: List<SearchProviderModel>.from(json["providers"]
             .map((provider) => SearchProviderModel.fromJson(provider))),
         categoriesSearch: List<SearchCategoryModel>.from(json["category"]
             .map((category) => SearchCategoryModel.fromJson(category))),
@@ -42,21 +45,17 @@ class SearchProviderModel extends SearchProvider {
     required super.padget,
     required super.rate,
   });
-  ///
+
   factory SearchProviderModel.fromJson(Map<String, dynamic> json) =>
       SearchProviderModel(
         id: json["id"],
         name: json["name"],
-        ///
-        photo: json["name"],
-        ///
-        subCategoryName: json["name"],
+        photo: KApiConstant.baseUrl+json["avtar"],
+        subCategoryName: json["specialist"],
         createdAt: json["created_at"],
         clientTime: json["client_time"],
-        ///
-        padget: json["client_time"],
-        ///
-        rate: json["client_time"],
+        padget: double.tryParse(json["badget"])??0,
+        rate: json["avg_rating"],
       );
 
 }

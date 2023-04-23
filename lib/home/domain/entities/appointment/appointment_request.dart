@@ -5,6 +5,8 @@ class AppointmentRequest extends Equatable {
   final String? name;
   final String? countryCode;
   final String? phone;
+  final int? gender;
+  final int? age;
   final int providerId;
   final String date;
   final String time;
@@ -16,6 +18,8 @@ class AppointmentRequest extends Equatable {
      this.name,
      this.countryCode,
      this.phone,
+    this.gender,
+    this.age,
     required this.providerId,
     required this.date,
     required this.time,
@@ -30,6 +34,8 @@ class AppointmentRequest extends Equatable {
         name,
         countryCode,
         phone,
+        gender,
+        age,
         providerId,
         date,
         time,

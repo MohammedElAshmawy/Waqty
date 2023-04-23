@@ -14,7 +14,7 @@ class TextFieldWidget extends StatelessWidget {
   final FocusNode? focusNode;
   final FocusNode? nextFocusNode;
   final String? passwordToConfirm;
-  TextFieldWidget({
+  const TextFieldWidget({
     required this.formKey,
     required this.enumTextField,
     required this.controller,

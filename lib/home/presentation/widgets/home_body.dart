@@ -355,6 +355,7 @@ class HomeBody extends StatelessWidget {
         globalKey: GlobalKey<FormState>(),
         textController: TextEditingController(),
         isSearch: false,
+
       ),
     );
   }

@@ -8,19 +8,7 @@ class ProviderTimesResponseModel extends ProviderTimesResponse {
   factory ProviderTimesResponseModel.fromJson(Map<String, dynamic> json) =>
       ProviderTimesResponseModel(
         status: json["status"],
-        data: TimesDataModel.fromJson(json["data"]),
-      );
-}
-
-class TimesDataModel extends TimesData {
-  const TimesDataModel({
-    required super.providerId,
-    required super.day,
-  });
-  factory TimesDataModel.fromJson(Map<String, dynamic> json) =>
-      TimesDataModel(
-        providerId: json["provider_id"],
-        day: DayTimesModel.fromJson(json["day"]),
+        data: DayTimesModel.fromJson(json["data"]),
       );
 }
 

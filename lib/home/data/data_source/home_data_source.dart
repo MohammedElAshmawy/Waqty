@@ -4,17 +4,17 @@ import 'package:http/http.dart' as http;
 import 'package:dartz/dartz.dart';
 import 'package:wqty/core/use_case/base_use_case.dart';
 import 'package:wqty/core/utils/api_constant.dart';
-import 'package:wqty/home/date/models/appointment_models/appointment_request_model.dart';
-import 'package:wqty/home/date/models/categories_models/categories_response_model.dart';
-import 'package:wqty/home/date/models/errors_response_models/error_response_unauthenticated_model.dart';
-import 'package:wqty/home/date/models/provider_times_model/provider_times_request_model.dart';
-import 'package:wqty/home/date/models/provider_times_model/provider_times_response_model.dart';
-import 'package:wqty/home/date/models/providers_details_models/provide_response.dart';
-import 'package:wqty/home/date/models/providers_models/provider_response.dart';
-import 'package:wqty/home/date/models/reviews_models/add_reviews_by_provider_model.dart';
-import 'package:wqty/home/date/models/search_models/search_response_model.dart';
-import 'package:wqty/home/date/models/sub_categories_models/sub_categories_response_model.dart';
-import 'package:wqty/home/date/models/success_response_models/success_response_model.dart';
+import 'package:wqty/home/data/models/appointment_models/appointment_request_model.dart';
+import 'package:wqty/home/data/models/categories_models/categories_response_model.dart';
+import 'package:wqty/home/data/models/errors_response_models/error_response_unauthenticated_model.dart';
+import 'package:wqty/home/data/models/provider_times_model/provider_times_request_model.dart';
+import 'package:wqty/home/data/models/provider_times_model/provider_times_response_model.dart';
+import 'package:wqty/home/data/models/providers_details_models/provide_response.dart';
+import 'package:wqty/home/data/models/providers_models/provider_response.dart';
+import 'package:wqty/home/data/models/reviews_models/add_reviews_by_provider_model.dart';
+import 'package:wqty/home/data/models/search_models/search_response_model.dart';
+import 'package:wqty/home/data/models/sub_categories_models/sub_categories_response_model.dart';
+import 'package:wqty/home/data/models/success_response_models/success_response_model.dart';
 import 'package:wqty/home/domain/entities/provider_times/provider_times_request.dart';
 import 'package:wqty/home/domain/use_cases/add_appointment_use_case.dart';
 import 'package:wqty/home/domain/use_cases/add_review_use_case.dart';
@@ -218,6 +218,8 @@ class HomeDataSource implements BaseHomeDataSource {
           name: addAppointmentParameter.name,
           countryCode: addAppointmentParameter.countryCode,
           phone: addAppointmentParameter.phone,
+          gender: addAppointmentParameter.gender,
+          age: addAppointmentParameter.age,
           providerId: addAppointmentParameter.providerId,
           date: addAppointmentParameter.date,
           time: addAppointmentParameter.time,

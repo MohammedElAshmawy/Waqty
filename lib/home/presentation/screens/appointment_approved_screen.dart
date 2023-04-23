@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:wqty/core/theme/app_colors/app_colors_white_theme.dart';
+import 'package:wqty/core/utils/app_constant.dart';
+import 'package:wqty/home/presentation/screens/bottomNavigation_screen.dart';
 import 'package:wqty/home/presentation/widgets/button.dart';
+import 'package:wqty/home/presentation/widgets/home_body.dart';
 
 class AppointmentApprovedScreen extends StatelessWidget {
   const AppointmentApprovedScreen({Key? key}) : super(key: key);
@@ -14,7 +17,7 @@ class AppointmentApprovedScreen extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.center,
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
-            Spacer(),
+            const Spacer(),
             Text(
               "Appointment Approved!",
               textAlign: TextAlign.center,
@@ -49,14 +52,16 @@ class AppointmentApprovedScreen extends StatelessWidget {
                 ]
               ),
             ),
-            SizedBox(
+            const SizedBox(
               height: 15,
             ),
             Image.asset("assets/images/approved.png"),
-            Spacer(),
+           const Spacer(),
             ButtonHome(
-                state: "", child: Text("Back to home"), onPressed: () {}),
-            SizedBox(
+                state: "", child: Text("Back to home"), onPressed: () {
+                  KConstant.navigateToNextScreen(context, BottomNavigationScreen());
+            }),
+            const SizedBox(
               height: 15,
             ),
           ],

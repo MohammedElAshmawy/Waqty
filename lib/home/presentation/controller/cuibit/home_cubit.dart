@@ -2,15 +2,14 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:intl/intl.dart';
 import 'package:wqty/core/use_case/base_use_case.dart';
-import 'package:wqty/core/utils/app_constant.dart';
-import 'package:wqty/core/utils/app_constant.dart';
+
 import 'package:wqty/core/utils/app_strings.dart';
 import 'package:wqty/home/domain/entities/categories/categories_response.dart'
     as cat;
 import 'package:wqty/home/domain/entities/provider_times/provider_times_response.dart';
 import 'package:wqty/home/domain/entities/providers_details/provide_details_response.dart'
     as provDetail;
-import 'package:wqty/home/domain/entities/reviews_by_provider/get_all_reviews_by_provider.dart';
+import 'package:wqty/home/domain/entities/search/search_response.dart';
 import 'package:wqty/home/domain/entities/sub_categories/sub_categories_response.dart'
     as subCat;
 import 'package:wqty/home/domain/entities/providers/provider_response.dart'
@@ -22,6 +21,7 @@ import 'package:wqty/home/domain/use_cases/categories_use_case.dart';
 import 'package:wqty/home/domain/use_cases/get_provider_times_use_case.dart';
 import 'package:wqty/home/domain/use_cases/provider_details_use_case.dart';
 import 'package:wqty/home/domain/use_cases/providers_use_case.dart';
+import 'package:wqty/home/domain/use_cases/search_use_case.dart';
 import 'package:wqty/home/domain/use_cases/sub_categories_use_case.dart';
 import '../state/home_state.dart';
 
@@ -33,22 +33,21 @@ class HomeCubit extends Cubit<HomeState> {
   final AddReviewsForProviderUseCase addReviewsForProviderUseCase;
   final ProviderTimesUseCase providerTimesUseCase;
   final AddAppointmentUseCase addAppointmentUseCase ;
-  // final AllReviewsForProviderUseCase allReviewsForProviderUseCase;
+  final SearchUseCase searchUseCase ;
 
   HomeCubit(
-    this.categoriesUseCase,
-    this.subCategoriesUseCase,
-    this.providerDetailsUseCase,
-    this.providersUseCase,
-    this.addReviewsForProviderUseCase,
-    this.providerTimesUseCase,
+      this.categoriesUseCase,
+      this.subCategoriesUseCase,
+      this.providerDetailsUseCase,
+      this.providersUseCase,
+      this.addReviewsForProviderUseCase,
+      this.providerTimesUseCase,
       this.addAppointmentUseCase,
-    // this.allReviewsForProviderUseCase,
-  ) : super(InitialState());
+      this.searchUseCase,
+      ) : super(InitialState());
 
   cat.Data dataOfAllCategories = cat.Data(categories: []);
 
-  // AllReviewsResponse  dataOfAllReviews = AllReviewsResponse(data: []);
 
   getCategories() {
     emit(OnGetCategoriesLoadingState());
@@ -186,7 +185,6 @@ class HomeCubit extends Cubit<HomeState> {
     providerTimesUseCase(ProviderTimesParameter(providerId: providerDetails.id, date: date))
         .then((value) {
       value.fold((l) {
-        print(l.message);
         emit(OnGetProviderTimesErrorState());
       }, (r) {
         ///
@@ -196,24 +194,24 @@ class HomeCubit extends Cubit<HomeState> {
         timeAfternoonData.clear();
         timeEveningData.clear();
         ///
-          if(r.data.day.morning != null){
+          if(r.data.morning != null){
             ///
             slotsData.add(KString.appointmentMorningText);
-            timeMorningData.addAll(r.data.day.morning!.map((time) =>time).toList());
+            timeMorningData.addAll(r.data.morning!.map((time) =>time).toList());
             print(timeMorningData);
           }
-          if(r.data.day.afternoon != null){
+          if(r.data.afternoon != null){
             slotsData.add(KString.appointmentAfternoonText);
-            timeAfternoonData.addAll(r.data.day.afternoon!.map((time) =>time).toList());
+            timeAfternoonData.addAll(r.data.afternoon!.map((time) =>time).toList());
             print(timeAfternoonData);
           }
-          if(r.data.day.evening != null){
+          if(r.data.evening != null){
             slotsData.add(KString.appointmentEveningText);
-            timeEveningData.addAll(r.data.day.evening!.map((time) =>time).toList());
+            timeEveningData.addAll(r.data.evening!.map((time) =>time).toList());
             print(timeEveningData);
           }
           print(slotsData);
-        print(r.data.day.morning!.length);
+        print(r.data.morning!.length);
         emit(OnGetProviderTimesSuccessState());
       });
     });
@@ -250,11 +248,21 @@ class HomeCubit extends Cubit<HomeState> {
   }
   TextEditingController nameConfirmTextEditingController= TextEditingController();
   TextEditingController phoneConfirmTextEditingController= TextEditingController();
+  TextEditingController ageConfirmTextEditingController= TextEditingController();
   GlobalKey<FormState> nameGlobalKey = GlobalKey();
   GlobalKey<FormState> phoneGlobalKey = GlobalKey();
+  GlobalKey<FormState> ageGlobalKey = GlobalKey();
+
+  List<String> genders =["Female","Male"];
+  String? gender;
+  choseGender(String value){
+    gender=value;
+    emit(OnChangeGenderState());
+  }
 
   ///
   confirmAppointment() {
+    emit(OnAddAppointmentLoadingState());
     addAppointmentUseCase(
       AddAppointmentParameter(
           typeOfRequest: bookForAnother ? 1 : 0,
@@ -262,18 +270,24 @@ class HomeCubit extends Cubit<HomeState> {
           name: nameConfirmTextEditingController.text,
           phone: phoneConfirmTextEditingController.text,
           countryCode: "+20",
+          gender: gender == "Female" && gender != null
+              ? genders.indexOf("Female")
+              : genders.indexOf("Male"),
+          age: int.tryParse(ageConfirmTextEditingController.text),
           date: appointmentDate!,
           time: timeChosenName!,
           slotId: slotId!.toString(),
           examinationType: appointmentIndexValue!),
     ).then((value) {
       value.fold((l) {
+        ///
         print(l.message);
+        emit(OnAddAppointmentErrorState());
 
       }, (r) {
         print(r.status);
         print(r.message);
-        print("hello hello hello ");
+        emit(OnAddAppointmentSuccessState());
       });
     });
   }
@@ -281,6 +295,26 @@ class HomeCubit extends Cubit<HomeState> {
   ///
   GlobalKey<FormState> searchGlobalKey = GlobalKey();
   TextEditingController searchTextController = TextEditingController();
+
+  search(){
+    emit(OnSearchLoadingState());
+    searchUseCase(SearchParameter(name: searchTextController.text)).then((value){
+      value.fold((l) {
+        print(l.message);
+        emit(OnSearchErrorState());
+      }, (r) {
+        print(r.status);
+        print(r.data.providersSearch.length);
+        print(r.data.categoriesSearch.length);
+        print("hello hello hello ");
+
+        emit(OnSearchSuccessState());
+      });
+    } );
+  }
+
+  List<SearchProvider> searchProviders=[];
+  List<SearchCategory> searchCategories=[];
 
 
 

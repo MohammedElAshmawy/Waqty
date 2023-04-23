@@ -1,3 +1,5 @@
+import 'dart:ffi';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:wqty/core/theme/app_colors/app_colors_white_theme.dart';
@@ -9,15 +11,16 @@ import 'package:wqty/home/presentation/screens/appointment_approved_screen.dart'
 import 'package:wqty/home/presentation/widgets/button.dart';
 
 class AppointmentConfirmation extends StatelessWidget {
-  const AppointmentConfirmation({Key? key}) : super(key: key);
-
+   AppointmentConfirmation({Key? key}) : super(key: key);
+ 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: Colors.white,
       appBar: AppBar(
         elevation: 0,
         leading: IconButton(
-          icon:const Icon(
+          icon: const Icon(
             Icons.arrow_back_ios_new_rounded,
             size: 24,
             color: Colors.black,
@@ -41,12 +44,14 @@ class AppointmentConfirmation extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              const SizedBox(height: 20,),
+              const SizedBox(
+                height: 20,
+              ),
               Container(
                 height: 90,
                 width: 90,
                 alignment: Alignment.center,
-                decoration:const BoxDecoration(
+                decoration: const BoxDecoration(
                   shape: BoxShape.circle,
                   image: DecorationImage(
                     image: AssetImage("assets/images/doctor.png"),
@@ -73,7 +78,6 @@ class AppointmentConfirmation extends StatelessWidget {
                     ),
               ),
               const SizedBox(height: 10),
-
               Row(
                 mainAxisAlignment: MainAxisAlignment.start,
                 children: [
@@ -82,7 +86,7 @@ class AppointmentConfirmation extends StatelessWidget {
                     builder: (context, state) {
                       return Checkbox(
                         materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                        value:  HomeCubit.get(context).bookForAnother,
+                        value: HomeCubit.get(context).bookForAnother,
                         activeColor: KColors.greenColor,
                         onChanged: (value) {
                           HomeCubit.get(context).changeBookForAnother(value!);
@@ -100,70 +104,193 @@ class AppointmentConfirmation extends StatelessWidget {
                   ),
                 ],
               ),
+
+              BlocConsumer<HomeCubit, HomeState>(
+                  listener: (context, state) {},
+                  builder: (context, state) {
+                    return HomeCubit.get(context).bookForAnother
+                        ? Form(
+                            key: HomeCubit.get(context).nameGlobalKey,
+                            child: TextFormField(
+                              keyboardType: TextInputType.name,
+                              controller: HomeCubit.get(context)
+                                  .nameConfirmTextEditingController,
+                              validator: (String? value) {
+                                if (value!.isEmpty) {
+                                  return "Enter Name";
+                                }
+                                return null;
+                              },
+                              decoration: InputDecoration(
+                                hintStyle: Theme.of(context)
+                                    .textTheme
+                                    .headline1!
+                                    .copyWith(
+                                      fontSize: 16,
+                                      color: KColors.blackColor.withOpacity(.9),
+                                    ),
+                                labelText: "Name *",
+                                labelStyle: Theme.of(context)
+                                    .textTheme
+                                    .headline1!
+                                    .copyWith(
+                                      fontSize: 16,
+                                      color:
+                                          KColors.blackColor.withOpacity(.54),
+                                    ),
+                                enabledBorder: UnderlineInputBorder(
+                                    borderSide: BorderSide(
+                                  color: KColors.blackColor.withOpacity(.12),
+                                )),
+                                focusedBorder: UnderlineInputBorder(
+                                    borderSide: BorderSide(
+                                  color: KColors.blackColor.withOpacity(.12),
+                                )),
+                                errorBorder: const UnderlineInputBorder(
+                                    borderSide: BorderSide(
+                                  color: Colors.red,
+                                )),
+                              ),
+                            ),
+                          )
+                        : Container();
+                  }),
+              const SizedBox(
+                height: 10,
+              ),
+              BlocConsumer<HomeCubit, HomeState>(
+                  listener: (context, state) {},
+                  builder: (context, state) {
+                    return HomeCubit.get(context).bookForAnother
+                        ? Form(
+                            key: HomeCubit.get(context).phoneGlobalKey,
+                            child: TextFormField(
+                              keyboardType: TextInputType.phone,
+                              controller: HomeCubit.get(context)
+                                  .phoneConfirmTextEditingController,
+                              validator: (String? value) {
+                                if (value!.isEmpty ||
+                                    (value.length != 11 &&
+                                        value.length != 10)) {
+                                  return "Enter right Phone";
+                                }
+                                return null;
+                              },
+                              decoration: InputDecoration(
+                                hintStyle: Theme.of(context)
+                                    .textTheme
+                                    .headline1!
+                                    .copyWith(
+                                      fontSize: 16,
+                                      color: KColors.blackColor.withOpacity(.9),
+                                    ),
+                                prefix: Row(
+                                  mainAxisAlignment: MainAxisAlignment.start,
+                                  mainAxisSize: MainAxisSize.min,
+                                  children: [
+                                    Text(
+                                      "+20 ",
+                                      style: Theme.of(context)
+                                          .textTheme
+                                          .headline1!
+                                          .copyWith(
+                                            fontSize: 16,
+                                            color: KColors.blackColor,
+                                          ),
+                                    ),
+                                    Icon(
+                                      Icons.arrow_drop_down,
+                                      size: 15,
+                                      color: KColors.blackColor,
+                                    ),
+                                  ],
+                                ),
+                                labelText: "Phone Number *",
+                                labelStyle: Theme.of(context)
+                                    .textTheme
+                                    .headline1!
+                                    .copyWith(
+                                      fontSize: 16,
+                                      color:
+                                          KColors.blackColor.withOpacity(.54),
+                                    ),
+                                enabledBorder: UnderlineInputBorder(
+                                    borderSide: BorderSide(
+                                  color: KColors.blackColor.withOpacity(.12),
+                                )),
+                                focusedBorder: UnderlineInputBorder(
+                                    borderSide: BorderSide(
+                                  color: KColors.blackColor.withOpacity(.12),
+                                )),
+                                errorBorder: const UnderlineInputBorder(
+                                    borderSide: BorderSide(
+                                  color: Colors.red,
+                                )),
+                              ),
+                            ),
+                          )
+                        : Container();
+                  }),
+              const SizedBox(
+                height: 10,
+              ),
               BlocConsumer<HomeCubit, HomeState>(
                 listener: (context, state) {},
                 builder: (context, state) {
                   return HomeCubit.get(context).bookForAnother
-                      ? Form(
-                    key: HomeCubit.get(context).nameGlobalKey,
-                          child: TextFormField(
-                            keyboardType: TextInputType.name,
-                          controller: HomeCubit.get(context)
-                              .nameConfirmTextEditingController,
-                          validator: (String? value){
-                              if (value!.isEmpty) {
-                                return "Enter Name";
-                              }
-                              return null;
-                          },
-                          decoration: InputDecoration(
-                            hintStyle:
-                                Theme.of(context).textTheme.headline1!.copyWith(
+                      ? Container(
+                    color: Colors.white,
+                        child: DropdownButton<String>(
+                            dropdownColor: Colors.white,
+                            isExpanded: true,
+                            hint: Text(
+                              "Gender *",
+                              style: Theme.of(context)
+                                  .textTheme
+                                  .headline1!
+                                  .copyWith(
                                       fontSize: 16,
-                                      color: KColors.blackColor.withOpacity(.9),
-                                    ),
-                            labelText: "Name *",
-                            labelStyle: Theme.of(context)
-                                .textTheme
-                                .headline1!
-                                .copyWith(
-                                  fontSize: 16,
-                                  color: KColors.blackColor.withOpacity(.54),
+                                      color: KColors.blackColor.withOpacity(.54)),
+                            ),
+                            value: HomeCubit.get(context).gender,
+                            underline:const SizedBox(),
+                            icon: const Icon(Icons.arrow_drop_down),
+                            items: HomeCubit.get(context).genders.map((gender) {
+                              return DropdownMenuItem(
+                                value: gender,
+                                child: Text(
+                                  gender,
+                                  style: Theme.of(context)
+                                      .textTheme
+                                      .headline1!
+                                      .copyWith(
+                                          fontSize: 16,
+                                          color: KColors.blackColor
+                                              .withOpacity(.54)),
                                 ),
-                            enabledBorder: UnderlineInputBorder(
-                                borderSide: BorderSide(
-                              color: KColors.blackColor.withOpacity(.12),
-                            )),
-                            focusedBorder: UnderlineInputBorder(
-                                borderSide: BorderSide(
-                              color: KColors.blackColor.withOpacity(.12),
-                            )),
-                            errorBorder: const UnderlineInputBorder(
-                                borderSide: BorderSide(
-                              color: Colors.red,
-                            )),
-                          ),
-                        ))
+                              );
+                            }).toList(),
+                            onChanged: (String? value) {
+                              HomeCubit.get(context).choseGender(value!);
+                            }),
+                      )
                       : Container();
                 },
               ),
-              const SizedBox(
-                height: 10,
-              ),
-                BlocConsumer<HomeCubit, HomeState>(
-                listener: (context, state) {},
-                builder: (context, state) {
-                  return HomeCubit.get(context).bookForAnother
-                      ? Form(
-                          key: HomeCubit.get(context).phoneGlobalKey,
-                          child: TextFormField(
-                            keyboardType: TextInputType.phone,
-                            controller: HomeCubit.get(context)
-                                .phoneConfirmTextEditingController,
+              ///
+              Divider(color: Colors.grey.withOpacity(.4),),
+              BlocConsumer<HomeCubit, HomeState>(
+                  listener: (context, state) {},
+                  builder: (context, state) {
+                    return HomeCubit.get(context).bookForAnother
+                        ? Form(
+                      key: HomeCubit.get(context).ageGlobalKey,
+                            child: TextFormField(
+                            keyboardType: TextInputType.number,
+                            controller: HomeCubit.get(context).ageConfirmTextEditingController,
                             validator: (String? value) {
-                              if (value!.isEmpty ||
-                                  (value.length != 11 && value.length != 10)) {
-                                return "Enter right Phone";
+                              if (value!.isEmpty) {
+                                return "Enter The age";
                               }
                               return null;
                             },
@@ -175,28 +302,7 @@ class AppointmentConfirmation extends StatelessWidget {
                                     fontSize: 16,
                                     color: KColors.blackColor.withOpacity(.9),
                                   ),
-                              prefix: Row(
-                                mainAxisAlignment: MainAxisAlignment.start,
-                                mainAxisSize: MainAxisSize.min,
-                                children: [
-                                  Text(
-                                    "+20 ",
-                                    style: Theme.of(context)
-                                        .textTheme
-                                        .headline1!
-                                        .copyWith(
-                                          fontSize: 16,
-                                          color: KColors.blackColor,
-                                        ),
-                                  ),
-                                  Icon(
-                                    Icons.arrow_drop_down,
-                                    size: 15,
-                                    color: KColors.blackColor,
-                                  ),
-                                ],
-                              ),
-                              labelText: "Phone Number *",
+                              labelText: "Age *",
                               labelStyle: Theme.of(context)
                                   .textTheme
                                   .headline1!
@@ -218,9 +324,8 @@ class AppointmentConfirmation extends StatelessWidget {
                               )),
                             ),
                           ))
-                      : Container();
-                },
-              ),
+                        : Container();
+                  }),
               const SizedBox(
                 height: 20,
               ),
@@ -243,7 +348,7 @@ class AppointmentConfirmation extends StatelessWidget {
                     size: 20,
                     color: KColors.greyColorWithNotOpacityThink,
                   ),
-                 const SizedBox(
+                  const SizedBox(
                     width: 10,
                   ),
                   Text(
@@ -266,7 +371,7 @@ class AppointmentConfirmation extends StatelessWidget {
                     size: 20,
                     color: KColors.greyColorWithNotOpacityThink,
                   ),
-                 const SizedBox(
+                  const SizedBox(
                     width: 10,
                   ),
                   Text(
@@ -285,9 +390,9 @@ class AppointmentConfirmation extends StatelessWidget {
                 "Appointment Type",
                 textAlign: TextAlign.start,
                 style: Theme.of(context).textTheme.headline1!.copyWith(
-                  fontSize: 16,
-                  color: KColors.blackColorWithNotOpacity,
-                ),
+                      fontSize: 16,
+                      color: KColors.blackColorWithNotOpacity,
+                    ),
               ),
               const SizedBox(
                 height: 10,
@@ -298,9 +403,9 @@ class AppointmentConfirmation extends StatelessWidget {
                   "Re-Examination",
                   textAlign: TextAlign.start,
                   style: Theme.of(context).textTheme.headline1!.copyWith(
-                    color: KColors.appointmentConfirmationColor,
-                    fontSize: 10,
-                  ),
+                        color: KColors.appointmentConfirmationColor,
+                        fontSize: 10,
+                      ),
                 ),
               ),
               const SizedBox(
@@ -313,15 +418,17 @@ class AppointmentConfirmation extends StatelessWidget {
                     "Appointment Price",
                     textAlign: TextAlign.start,
                     style: Theme.of(context).textTheme.headline1!.copyWith(
-                      fontSize: 16,
-                      color: KColors.blackColorWithNotOpacity,
-                    ),
+                          fontSize: 16,
+                          color: KColors.blackColorWithNotOpacity,
+                        ),
                   ),
-                  Text("150 EGP",style: Theme.of(context).textTheme.subtitle1!.copyWith(
-                    fontSize: 16,
-                    color: KColors.blackColor,
-                  ),),
-
+                  Text(
+                    "150 EGP",
+                    style: Theme.of(context).textTheme.subtitle1!.copyWith(
+                          fontSize: 16,
+                          color: KColors.blackColor,
+                        ),
+                  ),
                 ],
               ),
               const SizedBox(
@@ -334,17 +441,21 @@ class AppointmentConfirmation extends StatelessWidget {
                     state: "",
                     child: const Text(KString.makeAppointmentButtonText),
                     onPressed: () {
-                      if(HomeCubit.get(context).bookForAnother){
-                        if(
-                        !HomeCubit.get(context)
-                            .nameGlobalKey
-                            .currentState!
-                            .validate() ||
+                      if (HomeCubit.get(context).bookForAnother) {
+                        if (!HomeCubit.get(context)
+                                .nameGlobalKey
+                                .currentState!
+                                .validate() ||
                             !HomeCubit.get(context)
                                 .phoneGlobalKey
                                 .currentState!
-                                .validate()
-                        ){
+                                .validate() ||
+                            !HomeCubit.get(context)
+                                .ageGlobalKey
+                                .currentState!
+                                .validate() ||
+                            HomeCubit.get(context).gender == null
+                        ) {
                           return;
                         }
                         FocusScope.of(context).unfocus();
@@ -353,12 +464,17 @@ class AppointmentConfirmation extends StatelessWidget {
                             .phoneGlobalKey
                             .currentState!
                             .save;
+                        HomeCubit.get(context)
+                            .ageGlobalKey
+                            .currentState!
+                            .save;
                         HomeCubit.get(context).confirmAppointment();
-                        KConstant.navigateToNextScreen(context, const AppointmentApprovedScreen());
-
-                      }else{
+                        KConstant.navigateToNextScreen(
+                            context, const AppointmentApprovedScreen());
+                      } else {
                         HomeCubit.get(context).confirmAppointment();
-                        KConstant.navigateToNextScreen(context, const AppointmentApprovedScreen());
+                        KConstant.navigateToNextScreen(
+                            context, const AppointmentApprovedScreen());
                       }
                     },
                   );
