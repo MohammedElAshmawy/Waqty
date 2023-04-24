@@ -18,7 +18,7 @@ class AllReviewsScreen extends StatelessWidget {
         backgroundColor: Colors.white,
         elevation: 0,
         leading: IconButton(
-          icon: Icon(
+          icon: const Icon(
             Icons.arrow_back_ios_new_rounded,
             size: 24,
             color: Colors.black,
@@ -42,7 +42,7 @@ class AllReviewsScreen extends StatelessWidget {
                       color: KColors.blackColorWithNotOpacity,
                     ),
               ),
-              SizedBox(
+             const SizedBox(
                 height: 20,
               ),
               BlocConsumer<HomeCubit, HomeState>(

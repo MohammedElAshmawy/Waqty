@@ -115,7 +115,7 @@ class MakeAppointmentScreen extends StatelessWidget {
                     HomeCubit.get(context).appointmentType=="" ||HomeCubit.get(context).appointmentIndexValue ==null){
                   print(HomeCubit.get(context).appointmentIndexValue);
                 }else{
-                  KConstant.navigateToNextScreen(context,const AppointmentConfirmation());
+                  KConstant.navigateToNextScreen(context, AppointmentConfirmation());
                   print(HomeCubit.get(context).appointmentIndexValue);
                 }
               },
@@ -252,7 +252,6 @@ class MakeAppointmentScreen extends StatelessWidget {
                 )
               : InkWell(
                   onTap: () {
-
 
                     HomeCubit.get(context).choseTime(item[index].timeFrom);
                     HomeCubit.get(context).choseSlotId(item[index].slotId);

@@ -4,13 +4,15 @@ import 'package:wqty/core/theme/app_colors/app_colors_white_theme.dart';
 import 'package:wqty/core/utils/app_strings.dart';
 
 class Search extends StatelessWidget {
-  TextEditingController textController ;
-  GlobalKey<FormState> globalKey;
+  final TextEditingController textController ;
+  final GlobalKey<FormState> globalKey;
   final bool isSearch;
-   Search({
+  final Function(String)? onSubmitted;
+   const Search({
      required this.textController,
      required this.globalKey,
      required this.isSearch,
+      this.onSubmitted,
      Key? key
   }) : super(key: key);
   @override
@@ -27,6 +29,11 @@ class Search extends StatelessWidget {
         enableSuggestions: true,
         keyboardType: TextInputType.text,
         style: Theme.of(context).textTheme.headline4,
+          onFieldSubmitted:(String? value){
+          if(isSearch){
+            onSubmitted!(value!);
+          }
+          },
         decoration: InputDecoration(
           prefixIcon:const Icon(Icons.search),
           suffixIcon:Image.asset("assets/images/search_filter.png"),

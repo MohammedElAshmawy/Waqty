@@ -21,7 +21,7 @@ class ProvidersScreen extends StatelessWidget {
         backgroundColor: Colors.white,
         elevation: 0,
         leading: IconButton(
-          icon: Icon(
+          icon:const Icon(
             Icons.arrow_back_ios_new_rounded,
             size: 24,
             color: Colors.black,
@@ -55,7 +55,7 @@ class ProvidersScreen extends StatelessWidget {
                         Image.asset(
                           KString.PopularImage,
                         ),
-                        SizedBox(
+                        const SizedBox(
                           width: 10,
                         ),
                         Text(
@@ -68,14 +68,14 @@ class ProvidersScreen extends StatelessWidget {
                         ),
                       ],
                     ),
-                    SizedBox(
+                   const SizedBox(
                       height: 20,
                     ),
                     ListView.separated(
                         shrinkWrap: true,
                         physics: const BouncingScrollPhysics(),
                         separatorBuilder: (context, index) {
-                          return SizedBox(
+                          return const SizedBox(
                             height: 15,
                           );
                         },
@@ -97,7 +97,6 @@ class ProvidersScreen extends StatelessWidget {
   Widget buildPopular(context, int id) {
     return GestureDetector(
       onTap: () async {
-        print(id);
           HomeCubit.get(context).getProviderDetails(id);
         KConstant.navigateToNextScreen(
             context,

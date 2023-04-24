@@ -2,7 +2,7 @@ import 'package:equatable/equatable.dart';
 
 class ProviderTimesResponse extends Equatable {
   final bool status;
-  final TimesData data;
+  final DayTimes data;
 
   const ProviderTimesResponse({
      required this.status,
@@ -11,19 +11,6 @@ class ProviderTimesResponse extends Equatable {
 
   @override
   List<Object> get props => [status, data];
-}
-
-class TimesData extends Equatable {
-  final int providerId;
-  final DayTimes day;
-
-  const TimesData({
-    required this.providerId,
-    required this.day,
-  });
-
-  @override
-  List<Object> get props => [providerId, day];
 }
 
 class DayTimes extends Equatable {

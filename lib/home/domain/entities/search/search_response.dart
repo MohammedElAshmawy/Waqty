@@ -33,7 +33,8 @@ class SearchProvider extends Equatable {
   final String subCategoryName;
   final String createdAt;
   final int clientTime;
-  final int padget;
+  final double padget;
+  ///
   final dynamic rate;
 
   const SearchProvider({
@@ -48,7 +49,7 @@ class SearchProvider extends Equatable {
   });
 
   @override
-  List<Object> get props =>
+  List<Object?> get props =>
       [id, name, photo, subCategoryName, createdAt, clientTime, padget, rate,];
 
 }

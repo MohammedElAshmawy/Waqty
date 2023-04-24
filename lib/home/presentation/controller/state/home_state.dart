@@ -42,4 +42,12 @@ class OnChangeSlotsNameState extends HomeState{}
 class OnChangeTimeNameState extends HomeState{}
 class OnChangeTypeNameState extends HomeState{}
 class OnChangeBookForMeState extends HomeState{}
+class OnChangeGenderState extends HomeState{}
 
+class OnAddAppointmentLoadingState extends HomeState{}
+class OnAddAppointmentErrorState extends HomeState{}
+class OnAddAppointmentSuccessState extends HomeState{}
+
+class OnSearchLoadingState extends HomeState{}
+class OnSearchErrorState extends HomeState{}
+class OnSearchSuccessState extends HomeState{}
