@@ -10,6 +10,7 @@ import 'package:wqty/core/utils/app_strings.dart';
 import 'package:wqty/home/presentation/controller/cuibit/bottom_nav_bar_cubit.dart';
 import 'package:wqty/home/presentation/controller/cuibit/home_cubit.dart';
 import 'package:wqty/home/presentation/screens/bottomNavigation_screen.dart';
+import 'package:wqty/nearby/presentation/screens/nearby_screen.dart';
 
 void main() async {
 
@@ -73,8 +74,8 @@ class MyApp extends StatelessWidget {
         // builder: DevicePreview.appBuilder,
         title: KString.appName,
         theme: themeData(),
-        // home: ScheduleDetailsScreen(),
-        home: BottomNavigationScreen(),
+        home: NearbyScreen(),
+        // home: BottomNavigationScreen(),
         // home: const SplashScreen(),
       ),
     );
