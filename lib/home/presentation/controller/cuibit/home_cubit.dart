@@ -182,11 +182,13 @@ class HomeCubit extends Cubit<HomeState> {
   String? appointmentDate;
   getSlotsAndTime(String date) {
     emit(OnGetProviderTimesLoadingState());
+    print(providerDetails.id);
     providerTimesUseCase(ProviderTimesParameter(providerId: providerDetails.id, date: date))
         .then((value) {
       value.fold((l) {
         emit(OnGetProviderTimesErrorState());
       }, (r) {
+        print(r);
         ///
         appointmentDate = date;
         slotsData.clear();
@@ -214,6 +216,8 @@ class HomeCubit extends Cubit<HomeState> {
         print(r.data.morning!.length);
         emit(OnGetProviderTimesSuccessState());
       });
+    }).catchError((){
+      print("kkkkkk");
     });
   }
 

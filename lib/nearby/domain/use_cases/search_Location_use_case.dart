@@ -1,0 +1,31 @@
+import 'package:dartz/dartz.dart';
+import 'package:equatable/equatable.dart';
+import 'package:wqty/core/use_case/base_use_case.dart';
+import 'package:wqty/home/domain/entities/errors_response/error_response_unauthenticated.dart';
+import 'package:wqty/nearby/domain/entities/search_Location/search_Location_response.dart';
+import 'package:wqty/nearby/domain/repository/base_nearby_repository.dart';
+
+class SearchLocationUseCase extends BaseUseCase<ErrorResponse,
+    SearchLocationResponse,
+    SearchLocationParameter> {
+  final BaseNearbyRepository baseNearbyRepository;
+
+  SearchLocationUseCase(this.baseNearbyRepository);
+  @override
+  Future<Either<ErrorResponse, SearchLocationResponse>> call(
+      SearchLocationParameter parameter) async {
+    return await baseNearbyRepository.searchLocation(parameter);
+  }
+}
+
+
+class SearchLocationParameter extends Equatable {
+  final String place;
+
+  const SearchLocationParameter({
+    required this.place,
+  });
+
+  @override
+  List<Object> get props => [place];
+}

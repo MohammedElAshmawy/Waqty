@@ -12,7 +12,7 @@ import 'package:wqty/home/presentation/controller/state/home_state.dart';
 import 'package:wqty/home/presentation/screens/providers_screen.dart';
 import 'package:wqty/home/presentation/screens/search_screen.dart';
 import 'package:wqty/home/presentation/screens/sub_category_screen.dart';
-import 'package:wqty/home/presentation/widgets/search.dart';
+import 'package:wqty/home/presentation/widgets/search_by_name.dart';
 
 class HomeBody extends StatelessWidget {
   const HomeBody({Key? key}) : super(key: key);
@@ -351,7 +351,7 @@ class HomeBody extends StatelessWidget {
       onTap: (){
         KConstant.navigateToNextScreen(context,const SearchScreen());
       },
-      child:  Search(
+      child:  SearchByName(
         globalKey: GlobalKey<FormState>(),
         textController: TextEditingController(),
         isSearch: false,
