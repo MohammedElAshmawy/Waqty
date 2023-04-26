@@ -30,7 +30,7 @@ class SearchProvider extends Equatable {
   final int id;
   final String name;
   final String photo;
-  final String subCategoryName;
+  final String specialist;
   final String createdAt;
   final int clientTime;
   final double padget;
@@ -41,7 +41,7 @@ class SearchProvider extends Equatable {
     required this.id,
     required this.name,
     required this.photo,
-    required this.subCategoryName,
+    required this.specialist,
     required this.createdAt,
     required this.clientTime,
     required this.padget,
@@ -50,7 +50,7 @@ class SearchProvider extends Equatable {
 
   @override
   List<Object?> get props =>
-      [id, name, photo, subCategoryName, createdAt, clientTime, padget, rate,];
+      [id, name, photo, specialist, createdAt, clientTime, padget, rate,];
 
 }
 

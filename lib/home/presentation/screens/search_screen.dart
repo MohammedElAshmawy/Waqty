@@ -6,7 +6,7 @@ import 'package:wqty/core/utils/app_strings.dart';
 import 'package:wqty/home/presentation/controller/cuibit/home_cubit.dart';
 import 'package:wqty/home/presentation/controller/state/home_state.dart';
 import 'package:wqty/home/presentation/screens/provider_details_screen.dart';
-import 'package:wqty/home/presentation/widgets/search.dart';
+import 'package:wqty/home/presentation/widgets/search_by_name.dart';
 
 class SearchScreen extends StatelessWidget {
   const SearchScreen({Key? key}) : super(key: key);
@@ -46,7 +46,7 @@ class SearchScreen extends StatelessWidget {
                   const SizedBox(
                     height: 20,
                   ),
-                  Search(
+                  SearchByName(
                       textController:
                           HomeCubit.get(context).searchTextController,
                       globalKey: HomeCubit.get(context).searchGlobalKey,

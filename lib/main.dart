@@ -10,6 +10,7 @@ import 'package:wqty/core/utils/app_strings.dart';
 import 'package:wqty/home/presentation/controller/cuibit/bottom_nav_bar_cubit.dart';
 import 'package:wqty/home/presentation/controller/cuibit/home_cubit.dart';
 import 'package:wqty/home/presentation/screens/bottomNavigation_screen.dart';
+import 'package:wqty/nearby/presentation/controller/cubit/nearby_cubit.dart';
 import 'package:wqty/nearby/presentation/screens/nearby_screen.dart';
 
 void main() async {
@@ -66,6 +67,10 @@ class MyApp extends StatelessWidget {
           ///
           create: (BuildContext context) => getIt()..getCategories(),
         ),
+        BlocProvider<NearbyCubit>(
+          create: (BuildContext context) => getIt(),
+        ),
+
       ],
       child: MaterialApp(
         debugShowCheckedModeBanner: false,
@@ -74,8 +79,8 @@ class MyApp extends StatelessWidget {
         // builder: DevicePreview.appBuilder,
         title: KString.appName,
         theme: themeData(),
-        home: NearbyScreen(),
-        // home: BottomNavigationScreen(),
+        // home: NearbyScreen(),
+        home: BottomNavigationScreen(),
         // home: const SplashScreen(),
       ),
     );
