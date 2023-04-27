@@ -1,6 +1,6 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:wqty/nearby/domain/entities/search_Location/search_Location_response.dart';
+import 'package:wqty/nearby/domain/entities/search_Location/provider.dart';
 import 'package:wqty/nearby/domain/use_cases/search_Location_use_case.dart';
 import '../state/nearby_state.dart';
 
@@ -13,7 +13,7 @@ class NearbyCubit extends Cubit<NearbyState> {
 
   TextEditingController searchTextController=TextEditingController();
   GlobalKey<FormState> searchGlobalKey = GlobalKey();
-  List<SearchLocationProvider> searchLocationProviders=[];
+  List<Provider> searchLocationProviders=[];
 
   searchLocation(){
 
@@ -21,6 +21,7 @@ class NearbyCubit extends Cubit<NearbyState> {
       emit(OnSearchLocationLoadingState());
       searchLocationUseCase(SearchLocationParameter(place: searchTextController.text)).then((value){
         value.fold((l) {
+          print(l.message);
           emit(OnSearchLocationErrorState());
         }, (r) {
           searchLocationProviders=r.data.providersSearch;
@@ -28,6 +29,7 @@ class NearbyCubit extends Cubit<NearbyState> {
           emit(OnSearchLocationSuccessState());
         });
       } ).catchError((){
+
       });
   }
 

@@ -21,11 +21,19 @@ class KApiConstant {
 
  ///
  static const searchUrl="api/search/";
- static const searchLocationUrl="api/search/location/";
+ // static const searchLocationUrl="api/search/location/";
 
  static const getUserDataUrl="api/setting/get/data";
  static const updatePassword="api/setting/update/password";
  static const updateProfile="api/setting/update/profile";
+///.........
+///
+
+
+
+ static String searchLocationUrl(String place)=>"${baseUrl}api/search/location/$place";
+ static String searchLocationImageUrl(String imageUrl)=> baseUrl +imageUrl;
+
 
 
 
