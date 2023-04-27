@@ -16,8 +16,6 @@ class NearbyCubit extends Cubit<NearbyState> {
   List<Provider> searchLocationProviders=[];
 
   searchLocation(){
-
-    print(searchTextController.text);
       emit(OnSearchLocationLoadingState());
       searchLocationUseCase(SearchLocationParameter(place: searchTextController.text)).then((value){
         value.fold((l) {
