@@ -4,10 +4,10 @@ import 'package:wqty/core/theme/app_colors/app_colors_white_theme.dart';
 import 'package:wqty/core/utils/app_constant.dart';
 import 'package:wqty/home/presentation/controller/cuibit/home_cubit.dart';
 import 'package:wqty/home/presentation/screens/provider_details_screen.dart';
-import 'package:wqty/nearby/domain/entities/search_Location/search_Location_response.dart';
+import 'package:wqty/nearby/domain/entities/search_Location/provider.dart';
 
 class ProviderSearched extends StatelessWidget {
-  final SearchLocationProvider item;
+  final Provider item;
   const ProviderSearched(
       this.item,
       {Key? key}) : super(key: key);

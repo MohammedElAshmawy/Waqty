@@ -1,10 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:wqty/nearby/domain/entities/search_Location/search_Location_response.dart';
 import 'package:wqty/nearby/presentation/controller/cubit/nearby_cubit.dart';
 import 'package:wqty/nearby/presentation/controller/state/nearby_state.dart';
 import 'package:wqty/nearby/presentation/widgets/provider_searched.dart';
 import 'package:wqty/nearby/presentation/widgets/search_by_location.dart';
+
+import 'package:wqty/nearby/domain/entities/search_Location/provider.dart';
 
 class NearbyScreen extends StatelessWidget {
   const NearbyScreen({Key? key}) : super(key: key);
@@ -74,7 +75,7 @@ class NearbyScreen extends StatelessWidget {
           );
         },
         itemBuilder: (context, index) {
-          SearchLocationProvider item =
+          Provider item =
               NearbyCubit.get(context).searchLocationProviders[index];
           return ProviderSearched(item);
         },

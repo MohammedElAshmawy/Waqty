@@ -22,7 +22,7 @@ import 'package:wqty/home/domain/use_cases/search_use_case.dart';
 import 'package:wqty/home/domain/use_cases/sub_categories_use_case.dart';
 import 'package:wqty/home/presentation/controller/cuibit/bottom_nav_bar_cubit.dart';
 import 'package:wqty/home/presentation/controller/cuibit/home_cubit.dart';
-import 'package:wqty/nearby/data/data_source/nearby_data_source.dart';
+import 'package:wqty/nearby/data/data_source/nearby_remote_data_source.dart';
 import 'package:wqty/nearby/data/repository/nearby_repository.dart';
 import 'package:wqty/nearby/domain/repository/base_nearby_repository.dart';
 import 'package:wqty/nearby/domain/use_cases/search_Location_use_case.dart';
