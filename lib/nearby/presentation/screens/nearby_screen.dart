@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:wqty/core/theme/app_colors/app_colors_white_theme.dart';
 import 'package:wqty/nearby/presentation/controller/cubit/nearby_cubit.dart';
 import 'package:wqty/nearby/presentation/controller/state/nearby_state.dart';
 import 'package:wqty/nearby/presentation/widgets/provider_searched.dart';
@@ -42,6 +43,12 @@ class NearbyScreen extends StatelessWidget {
 
   Widget providersSearched(context) {
     return BlocConsumer<NearbyCubit, NearbyState>(
+      buildWhen: (previous, current) =>
+          current is OnSearchLocationLoadingState ||
+          (previous is OnSearchLocationLoadingState &&
+              current is OnSearchLocationSuccessState) ||
+          (previous is OnSearchLocationLoadingState &&
+              current is OnSearchLocationErrorState),
       listener: (context, state) {},
       builder: (context, state) {
         return NearbyCubit.get(context).searchTextController.text.isEmpty
@@ -56,9 +63,12 @@ class NearbyScreen extends StatelessWidget {
   }
 
   Align circularIndicator() {
-    return const Align(
+    return Align(
+      heightFactor: 8,
       alignment: Alignment.topCenter,
-      child: CircularProgressIndicator(),
+      child: CircularProgressIndicator(
+        color: KColors.blackColorWithNotOpacity,
+      ),
     );
   }
 
@@ -84,6 +94,7 @@ class NearbyScreen extends StatelessWidget {
     );
   }
 
+  ///To-Do
   SizedBox noItem() {
     return SizedBox(
       height: 300,
@@ -104,6 +115,7 @@ class NearbyScreen extends StatelessWidget {
 
   Widget searchLocation(BuildContext context) {
     return BlocConsumer<NearbyCubit, NearbyState>(
+      buildWhen: (previous, current) => current is OnSearchLocationLoadingState,
       listener: (context, state) {},
       builder: (context, state) {
         return SearchByLocation(
