@@ -1,5 +1,6 @@
 
 import 'package:dartz/dartz.dart';
+import 'package:wqty/core/exceptions/failure.dart';
 import 'package:wqty/core/use_case/base_use_case.dart';
 import 'package:wqty/home/data/models/provider_times_model/provider_times_request_model.dart';
 import 'package:wqty/home/domain/entities/Last_appointment/Last_appointment.dart';
@@ -30,6 +31,6 @@ abstract class BaseHomeRepository{
   Future<Either<ErrorResponse,ProviderTimesResponse>> getProviderTimes(ProviderTimesParameter providerTimesParameter);
   Future<Either<ErrorResponse,SearchResponse>> searchNameOrCategory(SearchParameter searchParameter);
   Future<Either<ErrorResponse,SuccessResponse>> addAppointment(AddAppointmentParameter addAppointmentParameter);
-  Future<Either<ErrorResponse,LastAppointment>> lastAppointment();
+  Future<Either<Failure,LastAppointment>> lastAppointment();
 
 }

@@ -1,22 +1,24 @@
-import 'package:equatable/equatable.dart';
+import 'package:wqty/home/domain/entities/Last_appointment/appointment.dart';
 
-class Appointment extends Equatable {
-  final int id;
-  final String name;
-  final String specialist;
-  final String image;
-  final String date;
-  final String time;
-
-  const Appointment({
-    required this.id,
-    required this.name,
-    required this.specialist,
-    required this.image,
-    required this.date,
-    required this.time,
+class AppointmentModel extends Appointment {
+  const AppointmentModel({
+    required super.id,
+    required super.name,
+    required super.specialist,
+    required super.image,
+    required super.date,
+    required super.time,
   });
 
-  @override
-  List<Object> get props => [id, name, specialist, image, date, time];
+  factory AppointmentModel.fromJson(Map<String, dynamic> json) =>
+      AppointmentModel(
+        id: json["id"],
+        name: json["name"],
+
+        ///
+        specialist: json[""],
+        image: json[""],
+        date: json["date"],
+        time: json["time"],
+      );
 }

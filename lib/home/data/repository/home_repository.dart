@@ -1,4 +1,6 @@
 import 'package:dartz/dartz.dart';
+import 'package:wqty/core/exceptions/exceptions.dart';
+import 'package:wqty/core/exceptions/failure.dart';
 import 'package:wqty/core/use_case/base_use_case.dart';
 import 'package:wqty/home/data/data_source/home_data_source.dart';
 import 'package:wqty/home/data/models/categories_models/categories_response_model.dart';
@@ -75,8 +77,12 @@ class HomeRepository extends BaseHomeRepository {
   }
 
   @override
-  Future<Either<ErrorResponse, LastAppointment>> lastAppointment() {
-    // TODO: implement lastAppointment
-    throw UnimplementedError();
+  Future<Either<Failure, LastAppointment>> lastAppointment() async {
+    try {
+      return Right(await baseHomeDataSource.lastAppointment());
+    } on ServerException catch (failure) {
+      return Left(ServerFailure(message: failure.errorMessageModel.message));
+    }
   }
+
 }
