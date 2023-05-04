@@ -9,8 +9,8 @@ import 'package:wqty/authentication/domain/entities/Register/errors/error_regist
 import 'package:wqty/authentication/domain/entities/Register/errors/error_verify_code_response.dart';
 import 'package:wqty/authentication/domain/entities/Register/gender_Request.dart';
 import 'package:wqty/authentication/domain/entities/Register/gender_Response.dart';
-import 'package:wqty/authentication/domain/entities/login/DataLogin.dart';
-import 'package:wqty/authentication/domain/entities/login/LoginRequest.dart';
+import 'package:wqty/authentication/domain/entities/login/Login.dart';
+import 'package:wqty/authentication/domain/entities/login/Login_send_data.dart';
 import 'package:wqty/authentication/domain/entities/login/error/error_Login_response.dart';
 import 'package:wqty/authentication/domain/entities/login/error/error_forget_password_or_resent_code.dart';
 import 'package:wqty/authentication/domain/entities/login/error/error_resetet_password_response.dart';
@@ -24,10 +24,11 @@ import 'package:wqty/authentication/domain/use_cases/gender_use_case.dart';
 import 'package:wqty/authentication/domain/use_cases/register_use_case.dart';
 import 'package:wqty/authentication/domain/use_cases/reser_password_use_case.dart';
 import 'package:wqty/authentication/domain/use_cases/verify_code_use_case.dart';
+import 'package:wqty/core/exceptions/failure.dart';
 
 abstract class BaseAuthenticationRepository{
 
-  Future<Either<ErrorLoginResponse,DataLogin>> loginWithEmailAndPassword(LoginParameter loginParameter);
+  Future<Either<Failure,Login>> loginWithEmailAndPassword(LoginParameter loginParameter);
   Future<Either<ErrorRegisterResponse,DataRegister>> register(RegisterParameter registerParameter);
   Future<Either<ErrorGenderResponse,GenderResponse>> genderMaleOrFemale(GenderParameter genderParameter);
   Future<Either<ErrorVerifyCodeResponse,VerifyCodeResponse>> verifyCodeTrueOrFalse(VerifyCodeParameter verifyCodeParameter);

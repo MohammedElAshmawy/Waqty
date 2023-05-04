@@ -37,7 +37,7 @@ class OnCatchErrorState extends AuthenticationState{}
 
 class OnLoadingLoginState extends AuthenticationState{}
 class OnLoginSuccessState extends AuthenticationState{
-  final LoginResponse data;
+  final LoginPerson data;
 
   OnLoginSuccessState(this.data);
 }

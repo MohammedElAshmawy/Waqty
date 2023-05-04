@@ -1,9 +1,8 @@
-
 import 'package:wqty/authentication/data/models/Token.dart';
-import 'package:wqty/authentication/domain/entities/login/Login_Response.dart';
+import 'package:wqty/authentication/domain/entities/login/Login_person.dart';
 
-class LoginResponseModel extends LoginResponse {
-  const LoginResponseModel({
+class LoginPersonModel extends LoginPerson {
+  const LoginPersonModel({
     required super.id,
     required super.name,
     required super.email,
@@ -12,8 +11,8 @@ class LoginResponseModel extends LoginResponse {
     required super.token,
   });
 
-  factory LoginResponseModel.fromJson(Map<String, dynamic> json) =>
-      LoginResponseModel(
+  factory LoginPersonModel.fromJson(Map<String, dynamic> json) =>
+      LoginPersonModel(
         id: json["id"],
         name: json["name"],
         email: json["email"],

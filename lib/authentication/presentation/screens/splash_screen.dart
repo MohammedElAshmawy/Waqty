@@ -5,6 +5,8 @@ import 'package:page_transition/page_transition.dart';
 import '../../../core/theme/app_colors/app_colors_white_theme.dart';
 import 'on_boarding_screen.dart';
 
+
+///To--Do
 class SplashScreen extends StatelessWidget {
   const SplashScreen({Key? key}) : super(key: key);
 
@@ -17,7 +19,7 @@ class SplashScreen extends StatelessWidget {
           duration: 900,
           splash: Image.asset('assets/Logo/splash.png'),
 
-          nextScreen:  OnBoardingScreen(),
+          nextScreen: const OnBoardingScreen(),
           splashTransition: SplashTransition.fadeTransition,
           pageTransitionType: PageTransitionType.fade,
           backgroundColor: Colors.white,

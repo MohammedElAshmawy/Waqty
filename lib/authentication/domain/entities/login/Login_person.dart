@@ -1,7 +1,7 @@
 import 'package:equatable/equatable.dart';
-import 'package:wqty/authentication/domain/entities/Token.dart';
+import 'package:wqty/authentication/domain/entities/token.dart';
 
-class LoginResponse extends Equatable {
+class LoginPerson extends Equatable {
   final int id;
   final String name;
   final String email;
@@ -9,7 +9,7 @@ class LoginResponse extends Equatable {
   final String phone;
   final Token token;
 
-  const LoginResponse({
+  const LoginPerson({
     required this.id,
     required this.name,
     required this.email,

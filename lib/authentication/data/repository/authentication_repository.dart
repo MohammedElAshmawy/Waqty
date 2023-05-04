@@ -1,6 +1,6 @@
 import 'package:dartz/dartz.dart';
 import 'package:wqty/authentication/data/data_source/authentication_data_source.dart';
-import 'package:wqty/authentication/data/models/Login/DataLoginModel.dart';
+import 'package:wqty/authentication/data/models/Login/Login_model.dart';
 import 'package:wqty/authentication/data/models/Login/error/error_Login_response_model.dart';
 import 'package:wqty/authentication/data/models/Login/error/error_forget_password_or_resent_code_model.dart';
 import 'package:wqty/authentication/data/models/Login/error/error_reset_password_model.dart';
@@ -12,14 +12,7 @@ import 'package:wqty/authentication/data/models/Register/error/error_register_re
 import 'package:wqty/authentication/data/models/Register/error/error_verify_code_response_model.dart';
 import 'package:wqty/authentication/data/models/Register/gender_response_model.dart';
 import 'package:wqty/authentication/data/models/Register/verify_code_response_model.dart';
-import 'package:wqty/authentication/domain/entities/Register/RegisterRequest.dart';
-import 'package:wqty/authentication/domain/entities/Register/Verify_Code_Request.dart';
-import 'package:wqty/authentication/domain/entities/Register/gender_Request.dart';
-import 'package:wqty/authentication/domain/entities/login/LoginRequest.dart';
-import 'package:wqty/authentication/domain/entities/login/error/error_resetet_password_response.dart';
-import 'package:wqty/authentication/domain/entities/login/forget_password_or_recent_code_request.dart';
-import 'package:wqty/authentication/domain/entities/login/reset_password_request.dart';
-import 'package:wqty/authentication/domain/entities/login/resetet_password_response.dart';
+import 'package:wqty/authentication/domain/entities/login/Login.dart';
 import 'package:wqty/authentication/domain/repository/base_authentication_repository.dart';
 import 'package:wqty/authentication/domain/use_cases/Login_use_case.dart';
 import 'package:wqty/authentication/domain/use_cases/forget_password_or_recent_code_use_case.dart';
@@ -27,6 +20,8 @@ import 'package:wqty/authentication/domain/use_cases/gender_use_case.dart';
 import 'package:wqty/authentication/domain/use_cases/register_use_case.dart';
 import 'package:wqty/authentication/domain/use_cases/reser_password_use_case.dart';
 import 'package:wqty/authentication/domain/use_cases/verify_code_use_case.dart';
+import 'package:wqty/core/exceptions/exceptions.dart';
+import 'package:wqty/core/exceptions/failure.dart';
 
 class AuthenticationRepository extends BaseAuthenticationRepository {
   BaseAuthenticationDataSource baseAuthenticationDataSource;
@@ -34,9 +29,14 @@ class AuthenticationRepository extends BaseAuthenticationRepository {
   AuthenticationRepository(this.baseAuthenticationDataSource);
 
   @override
-  Future<Either<ErrorLoginResponseModel, DataLoginModel>>
-  loginWithEmailAndPassword(LoginParameter loginParameter) async {
-    return await baseAuthenticationDataSource.loginWithEmailAndPassword(loginParameter);
+  Future<Either<Failure, Login>> loginWithEmailAndPassword(
+      LoginParameter loginParameter) async {
+    try {
+      return Right(await baseAuthenticationDataSource
+          .loginWithEmailAndPassword(loginParameter));
+    } on ServerException catch (failure) {
+      return Left(ServerFailure(message: failure.errorMessageModel.message));
+    }
   }
 
   @override

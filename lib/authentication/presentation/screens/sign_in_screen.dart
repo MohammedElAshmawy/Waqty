@@ -8,6 +8,7 @@ import 'package:wqty/core/utils/api_constant.dart';
 import 'package:wqty/core/utils/api_constant.dart';
 import 'package:wqty/core/utils/app_strings.dart';
 import 'package:wqty/core/utils/app_constant.dart';
+import 'package:wqty/home/presentation/screens/bottomNavigation_screen.dart';
 
 import '../Widgets/appBar_authentication.dart';
 import '../Widgets/button.dart';
@@ -80,7 +81,7 @@ class SignInScreen extends StatelessWidget {
         prefs.setString('token', state.data.token.accessToken);
         KApiConstant.userToken = state.data.token.accessToken;
         ///
-        // KConstant.navigateToNextScreen(context, BottomNavigationScreen());
+        KConstant.navigateToNextScreen(context, BottomNavigationScreen());
       } else if (state is OnCatchErrorState) {
         // KConstant.navigateToNextScreen(context, ِ());
         ///TO-DO

@@ -1,12 +1,12 @@
 import 'package:equatable/equatable.dart';
-import 'package:wqty/authentication/domain/entities/login/Login_Response.dart';
+import 'package:wqty/authentication/domain/entities/login/Login_person.dart';
 
 
-class DataLogin extends Equatable {
+class Login extends Equatable {
   final bool status;
-  final LoginResponse data;
+  final LoginPerson data;
 
-  const DataLogin({
+  const Login({
     required this.status,
     required this.data,
   });

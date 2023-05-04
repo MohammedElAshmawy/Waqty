@@ -38,7 +38,7 @@ enum monthsOfYear {
 class KConstant {
 
 
-  static List OnBoardingList = const [
+  static List onBoardingList = const [
     CustomOnBoarding(
       title: KString.onBoarding1Title,
       image: KString.onBoarding1Image,
