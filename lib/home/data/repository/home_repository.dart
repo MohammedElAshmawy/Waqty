@@ -3,14 +3,13 @@ import 'package:wqty/core/use_case/base_use_case.dart';
 import 'package:wqty/home/data/data_source/home_data_source.dart';
 import 'package:wqty/home/data/models/categories_models/categories_response_model.dart';
 import 'package:wqty/home/data/models/errors_response_models/error_response_unauthenticated_model.dart';
-import 'package:wqty/home/data/models/provider_times_model/provider_times_request_model.dart';
 import 'package:wqty/home/data/models/provider_times_model/provider_times_response_model.dart';
 import 'package:wqty/home/data/models/providers_details_models/provide_response.dart';
 import 'package:wqty/home/data/models/providers_models/provider_response.dart';
-import 'package:wqty/home/data/models/reviews_models/get_all_reviews_by_provider_model.dart';
 import 'package:wqty/home/data/models/search_models/search_response_model.dart';
 import 'package:wqty/home/data/models/sub_categories_models/sub_categories_response_model.dart';
 import 'package:wqty/home/data/models/success_response_models/success_response_model.dart';
+import 'package:wqty/home/domain/entities/Last_appointment/Last_appointment.dart';
 import 'package:wqty/home/domain/entities/errors_response/error_response_unauthenticated.dart';
 import 'package:wqty/home/domain/entities/success_response/success_response.dart';
 import 'package:wqty/home/domain/repository/base_home_repository.dart';
@@ -73,5 +72,11 @@ class HomeRepository extends BaseHomeRepository {
   Future<Either<ErrorResponse, SuccessResponse>> addAppointment(
       AddAppointmentParameter addAppointmentParameter) async {
     return await baseHomeDataSource.addAppointment(addAppointmentParameter);
+  }
+
+  @override
+  Future<Either<ErrorResponse, LastAppointment>> lastAppointment() {
+    // TODO: implement lastAppointment
+    throw UnimplementedError();
   }
 }
