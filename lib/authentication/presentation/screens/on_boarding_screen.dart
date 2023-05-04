@@ -15,8 +15,6 @@ class OnBoardingScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     Size size = MediaQuery.of(context).size;
-    print(size.width);
-    print(size.height);
     return Scaffold(
       backgroundColor: KColors.whiteColor,
       body: BlocConsumer<AuthenticationCubit, AuthenticationState>(
@@ -97,27 +95,28 @@ class OnBoardingScreen extends StatelessWidget {
   GestureDetector circularPercentIndicator(BuildContext context) {
     Size size = MediaQuery.of(context).size;
     return GestureDetector(
-        onTap: () => AuthenticationCubit.get(context)
-            .NextPageViewOrNavigateToBoardingScreen(context),
-        child: CircularPercentIndicator(
-          radius: (size.height > 600)
+      onTap: () => AuthenticationCubit.get(context)
+          .NextPageViewOrNavigateToBoardingScreen(context),
+      child: CircularPercentIndicator(
+        radius: (size.height > 600)
+            ? 40
+            : (size.height > 500)
+                ? 35
+                : 30,
+        animation: true,
+        percent: AuthenticationCubit.get(context).getPercentPage(),
+        center: Icon(
+          Icons.keyboard_arrow_right,
+          size: (size.height > 600)
               ? 40
               : (size.height > 500)
                   ? 35
                   : 30,
-          animation: true,
-          percent: AuthenticationCubit.get(context).getPercentPage(),
-          center: Icon(
-            Icons.keyboard_arrow_right,
-            size: (size.height > 600)
-                ? 40
-                : (size.height > 500)
-                    ? 35
-                    : 30,
-          ),
-          backgroundColor: Colors.transparent,
-          circularStrokeCap: CircularStrokeCap.round,
-          progressColor: KColors.greenColor,
-        ));
+        ),
+        backgroundColor: Colors.transparent,
+        circularStrokeCap: CircularStrokeCap.round,
+        progressColor: KColors.greenColor,
+      ),
+    );
   }
 }

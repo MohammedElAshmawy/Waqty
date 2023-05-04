@@ -25,8 +25,8 @@ class CustomOnBoarding extends StatelessWidget {
             textAlign: TextAlign.center,
             style: Theme.of(context).textTheme.displayLarge!.copyWith(
                   fontSize: (size.height > 600 || size.width > 500)
-                              ? 35
-                              : (size.width +size.height /2)*.03,
+                      ? 35
+                      : (size.width + size.height / 2) * .03,
                 ),
           ),
           SizedBox(
@@ -45,10 +45,10 @@ class CustomOnBoarding extends StatelessWidget {
             description,
             textAlign: TextAlign.center,
             style: Theme.of(context).textTheme.displaySmall!.copyWith(
-              fontSize: (size.height > 600 || size.width > 500)
-                  ? 23
-                  : (size.width +size.height /2)* .02,
-            ),
+                  fontSize: (size.height > 600 || size.width > 500)
+                      ? 23
+                      : (size.width + size.height / 2) * .02,
+                ),
           ),
           SizedBox(
             height: size.height * .001,
