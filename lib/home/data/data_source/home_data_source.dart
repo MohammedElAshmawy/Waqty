@@ -2,8 +2,11 @@ import 'dart:convert';
 import 'package:http/http.dart' as http;
 
 import 'package:dartz/dartz.dart';
+import 'package:wqty/core/exceptions/exceptions.dart';
+import 'package:wqty/core/network/errors/error_message_model.dart';
 import 'package:wqty/core/use_case/base_use_case.dart';
 import 'package:wqty/core/utils/api_constant.dart';
+import 'package:wqty/home/data/models/Last_appointment_model/Last_appointment_model.dart';
 import 'package:wqty/home/data/models/appointment_models/appointment_request_model.dart';
 import 'package:wqty/home/data/models/categories_models/categories_response_model.dart';
 import 'package:wqty/home/data/models/errors_response_models/error_response_unauthenticated_model.dart';
@@ -15,7 +18,6 @@ import 'package:wqty/home/data/models/reviews_models/add_reviews_by_provider_mod
 import 'package:wqty/home/data/models/search_models/search_response_model.dart';
 import 'package:wqty/home/data/models/sub_categories_models/sub_categories_response_model.dart';
 import 'package:wqty/home/data/models/success_response_models/success_response_model.dart';
-import 'package:wqty/home/domain/entities/provider_times/provider_times_request.dart';
 import 'package:wqty/home/domain/use_cases/add_appointment_use_case.dart';
 import 'package:wqty/home/domain/use_cases/add_review_use_case.dart';
 import 'package:wqty/home/domain/use_cases/get_provider_times_use_case.dart';
@@ -33,8 +35,8 @@ abstract class BaseHomeDataSource {
       addReviewForProvider(AddReviewParameter addReviewParameter);
   Future<Either<ErrorResponseModel, ProviderTimesResponseModel>> getProviderTimes(ProviderTimesParameter providerTimesParameter);
   Future<Either<ErrorResponseModel, SearchResponseModel>> searchNameOrCategory(SearchParameter searchParameter);
-  Future<Either<ErrorResponseModel, SuccessResponseModel>>
-  addAppointment(AddAppointmentParameter addAppointmentParameter);
+  Future<Either<ErrorResponseModel, SuccessResponseModel>> addAppointment(AddAppointmentParameter addAppointmentParameter);
+  Future< LastAppointmentModel> lastAppointment();
 
 }
 
@@ -235,4 +237,25 @@ class HomeDataSource implements BaseHomeDataSource {
       return Left(ErrorResponseModel.fromJson(json.decode(response.body)));
     }
   }
-}
+
+  @override
+  Future<LastAppointmentModel> lastAppointment() async{
+    final url = KApiConstant.lastAppointmentUrl;
+      final response = await http.get(
+        Uri.parse(url),
+        headers: {
+          "Content-Type": "application/json",
+          "Authorization": "Bearer ${KApiConstant.userToken}",
+        },
+      );
+      if (response.statusCode == 200) {
+        return
+          LastAppointmentModel.fromJson(json.decode(response.body));
+      } else {
+        throw ServerException(
+            errorMessageModel:
+            ErrorMessageModel.fromJson(json.decode(response.body)));
+      }
+    }
+  }
+

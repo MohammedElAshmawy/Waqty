@@ -2,7 +2,7 @@
 
 class KApiConstant {
  ///
- static  String? userToken="eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJodHRwczovL2JhY2tlbmQud2FxdHkubWwvYXBpL2F1dGgvbG9naW4iLCJpYXQiOjE2ODE5MTg4OTksImV4cCI6MTY4NDUxMDg5OSwibmJmIjoxNjgxOTE4ODk5LCJqdGkiOiJ3Rnd4bkpSVng5UldiVFpFIiwic3ViIjoiNTEiLCJwcnYiOiIyM2JkNWM4OTQ5ZjYwMGFkYjM5ZTcwMWM0MDA4NzJkYjdhNTk3NmY3In0.t2c4yw80wvqiGvQUEWOsSbuOOeoCB75ZCuWLpmOzGuY";
+ static  String? userToken="eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJodHRwczovL2JhY2tlbmQud2FxdHkubWwvYXBpL2F1dGgvbG9naW4iLCJpYXQiOjE2ODMyMDY0MDksImV4cCI6MTY4NTc5ODQwOSwibmJmIjoxNjgzMjA2NDA5LCJqdGkiOiI0anNhTW1mc3FoWnBKOGh0Iiwic3ViIjoiMSIsInBydiI6IjIzYmQ1Yzg5NDlmNjAwYWRiMzllNzAxYzQwMDg3MmRiN2E1OTc2ZjcifQ.a3DLAcuwedXleJgeb3xj-bacmAHAWcyqG45PwqGw8O4";
   static const baseUrl="https://backend.waqty.ml/";
   // static const loginUrl="api/auth/login";
   static const registerUrl="api/auth/register";
@@ -39,6 +39,10 @@ class KApiConstant {
  static String searchLocationUrl(String place)=>"${baseUrl}api/search/location/$place";
  static String searchLocationImageUrl(String imageUrl)=> baseUrl +imageUrl;
 
+
+ ///home
+
+ static String lastAppointmentUrl= "${baseUrl}api/last/appointments";
 
 
 

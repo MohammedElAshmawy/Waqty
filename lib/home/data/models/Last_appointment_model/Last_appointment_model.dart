@@ -1,15 +1,15 @@
-import 'package:equatable/equatable.dart';
-import 'package:wqty/home/domain/entities/Last_appointment/appointment.dart';
+import 'package:wqty/home/data/models/Last_appointment_model/appointment_model.dart';
+import 'package:wqty/home/domain/entities/Last_appointment/Last_appointment.dart';
 
-class LastAppointment extends Equatable {
-  final bool status;
-  final Appointment appointment;
-
-  const LastAppointment({
-    required this.status,
-    required this.appointment,
+class LastAppointmentModel extends LastAppointment {
+  const LastAppointmentModel({
+    required super.status,
+    required super.appointment,
   });
 
-  @override
-  List<Object> get props => [status, appointment];
+  factory LastAppointmentModel.fromJson(Map<String, dynamic> json) =>
+      LastAppointmentModel(
+        status: json["status"],
+        appointment: AppointmentModel.fromJson(json["data"]),
+      );
 }
