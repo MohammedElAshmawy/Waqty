@@ -3,7 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:wqty/authentication/domain/entities/Register/DataRegister.dart';
-import 'package:wqty/authentication/domain/entities/login/Login_Response.dart';
+import 'package:wqty/authentication/domain/entities/login/Login_person.dart';
 import 'package:wqty/authentication/domain/use_cases/Login_use_case.dart';
 import 'package:wqty/authentication/domain/use_cases/forget_password_or_recent_code_use_case.dart';
 import 'package:wqty/authentication/domain/use_cases/gender_use_case.dart';

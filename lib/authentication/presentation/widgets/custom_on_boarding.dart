@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 
 class CustomOnBoarding extends StatelessWidget {
@@ -15,55 +14,45 @@ class CustomOnBoarding extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    Size size = MediaQuery.of(context).size;
+
     return Column(
-      crossAxisAlignment: CrossAxisAlignment.center,
-      children: [
-        Expanded(
-          flex: 2,
-          child: Padding(
-            padding: EdgeInsets.only(
-              left: 20,
-              right: 20,
-            ),
-            child: Text(
-              title,
-              textAlign: TextAlign.center,
-              style: Theme.of(context).textTheme.headline2,
+        mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+        crossAxisAlignment: CrossAxisAlignment.center,
+        children: [
+          Text(
+            title,
+            textAlign: TextAlign.center,
+            style: Theme.of(context).textTheme.displayLarge!.copyWith(
+                  fontSize: (size.height > 600 || size.width > 500)
+                              ? 30
+                              : (size.width +size.height /2)*.03,
+                ),
+          ),
+          SizedBox(
+            height: size.height * .004,
+          ),
+          Flexible(
+            child: Image.asset(
+              image,
+              fit: BoxFit.fill,
             ),
           ),
-        ),
-        Expanded(
-            flex: 1,
-            child: SizedBox(
-              height: 01,
-            )),
-        Expanded(
-          flex: 6,
-          child: Image.asset(
-            image,
+          SizedBox(
+            height: size.height * .002,
           ),
-        ),
-        Expanded(
-            flex: 1,
-            child: SizedBox(
-              height: 01,
-            )),
-        Expanded(
-          flex: 1,
-          child: Padding(
-            padding: EdgeInsets.only(
-              // top: 18.0,
-              left: 20,
-              right: 20,
-            ),
-            child: Text(
-              description,
-              textAlign: TextAlign.center,
-              style: Theme.of(context).textTheme.headline1,
+          Text(
+            description,
+            textAlign: TextAlign.center,
+            style: Theme.of(context).textTheme.displaySmall!.copyWith(
+              fontSize: (size.height > 600 || size.width > 500)
+                  ? 18
+                  : (size.width +size.height /2)* .02,
             ),
           ),
-        ),
-      ],
-    );
+          SizedBox(
+            height: size.height * .001,
+          ),
+        ]);
   }
 }

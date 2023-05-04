@@ -1,5 +1,5 @@
 import 'package:equatable/equatable.dart';
-import 'package:wqty/authentication/domain/entities/Token.dart';
+import 'package:wqty/authentication/domain/entities/token.dart';
 
 class RegisterResponse extends Equatable {
   final int id;

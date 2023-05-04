@@ -4,7 +4,7 @@ class KApiConstant {
  ///
  static  String? userToken="eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJodHRwczovL2JhY2tlbmQud2FxdHkubWwvYXBpL2F1dGgvbG9naW4iLCJpYXQiOjE2ODE5MTg4OTksImV4cCI6MTY4NDUxMDg5OSwibmJmIjoxNjgxOTE4ODk5LCJqdGkiOiJ3Rnd4bkpSVng5UldiVFpFIiwic3ViIjoiNTEiLCJwcnYiOiIyM2JkNWM4OTQ5ZjYwMGFkYjM5ZTcwMWM0MDA4NzJkYjdhNTk3NmY3In0.t2c4yw80wvqiGvQUEWOsSbuOOeoCB75ZCuWLpmOzGuY";
   static const baseUrl="https://backend.waqty.ml/";
-  static const loginUrl="api/auth/login";
+  // static const loginUrl="api/auth/login";
   static const registerUrl="api/auth/register";
   static const genderUrl="api/auth/register/final";
   static const verifyCodeUrl="api/auth/register/verify";
@@ -30,7 +30,12 @@ class KApiConstant {
 ///
 
 
+ ///auth
 
+ static String loginUrl()=>"${baseUrl}api/auth/login";
+
+
+///nearby
  static String searchLocationUrl(String place)=>"${baseUrl}api/search/location/$place";
  static String searchLocationImageUrl(String imageUrl)=> baseUrl +imageUrl;
 

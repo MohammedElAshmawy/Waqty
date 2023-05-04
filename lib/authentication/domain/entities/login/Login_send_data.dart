@@ -1,10 +1,10 @@
 import 'package:equatable/equatable.dart';
 
-class LoginRequest extends Equatable {
+class LoginSendData extends Equatable {
   final String email;
   final String password;
 
-  const LoginRequest({
+  const LoginSendData({
     required this.email,
     required this.password,
   });

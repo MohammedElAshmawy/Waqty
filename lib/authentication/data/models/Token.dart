@@ -1,6 +1,6 @@
 
 
-import 'package:wqty/authentication/domain/entities/Token.dart';
+import 'package:wqty/authentication/domain/entities/token.dart';
 
 class TokenModel extends Token {
   const TokenModel({
