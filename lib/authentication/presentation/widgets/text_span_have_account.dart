@@ -1,22 +1,22 @@
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
-
+import 'package:wqty/core/utils/app_size.dart';
 import '../../../core/theme/app_colors/app_colors_white_theme.dart';
+
 class TextSpanHaveAccount extends StatelessWidget {
-  final bool boarding;
-  final String haveAccount;
-  final String signInOrRegister;
+  final String baseText;
+  final String otherText;
   final Function onPressed;
-   TextSpanHaveAccount({
+   const TextSpanHaveAccount({
     Key? key,
-    required this.boarding,
-    required this.haveAccount,
-    required this.signInOrRegister,
+    required this.baseText,
+    required this.otherText,
     required this.onPressed,
   }) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
+
     return Center(
       child: RichText(
         text: TextSpan(children: [
@@ -28,11 +28,13 @@ class TextSpanHaveAccount extends StatelessWidget {
   }
   TextSpan textSpanSignIn(BuildContext context) {
     return TextSpan(
-      text: signInOrRegister,
-      style: Theme.of(context).textTheme.headline4!.copyWith(
-          fontSize: boarding? 14 : 16,
-          color:boarding? KColors.greenColor : KColors.blackColorWithNotOpacity,
-          fontWeight: boarding ? FontWeight.w400:FontWeight.w500),
+      text: otherText,
+      style: Theme.of(context).textTheme.displayMedium!.copyWith(
+            fontSize: KSize.screenWidth > 400
+                ? 16
+                : KSize.getProportionateScreenWidth(15),
+            color: KColors.blackColorWithNotOpacity,
+          ),
       recognizer: TapGestureRecognizer()
         ..onTap = () =>onPressed(),
     );
@@ -40,13 +42,16 @@ class TextSpanHaveAccount extends StatelessWidget {
 
   TextSpan textSpanHaveAccount(BuildContext context) {
     return TextSpan(
-      text: haveAccount,
+      text: baseText,
       style: Theme.of(context)
           .textTheme
-          .headline4!
+          .headlineMedium!
           .copyWith(
-          fontSize: boarding? 14 : 16,
-          fontWeight: FontWeight.w400),
+        color: KColors.greyColorWithNotOpacityThink,
+            fontSize: KSize.screenWidth > 400
+                ? 16
+                : KSize.getProportionateScreenWidth(15),
+          ),
     );
   }
 }

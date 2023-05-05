@@ -41,7 +41,7 @@ class HomeBody extends StatelessWidget {
             KString.homeText1,
             style: Theme.of(context).textTheme.subtitle1!.copyWith(
                   fontSize: 26,
-                  color: KColors.forgetPasswordColor,
+                  color: KColors.babyDarkColor,
                 ),
           ),
          const SizedBox(

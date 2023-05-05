@@ -17,34 +17,35 @@ class OnBoardingScreen extends StatelessWidget {
     Size size = MediaQuery.of(context).size;
     return Scaffold(
       backgroundColor: KColors.whiteColor,
-      body: BlocConsumer<AuthenticationCubit, AuthenticationState>(
-        buildWhen: (current, previous) {
-          if (current is OnPageChangedState && previous is OnPageChangedState) {
-            return current.currentPage != previous.currentPage;
-          } else {
-            return false;
-          }
-        },
-        listener: (context, state) {},
-        builder: (context, state) {
-          return Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 35),
-            child: Column(
-              children: [
-                const Spacer(),
-                Expanded(flex: 3, child: pageView(context)),
-                SizedBox(height: size.height * .013),
-                dotsIndicator(context),
-                SizedBox(
-                  height: size.height * .03,
+      body:  BlocConsumer<AuthenticationCubit, AuthenticationState>(
+            buildWhen: (current, previous) {
+              if (current is OnPageChangedState &&
+                  previous is OnPageChangedState) {
+                return current.currentPage != previous.currentPage;
+              } else {
+                return false;
+              }
+            },
+            listener: (context, state) {},
+            builder: (context, state) {
+              return Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 35),
+                child: Column(
+                  children: [
+                    const Spacer(),
+                    Expanded(flex: 3, child: pageView(context)),
+                    SizedBox(height: size.height * .013),
+                    dotsIndicator(context),
+                    SizedBox(
+                      height: size.height * .03,
+                    ),
+                    skipOrNextBoarding(context),
+                    SizedBox(height: size.height * .040),
+                  ],
                 ),
-                skipOrNextBoarding(context),
-                SizedBox(height: size.height * .040),
-              ],
-            ),
-          );
-        },
-      ),
+              );
+            },
+          )
     );
   }
 
@@ -53,7 +54,7 @@ class OnBoardingScreen extends StatelessWidget {
       controller: AuthenticationCubit.get(context).pageController,
       physics: const BouncingScrollPhysics(),
       scrollDirection: Axis.horizontal,
-      onPageChanged: (i) => AuthenticationCubit.get(context).OnPageChanged(i),
+      onPageChanged: (i) => AuthenticationCubit.get(context).onPageChanged(i),
       itemCount: KConstant.onBoardingList.length,
       itemBuilder: (context, index) => KConstant.onBoardingList[index],
     );
@@ -96,7 +97,7 @@ class OnBoardingScreen extends StatelessWidget {
     Size size = MediaQuery.of(context).size;
     return GestureDetector(
       onTap: () => AuthenticationCubit.get(context)
-          .NextPageViewOrNavigateToBoardingScreen(context),
+          .nextPageViewOrNavigateToBoardingScreen(context),
       child: CircularPercentIndicator(
         radius: (size.height > 600)
             ? 40

@@ -29,8 +29,8 @@ import 'package:wqty/core/exceptions/failure.dart';
 abstract class BaseAuthenticationRepository{
 
   Future<Either<Failure,Login>> loginWithEmailAndPassword(LoginParameter loginParameter);
-  Future<Either<ErrorRegisterResponse,DataRegister>> register(RegisterParameter registerParameter);
-  Future<Either<ErrorGenderResponse,GenderResponse>> genderMaleOrFemale(GenderParameter genderParameter);
+  Future<Either<Failure,DataRegister>> register(RegisterParameter registerParameter);
+  Future<Either<Failure,GenderResponse>> genderMaleOrFemale(GenderParameter genderParameter);
   Future<Either<ErrorVerifyCodeResponse,VerifyCodeResponse>> verifyCodeTrueOrFalse(VerifyCodeParameter verifyCodeParameter);
   Future<Either<ErrorForgetPasswordOrRecentCodeResponse,ForgetPasswordOrRecentCodeResponse>> forgetPasswordOrRecentCode(ForgetPasswordParameter forgetPasswordParameter);
   Future<Either<ErrorResetPasswordResponse,ResetPasswordResponse>> resetPassword(ResetParameter resetParameter);

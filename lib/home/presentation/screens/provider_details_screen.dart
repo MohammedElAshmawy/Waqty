@@ -334,7 +334,7 @@ class ProviderDetailsScreen extends StatelessWidget {
                                       .subtitle1!
                                       .copyWith(
                                         fontSize: 20,
-                                        color: KColors.forgetPasswordColor,
+                                        color: KColors.babyDarkColor,
                                       ),
                                 ),
                                 ///
@@ -476,7 +476,7 @@ class ProviderDetailsScreen extends StatelessWidget {
                         overflow: TextOverflow.ellipsis,
                         style: Theme.of(context).textTheme.subtitle1!.copyWith(
                               fontSize: 14,
-                              color: KColors.forgetPasswordColor,
+                              color: KColors.babyDarkColor,
                             ),
                       ),
                     ),

@@ -136,7 +136,7 @@ class AllReviewsScreen extends StatelessWidget {
                         overflow: TextOverflow.ellipsis,
                         style: Theme.of(context).textTheme.subtitle1!.copyWith(
                               fontSize: 14,
-                              color: KColors.forgetPasswordColor,
+                              color: KColors.babyDarkColor,
                             ),
                       ),
                     ),

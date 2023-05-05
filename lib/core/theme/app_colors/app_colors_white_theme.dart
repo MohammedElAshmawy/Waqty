@@ -28,10 +28,11 @@ class KColors{
   static Color blackColorWithNotOpacity = HexColor("0A2640");
   static Color blackColorMediumSize = HexColor("0A400A");
   static Color greyColorWithNotOpacityThink = HexColor("62627B");
+  static Color startColorBlack  = HexColor("3A4F65");
 
   static Color greyOfWhite = HexColor("F5F1FE");
 
-  static Color forgetPasswordColor=HexColor("071731");
+  // static Color forgetPasswordColor=HexColor("071731");
 
   static Color categoriesColor=HexColor("F2F3FF");
 

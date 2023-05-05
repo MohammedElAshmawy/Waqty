@@ -42,7 +42,7 @@ class AuthenticationCubit extends Cubit<AuthenticationState> {
     emit(changeState());
   }
 
-  void OnPageChanged(int i) {
+  void onPageChanged(int i) {
     currentPage = i;
     emit(OnPageChangedState(currentPage));
   }
@@ -59,14 +59,14 @@ class AuthenticationCubit extends Cubit<AuthenticationState> {
     emit(OnPageChangedState(currentPage));
   }
 
-  void NextPageView(context) async {
+  void nextPageView(context) async {
     await pageController.nextPage(
         duration: Duration(milliseconds: 400), curve: Curves.ease);
   }
 
-  void NextPageViewOrNavigateToBoardingScreen(context) {
+  void nextPageViewOrNavigateToBoardingScreen(context) {
     if (currentPage != 2) {
-      NextPageView(context);
+      nextPageView(context);
     } else if (currentPage == 2) {
       ///TO-DO
       KConstant.navigateToNextScreen(context, Boarding());
@@ -158,8 +158,8 @@ class AuthenticationCubit extends Cubit<AuthenticationState> {
       ),
     ).then((value) {
       value.fold((l) {
-        print(l.message.email);
-        emit(OnRegisterErrorState(l.message.email[0]));
+        print(l.message);
+        // emit(OnRegisterErrorState(l.message.email[0]));
       }, (r) {
         print(r.verifyCode);
         print(r.user.phone);
@@ -173,7 +173,7 @@ class AuthenticationCubit extends Cubit<AuthenticationState> {
   //...
   String? gender;
 
-  SetGenderZeroOrOne(String genderZeroOrOne) {
+  setGenderZeroOrOne(String genderZeroOrOne) {
     gender = genderZeroOrOne;
     emit(OnSetGenderZeroOrOneState());
   }

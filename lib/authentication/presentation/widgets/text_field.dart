@@ -135,7 +135,10 @@ class TextFieldWidget extends StatelessWidget {
       hintText: hintTextForTextFormField(enumTextField),
       focusedErrorBorder: textFormFieldBorder(KColors.errorColor, 14),
       errorBorder: textFormFieldBorder(KColors.errorColor, 14),
-      hintStyle: Theme.of(context).textTheme.headline4,
+      hintStyle: Theme.of(context).textTheme.headlineMedium!.copyWith(
+        fontSize: 14,
+        color: KColors.greyColorWithNotOpacityThink,
+      ),
       filled: true,
       fillColor: KColors.whiteColor,
       enabledBorder: textFormFieldBorder(KColors.greyOfWhite, 14),

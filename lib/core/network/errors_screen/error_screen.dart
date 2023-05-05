@@ -3,8 +3,8 @@ import 'package:wqty/core/theme/app_colors/app_colors_white_theme.dart';
 import 'package:wqty/core/utils/app_constant.dart';
 import 'package:wqty/core/utils/app_strings.dart';
 
-class errorScreen extends StatelessWidget {
-  const errorScreen({Key? key}) : super(key: key);
+class ErrorScreen extends StatelessWidget {
+  const ErrorScreen({Key? key}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -39,7 +39,7 @@ class errorScreen extends StatelessWidget {
         style: Theme.of(context).textTheme.subtitle1!.copyWith(
         fontSize: 26,
         fontWeight: FontWeight.w600,
-        color:KColors.forgetPasswordColor
+        color:KColors.babyDarkColor
       )
     );
   }

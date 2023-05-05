@@ -1,8 +1,9 @@
-
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:wqty/Authentication/presentation/Screens/gender_screen.dart';
+import 'package:wqty/authentication/presentation/Screens/register_screen.dart';
+import 'package:wqty/authentication/presentation/Screens/sign_in_screen.dart';
 import 'package:wqty/authentication/presentation/controller/authentication_cubit.dart';
 import 'package:wqty/authentication/presentation/controller/observer.dart';
 import 'package:wqty/authentication/presentation/screens/on_boarding_screen.dart';
@@ -17,10 +18,8 @@ import 'package:wqty/home/presentation/controller/cuibit/home_cubit.dart';
 import 'package:wqty/home/presentation/screens/bottomNavigation_screen.dart';
 import 'package:wqty/nearby/presentation/controller/cubit/nearby_cubit.dart';
 import 'package:wqty/nearby/presentation/screens/nearby_screen.dart';
-import 'package:wqty/sss.dart';
 
 void main() async {
-
   //  WidgetsFlutterBinding.ensureInitialized();
   Bloc.observer = MyBlocObserver();
 
@@ -62,7 +61,6 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-
     return MultiBlocProvider(
       providers: [
         BlocProvider<AuthenticationCubit>(
@@ -78,26 +76,17 @@ class MyApp extends StatelessWidget {
         BlocProvider<NearbyCubit>(
           create: (BuildContext context) => getIt(),
         ),
-
       ],
-      child: ScreenUtilInit(
-        designSize: const Size(360, 690),
-        // designSize:   Size( MediaQuery.of(context).size.width, MediaQuery.of(context).size.height),
-        minTextAdapt: true,
-        splitScreenMode: true,
-        builder: (BuildContext context, Widget? child) {
-          return  MaterialApp(
-            debugShowCheckedModeBanner: false,
-            // useInheritedMediaQuery: true,
-            // locale: DevicePreview.locale(context),
-            // builder: DevicePreview.appBuilder,
-            title: KString.appName,
-            theme: themeData(),
-            home: OnBoardingScreen(),
-            // home: tee(),
-            // home: const SplashScreen(),
-          );
-        },
+      child: MaterialApp(
+        debugShowCheckedModeBanner: false,
+        // useInheritedMediaQuery: true,
+        // locale: DevicePreview.locale(context),
+        // builder: DevicePreview.appBuilder,
+        title: KString.appName,
+        theme: themeData(),
+        home: GenderScreen(),
+        // home: tee(),
+        // home: const SplashScreen(),
       ),
     );
   }

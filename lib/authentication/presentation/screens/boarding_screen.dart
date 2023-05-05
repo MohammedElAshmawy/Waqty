@@ -1,96 +1,103 @@
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
-import 'package:wqty/authentication/presentation/Widgets/text_span_have_account.dart';
 import 'package:wqty/core/theme/app_colors/app_colors_white_theme.dart';
 import 'package:wqty/core/utils/app_constant.dart';
+import 'package:wqty/core/utils/app_size.dart';
 import '../../../core/utils/app_strings.dart';
 import 'register_screen.dart';
 import 'sign_in_screen.dart';
 
 class Boarding extends StatelessWidget {
   const Boarding({Key? key}) : super(key: key);
+
   @override
   Widget build(BuildContext context) {
+    KSize().init(context);
     return Scaffold(
       backgroundColor: KColors.whiteColor,
       body: Center(
         child: Column(
           children: [
-            imageExpanded(),
-            titleExpanded(context),
-            textExpanded(context),
-            stackExpandedForRegisterAndSignIn(context),
-            TextSpanHaveAccount(
-              boarding:true,
-              haveAccount: KString.textStartSearch,
-              signInOrRegister: KString.textSearchNow,
-              onPressed: (){
-                // KConstant.navigateToNextScreen(context, BottomNavigationScreen());
-              },
+            const Expanded(child: SizedBox()),
+            image(),
+            const Expanded(child: SizedBox()),
+            title(context),
+            SizedBox(
+              height: KSize.getProportionateScreenHeight(20),
             ),
-            KConstant.sizedBox(20),
+            text(context),
+            const Expanded(child: SizedBox()),
+            registerOrSignIn(context),
+            SizedBox(
+              height: KSize.getProportionateScreenHeight(25),
+            ),
+            searchNow(context),
+            SizedBox(
+              height: KSize.getProportionateScreenHeight(35),
+            ),
           ],
         ),
       ),
     );
   }
 
-  Expanded imageExpanded() {
+  Widget image() {
     return Expanded(
       flex: 4,
       child: Image.asset(
         KString.boardingImage,
+        fit: BoxFit.fitWidth,
       ),
     );
   }
 
-  Expanded titleExpanded(BuildContext context) {
-    return Expanded(
-      flex: 1,
-      child: Text(
-        KString.textTitleBoarding,
-        maxLines: 2,
-        textAlign: TextAlign.center,
-        style: Theme.of(context).textTheme.headline2!.copyWith(
-          fontSize: 36,
-
-          ///TO-DO
-          //KSize.getProportionateScreenHeight(40)
-        ),
-      ),
+  Text title(BuildContext context) {
+    return Text(
+      KString.textTitleBoarding,
+      textAlign: TextAlign.center,
+      style: Theme.of(context).textTheme.displayLarge!.copyWith(
+            fontSize: (KSize.screenWidth > 400 && KSize.screenHeight > 550)
+                ? 40
+                : KSize.screenWidth > 400
+                    ? KSize.getProportionateScreenHeight(40)
+                    : ((KSize.screenWidth + KSize.screenHeight) / 2) * .06,
+          ),
     );
   }
 
-  Expanded textExpanded(BuildContext context) {
-    return Expanded(
-      flex: 1,
-      child: Text(
-        KString.textForBoarding,
-        textAlign: TextAlign.center,
-        style: Theme.of(context).textTheme.headline1!.copyWith(
-          fontSize: 14,
-          color: KColors.greyColorWithNotOpacityThink,
-        ),
-      ),
+  Widget text(BuildContext context) {
+    return Text(
+      KString.textForBoarding,
+      textAlign: TextAlign.center,
+      style: Theme.of(context).textTheme.displaySmall!.copyWith(
+            fontSize: (KSize.screenWidth > 400 && KSize.screenHeight > 550)
+                ? 20
+                : KSize.screenWidth > 400
+                    ? KSize.getProportionateScreenHeight(17)
+                    : ((KSize.screenWidth + KSize.screenHeight) / 2) * .03,
+            color: KColors.greyColorWithNotOpacityThink,
+          ),
     );
   }
 
-  Expanded stackExpandedForRegisterAndSignIn(BuildContext context) {
-    return Expanded(
-      flex: 1,
-      child: Stack(
-        alignment: AlignmentDirectional.topStart,
-        children: [
-          signInButton(context),
-          registerButton(context),
-        ],
-      ),
+  Widget registerOrSignIn(BuildContext context) {
+    return Stack(
+      alignment: AlignmentDirectional.topStart,
+      children: [
+        signInButton(context),
+        registerButton(context),
+      ],
     );
   }
 
   Container signInButton(BuildContext context) {
     return Container(
-      width: 238,
-      height: 50,
+      width: KSize.screenWidth > 400
+          ? 266
+          : KSize.getProportionateScreenWidth(240),
+      height: KSize.screenHeight > 550
+          ? 50
+          : KSize.getProportionateScreenHeight(50),
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(14),
         color: KColors.greenColorWithOpacity,
@@ -105,12 +112,19 @@ class Boarding extends StatelessWidget {
         KConstant.navigateToNextScreen(context, SignInScreen());
       },
       child: Padding(
-        padding: const EdgeInsets.only(left: 120.0),
+        padding: EdgeInsets.only(
+            left: KSize.screenWidth > 400
+                ? 120
+                : KSize.getProportionateScreenWidth(240) / 2.2),
         child: Text(
           KString.textSignIn,
           textAlign: TextAlign.right,
-          style: Theme.of(context).textTheme.headline3!.copyWith(
-                fontSize: 14,
+          style: Theme.of(context).textTheme.displayMedium!.copyWith(
+                fontSize: (KSize.screenWidth > 400 && KSize.screenHeight > 550)
+                    ? 14:
+                KSize.screenWidth > 400
+                    ? KSize.getProportionateScreenHeight(30)
+                    : ((KSize.screenWidth + KSize.screenHeight) / 2) * .02,
                 color: KColors.blackColorWithNotOpacity,
               ),
         ),
@@ -120,8 +134,12 @@ class Boarding extends StatelessWidget {
 
   Container registerButton(BuildContext context) {
     return Container(
-      width: 133,
-      height: 50,
+      width: KSize.screenWidth > 400
+          ? 133
+          : KSize.getProportionateScreenWidth(120),
+      height: KSize.screenHeight > 550
+          ? 50
+          : KSize.getProportionateScreenHeight(50),
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(14),
         color: KColors.greenColor,
@@ -137,11 +155,56 @@ class Boarding extends StatelessWidget {
       },
       child: Text(
         KString.textRegister,
-        style: Theme.of(context).textTheme.headline3!.copyWith(
-              fontSize: 14,
+        style: Theme.of(context).textTheme.displayMedium!.copyWith(
+              fontSize: (KSize.screenWidth > 400 && KSize.screenHeight > 550)
+                  ? 14:
+              KSize.screenWidth > 400
+                  ? KSize.getProportionateScreenHeight(30)
+                  : ((KSize.screenWidth + KSize.screenHeight) / 2) * .02,
               color: KColors.blackColorWithNotOpacity,
             ),
       ),
+    );
+  }
+
+  Widget searchNow(context) {
+    return RichText(
+      text: TextSpan(children: [
+        baseTextSpan(context),
+        textSpan(context),
+      ]),
+    );
+  }
+
+  TextSpan textSpan(BuildContext context) {
+    return TextSpan(
+      text: KString.textSearchNow,
+      style: Theme.of(context).textTheme.displaySmall!.copyWith(
+            fontSize: (KSize.screenWidth > 400 && KSize.screenHeight > 550)
+                ? 14:
+            KSize.screenWidth > 400
+                ? KSize.getProportionateScreenHeight(25)
+                : ((KSize.screenWidth + KSize.screenHeight) / 2) * .03,
+            color: KColors.greenColor,
+          ),
+      recognizer: TapGestureRecognizer()
+        ..onTap = () {
+          // KConstant.navigateToNextScreen(context, BottomNavigationScreen());
+        },
+    );
+  }
+
+  TextSpan baseTextSpan(BuildContext context) {
+    return TextSpan(
+      text: KString.textStartSearch,
+      style: Theme.of(context).textTheme.displaySmall!.copyWith(
+        color: KColors.startColorBlack,
+            fontSize: (KSize.screenWidth > 400 && KSize.screenHeight > 550)
+                ? 14:
+            KSize.screenWidth > 400
+                ? KSize.getProportionateScreenHeight(25)
+                : ((KSize.screenWidth + KSize.screenHeight) / 2) * .03,
+          ),
     );
   }
 }

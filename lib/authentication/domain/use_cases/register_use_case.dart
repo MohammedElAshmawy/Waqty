@@ -1,18 +1,17 @@
 import 'package:dartz/dartz.dart';
 import 'package:equatable/equatable.dart';
 import 'package:wqty/authentication/domain/entities/Register/DataRegister.dart';
-import 'package:wqty/authentication/domain/entities/Register/RegisterRequest.dart';
-import 'package:wqty/authentication/domain/entities/Register/errors/error_register_response.dart';
 import 'package:wqty/authentication/domain/repository/base_authentication_repository.dart';
+import 'package:wqty/core/exceptions/failure.dart';
 import 'package:wqty/core/use_case/base_use_case.dart';
 
-class RegisterUseCase extends BaseUseCase<ErrorRegisterResponse, DataRegister,
+class RegisterUseCase extends BaseUseCase<Failure, DataRegister,
     RegisterParameter> {
   final BaseAuthenticationRepository baseAuthenticationRepository;
 
   RegisterUseCase(this.baseAuthenticationRepository);
  @override
-  Future<Either<ErrorRegisterResponse, DataRegister>> call(
+  Future<Either<Failure, DataRegister>> call(
       RegisterParameter parameter) async {
     return await baseAuthenticationRepository.register(parameter);
   }

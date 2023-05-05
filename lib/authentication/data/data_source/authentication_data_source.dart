@@ -12,7 +12,6 @@ import 'package:wqty/authentication/data/models/Login/reset_password_response_mo
 import 'package:wqty/authentication/data/models/Register/DataRegisterModel.dart';
 import 'package:wqty/authentication/data/models/Register/RegisterRequestModel.dart';
 import 'package:wqty/authentication/data/models/Register/error/error_gender_response_model.dart';
-import 'package:wqty/authentication/data/models/Register/error/error_register_response_model.dart';
 import 'package:wqty/authentication/data/models/Register/error/error_verify_code_response_model.dart';
 import 'package:wqty/authentication/data/models/Register/gender_request_model.dart';
 import 'package:wqty/authentication/data/models/Register/gender_response_model.dart';
@@ -31,11 +30,9 @@ import 'package:wqty/core/utils/api_constant.dart';
 abstract class BaseAuthenticationDataSource {
   Future<LoginModel> loginWithEmailAndPassword(LoginParameter loginParameter);
 
-  Future<Either<ErrorRegisterResponseModel, DataRegisterModel>> register(
-      RegisterParameter registerParameter);
+  Future<DataRegisterModel> register(RegisterParameter registerParameter);
 
-  Future<Either<ErrorGenderResponseModel, GenderResponseModel>>
-      genderMaleOrFemale(GenderParameter genderParameter);
+  Future< GenderResponseModel> genderMaleOrFemale(GenderParameter genderParameter);
 
   Future<Either<ErrorVerifyCodeResponseModel, VerifyCodeResponseModel>>
       verifyCodeTrueOrFalse(VerifyCodeParameter verifyCodeParameter);
@@ -74,10 +71,10 @@ class AuthenticationDataSource implements BaseAuthenticationDataSource {
   }
 
   @override
-  Future<Either<ErrorRegisterResponseModel, DataRegisterModel>> register(
+  Future<DataRegisterModel> register(
       RegisterParameter registerParameter) async {
-    final url = KApiConstant.baseUrl + KApiConstant.registerUrl;
-    final Response = await http.post(
+    final url = KApiConstant.registerUrl();
+    final response = await http.post(
       Uri.parse(url),
       headers: {"Content-Type": "application/json"},
       body: json.encode(
@@ -91,34 +88,35 @@ class AuthenticationDataSource implements BaseAuthenticationDataSource {
         ).toJson(),
       ),
     );
-    if (Response.statusCode == 200) {
-      return Right(DataRegisterModel.fromJson(json.decode(Response.body)));
+    if (response.statusCode == 200) {
+      return DataRegisterModel.fromJson(json.decode(response.body));
     } else {
-      return Left(
-          ErrorRegisterResponseModel.fromJson(json.decode(Response.body)));
+      print(ErrorMessageModel.fromJson(json.decode(response.body)));
+      throw ServerException(
+          errorMessageModel:
+              ErrorMessageModel.fromJson(json.decode(response.body)));
     }
   }
 
   @override
-  Future<Either<ErrorGenderResponseModel, GenderResponseModel>>
-      genderMaleOrFemale(GenderParameter genderParameter) async {
-    final url = KApiConstant.baseUrl + KApiConstant.genderUrl;
-    final Response = await http.post(
+  Future< GenderResponseModel> genderMaleOrFemale(GenderParameter genderParameter) async {
+    final url = KApiConstant.genderUrl();
+    final response = await http.post(
       Uri.parse(url),
       headers: {
         "Content-Type": "application/json",
         "Authorization": "Bearer ${KApiConstant.userToken}",
-        // "Authorization":"Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJodHRwczovL2JhY2tlbmQud2FxdHkubWwvYXBpL2F1dGgvbG9naW4iLCJpYXQiOjE2NzY2NjQ2MDUsImV4cCI6MTY3OTI1NjYwNSwibmJmIjoxNjc2NjY0NjA1LCJqdGkiOiJhN2JEcVVrVFJQZ2U0NUh6Iiwic3ViIjoiOCIsInBydiI6IjIzYmQ1Yzg5NDlmNjAwYWRiMzllNzAxYzQwMDg3MmRiN2E1OTc2ZjcifQ.41ETCHj13NwhYfa5LcSYUiuVv8KJp2ahD6ja2cpZM3I"
       },
       body: json.encode(
         GenderRequestModel(gender: genderParameter.gender).toJson(),
       ),
     );
-    if (Response.statusCode == 200) {
-      return Right(GenderResponseModel.fromJson(json.decode(Response.body)));
+    if (response.statusCode == 200) {
+      return GenderResponseModel.fromJson(json.decode(response.body));
     } else {
-      return left(
-          ErrorGenderResponseModel.fromJson(json.decode(Response.body)));
+      throw ServerException(
+          errorMessageModel:
+          ErrorMessageModel.fromJson(json.decode(response.body)));
     }
   }
 

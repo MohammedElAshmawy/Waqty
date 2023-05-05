@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:hexcolor/hexcolor.dart';
+import 'package:wqty/core/utils/app_size.dart';
 
 class Button extends StatelessWidget {
   final String state;
@@ -15,10 +16,9 @@ class Button extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      height: 50,
-      width: double.infinity,
-      // width: 310,
+    return SizedBox(
+      height: KSize.screenWidth>400? 50: KSize.getProportionateScreenHeight(60),
+      width: KSize.screenWidth>400?KSize.getProportionateScreenWidth(200):double.infinity,
       child: ElevatedButton(
         style: state == "OnLoadingState" ? ButtonStyle(
           elevation: MaterialStateProperty.all(0),
