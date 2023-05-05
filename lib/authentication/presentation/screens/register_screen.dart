@@ -1,3 +1,4 @@
+import 'package:dartz/dartz.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -22,13 +23,43 @@ class RegisterScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    MediaQueryData queryData=MediaQuery.of(context);
     ToastContext().init(context);
     KSize().init(context);
 
     return Scaffold(
         backgroundColor: KColors.backgroundColor,
         appBar: AppBarAuthentication(),
-        body: registerBody(context));
+        body: SingleChildScrollView(
+          padding: EdgeInsets.symmetric(horizontal: KSize.screenWidth > 400 ? 32 : KSize.getProportionateScreenWidth(24)),
+          physics: const BouncingScrollPhysics(),
+          child: SizedBox(
+             height: queryData.size.height-AppBarAuthentication().preferredSize.height-queryData.padding.top,
+
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                SizedBox(height: KSize.getProportionateScreenHeight(40)),
+                title(context),
+                SizedBox(height: KSize.getProportionateScreenHeight(5)),
+                text(context),
+                SizedBox(height: KSize.getProportionateScreenHeight(40)),
+                firstNameAndLastName(context),
+                SizedBox(height: KSize.getProportionateScreenHeight(15)),
+                emailTextField(context),
+                SizedBox(height: KSize.getProportionateScreenHeight(10)),
+                codeAndPhone(context),
+                SizedBox(height: KSize.getProportionateScreenHeight(10)),
+                passwordField(),
+                SizedBox(height: KSize.getProportionateScreenHeight(35)),
+                nextButton(context),
+                const Spacer(),
+                methodTextSpanHaveAccountOrSignIn(context),
+                SizedBox(height: KSize.getProportionateScreenHeight(20)),
+              ],
+            ),
+          ),
+        ));
   }
 
   SingleChildScrollView registerBody(BuildContext context) {
@@ -55,7 +86,7 @@ class RegisterScreen extends StatelessWidget {
           passwordField(),
           SizedBox(height: KSize.getProportionateScreenHeight(35),),
           nextButton(context),
-          SizedBox(height: KSize.getProportionateScreenHeight(80),),
+          const Spacer(),
           methodTextSpanHaveAccountOrSignIn(context),
           SizedBox(height: KSize.getProportionateScreenHeight(20),),
         ],

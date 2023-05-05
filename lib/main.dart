@@ -8,6 +8,7 @@ import 'package:wqty/authentication/presentation/controller/authentication_cubit
 import 'package:wqty/authentication/presentation/controller/observer.dart';
 import 'package:wqty/authentication/presentation/screens/on_boarding_screen.dart';
 import 'package:wqty/authentication/presentation/screens/splash_screen.dart';
+import 'package:wqty/authentication/presentation/screens/verification_screen.dart';
 import 'package:wqty/core/services/services_Locator.dart';
 import 'package:wqty/core/theme/theme_data/theme_data_white_theme.dart';
 import 'package:wqty/core/utils/app_strings.dart';
@@ -18,6 +19,7 @@ import 'package:wqty/home/presentation/controller/cuibit/home_cubit.dart';
 import 'package:wqty/home/presentation/screens/bottomNavigation_screen.dart';
 import 'package:wqty/nearby/presentation/controller/cubit/nearby_cubit.dart';
 import 'package:wqty/nearby/presentation/screens/nearby_screen.dart';
+import 'package:wqty/ss.dart';
 
 void main() async {
   //  WidgetsFlutterBinding.ensureInitialized();
@@ -84,7 +86,7 @@ class MyApp extends StatelessWidget {
         // builder: DevicePreview.appBuilder,
         title: KString.appName,
         theme: themeData(),
-        home: GenderScreen(),
+        home: ss(),
         // home: tee(),
         // home: const SplashScreen(),
       ),

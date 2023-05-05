@@ -6,7 +6,7 @@ class AppBarAuthentication extends StatelessWidget
     implements PreferredSizeWidget {
   final double height;
 
-  AppBarAuthentication({
+  const AppBarAuthentication({
     Key? key,
      this.height =kToolbarHeight,
   }) : super(key: key);

@@ -7,7 +7,7 @@ class KApiConstant {
   // static const loginUrl="api/auth/login";
   // static const registerUrl="api/auth/register";
   // static const genderUrl="api/auth/register/final";
-  static const verifyCodeUrl="api/auth/register/verify";
+  // static const verifyCodeUrl="api/auth/register/verify";
  static const forgetPasswordUrl="api/auth/password/forget";
  static const resetPasswordUrl="api/auth/password/reset";
  static const homeCategoriesUrl="api/category";
@@ -35,6 +35,7 @@ class KApiConstant {
  static String loginUrl()=>"${baseUrl}api/auth/login";
  static String registerUrl()=>"${baseUrl}api/auth/register";
  static String genderUrl()=>"${baseUrl}api/auth/register/final";
+ static String verifyCodeUrl()=>"${baseUrl}api/auth/register/verify";
 
 
 ///nearby

@@ -9,8 +9,8 @@ ThemeData themeData() =>
       textTheme: TextTheme(
         displayLarge:KStyles.bold,
         displayMedium:KStyles.medium,
-        displaySmall:KStyles.regular,
-        headlineMedium: KStyles.headline4,
+        // displaySmall:KStyles.regular,
+        headlineMedium: KStyles.regular,
         headlineLarge: KStyles.semiBold,
         ///
       //   headline1: GoogleFonts.inter(

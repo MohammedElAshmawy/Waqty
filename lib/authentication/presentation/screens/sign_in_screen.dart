@@ -22,6 +22,7 @@ class SignInScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    MediaQueryData queryData=MediaQuery.of(context);
     ToastContext().init(context);
     KSize().init(context);
     return Scaffold(
@@ -29,25 +30,28 @@ class SignInScreen extends StatelessWidget {
       appBar: AppBarAuthentication(),
       body: SingleChildScrollView(
         padding:  EdgeInsets.symmetric(horizontal:KSize.screenWidth>400? 32: KSize.getProportionateScreenWidth(24)),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            SizedBox(height: KSize.getProportionateScreenHeight(20),),
-            title(context),
-           SizedBox(height: KSize.getProportionateScreenHeight(20),),
-            text(context),
-            SizedBox(height: KSize.getProportionateScreenHeight(20),),
-            emailTextFieldWidget(context),
-            SizedBox(height: KSize.getProportionateScreenHeight(20),),
-            passwordBlocConsumer(),
-            SizedBox(height: KSize.getProportionateScreenHeight(20),),
-            forgetPassword(context),
-            SizedBox(height: KSize.getProportionateScreenHeight(20),),
-            buttonSignIn(context),
-            SizedBox(height: KSize.getProportionateScreenHeight(200),),
-            textSpanHaveAccountOrRegister(context),
-            SizedBox(height: KSize.getProportionateScreenHeight(10),),
-          ],
+        child: SizedBox(
+          height: queryData.size.height-AppBarAuthentication().preferredSize.height-queryData.padding.top,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              SizedBox(height: KSize.getProportionateScreenHeight(20),),
+              title(context),
+             SizedBox(height: KSize.getProportionateScreenHeight(20),),
+              text(context),
+              SizedBox(height: KSize.getProportionateScreenHeight(20),),
+              emailTextFieldWidget(context),
+              SizedBox(height: KSize.getProportionateScreenHeight(20),),
+              passwordBlocConsumer(),
+              SizedBox(height: KSize.getProportionateScreenHeight(20),),
+              forgetPassword(context),
+              SizedBox(height: KSize.getProportionateScreenHeight(20),),
+              buttonSignIn(context),
+              const Spacer(),
+              textSpanHaveAccountOrRegister(context),
+              SizedBox(height: KSize.getProportionateScreenHeight(10),),
+            ],
+          ),
         ),
       ),
     );

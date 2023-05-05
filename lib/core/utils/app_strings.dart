@@ -51,6 +51,7 @@ class KString{
   static const verificationTextHey = "Hey ";
   static const verificationTextVerify = "Let's verify your account!";
   static const verificationSubTextVerification = "verification code sent on ";
+  static const verificationResendIn = "Resend in";
   static const textConfirm = "Confirm";
 
   static const genderTitle = "What’s your gender";

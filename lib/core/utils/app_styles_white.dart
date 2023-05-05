@@ -23,13 +23,13 @@ class KStyles {
     ),
   );
 
+  // static TextStyle regular = GoogleFonts.inter(
+  //   textStyle:  TextStyle(
+  //     color: KColors.greyColorWithNoOpacity,
+  //       fontWeight: FontWeight.w300,
+  //   ),
+  // );
   static TextStyle regular = GoogleFonts.inter(
-    textStyle:  TextStyle(
-      color: KColors.greyColorWithNoOpacity,
-        fontWeight: FontWeight.w300,
-    ),
-  );
-  static TextStyle headline4 = GoogleFonts.inter(
     textStyle: TextStyle(
         fontWeight: FontWeight.w400,
         color: KColors.startColorBlack,

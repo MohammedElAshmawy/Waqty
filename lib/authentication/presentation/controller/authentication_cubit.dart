@@ -61,7 +61,7 @@ class AuthenticationCubit extends Cubit<AuthenticationState> {
 
   void nextPageView(context) async {
     await pageController.nextPage(
-        duration: Duration(milliseconds: 400), curve: Curves.ease);
+        duration:const Duration(milliseconds: 400), curve: Curves.ease);
   }
 
   void nextPageViewOrNavigateToBoardingScreen(context) {
@@ -197,31 +197,34 @@ class AuthenticationCubit extends Cubit<AuthenticationState> {
   }
 
   //...
-  GlobalKey<FormState> GlobalKeyValidationRegister1 = GlobalKey();
-  GlobalKey<FormState> GlobalKeyValidationRegister2 = GlobalKey();
-  GlobalKey<FormState> GlobalKeyValidationRegister3 = GlobalKey();
-  GlobalKey<FormState> GlobalKeyValidationRegister4 = GlobalKey();
+  GlobalKey<FormState> globalKeyValidationRegister1 = GlobalKey();
+  GlobalKey<FormState> globalKeyValidationRegister2 = GlobalKey();
+  GlobalKey<FormState> globalKeyValidationRegister3 = GlobalKey();
+  GlobalKey<FormState> globalKeyValidationRegister4 = GlobalKey();
 
-  TextEditingController EditingControllerValidationRegister1 =
+  TextEditingController editingControllerValidationRegister1 =
       TextEditingController();
-  TextEditingController EditingControllerValidationRegister2 =
+  TextEditingController editingControllerValidationRegister2 =
       TextEditingController();
-  TextEditingController EditingControllerValidationRegister3 =
+  TextEditingController editingControllerValidationRegister3 =
       TextEditingController();
-  TextEditingController EditingControllerValidationRegister4 =
+  TextEditingController editingControllerValidationRegister4 =
       TextEditingController();
 
   FocusNode focusNodeValidationRegister1 = FocusNode();
   FocusNode focusNodeValidationRegister2 = FocusNode();
   FocusNode focusNodeValidationRegister3 = FocusNode();
   FocusNode focusNodeValidationRegister4 = FocusNode();
-
+///
   int second = 59;
   int minutes = 01;
+  Timer? timer ;
 
   void startTimer() {
-    const oneSec = const Duration(seconds: 1);
-    Timer timer = new Timer.periodic(
+    second=59;
+    minutes=01;
+    const oneSec =  Duration(seconds: 1);
+     timer = Timer.periodic(
       oneSec,
       (Timer timer) {
         print("min $minutes");
@@ -241,14 +244,14 @@ class AuthenticationCubit extends Cubit<AuthenticationState> {
     );
   }
 
-  VerifyCodeRegisterTrueOrFalse() {
+  verifyCodeRegisterTrueOrFalse() {
     emit(OnLoadingVerifyCodeState());
     verifyCodeUseCAse(
       VerifyCodeParameter(
-          code: EditingControllerValidationRegister1.text +
-              EditingControllerValidationRegister2.text +
-              EditingControllerValidationRegister3.text +
-              EditingControllerValidationRegister4.text),
+          code: editingControllerValidationRegister1.text +
+              editingControllerValidationRegister2.text +
+              editingControllerValidationRegister3.text +
+              editingControllerValidationRegister4.text),
     ).then((value) {
       value.fold((l) {
         print(l.message);
@@ -294,18 +297,18 @@ class AuthenticationCubit extends Cubit<AuthenticationState> {
   }
 
   //...
-  GlobalKey<FormState> GlobalKeyValidationResetPassword1 = GlobalKey();
-  GlobalKey<FormState> GlobalKeyValidationResetPassword2 = GlobalKey();
-  GlobalKey<FormState> GlobalKeyValidationResetPassword3 = GlobalKey();
-  GlobalKey<FormState> GlobalKeyValidationResetPassword4 = GlobalKey();
+  GlobalKey<FormState> globalKeyValidationResetPassword1 = GlobalKey();
+  GlobalKey<FormState> globalKeyValidationResetPassword2 = GlobalKey();
+  GlobalKey<FormState> globalKeyValidationResetPassword3 = GlobalKey();
+  GlobalKey<FormState> globalKeyValidationResetPassword4 = GlobalKey();
 
-  TextEditingController EditingControllerCodeValidationResetPassword1 =
+  TextEditingController editingControllerCodeValidationResetPassword1 =
       TextEditingController();
-  TextEditingController EditingControllerCodeValidationResetPassword2 =
+  TextEditingController editingControllerCodeValidationResetPassword2 =
       TextEditingController();
-  TextEditingController EditingControllerCodeValidationResetPassword3 =
+  TextEditingController editingControllerCodeValidationResetPassword3 =
       TextEditingController();
-  TextEditingController EditingControllerCodeValidationResetPassword4 =
+  TextEditingController editingControllerCodeValidationResetPassword4 =
       TextEditingController();
 
   FocusNode focusNodeValidationResetPassword1 = FocusNode();
@@ -313,20 +316,20 @@ class AuthenticationCubit extends Cubit<AuthenticationState> {
   FocusNode focusNodeValidationResetPassword3 = FocusNode();
   FocusNode focusNodeValidationResetPassword4 = FocusNode();
 
-  VerifyCodeForgetPasswordTrueOrFalse(String code) {
+  verifyCodeForgetPasswordTrueOrFalse(String code) {
     emit(OnLoadingVerifyCodeState());
     print(code);
     try {
       if (code ==
-          EditingControllerCodeValidationResetPassword1.text +
-              EditingControllerCodeValidationResetPassword2.text +
-              EditingControllerCodeValidationResetPassword3.text +
-              EditingControllerCodeValidationResetPassword4.text) {
+          editingControllerCodeValidationResetPassword1.text +
+              editingControllerCodeValidationResetPassword2.text +
+              editingControllerCodeValidationResetPassword3.text +
+              editingControllerCodeValidationResetPassword4.text) {
         emit(OnVerifyCodeSuccessState(code: code));
-        EditingControllerCodeValidationResetPassword1.clear();
-        EditingControllerCodeValidationResetPassword2.clear();
-        EditingControllerCodeValidationResetPassword3.clear();
-        EditingControllerCodeValidationResetPassword4.clear();
+        editingControllerCodeValidationResetPassword1.clear();
+        editingControllerCodeValidationResetPassword2.clear();
+        editingControllerCodeValidationResetPassword3.clear();
+        editingControllerCodeValidationResetPassword4.clear();
       } else {
         emit(OnVerifyCodeErrorState("verification code is not valid."));
       }

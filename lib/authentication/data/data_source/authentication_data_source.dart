@@ -11,7 +11,6 @@ import 'package:wqty/authentication/data/models/Login/reset_password_request_mod
 import 'package:wqty/authentication/data/models/Login/reset_password_response_model.dart';
 import 'package:wqty/authentication/data/models/Register/DataRegisterModel.dart';
 import 'package:wqty/authentication/data/models/Register/RegisterRequestModel.dart';
-import 'package:wqty/authentication/data/models/Register/error/error_gender_response_model.dart';
 import 'package:wqty/authentication/data/models/Register/error/error_verify_code_response_model.dart';
 import 'package:wqty/authentication/data/models/Register/gender_request_model.dart';
 import 'package:wqty/authentication/data/models/Register/gender_response_model.dart';
@@ -34,8 +33,8 @@ abstract class BaseAuthenticationDataSource {
 
   Future< GenderResponseModel> genderMaleOrFemale(GenderParameter genderParameter);
 
-  Future<Either<ErrorVerifyCodeResponseModel, VerifyCodeResponseModel>>
-      verifyCodeTrueOrFalse(VerifyCodeParameter verifyCodeParameter);
+  Future<VerifyCodeResponseModel> verifyCodeTrueOrFalse(
+      VerifyCodeParameter verifyCodeParameter);
 
   Future<
       Either<ErrorForgetPasswordOrRecentCodeResponseModel,
@@ -121,10 +120,10 @@ class AuthenticationDataSource implements BaseAuthenticationDataSource {
   }
 
   @override
-  Future<Either<ErrorVerifyCodeResponseModel, VerifyCodeResponseModel>>
+  Future< VerifyCodeResponseModel>
       verifyCodeTrueOrFalse(VerifyCodeParameter verifyCodeParameter) async {
-    final url = KApiConstant.baseUrl + KApiConstant.verifyCodeUrl;
-    final Response = await http.post(
+    final url = KApiConstant.verifyCodeUrl();
+    final response = await http.post(
       Uri.parse(url),
       headers: {
         "Content-Type": "application/json",
@@ -134,12 +133,13 @@ class AuthenticationDataSource implements BaseAuthenticationDataSource {
         VerifyCodeRequestModel(verifyCode: verifyCodeParameter.code).toJson(),
       ),
     );
-    if (Response.statusCode == 200) {
-      return Right(
-          VerifyCodeResponseModel.fromJson(json.decode(Response.body)));
+    if (response.statusCode == 200) {
+      return
+          VerifyCodeResponseModel.fromJson(json.decode(response.body));
     } else {
-      return Left(
-          ErrorVerifyCodeResponseModel.fromJson(json.decode(Response.body)));
+      throw ServerException(
+          errorMessageModel:
+          ErrorMessageModel.fromJson(json.decode(response.body)));
     }
   }
 

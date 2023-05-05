@@ -5,8 +5,6 @@ import 'package:wqty/authentication/data/models/Login/error/error_reset_password
 import 'package:wqty/authentication/data/models/Login/forget_password_or_recent_code_response_model.dart';
 import 'package:wqty/authentication/data/models/Login/reset_password_response_model.dart';
 import 'package:wqty/authentication/data/models/Register/DataRegisterModel.dart';
-import 'package:wqty/authentication/data/models/Register/error/error_gender_response_model.dart';
-import 'package:wqty/authentication/data/models/Register/error/error_verify_code_response_model.dart';
 import 'package:wqty/authentication/data/models/Register/gender_response_model.dart';
 import 'package:wqty/authentication/data/models/Register/verify_code_response_model.dart';
 import 'package:wqty/authentication/domain/entities/login/Login.dart';
@@ -58,10 +56,14 @@ class AuthenticationRepository extends BaseAuthenticationRepository {
   }
 
   @override
-  Future<Either<ErrorVerifyCodeResponseModel, VerifyCodeResponseModel>>
+  Future<Either<Failure, VerifyCodeResponseModel>>
   verifyCodeTrueOrFalse(VerifyCodeParameter verifyCodeParameter) async {
-    return await baseAuthenticationDataSource.verifyCodeTrueOrFalse(
-        verifyCodeParameter);
+    try {
+      return Right(await baseAuthenticationDataSource.verifyCodeTrueOrFalse(
+          verifyCodeParameter));
+    } on ServerException catch (failure) {
+      return Left(ServerFailure(message: failure.errorMessageModel.message));
+    }
   }
 
   @override
