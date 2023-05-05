@@ -21,17 +21,20 @@ class GenderScreen extends StatelessWidget {
 
     return Scaffold(
       appBar: AppBarAuthentication(),
-      body: Column(
-        crossAxisAlignment: CrossAxisAlignment.center,
-        children: [
-          SizedBox(height: KSize.getProportionateScreenHeight(40),),
-          title(context),
-          SizedBox(height: KSize.getProportionateScreenHeight(90),),
-          genderType(context),
-          const Spacer(),
-          buttonRegister(context),
-          SizedBox(height: KSize.getProportionateScreenHeight(30),),
-        ],
+      body: Padding(
+        padding:  EdgeInsets.symmetric(horizontal: KSize.getProportionateScreenWidth(16)),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.center,
+          children: [
+            SizedBox(height: KSize.getProportionateScreenHeight(70),),
+            title(context),
+            SizedBox(height: KSize.getProportionateScreenHeight(90),),
+            genderType(context),
+            const Spacer(),
+            buttonRegister(context),
+            SizedBox(height: KSize.getProportionateScreenHeight(30),),
+          ],
+        ),
       ),
     );
   }
@@ -57,7 +60,7 @@ class GenderScreen extends StatelessWidget {
             ? 20
             : KSize.screenWidth > 400
             ? KSize.getProportionateScreenHeight(20)
-            : ((KSize.screenWidth + KSize.screenHeight) / 2) * .04,
+            : ((KSize.screenWidth + KSize.screenHeight) / 2) * .03,
       ),
     );
   }
@@ -74,7 +77,7 @@ class GenderScreen extends StatelessWidget {
       builder: (context, state) {
         return Row(
           children: [
-            SizedBox(width: KSize.getProportionateScreenWidth(50),),
+            SizedBox(width: KSize.getProportionateScreenWidth(30),),
             Expanded(
               flex: 12,
               child: GestureDetector(
@@ -100,22 +103,22 @@ class GenderScreen extends StatelessWidget {
                             : KSize.screenWidth > 400
                                 ? KSize.getProportionateScreenHeight(150)
                                 : KSize.screenHeight > 400
-                                    ? KSize.getProportionateScreenWidth(70)
+                                    ? KSize.getProportionateScreenWidth(90)
                                     : ((KSize.screenWidth +
                                                 KSize.screenHeight) /
                                             2) *
-                                        .08,
+                                        .17,
                         width: (KSize.screenWidth > 400 &&
                                 KSize.screenHeight > 550)
                             ? 103
                             : KSize.screenWidth > 400
                                 ? KSize.getProportionateScreenHeight(150)
                                 : KSize.screenHeight > 400
-                                    ? KSize.getProportionateScreenWidth(70)
+                                    ? KSize.getProportionateScreenWidth(90)
                                     : ((KSize.screenWidth +
                                                 KSize.screenHeight) /
                                             2) *
-                                        .08,
+                                        .17,
                         decoration: const BoxDecoration(
                           image: DecorationImage(
                             image: AssetImage(KString.maleGenderImage),
@@ -124,14 +127,14 @@ class GenderScreen extends StatelessWidget {
                           shape: BoxShape.circle,
                         ),
                       ),
-                      SizedBox(height: KSize.getProportionateScreenHeight(40),),
-                      text(context, KString.maleGender),
+                      SizedBox(height: KSize.getProportionateScreenHeight(50),),
+                      FittedBox(child: text(context, KString.maleGender)),
                     ],
                   ),
                 ),
               ),
             ),
-            SizedBox(width: KSize.getProportionateScreenWidth(50),),
+            SizedBox(width: KSize.getProportionateScreenWidth(30),),
             Expanded(
               flex: 12,
               child: GestureDetector(
@@ -157,22 +160,22 @@ class GenderScreen extends StatelessWidget {
                             : KSize.screenWidth > 400
                                 ? KSize.getProportionateScreenHeight(150)
                                 : KSize.screenHeight > 400
-                                    ? KSize.getProportionateScreenWidth(70)
+                                    ? KSize.getProportionateScreenWidth(90)
                                     : ((KSize.screenWidth +
                                                 KSize.screenHeight) /
                                             2) *
-                                        .08,
+                                        .17,
                         width: (KSize.screenWidth > 400 &&
                                 KSize.screenHeight > 550)
                             ? 103
                             : KSize.screenWidth > 400
                                 ? KSize.getProportionateScreenHeight(150)
                                 : KSize.screenHeight > 400
-                                    ? KSize.getProportionateScreenWidth(70)
+                                    ? KSize.getProportionateScreenWidth(90)
                                     : ((KSize.screenWidth +
                                                 KSize.screenHeight) /
                                             2) *
-                                        .08,
+                                        .17,
                         decoration:const BoxDecoration(
                           image: DecorationImage(
                             image: AssetImage(KString.femaleGenderImage),
@@ -180,14 +183,14 @@ class GenderScreen extends StatelessWidget {
                           ),
                         ),
                       ),
-                      SizedBox(height: KSize.getProportionateScreenHeight(40),),
-                      text(context, KString.femaleGender),
+                      SizedBox(height: KSize.getProportionateScreenHeight(50),),
+                      FittedBox(child: text(context, KString.femaleGender)),
                     ],
                   ),
                 ),
               ),
             ),
-            SizedBox(width: KSize.getProportionateScreenWidth(50),),
+            SizedBox(width: KSize.getProportionateScreenWidth(30),),
           ],
         );
       },
