@@ -17,7 +17,7 @@ class Button extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return SizedBox(
-      height: KSize.screenWidth>400? 50: KSize.getProportionateScreenHeight(60),
+      height: KSize.screenWidth>400? 50: KSize.getProportionateScreenHeight(50),
       width: KSize.screenWidth>400?KSize.getProportionateScreenWidth(200):double.infinity,
       child: ElevatedButton(
         style: state == "OnLoadingState" ? ButtonStyle(

@@ -81,7 +81,7 @@ class HomeRepository extends BaseHomeRepository {
     try {
       return Right(await baseHomeDataSource.lastAppointment());
     } on ServerException catch (failure) {
-      return Left(ServerFailure(message: failure.errorMessageModel.message));
+      return Left(ServerFailure(message: failure.serverFailure.message));
     }
   }
 

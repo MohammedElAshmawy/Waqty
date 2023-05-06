@@ -26,13 +26,13 @@ class GenderScreen extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
-            SizedBox(height: KSize.getProportionateScreenHeight(70),),
+            SizedBox(height: KSize.getProportionateScreenHeight(60),),
             title(context),
-            SizedBox(height: KSize.getProportionateScreenHeight(90),),
+            SizedBox(height: KSize.getProportionateScreenHeight(80),),
             genderType(context),
             const Spacer(),
             buttonRegister(context),
-            SizedBox(height: KSize.getProportionateScreenHeight(30),),
+            SizedBox(height: KSize.getProportionateScreenHeight(20),),
           ],
         ),
       ),

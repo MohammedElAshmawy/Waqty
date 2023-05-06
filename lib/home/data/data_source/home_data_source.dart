@@ -3,6 +3,7 @@ import 'package:http/http.dart' as http;
 
 import 'package:dartz/dartz.dart';
 import 'package:wqty/core/exceptions/exceptions.dart';
+import 'package:wqty/core/exceptions/failure.dart';
 import 'package:wqty/core/network/errors/error_message_model.dart';
 import 'package:wqty/core/use_case/base_use_case.dart';
 import 'package:wqty/core/utils/api_constant.dart';
@@ -253,8 +254,8 @@ class HomeDataSource implements BaseHomeDataSource {
           LastAppointmentModel.fromJson(json.decode(response.body));
       } else {
         throw ServerException(
-            errorMessageModel:
-            ErrorMessageModel.fromJson(json.decode(response.body)));
+            serverFailure:
+            ServerFailure.fromJson(json.decode(response.body)));
       }
     }
   }

@@ -2,11 +2,13 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:wqty/Authentication/presentation/Screens/gender_screen.dart';
+import 'package:wqty/authentication/presentation/Screens/forget_password_screen.dart';
 import 'package:wqty/authentication/presentation/Screens/register_screen.dart';
 import 'package:wqty/authentication/presentation/Screens/sign_in_screen.dart';
 import 'package:wqty/authentication/presentation/controller/authentication_cubit.dart';
 import 'package:wqty/authentication/presentation/controller/observer.dart';
 import 'package:wqty/authentication/presentation/screens/on_boarding_screen.dart';
+import 'package:wqty/authentication/presentation/screens/reset_password_screen.dart';
 import 'package:wqty/authentication/presentation/screens/splash_screen.dart';
 import 'package:wqty/authentication/presentation/screens/verification_screen.dart';
 import 'package:wqty/core/services/services_Locator.dart';
@@ -86,7 +88,7 @@ class MyApp extends StatelessWidget {
         // builder: DevicePreview.appBuilder,
         title: KString.appName,
         theme: themeData(),
-        home: ss(),
+        home: RegisterScreen(),
         // home: tee(),
         // home: const SplashScreen(),
       ),

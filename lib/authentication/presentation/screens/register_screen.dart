@@ -231,8 +231,8 @@ class RegisterScreen extends StatelessWidget {
           // KConstant.toast(state.errorMessage);
         } else if (state is OnRegisterSuccessState) {
           final prefs = await SharedPreferences.getInstance();
-          prefs.setString('token', state.data.user.token.accessToken);
-          KApiConstant.userToken = state.data.user.token.accessToken;
+          prefs.setString('token', state.data.user!.token.accessToken);
+          KApiConstant.userToken = state.data.user!.token.accessToken;
           KConstant.navigateToNextScreen(context,const GenderScreen());
         } else if (state is OnCatchErrorState) {
           KConstant.navigateToNextScreen(context,const ErrorScreen());

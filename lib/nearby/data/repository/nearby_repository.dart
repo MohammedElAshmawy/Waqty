@@ -19,7 +19,7 @@ class NearbyRepository extends BaseNearbyRepository {
       return right(
           await baseNearbyDataSource.searchLocation(searchLocationParameter));
     } on ServerException catch (failure) {
-      return left(ServerFailure(message: failure.errorMessageModel.message));
+      return left(ServerFailure(message: failure.serverFailure.message));
     }
   }
 }

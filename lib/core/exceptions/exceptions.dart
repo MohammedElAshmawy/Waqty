@@ -1,7 +1,7 @@
-import 'package:wqty/core/network/errors/error_message_model.dart';
+import 'package:wqty/core/exceptions/failure.dart';
 
 class ServerException implements Exception {
-  final ErrorMessageModel errorMessageModel;
+  final ServerFailure serverFailure;
 
-  const ServerException({required this.errorMessageModel});
+  const ServerException({required this.serverFailure});
 }

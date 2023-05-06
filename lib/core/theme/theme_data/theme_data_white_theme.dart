@@ -9,7 +9,6 @@ ThemeData themeData() =>
       textTheme: TextTheme(
         displayLarge:KStyles.bold,
         displayMedium:KStyles.medium,
-        // displaySmall:KStyles.regular,
         headlineMedium: KStyles.regular,
         headlineLarge: KStyles.semiBold,
         ///

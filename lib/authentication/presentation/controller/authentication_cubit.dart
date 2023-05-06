@@ -144,6 +144,7 @@ class AuthenticationCubit extends Cubit<AuthenticationState> {
       TextEditingController();
 
   register() {
+    print(emailEditingControllerRegister.text);
     emit(OnLoadingRegisterState());
     registerUseCase(
       RegisterParameter(
@@ -158,16 +159,23 @@ class AuthenticationCubit extends Cubit<AuthenticationState> {
       ),
     ).then((value) {
       value.fold((l) {
+        print("left");
+        // print(object)
         print(l.message);
-        // emit(OnRegisterErrorState(l.message.email[0]));
+        emit(OnRegisterErrorState(l.message));
       }, (r) {
+        print("right");
         print(r.verifyCode);
-        print(r.user.phone);
+        print(r.user!.phone);
         emit(OnRegisterSuccessState(r));
       });
-    }).catchError((onError) {
+    })
+    .
+    catchError((onError) {
+      print("error");
       emit(OnCatchErrorState());
-    });
+    })
+  ;
   }
 
   //...

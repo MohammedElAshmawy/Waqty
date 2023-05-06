@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:wqty/authentication/presentation/controller/authentication_cubit.dart';
+import 'package:wqty/core/utils/app_size.dart';
 import '../../../core/theme/app_colors/app_colors_white_theme.dart';
 import '../../../core/utils/app_strings.dart';
 import '../../../core/utils/app_constant.dart';
@@ -59,10 +60,17 @@ class TextFieldWidget extends StatelessWidget {
         readOnly: enumTextField == EnumTextField.stateCode,
         controller: controller,
         keyboardType: keyboardType(enumTextField),
-        style: Theme.of(context).textTheme.headline4!.copyWith(
-            fontWeight: FontWeight.w500,
-            fontSize: 18,
-            color: KColors.blackColor),
+        style: Theme.of(context).textTheme.displayMedium!.copyWith(
+            color: KColors.blackColor,
+              fontSize: (KSize.screenWidth > 400 && KSize.screenHeight > 550)
+                  ? 15
+                  : KSize.screenWidth > 400
+                      ? KSize.getProportionateScreenHeight(15)
+                      : KSize.screenHeight > 400
+                          ? KSize.getProportionateScreenWidth(15)
+                          : ((KSize.screenWidth + KSize.screenHeight) / 2) *
+                              .02,
+            ),
         obscureText: enumTextField == EnumTextField.password ||
                 enumTextField == EnumTextField.confirmPassword
             ? obscureText
@@ -136,9 +144,15 @@ class TextFieldWidget extends StatelessWidget {
       focusedErrorBorder: textFormFieldBorder(KColors.errorColor, 14),
       errorBorder: textFormFieldBorder(KColors.errorColor, 14),
       hintStyle: Theme.of(context).textTheme.headlineMedium!.copyWith(
-        fontSize: 14,
-        color: KColors.greyColorWithNotOpacityThink,
-      ),
+            fontSize: (KSize.screenWidth > 400 && KSize.screenHeight > 550)
+                ? 15
+                : KSize.screenWidth > 400
+                    ? KSize.getProportionateScreenHeight(15)
+                    : KSize.screenHeight > 400
+                        ? KSize.getProportionateScreenWidth(15)
+                        : ((KSize.screenWidth + KSize.screenHeight) / 2) * .02,
+            color: KColors.greyColorWithNotOpacityThink,
+          ),
       filled: true,
       fillColor: KColors.whiteColor,
       enabledBorder: textFormFieldBorder(KColors.greyOfWhite, 14),
@@ -156,7 +170,7 @@ class TextFieldWidget extends StatelessWidget {
             icon: Icon(
               obscureText ? Icons.visibility : Icons.visibility_off,
               color: KColors.blackColor,
-              size: 27,
+              size: KSize.getProportionateScreenHeight(30),
             ),
           )
         : null;

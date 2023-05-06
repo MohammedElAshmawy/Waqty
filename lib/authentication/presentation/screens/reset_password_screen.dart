@@ -5,6 +5,7 @@ import 'package:wqty/Authentication/presentation/Screens/sign_in_screen.dart';
 import 'package:wqty/Authentication/presentation/Widgets/appBar_authentication.dart';
 import 'package:wqty/authentication/presentation/Widgets/text_field.dart';
 import 'package:wqty/authentication/presentation/controller/authentication_cubit.dart';
+import 'package:wqty/core/utils/app_size.dart';
 import 'package:wqty/core/utils/app_strings.dart';
 import 'package:wqty/core/utils/app_constant.dart';
 
@@ -20,27 +21,75 @@ class ResetPasswordScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     ToastContext().init(context);
-
+    KSize().init(context);
+    MediaQueryData queryData=MediaQuery.of(context);
+print(KSize.screenWidth);
+print(KSize.screenHeight);
     return Scaffold(
       appBar: AppBarAuthentication(),
-      body: Padding(
-        padding: const EdgeInsets.only(right: 24, left: 24),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Title(context),
-            KConstant.expandedSizedBox(0),
-            text(context),
-            KConstant.expandedSizedBox(1),
-            resetPasswordBlocConsumer(),
-            KConstant.expandedSizedBox(1),
-            resetConfirmPasswordBlocConsumer(),
-            KConstant.expandedSizedBox(6),
-            ButtonConfirm(context),
-            KConstant.expandedSizedBox(1),
-          ],
+      body: SingleChildScrollView(
+        child: SizedBox(
+          height: queryData.size.height-const AppBarAuthentication().preferredSize.height-queryData.padding.top,
+          child: Padding(
+            padding:  EdgeInsets.symmetric(horizontal: KSize.screenWidth>400?24:KSize.getProportionateScreenWidth(24)),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                SizedBox(height: KSize.getProportionateScreenHeight(30),),
+                title(context),
+                SizedBox(height: KSize.getProportionateScreenHeight(20),),
+                text(context),
+                SizedBox(height: KSize.getProportionateScreenHeight(50),),
+                resetPasswordBlocConsumer(),
+                SizedBox(height: KSize.getProportionateScreenHeight(20),),
+                resetConfirmPasswordBlocConsumer(),
+                const Spacer(),
+                buttonConfirm(context),
+                SizedBox(height: KSize.getProportionateScreenHeight(20),),
+              ],
+            ),
+          ),
         ),
       ),
+    );
+  }
+
+  Text title(BuildContext context) {
+    return Text(
+      KString.resetPasswordTitle,
+      style: Theme.of(context).textTheme.headlineLarge!.copyWith(
+        fontSize: (KSize.screenWidth > 400 && KSize.screenHeight > 550)
+            ? 26
+            : KSize.screenWidth > 400
+            ? KSize.getProportionateScreenHeight(26)
+            : ((KSize.screenWidth + KSize.screenHeight) / 2) * .05,
+      ),
+    );
+  }
+
+  Text text(BuildContext context) {
+    return Text(
+      KString.resetPasswordText,
+      style: Theme.of(context).textTheme.headlineMedium!.copyWith(
+            fontSize: (KSize.screenWidth > 400 && KSize.screenHeight > 550)
+                ? 26
+                : KSize.screenWidth > 400
+                    ? KSize.getProportionateScreenHeight(26)
+                    : KSize.screenHeight > 400
+                        ? KSize.getProportionateScreenWidth(24)
+                        : ((KSize.screenWidth + KSize.screenHeight) / 2) * .036,
+          ),
+    );
+  }
+
+  BlocConsumer<AuthenticationCubit, AuthenticationState>
+  resetPasswordBlocConsumer() {
+    return BlocConsumer<AuthenticationCubit, AuthenticationState>(
+      listener: (context, state) {},
+      builder: (context, state) {
+        print("hellooooo1111");
+        return resetPasswordTextField(context);
+      },
     );
   }
 
@@ -62,45 +111,42 @@ class ResetPasswordScreen extends StatelessWidget {
     );
   }
 
-  BlocConsumer<AuthenticationCubit, AuthenticationState>
-      resetPasswordBlocConsumer() {
-    return BlocConsumer<AuthenticationCubit, AuthenticationState>(
-      listener: (context, state) {},
-      builder: (context, state) {
-        print("hellooooo1111");
-        return resetPasswordTextField(context);
-      },
+  Widget resetPasswordTextField(BuildContext context) {
+    return SizedBox(
+      height: KSize.getProportionateScreenHeight(70),
+      child: TextFieldWidget(
+        formKey: AuthenticationCubit.get(context).passwordFormKeyResetPassword,
+        enumTextField: EnumTextField.password,
+        controller: AuthenticationCubit.get(context)
+            .passwordEditingControllerResetPassword,
+        obscureText: AuthenticationCubit.get(context).obscureText[2],
+        functionVisibility: () => AuthenticationCubit.get(context)
+            .changeObscureText(resetPassword: true),
+      ),
     );
   }
 
-  TextFieldWidget resetConfirmPassword(BuildContext context, String password) {
-    return TextFieldWidget(
-      formKey:
-          AuthenticationCubit.get(context).confirmPasswordFormKeyResetPassword,
-      enumTextField: EnumTextField.confirmPassword,
-      controller: AuthenticationCubit.get(context)
-          .confirmPasswordEditingControllerResetPassword,
-      obscureText: AuthenticationCubit.get(context).obscureText[3],
-      functionVisibility: () => AuthenticationCubit.get(context)
-          .changeObscureText(confirmResetPassword: true),
-      passwordToConfirm: password,
+  Widget resetConfirmPassword(BuildContext context, String password) {
+    return SizedBox(
+      height: KSize.getProportionateScreenHeight(70),
+      child: TextFieldWidget(
+        formKey:
+            AuthenticationCubit.get(context).confirmPasswordFormKeyResetPassword,
+        enumTextField: EnumTextField.confirmPassword,
+        controller: AuthenticationCubit.get(context)
+            .confirmPasswordEditingControllerResetPassword,
+        obscureText: AuthenticationCubit.get(context).obscureText[3],
+        functionVisibility: () => AuthenticationCubit.get(context)
+            .changeObscureText(confirmResetPassword: true),
+        passwordToConfirm: password,
+      ),
     );
   }
 
-  TextFieldWidget resetPasswordTextField(BuildContext context) {
-    return TextFieldWidget(
-      formKey: AuthenticationCubit.get(context).passwordFormKeyResetPassword,
-      enumTextField: EnumTextField.password,
-      controller: AuthenticationCubit.get(context)
-          .passwordEditingControllerResetPassword,
-      obscureText: AuthenticationCubit.get(context).obscureText[2],
-      functionVisibility: () => AuthenticationCubit.get(context)
-          .changeObscureText(resetPassword: true),
-    );
-  }
+
 
   ///
-  BlocConsumer<AuthenticationCubit, AuthenticationState> ButtonConfirm(
+  BlocConsumer<AuthenticationCubit, AuthenticationState> buttonConfirm(
       BuildContext context) {
     return BlocConsumer<AuthenticationCubit, AuthenticationState>(
       buildWhen: (previous,current){
@@ -122,11 +168,10 @@ class ResetPasswordScreen extends StatelessWidget {
         }
       },
       builder: (context, state) {
-        print("reset button");
         return Center(
           child: Button(
               state: state is OnLoadingResetPasswordState ? "OnLoadingState":"notOnLoadingState",
-              child: Text(
+              child:const Text(
                 KString.textConfirm,
               ),
               onPressed: () {
@@ -156,17 +201,5 @@ class ResetPasswordScreen extends StatelessWidget {
     );
   }
 
-  Text Title(BuildContext context) {
-    return Text(
-      KString.resetPasswordTitle,
-      style: Theme.of(context).textTheme.subtitle1!,
-    );
-  }
 
-  Text text(BuildContext context) {
-    return Text(
-      KString.resetPasswordText,
-      style: Theme.of(context).textTheme.subtitle2,
-    );
-  }
 }

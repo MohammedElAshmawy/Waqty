@@ -9,6 +9,14 @@ abstract class Failure extends Equatable {
   List<Object> get props => [message];
 }
 
-class ServerFailure extends Failure{
-  const ServerFailure({required super.message});
+class ServerFailure extends Failure {
+  const ServerFailure({
+    required super.message,
+  });
+
+  factory ServerFailure.fromJson(Map<String, dynamic> json) => ServerFailure(
+        message: json["message"],
+      );
 }
+
+

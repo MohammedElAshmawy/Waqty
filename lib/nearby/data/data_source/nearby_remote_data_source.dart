@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'package:http/http.dart' as http;
 import 'package:wqty/core/exceptions/exceptions.dart';
+import 'package:wqty/core/exceptions/failure.dart';
 import 'package:wqty/core/network/errors/error_message_model.dart';
 import 'package:wqty/core/utils/api_constant.dart';
 import 'package:wqty/nearby/data/models/search_Location_models/search_Location_model.dart';
@@ -26,7 +27,8 @@ class NearbyDataSource implements BaseNearbyDataSource {
     if (response.statusCode == 200) {
       return SearchLocationModel.fromJson(json.decode(response.body));
     } else {
-      throw ServerException(errorMessageModel: ErrorMessageModel.fromJson(json.decode(response.body)));
+      throw ServerException(serverFailure:
+      ServerFailure.fromJson(json.decode(response.body)));
     }
   }
 }

@@ -11,7 +11,6 @@ import 'package:wqty/authentication/data/models/Login/reset_password_request_mod
 import 'package:wqty/authentication/data/models/Login/reset_password_response_model.dart';
 import 'package:wqty/authentication/data/models/Register/DataRegisterModel.dart';
 import 'package:wqty/authentication/data/models/Register/RegisterRequestModel.dart';
-import 'package:wqty/authentication/data/models/Register/error/error_verify_code_response_model.dart';
 import 'package:wqty/authentication/data/models/Register/gender_request_model.dart';
 import 'package:wqty/authentication/data/models/Register/gender_response_model.dart';
 import 'package:wqty/authentication/data/models/Register/verify_code_request_model.dart';
@@ -23,13 +22,14 @@ import 'package:wqty/authentication/domain/use_cases/register_use_case.dart';
 import 'package:wqty/authentication/domain/use_cases/reser_password_use_case.dart';
 import 'package:wqty/authentication/domain/use_cases/verify_code_use_case.dart';
 import 'package:wqty/core/exceptions/exceptions.dart';
-import 'package:wqty/core/network/errors/error_message_model.dart';
+import 'package:wqty/core/exceptions/failure.dart';
+import 'package:wqty/core/network/errors/register_error.dart';
 import 'package:wqty/core/utils/api_constant.dart';
 
 abstract class BaseAuthenticationDataSource {
   Future<LoginModel> loginWithEmailAndPassword(LoginParameter loginParameter);
 
-  Future<DataRegisterModel> register(RegisterParameter registerParameter);
+  Future<Either<Failure,DataRegisterModel>> register(RegisterParameter registerParameter);
 
   Future< GenderResponseModel> genderMaleOrFemale(GenderParameter genderParameter);
 
@@ -64,13 +64,13 @@ class AuthenticationDataSource implements BaseAuthenticationDataSource {
       return LoginModel.fromJson(json.decode(response.body));
     } else {
       throw ServerException(
-          errorMessageModel:
-              ErrorMessageModel.fromJson(json.decode(response.body)));
+          serverFailure:
+          ServerFailure.fromJson(json.decode(response.body)));
     }
   }
 
   @override
-  Future<DataRegisterModel> register(
+  Future<Either<Failure,DataRegisterModel>> register(
       RegisterParameter registerParameter) async {
     final url = KApiConstant.registerUrl();
     final response = await http.post(
@@ -88,12 +88,16 @@ class AuthenticationDataSource implements BaseAuthenticationDataSource {
       ),
     );
     if (response.statusCode == 200) {
-      return DataRegisterModel.fromJson(json.decode(response.body));
+      print(200);
+      return Right(DataRegisterModel.fromJson(json.decode(response.body)));
+    } else if (response.statusCode == 400) {
+      print(400);
+      return Left(RegisterError.fromJson(json.decode(response.body)));
     } else {
-      print(ErrorMessageModel.fromJson(json.decode(response.body)));
       throw ServerException(
-          errorMessageModel:
-              ErrorMessageModel.fromJson(json.decode(response.body)));
+          serverFailure:
+              ServerFailure.fromJson(json.decode(response.body)),
+      );
     }
   }
 
@@ -114,8 +118,8 @@ class AuthenticationDataSource implements BaseAuthenticationDataSource {
       return GenderResponseModel.fromJson(json.decode(response.body));
     } else {
       throw ServerException(
-          errorMessageModel:
-          ErrorMessageModel.fromJson(json.decode(response.body)));
+          serverFailure:
+          ServerFailure.fromJson(json.decode(response.body)));
     }
   }
 
@@ -138,8 +142,8 @@ class AuthenticationDataSource implements BaseAuthenticationDataSource {
           VerifyCodeResponseModel.fromJson(json.decode(response.body));
     } else {
       throw ServerException(
-          errorMessageModel:
-          ErrorMessageModel.fromJson(json.decode(response.body)));
+          serverFailure:
+          ServerFailure.fromJson(json.decode(response.body)));
     }
   }
 

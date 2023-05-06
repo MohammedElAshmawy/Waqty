@@ -5,6 +5,7 @@ import 'package:wqty/Authentication/presentation/Widgets/button.dart';
 import 'package:wqty/Authentication/presentation/Widgets/text_field.dart';
 import 'package:wqty/authentication/presentation/controller/authentication_cubit.dart';
 import 'package:wqty/authentication/presentation/screens/verification_screen.dart';
+import 'package:wqty/core/utils/app_size.dart';
 import 'package:wqty/core/utils/app_strings.dart';
 import 'package:wqty/core/utils/app_constant.dart';
 
@@ -15,30 +16,65 @@ class ForgetPasswordScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    KSize().init(context);
+    MediaQueryData queryData=MediaQuery.of(context);
     ToastContext().init(context);
 
     return Scaffold(
-        appBar: AppBarAuthentication(),
-        body: Padding(
-          padding: const EdgeInsets.only(left: 24, right: 24.0),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              KConstant.expandedSizedBox(5),
-              Title(context),
-              KConstant.expandedSizedBox(2),
-              text(context),
-              KConstant.expandedSizedBox(6),
-              TextFieldEmail(context),
-              KConstant.expandedSizedBox(40),
-              ButtonConfirm(context),
-              KConstant.expandedSizedBox(3),
-            ],
+        appBar:const AppBarAuthentication(),
+        body: SingleChildScrollView(
+          child: SizedBox(
+            height: queryData.size.height-const AppBarAuthentication().preferredSize.height-queryData.padding.top,
+            child: Padding(
+              padding:  EdgeInsets.symmetric(horizontal: KSize.screenWidth>400?24:KSize.getProportionateScreenWidth(24)),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  SizedBox(height: KSize.getProportionateScreenHeight(30)),
+                  title(context),
+                  SizedBox(height: KSize.getProportionateScreenHeight(20)),
+                  text(context),
+                  SizedBox(height: KSize.getProportionateScreenHeight(50)),
+                  textFieldEmail(context),
+                  const Spacer(),
+                  buttonConfirm(context),
+                  SizedBox(height: KSize.getProportionateScreenHeight(20)),
+                ],
+              ),
+            ),
           ),
         ));
   }
 
-  TextFieldWidget TextFieldEmail(BuildContext context) {
+  Text title(BuildContext context) {
+    return Text(
+      KString.forgetPasswordTitle,
+      style: Theme.of(context).textTheme.headlineLarge!.copyWith(
+            fontSize: (KSize.screenWidth > 400 && KSize.screenHeight > 550)
+                ? 26
+                : KSize.screenWidth > 400
+                    ? KSize.getProportionateScreenHeight(26)
+                    : ((KSize.screenWidth + KSize.screenHeight) / 2) * .05,
+          ),
+    );
+  }
+
+  Text text(BuildContext context) {
+    return Text(
+      KString.forgetPasswordText,
+      style: Theme.of(context).textTheme.headlineMedium!.copyWith(
+            fontSize: (KSize.screenWidth > 400 && KSize.screenHeight > 550)
+                ? 26
+                : KSize.screenWidth > 400
+                    ? KSize.getProportionateScreenHeight(26)
+                    : KSize.screenHeight > 400
+                        ? KSize.getProportionateScreenWidth(24)
+                        : ((KSize.screenWidth + KSize.screenHeight) / 2) * .036,
+          ),
+    );
+  }
+
+  TextFieldWidget textFieldEmail(BuildContext context) {
     return TextFieldWidget(
       formKey: AuthenticationCubit.get(context).emailFormKeyForgetPassword,
       enumTextField: EnumTextField.email,
@@ -47,7 +83,7 @@ class ForgetPasswordScreen extends StatelessWidget {
     );
   }
 
-  BlocConsumer<AuthenticationCubit, AuthenticationState> ButtonConfirm(
+  BlocConsumer<AuthenticationCubit, AuthenticationState> buttonConfirm(
       BuildContext context) {
 
     return BlocConsumer<AuthenticationCubit, AuthenticationState>(
@@ -82,13 +118,12 @@ class ForgetPasswordScreen extends StatelessWidget {
         }
       },
       builder: (context, state) {
-        print("Button forget password ");
         return Center(
           child: Button(
               state: state is OnLoadingForgetPasswordState
                   ? "OnLoadingState"
                   : "notOnLoadingState",
-              child: Text(
+              child: const Text(
                 KString.textConfirm,
               ),
               onPressed: () {
@@ -110,17 +145,5 @@ class ForgetPasswordScreen extends StatelessWidget {
     );
   }
 
-  Text Title(BuildContext context) {
-    return Text(
-      KString.forgetPasswordTitle,
-      style: Theme.of(context).textTheme.subtitle1!,
-    );
-  }
 
-  Text text(BuildContext context) {
-    return Text(
-      KString.forgetPasswordText,
-      style: Theme.of(context).textTheme.subtitle2!,
-    );
-  }
 }

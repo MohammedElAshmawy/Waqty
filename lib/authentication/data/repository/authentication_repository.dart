@@ -30,7 +30,7 @@ class AuthenticationRepository extends BaseAuthenticationRepository {
       return Right(await baseAuthenticationDataSource
           .loginWithEmailAndPassword(loginParameter));
     } on ServerException catch (failure) {
-      return Left(ServerFailure(message: failure.errorMessageModel.message));
+      return Left(ServerFailure(message: failure.serverFailure.message));
     }
   }
 
@@ -38,9 +38,9 @@ class AuthenticationRepository extends BaseAuthenticationRepository {
   Future<Either<Failure, DataRegisterModel>> register(
       RegisterParameter registerParameter) async {
     try {
-      return Right(await baseAuthenticationDataSource.register(registerParameter));
+      return await baseAuthenticationDataSource.register(registerParameter);
     } on ServerException catch (failure) {
-      return Left(ServerFailure(message: failure.errorMessageModel.message));
+      return Left(ServerFailure(message: failure.serverFailure.message));
     }
   }
 
@@ -51,7 +51,7 @@ class AuthenticationRepository extends BaseAuthenticationRepository {
       return Right(await baseAuthenticationDataSource
           .genderMaleOrFemale(genderParameter));
     } on ServerException catch (failure) {
-      return Left(ServerFailure(message: failure.errorMessageModel.message));
+      return Left(ServerFailure(message: failure.serverFailure.message));
     }
   }
 
@@ -62,7 +62,7 @@ class AuthenticationRepository extends BaseAuthenticationRepository {
       return Right(await baseAuthenticationDataSource.verifyCodeTrueOrFalse(
           verifyCodeParameter));
     } on ServerException catch (failure) {
-      return Left(ServerFailure(message: failure.errorMessageModel.message));
+      return Left(ServerFailure(message: failure.serverFailure.message));
     }
   }
 

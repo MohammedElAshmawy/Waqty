@@ -6,8 +6,8 @@ class DataRegisterModel extends DataRegister {
   const DataRegisterModel({
     required super.status,
     required super.message,
-    required super.verifyCode,
-    required super.user,
+     required super.verifyCode,
+     required super.user,
   });
 
   factory DataRegisterModel.fromJson(Map<String, dynamic> json) =>
