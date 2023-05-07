@@ -49,7 +49,7 @@ class SignInScreen extends StatelessWidget {
               buttonSignIn(context),
               const Spacer(),
               textSpanHaveAccountOrRegister(context),
-              SizedBox(height: KSize.getProportionateScreenHeight(10),),
+              SizedBox(height: KSize.getProportionateScreenHeight(30),),
             ],
           ),
         ),
@@ -159,19 +159,16 @@ class SignInScreen extends StatelessWidget {
           }
         },
         listener: (context, state) async {
-          ///
       if (state is OnLoginErrorState) {
 
         KConstant.toast(state.errorMessage);
       } else if (state is OnLoginSuccessState) {
-        final prefs = await SharedPreferences.getInstance();
-        prefs.setString('token', state.data.token.accessToken);
-        KApiConstant.userToken = state.data.token.accessToken;
+        KConstant.setDataInShared(key: 'token',value: state.data.token.accessToken);
         ///
-        KConstant.navigateToNextScreen(context, BottomNavigationScreen());
+        KApiConstant.userToken = state.data.token.accessToken;
+        KConstant.navigateReplacementToNextScreen(context, BottomNavigationScreen());
       } else if (state is OnCatchErrorState) {
-        // KConstant.navigateToNextScreen(context, ِ());
-        ///TO-DO
+        // KConstant.navigateToNextScreen(context, ِErrorSreen());
       }
     }, builder: (context, state) {
       return Center(
@@ -212,10 +209,13 @@ class SignInScreen extends StatelessWidget {
     return TextSpanHaveAccount(
       baseText: KString.signInHaveAccount,
       otherText: KString.textRegister,
-      onPressed: () => KConstant.navigateReplacementToNextScreen(
-        context,
-        RegisterScreen(),
-      ),
+      onPressed: () {
+        KConstant.navigateReplacementToNextScreen(
+          context,
+          const RegisterScreen(),
+        );
+        AuthenticationCubit.get(context).clearTextController();
+      }
     );
   }
 

@@ -32,6 +32,7 @@ class TextFieldWidget extends StatelessWidget {
     return Form(
       key: formKey,
       child: TextFormField(
+        // key: UniqueKey(),
         textInputAction: enumTextField == EnumTextField.verifyCode
             ? focusNode != null && nextFocusNode != null
                 ? TextInputAction.next

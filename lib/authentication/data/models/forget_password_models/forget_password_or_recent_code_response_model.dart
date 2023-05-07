@@ -1,4 +1,4 @@
-import 'package:wqty/authentication/domain/entities/login/forget_password_or_recent_code_response.dart';
+import 'package:wqty/authentication/domain/entities/forget_password/forget_password_or_recent_code_response.dart';
 
 class ForgetPasswordOrRecentCodeResponseModel
     extends ForgetPasswordOrRecentCodeResponse {

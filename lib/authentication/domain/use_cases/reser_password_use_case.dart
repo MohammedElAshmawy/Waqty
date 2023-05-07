@@ -1,18 +1,19 @@
 import 'package:dartz/dartz.dart';
 import 'package:equatable/equatable.dart';
-import 'package:wqty/authentication/domain/entities/login/error/error_resetet_password_response.dart';
-import 'package:wqty/authentication/domain/entities/login/reset_password_request.dart';
-import 'package:wqty/authentication/domain/entities/login/resetet_password_response.dart';
+import 'package:wqty/authentication/domain/entities/reset_password/resetet_password_response.dart';
 import 'package:wqty/authentication/domain/repository/base_authentication_repository.dart';
+import 'package:wqty/core/exceptions/failure.dart';
 import 'package:wqty/core/use_case/base_use_case.dart';
 
-class ResetPasswordUseCase extends BaseUseCase<ErrorResetPasswordResponse,
-    ResetPasswordResponse, ResetParameter> {
+class ResetPasswordUseCase
+    extends BaseUseCase<Failure, ResetPasswordResponse, ResetParameter> {
   final BaseAuthenticationRepository baseAuthenticationRepository;
 
   ResetPasswordUseCase(this.baseAuthenticationRepository);
+
   @override
-  Future<Either<ErrorResetPasswordResponse, ResetPasswordResponse>> call(ResetParameter parameter) async {
+  Future<Either<Failure, ResetPasswordResponse>> call(
+      ResetParameter parameter) async {
     return await baseAuthenticationRepository.resetPassword(parameter);
   }
 }

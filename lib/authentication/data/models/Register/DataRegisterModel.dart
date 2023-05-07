@@ -1,5 +1,5 @@
 
-import 'package:wqty/authentication/data/models/Register/RegisterResponseModel.dart';
+import 'package:wqty/authentication/data/models/person_data_model.dart';
 import 'package:wqty/authentication/domain/entities/Register/DataRegister.dart';
 
 class DataRegisterModel extends DataRegister {
@@ -15,6 +15,6 @@ class DataRegisterModel extends DataRegister {
         status: json["status"],
         message: json["message"],
         verifyCode: json["verify_code"],
-        user: RegisterResponseModel.fromJson(json["user"]),
+        user: PersonDataModel.fromJson(json["user"]),
       );
 }

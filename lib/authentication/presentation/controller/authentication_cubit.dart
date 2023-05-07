@@ -3,16 +3,16 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:wqty/authentication/domain/entities/Register/DataRegister.dart';
-import 'package:wqty/authentication/domain/entities/login/Login_person.dart';
+import 'package:wqty/authentication/domain/entities/forget_password/forget_password_or_recent_code_response.dart';
+import 'package:wqty/authentication/domain/entities/person_data.dart';
 import 'package:wqty/authentication/domain/use_cases/Login_use_case.dart';
 import 'package:wqty/authentication/domain/use_cases/forget_password_or_recent_code_use_case.dart';
 import 'package:wqty/authentication/domain/use_cases/gender_use_case.dart';
 import 'package:wqty/authentication/domain/use_cases/register_use_case.dart';
 import 'package:wqty/authentication/domain/use_cases/reser_password_use_case.dart';
 import 'package:wqty/authentication/domain/use_cases/verify_code_use_case.dart';
+import 'package:wqty/authentication/presentation/screens/boarding_screen.dart';
 import 'package:wqty/core/utils/app_constant.dart';
-
-import '../Screens/boarding_screen.dart';
 
 part 'authentication_state.dart';
 
@@ -39,7 +39,7 @@ class AuthenticationCubit extends Cubit<AuthenticationState> {
   PageController pageController = PageController(initialPage: 0);
 
   changeStateInScreen() {
-    emit(changeState());
+    emit(ChangeState());
   }
 
   void onPageChanged(int i) {
@@ -61,15 +61,18 @@ class AuthenticationCubit extends Cubit<AuthenticationState> {
 
   void nextPageView(context) async {
     await pageController.nextPage(
-        duration:const Duration(milliseconds: 400), curve: Curves.ease);
+        duration: const Duration(milliseconds: 400), curve: Curves.ease);
   }
 
   void nextPageViewOrNavigateToBoardingScreen(context) {
     if (currentPage != 2) {
       nextPageView(context);
     } else if (currentPage == 2) {
-      ///TO-DO
-      KConstant.navigateToNextScreen(context, Boarding());
+      ///
+
+      KConstant.setDataInShared(key: "boarding", value: false);
+      KConstant.navigateReplacementToNextScreen(
+          context, const BoardingScreen());
     }
   }
 
@@ -98,26 +101,25 @@ class AuthenticationCubit extends Cubit<AuthenticationState> {
   //...
 
   TextEditingController emailEditingControllerSignIn = TextEditingController();
-  TextEditingController passwordEditingControllerSignIn =
-      TextEditingController();
+  TextEditingController passwordEditingControllerSignIn = TextEditingController();
   final GlobalKey<FormState> emailFormKeySignIn = GlobalKey();
   final GlobalKey<FormState> passwordFormKeySignIn = GlobalKey();
 
   loginWithEmailAndPassword(context) {
     emit(OnLoadingLoginState());
-    loginWithEmailAndPasswordUseCase(LoginParameter(
-            email: emailEditingControllerSignIn.text.trim(),
-            password: passwordEditingControllerSignIn.text.trim()))
-        .then((value) {
+    loginWithEmailAndPasswordUseCase(
+      LoginParameter(
+        email: emailEditingControllerSignIn.text.trim(),
+        password: passwordEditingControllerSignIn.text.trim(),
+      ),
+    ).then((value) {
       value.fold((l) {
         emit(OnLoginErrorState(l.message));
       }, (r) {
         emit(OnLoginSuccessState(r.data));
-        emailEditingControllerSignIn.clear();
-        passwordEditingControllerSignIn.clear();
       });
+      clearTextController();
     }).catchError((error) {
-      print(error);
       emit(OnCatchErrorState());
     });
   }
@@ -144,7 +146,6 @@ class AuthenticationCubit extends Cubit<AuthenticationState> {
       TextEditingController();
 
   register() {
-    print(emailEditingControllerRegister.text);
     emit(OnLoadingRegisterState());
     registerUseCase(
       RegisterParameter(
@@ -159,23 +160,13 @@ class AuthenticationCubit extends Cubit<AuthenticationState> {
       ),
     ).then((value) {
       value.fold((l) {
-        print("left");
-        // print(object)
-        print(l.message);
         emit(OnRegisterErrorState(l.message));
       }, (r) {
-        print("right");
-        print(r.verifyCode);
-        print(r.user!.phone);
         emit(OnRegisterSuccessState(r));
       });
-    })
-    .
-    catchError((onError) {
-      print("error");
+    }).catchError((onError) {
       emit(OnCatchErrorState());
-    })
-  ;
+    });
   }
 
   //...
@@ -223,16 +214,17 @@ class AuthenticationCubit extends Cubit<AuthenticationState> {
   FocusNode focusNodeValidationRegister2 = FocusNode();
   FocusNode focusNodeValidationRegister3 = FocusNode();
   FocusNode focusNodeValidationRegister4 = FocusNode();
-///
-  int second = 59;
-  int minutes = 01;
-  Timer? timer ;
+
+  ///
+  int second = 9;
+  int minutes = 0;
+  Timer? timer;
 
   void startTimer() {
-    second=59;
-    minutes=01;
-    const oneSec =  Duration(seconds: 1);
-     timer = Timer.periodic(
+    second = 9;
+    minutes = 0;
+    const oneSec = Duration(seconds: 1);
+    timer = Timer.periodic(
       oneSec,
       (Timer timer) {
         print("min $minutes");
@@ -279,24 +271,21 @@ class AuthenticationCubit extends Cubit<AuthenticationState> {
       TextEditingController();
 
   final GlobalKey<FormState> emailFormKeyForgetPassword = GlobalKey();
-
+int? verifyCodeOrResetCode;
   forgetPassword() {
+    print("ooooooooo");
     emit(OnLoadingForgetPasswordState());
     forgetPasswordOrRecentCodeUseCase(
       ForgetPasswordParameter(email: emailEditingControllerForgetPassword.text),
     ).then((value) {
       value.fold((l) {
-        print(l.message.email[0]);
-
-        emit(OnForgetPasswordErrorState(l.message.email[0]));
+        print(l.message[0]);
+        emit(OnForgetPasswordErrorState(l.message));
       }, (r) {
-        print(r.message);
+        verifyCodeOrResetCode=r.data.verifyCode;
+        print(r.data.email);
         print(r.data.verifyCode);
-        emit(OnForgetPasswordSuccessState(
-            r.data.name, r.data.email, r.data.verifyCode));
-        emailEditingControllerForgetPassword.clear();
-        emailEditingControllerSignIn.clear();
-        passwordEditingControllerSignIn.clear();
+        emit(OnForgetPasswordSuccessState(r.data));
       });
     }).catchError((error) {
       print(error);
@@ -323,26 +312,22 @@ class AuthenticationCubit extends Cubit<AuthenticationState> {
   FocusNode focusNodeValidationResetPassword2 = FocusNode();
   FocusNode focusNodeValidationResetPassword3 = FocusNode();
   FocusNode focusNodeValidationResetPassword4 = FocusNode();
-
-  verifyCodeForgetPasswordTrueOrFalse(String code) {
+///
+  verifyCodeForgetPasswordTrueOrFalse() {
     emit(OnLoadingVerifyCodeState());
-    print(code);
+    print(verifyCodeOrResetCode);
     try {
-      if (code ==
+      if (verifyCodeOrResetCode.toString() ==
           editingControllerCodeValidationResetPassword1.text +
               editingControllerCodeValidationResetPassword2.text +
               editingControllerCodeValidationResetPassword3.text +
               editingControllerCodeValidationResetPassword4.text) {
-        emit(OnVerifyCodeSuccessState(code: code));
-        editingControllerCodeValidationResetPassword1.clear();
-        editingControllerCodeValidationResetPassword2.clear();
-        editingControllerCodeValidationResetPassword3.clear();
-        editingControllerCodeValidationResetPassword4.clear();
+        emit(OnVerifyCodeSuccessState(code: verifyCodeOrResetCode!.toString()));
+        clearTextController();
       } else {
         emit(OnVerifyCodeErrorState("verification code is not valid."));
       }
     } catch (error) {
-      print(error);
       emit(OnCatchErrorState());
     }
   }
@@ -357,19 +342,19 @@ class AuthenticationCubit extends Cubit<AuthenticationState> {
   final GlobalKey<FormState> passwordFormKeyResetPassword = GlobalKey();
   final GlobalKey<FormState> confirmPasswordFormKeyResetPassword = GlobalKey();
 
-  resetPassword(String email, String code) {
+  resetPassword(String email) {
     emit(OnLoadingResetPasswordState());
     resetPasswordUseCase(
       ResetParameter(
         email: email,
-        code: code,
+        code: verifyCodeOrResetCode!.toString(),
         password: passwordEditingControllerResetPassword.text,
         passwordConfirmation:
             confirmPasswordEditingControllerResetPassword.text,
       ),
     ).then((value) {
       value.fold((l) {
-        emit(OnResetPasswordErrorState(l.message.code[0]));
+        emit(OnResetPasswordErrorState(l.message));
       }, (r) {
         emit(OnResetPasswordSuccessState());
         passwordEditingControllerResetPassword.clear();
@@ -379,6 +364,15 @@ class AuthenticationCubit extends Cubit<AuthenticationState> {
       print(error);
       emit(OnCatchErrorState());
     });
+  }
+
+  clearTextController(){
+    emailEditingControllerSignIn.clear();
+    passwordEditingControllerSignIn.clear();
+    editingControllerCodeValidationResetPassword1.clear();
+    editingControllerCodeValidationResetPassword2.clear();
+    editingControllerCodeValidationResetPassword3.clear();
+    editingControllerCodeValidationResetPassword4.clear();
   }
 
   //...

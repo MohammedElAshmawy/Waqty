@@ -1,13 +1,12 @@
 import 'package:dartz/dartz.dart';
 import 'package:equatable/equatable.dart';
-import 'package:wqty/authentication/domain/entities/login/error/error_forget_password_or_resent_code.dart';
-import 'package:wqty/authentication/domain/entities/login/forget_password_or_recent_code_request.dart';
-import 'package:wqty/authentication/domain/entities/login/forget_password_or_recent_code_response.dart';
+import 'package:wqty/authentication/domain/entities/forget_password/forget_password_or_recent_code_response.dart';
 import 'package:wqty/authentication/domain/repository/base_authentication_repository.dart';
+import 'package:wqty/core/exceptions/failure.dart';
 import 'package:wqty/core/use_case/base_use_case.dart';
 
 class ForgetPasswordOrRecentCodeUseCase extends BaseUseCase<
-    ErrorForgetPasswordOrRecentCodeResponse,
+    Failure,
     ForgetPasswordOrRecentCodeResponse,
     ForgetPasswordParameter> {
   final BaseAuthenticationRepository baseAuthenticationRepository;
@@ -15,7 +14,7 @@ class ForgetPasswordOrRecentCodeUseCase extends BaseUseCase<
   ForgetPasswordOrRecentCodeUseCase(this.baseAuthenticationRepository);
  @override
   Future<
-      Either<ErrorForgetPasswordOrRecentCodeResponse,
+      Either<Failure,
           ForgetPasswordOrRecentCodeResponse>> call(
       ForgetPasswordParameter parameter) async {
     return await baseAuthenticationRepository.forgetPasswordOrRecentCode(parameter);

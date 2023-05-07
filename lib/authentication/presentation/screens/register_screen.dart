@@ -1,11 +1,9 @@
 import 'package:dartz/dartz.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:shared_preferences/shared_preferences.dart';
 import 'package:toast/toast.dart';
 import 'package:wqty/Authentication/presentation/Screens/sign_in_screen.dart';
 import 'package:wqty/authentication/presentation/controller/authentication_cubit.dart';
-import 'package:wqty/core/network/errors_screen/error_screen.dart';
 import 'package:wqty/core/utils/api_constant.dart';
 import 'package:wqty/core/utils/app_constant.dart';
 import 'package:wqty/core/utils/app_size.dart';
@@ -55,54 +53,23 @@ class RegisterScreen extends StatelessWidget {
                 nextButton(context),
                 const Spacer(),
                 methodTextSpanHaveAccountOrSignIn(context),
-                SizedBox(height: KSize.getProportionateScreenHeight(20)),
+                SizedBox(height: KSize.getProportionateScreenHeight(30)),
               ],
             ),
           ),
         ));
   }
 
-  SingleChildScrollView registerBody(BuildContext context) {
-    return SingleChildScrollView(
-      padding: EdgeInsets.symmetric(
-          horizontal: KSize.screenWidth > 400
-              ? 32
-              : KSize.getProportionateScreenWidth(24)),
-      physics: const BouncingScrollPhysics(),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          SizedBox(height: KSize.getProportionateScreenHeight(40),),
-          title(context),
-          SizedBox(height: KSize.getProportionateScreenHeight(5),),
-          text(context),
-          SizedBox(height: KSize.getProportionateScreenHeight(40),),
-          firstNameAndLastName(context),
-          SizedBox(height: KSize.getProportionateScreenHeight(15),),
-          emailTextField(context),
-          SizedBox(height: KSize.getProportionateScreenHeight(10),),
-          codeAndPhone(context),
-          SizedBox(height: KSize.getProportionateScreenHeight(10),),
-          passwordField(),
-          SizedBox(height: KSize.getProportionateScreenHeight(35),),
-          nextButton(context),
-          const Spacer(),
-          methodTextSpanHaveAccountOrSignIn(context),
-          SizedBox(height: KSize.getProportionateScreenHeight(20),),
-        ],
-      ),
-    );
-  }
   Text title(BuildContext context) {
     return Text(
       KString.registerScreenTitle,
       style: Theme.of(context).textTheme.headlineLarge!.copyWith(
-        fontSize: (KSize.screenWidth > 400 && KSize.screenHeight > 550)
-            ? 26
-            : KSize.screenWidth > 400
-            ? KSize.getProportionateScreenHeight(26)
-            : ((KSize.screenWidth + KSize.screenHeight) / 2) * .044,
-      ),
+            fontSize: (KSize.screenWidth > 400 && KSize.screenHeight > 550)
+                ? 26
+                : KSize.screenWidth > 400
+                    ? KSize.getProportionateScreenHeight(26)
+                    : ((KSize.screenWidth + KSize.screenHeight) / 2) * .044,
+          ),
     );
   }
 
@@ -226,18 +193,17 @@ class RegisterScreen extends StatelessWidget {
         }
       },
       listener: (context, state) async {
-        ///
         if (state is OnRegisterErrorState) {
-          // KConstant.toast(state.errorMessage);
+          KConstant.toast(state.errorMessage);
         } else if (state is OnRegisterSuccessState) {
-          final prefs = await SharedPreferences.getInstance();
-          prefs.setString('token', state.data.user!.token.accessToken);
-          KApiConstant.userToken = state.data.user!.token.accessToken;
-          KConstant.navigateToNextScreen(context,const GenderScreen());
+          KConstant.setDataInShared(key: 'token',value: state.data.user.token.accessToken);
+          KApiConstant.userToken = state.data.user.token.accessToken;
+          KConstant.navigateReplacementToNextScreen(context,const GenderScreen());
         } else if (state is OnCatchErrorState) {
-          KConstant.navigateToNextScreen(context,const ErrorScreen());
+          ///
+          // KConstant.navigateToNextScreen(context,const ErrorScreen());
         }
-        ///
+
       },
       builder: (context, state) {
         return Center(

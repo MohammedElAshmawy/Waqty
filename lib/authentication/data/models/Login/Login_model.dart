@@ -1,4 +1,4 @@
-import 'package:wqty/authentication/data/models/Login/Login_person_model.dart';
+import 'package:wqty/authentication/data/models/person_data_model.dart';
 import 'package:wqty/authentication/domain/entities/login/Login.dart';
 
 class LoginModel extends Login {
@@ -9,6 +9,6 @@ class LoginModel extends Login {
 
   factory LoginModel.fromJson(Map<String, dynamic> json) => LoginModel(
         status: json["status"],
-        data: LoginPersonModel.fromJson(json["data"]),
+        data: PersonDataModel.fromJson(json["data"]),
       );
 }

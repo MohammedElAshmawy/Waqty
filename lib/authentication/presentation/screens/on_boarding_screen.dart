@@ -85,8 +85,13 @@ class OnBoardingScreen extends StatelessWidget {
 
   GestureDetector skipFromPageView(BuildContext context) {
     return GestureDetector(
-      onTap: () => KConstant.navigateToNextScreen(context, const Boarding()),
-      child: Text(
+      ///
+      onTap: () {
+        KConstant.setDataInShared(key: "boarding", value: false);
+        KConstant.navigateReplacementToNextScreen(context, const BoardingScreen());
+
+      },
+    child: Text(
         KString.textSkipOnBoarding,
         style: Theme.of(context).textTheme.displayMedium,
       ),

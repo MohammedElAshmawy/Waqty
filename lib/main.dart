@@ -1,6 +1,7 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:wqty/Authentication/presentation/Screens/gender_screen.dart';
 import 'package:wqty/authentication/presentation/Screens/forget_password_screen.dart';
 import 'package:wqty/authentication/presentation/Screens/register_screen.dart';
@@ -23,11 +24,13 @@ import 'package:wqty/nearby/presentation/controller/cubit/nearby_cubit.dart';
 import 'package:wqty/nearby/presentation/screens/nearby_screen.dart';
 import 'package:wqty/ss.dart';
 
-void main() async {
-  //  WidgetsFlutterBinding.ensureInitialized();
+Future<void> main() async {
+   WidgetsFlutterBinding.ensureInitialized();
   Bloc.observer = MyBlocObserver();
 
-  ServicesLocator().init();
+   await ServicesLocator().init();
+   await getIt.isReady<SharedPreferences>();
+
   // runApp(MyApp());
   // runApp(
   //     DevicePreview(
@@ -88,7 +91,7 @@ class MyApp extends StatelessWidget {
         // builder: DevicePreview.appBuilder,
         title: KString.appName,
         theme: themeData(),
-        home: RegisterScreen(),
+        home:  const SplashScreen(),
         // home: tee(),
         // home: const SplashScreen(),
       ),

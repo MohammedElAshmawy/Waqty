@@ -1,22 +1,24 @@
-import 'package:wqty/authentication/data/models/Token.dart';
-import 'package:wqty/authentication/domain/entities/login/Login_person.dart';
+import 'package:wqty/authentication/data/models/token_model.dart';
+import 'package:wqty/authentication/domain/entities/person_data.dart';
 
-class LoginPersonModel extends LoginPerson {
-  const LoginPersonModel({
+class PersonDataModel extends PersonData {
+  const PersonDataModel({
     required super.id,
     required super.name,
     required super.email,
     required super.countryCode,
+    required super.gender,
     required super.phone,
     required super.token,
   });
 
-  factory LoginPersonModel.fromJson(Map<String, dynamic> json) =>
-      LoginPersonModel(
+  factory PersonDataModel.fromJson(Map<String, dynamic> json) =>
+      PersonDataModel(
         id: json["id"],
         name: json["name"],
         email: json["email"],
         countryCode: json["country_code"],
+        gender: json["gender"],
         phone: json["phone"],
         token: TokenModel.fromJson(json["token"]),
       );

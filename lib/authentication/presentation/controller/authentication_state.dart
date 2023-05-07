@@ -30,14 +30,14 @@ class OnObscureTextChangedConfirmResetPasswordState extends AuthenticationState 
   OnObscureTextChangedConfirmResetPasswordState(this.obscureTextConfirmResetPassword);
 }
 
-class changeState extends AuthenticationState {}
+class ChangeState extends AuthenticationState {}
 
 
 class OnCatchErrorState extends AuthenticationState{}
 
 class OnLoadingLoginState extends AuthenticationState{}
 class OnLoginSuccessState extends AuthenticationState{
-  final LoginPerson data;
+  final PersonData data;
 
   OnLoginSuccessState(this.data);
 }
@@ -82,12 +82,8 @@ class OnVerifyCodeTimerState extends AuthenticationState{}
 
 class OnLoadingForgetPasswordState extends AuthenticationState{}
 class OnForgetPasswordSuccessState extends AuthenticationState{
-  final String name;
-  final String email;
-  final int code;
-
-
-  OnForgetPasswordSuccessState(this.name, this.email,this.code);
+  ForgetPasswordOrRecentCodeResponseData forgetPasswordData;
+  OnForgetPasswordSuccessState(this.forgetPasswordData);
 }
 class OnForgetPasswordErrorState extends AuthenticationState{
   final String errorMessage;

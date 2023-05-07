@@ -17,33 +17,41 @@ class ForgetPasswordScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     KSize().init(context);
-    MediaQueryData queryData=MediaQuery.of(context);
+    MediaQueryData queryData = MediaQuery.of(context);
     ToastContext().init(context);
 
-    return Scaffold(
-        appBar:const AppBarAuthentication(),
-        body: SingleChildScrollView(
-          child: SizedBox(
-            height: queryData.size.height-const AppBarAuthentication().preferredSize.height-queryData.padding.top,
-            child: Padding(
-              padding:  EdgeInsets.symmetric(horizontal: KSize.screenWidth>400?24:KSize.getProportionateScreenWidth(24)),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  SizedBox(height: KSize.getProportionateScreenHeight(30)),
-                  title(context),
-                  SizedBox(height: KSize.getProportionateScreenHeight(20)),
-                  text(context),
-                  SizedBox(height: KSize.getProportionateScreenHeight(50)),
-                  textFieldEmail(context),
-                  const Spacer(),
-                  buttonConfirm(context),
-                  SizedBox(height: KSize.getProportionateScreenHeight(20)),
-                ],
+    return GestureDetector(
+      behavior: HitTestBehavior.opaque,
+      child: Scaffold(
+          appBar: const AppBarAuthentication(),
+          body: SingleChildScrollView(
+            child: SizedBox(
+              height: queryData.size.height -
+                  const AppBarAuthentication().preferredSize.height -
+                  queryData.padding.top,
+              child: Padding(
+                padding: EdgeInsets.symmetric(
+                    horizontal: KSize.screenWidth > 400
+                        ? 24
+                        : KSize.getProportionateScreenWidth(24)),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    SizedBox(height: KSize.getProportionateScreenHeight(30)),
+                    title(context),
+                    SizedBox(height: KSize.getProportionateScreenHeight(20)),
+                    text(context),
+                    SizedBox(height: KSize.getProportionateScreenHeight(50)),
+                    textFieldEmail(context),
+                    const Spacer(),
+                    buttonConfirm(context),
+                    SizedBox(height: KSize.getProportionateScreenHeight(20)),
+                  ],
+                ),
               ),
             ),
-          ),
-        ));
+          )),
+    );
   }
 
   Text title(BuildContext context) {
@@ -85,7 +93,6 @@ class ForgetPasswordScreen extends StatelessWidget {
 
   BlocConsumer<AuthenticationCubit, AuthenticationState> buttonConfirm(
       BuildContext context) {
-
     return BlocConsumer<AuthenticationCubit, AuthenticationState>(
       buildWhen: (previous, current) {
         if ((current is OnLoadingForgetPasswordState ||
@@ -100,16 +107,12 @@ class ForgetPasswordScreen extends StatelessWidget {
         if (state is OnForgetPasswordErrorState) {
           KConstant.toast(state.errorMessage);
         } else if (state is OnForgetPasswordSuccessState) {
-          String name = state.name.split(" ")[0];
-          String email = state.email;
-
-          ///
-          KConstant.navigateReplacementToNextScreen(
+          AuthenticationCubit.get(context).startTimer();
+          KConstant.navigateToNextScreen(
               context,
               VerificationScreen(
-                code: state.code,
-                name: name,
-                email: email,
+                name: state.forgetPasswordData.name.split(" ")[0],
+                email: state.forgetPasswordData.email,
                 register: false,
               ));
         } else if (state is OnCatchErrorState) {
@@ -144,6 +147,4 @@ class ForgetPasswordScreen extends StatelessWidget {
       },
     );
   }
-
-
 }

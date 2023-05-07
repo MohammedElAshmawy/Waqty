@@ -13,9 +13,8 @@ import '../Widgets/button.dart';
 
 class ResetPasswordScreen extends StatelessWidget {
   final String email;
-  final String code;
 
-  const ResetPasswordScreen({required this.email, required this.code, Key? key})
+  const ResetPasswordScreen({required this.email, Key? key})
       : super(key: key);
 
   @override
@@ -194,7 +193,7 @@ print(KSize.screenHeight);
                     .confirmPasswordFormKeyResetPassword
                     .currentState!
                     .save;
-                AuthenticationCubit.get(context).resetPassword(email,code);
+                AuthenticationCubit.get(context).resetPassword(email);
               }),
         );
       },

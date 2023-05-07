@@ -1,4 +1,5 @@
 import 'package:get_it/get_it.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:wqty/authentication/data/data_source/authentication_data_source.dart';
 import 'package:wqty/authentication/data/repository/authentication_repository.dart';
 import 'package:wqty/authentication/domain/repository/base_authentication_repository.dart';
@@ -31,7 +32,7 @@ import 'package:wqty/nearby/presentation/controller/cubit/nearby_cubit.dart';
 final getIt = GetIt.instance;
 
 class ServicesLocator {
-  void init() {
+  Future<void> init()async{
     ///
     getIt.registerFactory<AuthenticationCubit>(
             () => AuthenticationCubit(getIt(),getIt(),getIt(),getIt(),getIt(),getIt()));
@@ -91,5 +92,20 @@ class ServicesLocator {
             () => SearchLocationUseCase(getIt()));
     getIt.registerLazySingleton<AddAppointmentUseCase>(
             () => AddAppointmentUseCase(getIt()));
+
+    /// shared
+
+    getIt.registerSingletonAsync<SharedPreferences>(()async =>await SharedPreferences.getInstance());
+
+  }
+  //
+  // Future<void> _initSharedPref() async {
+  //   // getIt.registerLazySingletonAsync<SharedPreferences>(SharedPreferences.getInstance);
+  //
+  //
+  // }
+
+  void _initSession() {
+    // getIt.registerLazySingleton<Session>(() => SessionImpl(serviceLocator()));
   }
 }

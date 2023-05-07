@@ -1,10 +1,14 @@
+import 'dart:ffi';
+
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:toast/toast.dart';
+import 'package:wqty/core/services/services_Locator.dart';
 import 'package:wqty/core/theme/app_colors/app_colors_white_theme.dart';
 import 'package:wqty/home/presentation/widgets/home_body.dart';
 import 'package:wqty/nearby/presentation/screens/nearby_screen.dart';
 import 'package:wqty/schedule/presentation/widgets/schedule_body.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../Authentication/presentation/Widgets/custom_on_boarding.dart';
 import 'app_strings.dart';
@@ -94,11 +98,11 @@ class KConstant {
         message,
         duration: 3,
         gravity:  Toast.bottom,
-      backgroundColor: Colors.transparent,
-      textStyle:  TextStyle(
-          fontSize: 16,
+      backgroundColor: KColors.categoriesColor,
+      textStyle: TextStyle(
           fontWeight: FontWeight.w500,
-          color: KColors.toastColor),
+          color: KColors.toastColor,
+      ),
     );
   }
   static Center circularProgressIndicator(Color color){
@@ -113,7 +117,26 @@ class KConstant {
     return DateFormat('MMM').format(DateTime(DateTime.now().year, monthNumber));
   }
 
+  static Future<bool> setDataInShared(
+      {required String key, required dynamic value}) async {
+    if (value is int) {
+      return getIt.getAsync<SharedPreferences>().then((data) {
+        return data.setInt(key,value);
+      });
+    }
+    if (value is String) {
+      return getIt.getAsync<SharedPreferences>().then((data) {
+        return data.setString(key,value);
+      });    }
+    if (value is bool) {
+      return getIt.getAsync<SharedPreferences>().then((data) {
+        return data.setBool(key,value);
+      });    }
+    return getIt.getAsync<SharedPreferences>().then((data) {
+      return data.setDouble(key,value);
+    });  }
 
-
-
+  static dynamic getDataFromShared({required String key}){
+    return getIt<SharedPreferences>().get(key)??true;
+  }
 }

@@ -1,4 +1,4 @@
-import 'package:wqty/authentication/domain/entities/login/resetet_password_response.dart';
+import 'package:wqty/authentication/domain/entities/reset_password/resetet_password_response.dart';
 
 class ResetPasswordResponseModel extends ResetPasswordResponse {
   const ResetPasswordResponseModel({

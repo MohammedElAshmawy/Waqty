@@ -7,8 +7,8 @@ import '../../../core/utils/app_strings.dart';
 import 'register_screen.dart';
 import 'sign_in_screen.dart';
 
-class Boarding extends StatelessWidget {
-  const Boarding({Key? key}) : super(key: key);
+class BoardingScreen extends StatelessWidget {
+  const BoardingScreen({Key? key}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -109,7 +109,7 @@ class Boarding extends StatelessWidget {
   TextButton signInTextOnButton(BuildContext context) {
     return TextButton(
       onPressed: () {
-        KConstant.navigateToNextScreen(context, SignInScreen());
+        KConstant.navigateToNextScreen(context, const SignInScreen());
       },
       child: Padding(
         padding: EdgeInsets.only(
@@ -151,7 +151,7 @@ class Boarding extends StatelessWidget {
   TextButton registerTextOnButton(BuildContext context) {
     return TextButton(
       onPressed: () {
-        KConstant.navigateToNextScreen(context, RegisterScreen());
+        KConstant.navigateToNextScreen(context, const RegisterScreen());
       },
       child: Text(
         KString.textRegister,

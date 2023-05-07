@@ -16,12 +16,11 @@ class VerificationScreen extends StatelessWidget {
   final bool register;
   final String name;
   final String email;
-  final int? code;
+
   const VerificationScreen(
       {required this.register,
       required this.name,
       required this.email,
-        this.code,
       Key? key})
       : super(key: key);
 
@@ -60,17 +59,19 @@ class VerificationScreen extends StatelessWidget {
                   buildWhen: (previous, current){
                     return current is OnVerifyCodeTimerState ;
                   },
-                  listener: (context, state) {},
+                  listener: (context, state) {
+                    print(state);
+                  },
                   builder: (context, state) {
-                    return
-                    Center(
+                    return Center(
                       child: AuthenticationCubit.get(context).timer!.isActive?
                       subText(context,
                           "${KString.verificationResendIn} ${AuthenticationCubit.get(context).minutes.toString().padLeft(2, '0')}:"
                               "${AuthenticationCubit.get(context).second.toString().padLeft(2, '0')}",false):
-                       TextButton(child:  subText(context,KString.verificationResendIn.split(" ")[0],true),onPressed: (){
+                       TextButton(child:  subText(context,KString.verificationResendIn.split(" ")[0],true),
+                         onPressed: (){
                          AuthenticationCubit.get(context).startTimer();
-                         AuthenticationCubit.get(context).verifyCodeRegisterTrueOrFalse();
+                         AuthenticationCubit.get(context).forgetPassword();
                        },),
                     );
                   },
@@ -260,18 +261,15 @@ class VerificationScreen extends StatelessWidget {
         if (state is OnVerifyCodeSuccessState) {
           if (register) {
             ///
-
             AuthenticationCubit.get(context).timer!.cancel();
             KConstant.navigateReplacementToNextScreen(context, BottomNavigationScreen());
           } else {
 
             AuthenticationCubit.get(context).timer!.cancel();
-            KConstant.navigateReplacementToNextScreen(context, ResetPasswordScreen(code:code.toString(),email: email));
+            KConstant.navigateToNextScreen(context, ResetPasswordScreen(email: email));
           }
-
         } else if (state is OnVerifyCodeErrorState) {
           KConstant.toast(state.errorMessage);
-          ///TO-DO
         } else if (state is OnCatchErrorState) {
           // KConstant.navigateToNextScreen(context, ِ());
           ///TO-DO
@@ -307,7 +305,7 @@ class VerificationScreen extends StatelessWidget {
                         .validate()) {
                   return;
                 }
-                FocusScope.of(context).unfocus();
+                // FocusScope.of(context).unfocus();
                 AuthenticationCubit.get(context)
                     .globalKeyValidationRegister1
                     .currentState!
@@ -362,7 +360,7 @@ class VerificationScreen extends StatelessWidget {
                     .globalKeyValidationResetPassword4
                     .currentState!
                     .save;
-                AuthenticationCubit.get(context).verifyCodeForgetPasswordTrueOrFalse(code.toString());
+                AuthenticationCubit.get(context).verifyCodeForgetPasswordTrueOrFalse();
               }
             }
           ),

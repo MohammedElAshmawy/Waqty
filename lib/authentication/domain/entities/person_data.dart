@@ -1,7 +1,7 @@
 import 'package:equatable/equatable.dart';
 import 'package:wqty/authentication/domain/entities/token.dart';
 
-class RegisterResponse extends Equatable {
+class PersonData extends Equatable {
   final int id;
   final String name;
   final String email;
@@ -10,18 +10,17 @@ class RegisterResponse extends Equatable {
   final String? gender;
   final Token token;
 
-  const RegisterResponse({
+  const PersonData({
     required this.id,
     required this.name,
     required this.email,
     required this.countryCode,
     required this.phone,
-    this.gender,
+    required this.gender,
     required this.token,
   });
 
   @override
   List<Object?> get props =>
       [id, name, email, countryCode, phone, gender, token,];
-
 }
