@@ -2,7 +2,6 @@ import 'dart:convert';
 import 'package:http/http.dart' as http;
 import 'package:wqty/core/exceptions/exceptions.dart';
 import 'package:wqty/core/exceptions/failure.dart';
-import 'package:wqty/core/network/errors/error_message_model.dart';
 import 'package:wqty/core/utils/api_constant.dart';
 import 'package:wqty/nearby/data/models/search_Location_models/search_Location_model.dart';
 import 'package:wqty/nearby/domain/use_cases/search_Location_use_case.dart';

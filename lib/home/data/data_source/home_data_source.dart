@@ -4,7 +4,6 @@ import 'package:http/http.dart' as http;
 import 'package:dartz/dartz.dart';
 import 'package:wqty/core/exceptions/exceptions.dart';
 import 'package:wqty/core/exceptions/failure.dart';
-import 'package:wqty/core/network/errors/error_message_model.dart';
 import 'package:wqty/core/use_case/base_use_case.dart';
 import 'package:wqty/core/utils/api_constant.dart';
 import 'package:wqty/home/data/models/Last_appointment_model/Last_appointment_model.dart';
