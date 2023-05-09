@@ -123,7 +123,7 @@ class BoardingScreen extends StatelessWidget {
                 fontSize: (KSize.screenWidth > 400 && KSize.screenHeight > 550)
                     ? 14:
                 KSize.screenWidth > 400
-                    ? KSize.getProportionateScreenHeight(30)
+                    ? KSize.getProportionateScreenHeight(25)
                     : ((KSize.screenWidth + KSize.screenHeight) / 2) * .02,
                 color: KColors.blackColorWithNotOpacity,
               ),
@@ -159,7 +159,7 @@ class BoardingScreen extends StatelessWidget {
               fontSize: (KSize.screenWidth > 400 && KSize.screenHeight > 550)
                   ? 14:
               KSize.screenWidth > 400
-                  ? KSize.getProportionateScreenHeight(30)
+                  ? KSize.getProportionateScreenHeight(25)
                   : ((KSize.screenWidth + KSize.screenHeight) / 2) * .02,
               color: KColors.blackColorWithNotOpacity,
             ),

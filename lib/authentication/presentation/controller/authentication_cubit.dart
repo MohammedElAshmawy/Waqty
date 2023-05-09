@@ -118,7 +118,7 @@ class AuthenticationCubit extends Cubit<AuthenticationState> {
       }, (r) {
         emit(OnLoginSuccessState(r.data));
       });
-      clearTextController();
+      // clearTextController();
     }).catchError((error) {
       emit(OnCatchErrorState());
     });
@@ -162,6 +162,7 @@ class AuthenticationCubit extends Cubit<AuthenticationState> {
       value.fold((l) {
         emit(OnRegisterErrorState(l.message));
       }, (r) {
+        print(r.verifyCode);
         emit(OnRegisterSuccessState(r));
       });
     }).catchError((onError) {
@@ -176,7 +177,6 @@ class AuthenticationCubit extends Cubit<AuthenticationState> {
     gender = genderZeroOrOne;
     emit(OnSetGenderZeroOrOneState());
   }
-
   setGenderMaleOrFemale() {
     emit(OnLoadingGenderState());
     genderMaleOrFemaleUseCase(
@@ -282,10 +282,33 @@ int? verifyCodeOrResetCode;
         print(l.message[0]);
         emit(OnForgetPasswordErrorState(l.message));
       }, (r) {
+        print("forget");
         verifyCodeOrResetCode=r.data.verifyCode;
         print(r.data.email);
         print(r.data.verifyCode);
         emit(OnForgetPasswordSuccessState(r.data));
+      });
+    }).catchError((error) {
+      print(error);
+      emit(OnCatchErrorState());
+    });
+  }
+  resendPassword() {
+    emit(OnLoadingResendPasswordState());
+    forgetPasswordOrRecentCodeUseCase(
+      ForgetPasswordParameter(
+          email: emailEditingControllerForgetPassword.text,
+      ),
+    ).then((value) {
+      value.fold((l) {
+        print(l.message[0]);
+        emit(OnResendPasswordErrorState(l.message));
+      }, (r) {
+        print("resent");
+        verifyCodeOrResetCode=r.data.verifyCode;
+        print(r.data.email);
+        print(r.data.verifyCode);
+        emit(OnResendPasswordSuccessState(r.data));
       });
     }).catchError((error) {
       print(error);
@@ -315,7 +338,6 @@ int? verifyCodeOrResetCode;
 ///
   verifyCodeForgetPasswordTrueOrFalse() {
     emit(OnLoadingVerifyCodeState());
-    print(verifyCodeOrResetCode);
     try {
       if (verifyCodeOrResetCode.toString() ==
           editingControllerCodeValidationResetPassword1.text +
@@ -323,6 +345,7 @@ int? verifyCodeOrResetCode;
               editingControllerCodeValidationResetPassword3.text +
               editingControllerCodeValidationResetPassword4.text) {
         emit(OnVerifyCodeSuccessState(code: verifyCodeOrResetCode!.toString()));
+        ///
         clearTextController();
       } else {
         emit(OnVerifyCodeErrorState("verification code is not valid."));

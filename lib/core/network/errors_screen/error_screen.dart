@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:wqty/core/theme/app_colors/app_colors_white_theme.dart';
-import 'package:wqty/core/utils/app_constant.dart';
+import 'package:wqty/core/utils/app_size.dart';
 import 'package:wqty/core/utils/app_strings.dart';
 
 class ErrorScreen extends StatelessWidget {
@@ -8,38 +8,49 @@ class ErrorScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    KSize().init(context);
+
     return Scaffold(
-      body: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 8),
+      body: Center(
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            KConstant.expandedSizedBox(10),
-            errorImage(BuildContext),
-            KConstant.expandedSizedBox(0,height: 15),
+            const Spacer(),
+            errorImage(context),
+            SizedBox(height: KSize.getProportionateScreenHeight(20),),
             errorText(context),
-            KConstant.expandedSizedBox(0,height: 15),
+            SizedBox(height: KSize.getProportionateScreenHeight(20),),
             checkConnectionText(context),
-            KConstant.expandedSizedBox(10),
+            const Spacer(),
             button(context),
-            KConstant.expandedSizedBox(1),
+            SizedBox(height: KSize.getProportionateScreenHeight(20),),
           ],
         ),
       ),
     );
   }
 
-  Image  errorImage(BuildContext){
-    return Image.asset(KString.errorImage);
+  Widget  errorImage(BuildContext context){
+    return Expanded(
+      flex: 1,
+      child: Image.asset(
+        KString.errorImage,
+        fit: BoxFit.fitWidth,
+      ),
+    );
   }
 
   Text errorText (BuildContext context){
     return Text(
         KString.error404,
-        style: Theme.of(context).textTheme.subtitle1!.copyWith(
-        fontSize: 26,
-        fontWeight: FontWeight.w600,
-        color:KColors.babyDarkColor
+        style: Theme.of(context).textTheme.headlineLarge!.copyWith(
+          color:KColors.babyDarkColor,
+            fontSize:  (KSize.screenWidth > 400 && KSize.screenHeight > 550)
+                ? 26
+                : KSize.screenWidth > 400
+                ? KSize.getProportionateScreenHeight(26)
+                : ((KSize.screenWidth + KSize.screenHeight) / 2) * .05,
+
       )
     );
   }
@@ -48,29 +59,41 @@ class ErrorScreen extends StatelessWidget {
     return Text(
         KString.checkYourInternet,
         textAlign: TextAlign.center,
-        style: Theme.of(context).textTheme.subtitle1!.copyWith(
-        fontSize: 16,
-        fontWeight: FontWeight.w400,
-        color:KColors.checkConnectionColor
-      )
+        style: Theme.of(context).textTheme.headlineMedium!.copyWith(
+            color:KColors.checkConnectionColor,
+            fontSize: (KSize.screenWidth > 400 && KSize.screenHeight > 550)
+                  ? 16
+                  : KSize.screenWidth > 400
+                      ? KSize.getProportionateScreenHeight(16)
+                      : ((KSize.screenWidth + KSize.screenHeight) / 2) * .02,
+            )
     );
   }
 
-  Container button (BuildContext context){
-    return Container(
-      width: 335,
-      height: 54,
+  SizedBox button(BuildContext context) {
+    return SizedBox(
+      height:(KSize.screenWidth > 400 && KSize.screenHeight > 550)
+           ? 50 : KSize.getProportionateScreenHeight(55),
+      width: KSize.screenWidth > 400
+          ? KSize.getProportionateScreenWidth(200)
+          : double.infinity,
       child: ElevatedButton(
-          onPressed: (){
-            // KConstant.navigateToNextScreen(context, BottomNavigationScreen());
-          },
-          child: Text(KString.backToHome,
-          style: Theme.of(context).textTheme.subtitle1!.copyWith(
-            fontSize: 16,
-            fontWeight: FontWeight.w500,
-            color: KColors.blackColorWithNotOpacity
-           ),
-          )
+        onPressed: () {
+          // KConstant.navigateToNextScreen(context, BottomNavigationScreen());
+        },
+        style: ButtonStyle(
+          textStyle: MaterialStateProperty.all(
+            TextStyle(
+              fontSize:
+              (KSize.screenWidth > 400 && KSize.screenHeight > 550)
+                  ? 16
+                  : ((KSize.screenWidth + KSize.screenHeight) / 2) * .02,
+              ),
+            ),
+          ),
+        child:  const Text(
+          KString.backToHome,
+        ),
       ),
     );
   }

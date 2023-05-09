@@ -5,6 +5,7 @@ import 'package:wqty/Authentication/presentation/Widgets/appBar_authentication.d
 import 'package:wqty/authentication/presentation/Widgets/button.dart';
 import 'package:wqty/authentication/presentation/controller/authentication_cubit.dart';
 import 'package:wqty/authentication/presentation/screens/reset_password_screen.dart';
+import 'package:wqty/core/network/errors_screen/error_screen.dart';
 import 'package:wqty/core/theme/app_colors/app_colors_white_theme.dart';
 import 'package:wqty/core/utils/app_size.dart';
 import 'package:wqty/home/presentation/screens/bottomNavigation_screen.dart';
@@ -30,56 +31,59 @@ class VerificationScreen extends StatelessWidget {
     ToastContext().init(context);
     KSize().init(context);
     return Scaffold(
-      appBar: AppBarAuthentication(),
-      body: SingleChildScrollView(
-        child: SizedBox(
-          height: queryData.size.height-AppBarAuthentication().preferredSize.height-queryData.padding.top,
-          child: Padding(
-            padding:  EdgeInsets.symmetric(horizontal: KSize.screenWidth>400?24:KSize.getProportionateScreenWidth(24)),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                SizedBox(height: KSize.getProportionateScreenHeight(20)),
-                title(context),
-                SizedBox(height: KSize.getProportionateScreenHeight(10)),
-                text(context, KString.verificationTextHey + name),
-                SizedBox(height: KSize.getProportionateScreenHeight(10)),
-                text(context, KString.verificationTextVerify),
-                SizedBox(height: KSize.getProportionateScreenHeight(10)),
-                subText(
-                    context,
-                    "${KString.verificationSubTextVerification}${email.substring(0, (email.indexOf("@") / 2).floor())}***"
-                        "${email.substring(email.indexOf("@") +
-                            ((email.length - email.indexOf("@")) / 2).floor())}",false),
-                SizedBox(height: KSize.getProportionateScreenHeight(20)),
-                verifyCodeTextField(context, register),
-                SizedBox(height: KSize.getProportionateScreenHeight(20)),
-                ///
-                BlocConsumer<AuthenticationCubit, AuthenticationState>(
-                  buildWhen: (previous, current){
-                    return current is OnVerifyCodeTimerState ;
-                  },
-                  listener: (context, state) {
-                    print(state);
-                  },
-                  builder: (context, state) {
-                    return Center(
-                      child: AuthenticationCubit.get(context).timer!.isActive?
-                      subText(context,
-                          "${KString.verificationResendIn} ${AuthenticationCubit.get(context).minutes.toString().padLeft(2, '0')}:"
-                              "${AuthenticationCubit.get(context).second.toString().padLeft(2, '0')}",false):
-                       TextButton(child:  subText(context,KString.verificationResendIn.split(" ")[0],true),
-                         onPressed: (){
-                         AuthenticationCubit.get(context).startTimer();
-                         AuthenticationCubit.get(context).forgetPassword();
-                       },),
-                    );
-                  },
-                ),
-                const Spacer(),
-                buttonConfirm(context, register),
-                SizedBox(height: KSize.getProportionateScreenHeight(20)),
-              ],
+      appBar: const AppBarAuthentication(),
+      body: SizedBox(
+        height: queryData.size.height-const AppBarAuthentication().preferredSize.height-queryData.padding.top,
+        child: SingleChildScrollView(
+          child: SizedBox(
+            height: queryData.size.height-const AppBarAuthentication().preferredSize.height-queryData.padding.top,
+            child: Padding(
+              padding:  EdgeInsets.symmetric(horizontal: KSize.screenWidth>400?24:KSize.getProportionateScreenWidth(24)),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  SizedBox(height: KSize.getProportionateScreenHeight(20)),
+                  title(context),
+                  SizedBox(height: KSize.getProportionateScreenHeight(10)),
+                  text(context, KString.verificationTextHey + name),
+                  SizedBox(height: KSize.getProportionateScreenHeight(10)),
+                  text(context, KString.verificationTextVerify),
+                  SizedBox(height: KSize.getProportionateScreenHeight(10)),
+                  subText(
+                      context,
+                      "${KString.verificationSubTextVerification}${email.substring(0, (email.indexOf("@") / 2).floor())}***"
+                          "${email.substring(email.indexOf("@") +
+                              ((email.length - email.indexOf("@")) / 2).floor())}",false),
+                  SizedBox(height: KSize.getProportionateScreenHeight(20)),
+                  verifyCodeTextField(context, register),
+                  SizedBox(height: KSize.getProportionateScreenHeight(20)),
+                  if(!register)
+                  BlocConsumer<AuthenticationCubit, AuthenticationState>(
+                    buildWhen: (previous, current){
+                      return current is OnVerifyCodeTimerState ;
+                    },
+                    listener: (context, state) {
+                      print(state);
+                    },
+                    builder: (context, state) {
+                      return Center(
+                        child: AuthenticationCubit.get(context).timer!.isActive?
+                        subText(context,
+                            "${KString.verificationResendIn} ${AuthenticationCubit.get(context).minutes.toString().padLeft(2, '0')}:"
+                                "${AuthenticationCubit.get(context).second.toString().padLeft(2, '0')}",false):
+                         TextButton(child:  subText(context,KString.verificationResendIn.split(" ")[0],true),
+                           onPressed: (){
+                           AuthenticationCubit.get(context).startTimer();
+                           AuthenticationCubit.get(context).resendPassword();
+                         },),
+                      );
+                    },
+                  ),
+                  const Spacer(),
+                  buttonConfirm(context, register),
+                  SizedBox(height: KSize.getProportionateScreenHeight(20)),
+                ],
+              ),
             ),
           ),
         ),
@@ -260,18 +264,16 @@ class VerificationScreen extends StatelessWidget {
       listener: (context, state) {
         if (state is OnVerifyCodeSuccessState) {
           if (register) {
-            ///
             AuthenticationCubit.get(context).timer!.cancel();
             KConstant.navigateReplacementToNextScreen(context, BottomNavigationScreen());
           } else {
-
             AuthenticationCubit.get(context).timer!.cancel();
-            KConstant.navigateToNextScreen(context, ResetPasswordScreen(email: email));
+            KConstant.navigateReplacementToNextScreen(context, ResetPasswordScreen(email: email));
           }
         } else if (state is OnVerifyCodeErrorState) {
           KConstant.toast(state.errorMessage);
         } else if (state is OnCatchErrorState) {
-          // KConstant.navigateToNextScreen(context, ِ());
+          KConstant.navigateToNextScreen(context,const ErrorScreen());
           ///TO-DO
         }
       },
@@ -283,7 +285,6 @@ class VerificationScreen extends StatelessWidget {
                 : "notOnLoadingState",
             child: const Text(KString.textConfirm),
             onPressed: () {
-              AuthenticationCubit.get(context).startTimer();
               if (register) {
                 if (!AuthenticationCubit
                     .get(context)
@@ -305,7 +306,7 @@ class VerificationScreen extends StatelessWidget {
                         .validate()) {
                   return;
                 }
-                // FocusScope.of(context).unfocus();
+                FocusScope.of(context).unfocus();
                 AuthenticationCubit.get(context)
                     .globalKeyValidationRegister1
                     .currentState!

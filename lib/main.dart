@@ -12,6 +12,7 @@ import 'package:wqty/authentication/presentation/screens/on_boarding_screen.dart
 import 'package:wqty/authentication/presentation/screens/reset_password_screen.dart';
 import 'package:wqty/authentication/presentation/screens/splash_screen.dart';
 import 'package:wqty/authentication/presentation/screens/verification_screen.dart';
+import 'package:wqty/core/network/errors_screen/error_screen.dart';
 import 'package:wqty/core/services/services_Locator.dart';
 import 'package:wqty/core/theme/theme_data/theme_data_white_theme.dart';
 import 'package:wqty/core/utils/app_strings.dart';
@@ -91,9 +92,11 @@ class MyApp extends StatelessWidget {
         // builder: DevicePreview.appBuilder,
         title: KString.appName,
         theme: themeData(),
-        home:  const SplashScreen(),
+
+        // home:   RegisterScreen()
+        // home:   ss(),
         // home: tee(),
-        // home: const SplashScreen(),
+        home: const SplashScreen(),
       ),
     );
   }

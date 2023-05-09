@@ -5,7 +5,7 @@ import '../app_colors/app_colors_white_theme.dart';
 
 ThemeData themeData() =>
     ThemeData(
-      // useMaterial3: true,
+      useMaterial3: true,
       textTheme: TextTheme(
         displayLarge:KStyles.bold,
         displayMedium:KStyles.medium,
@@ -58,6 +58,10 @@ ThemeData themeData() =>
       //     fontWeight: FontWeight.w400,
       //   ),
       ),
+      ///
+      ///
+      ///
+      ///
       elevatedButtonTheme: ElevatedButtonThemeData(
         style: ButtonStyle(
           backgroundColor: MaterialStateProperty.all(KColors.greenColor),
@@ -68,10 +72,7 @@ ThemeData themeData() =>
             RoundedRectangleBorder(borderRadius: BorderRadius.circular(16.0)),
           ),
           textStyle: MaterialStateProperty.all(
-           const TextStyle(
-              fontSize: 14,
-              fontWeight: FontWeight.w600,
-            ),
+            KStyles.medium,
           ),
         ),
       ),

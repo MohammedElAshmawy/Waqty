@@ -5,6 +5,7 @@ import 'package:wqty/Authentication/presentation/Widgets/button.dart';
 import 'package:wqty/Authentication/presentation/Widgets/text_field.dart';
 import 'package:wqty/authentication/presentation/controller/authentication_cubit.dart';
 import 'package:wqty/authentication/presentation/screens/verification_screen.dart';
+import 'package:wqty/core/network/errors_screen/error_screen.dart';
 import 'package:wqty/core/utils/app_size.dart';
 import 'package:wqty/core/utils/app_strings.dart';
 import 'package:wqty/core/utils/app_constant.dart';
@@ -29,24 +30,27 @@ class ForgetPasswordScreen extends StatelessWidget {
               height: queryData.size.height -
                   const AppBarAuthentication().preferredSize.height -
                   queryData.padding.top,
-              child: Padding(
-                padding: EdgeInsets.symmetric(
-                    horizontal: KSize.screenWidth > 400
-                        ? 24
-                        : KSize.getProportionateScreenWidth(24)),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    SizedBox(height: KSize.getProportionateScreenHeight(30)),
-                    title(context),
-                    SizedBox(height: KSize.getProportionateScreenHeight(20)),
-                    text(context),
-                    SizedBox(height: KSize.getProportionateScreenHeight(50)),
-                    textFieldEmail(context),
-                    const Spacer(),
-                    buttonConfirm(context),
-                    SizedBox(height: KSize.getProportionateScreenHeight(20)),
-                  ],
+              child: SingleChildScrollView(
+                padding: EdgeInsets.symmetric(horizontal: KSize.screenWidth > 400 ? 24 : KSize.getProportionateScreenWidth(24)),
+
+                child: SizedBox(
+                  height: queryData.size.height -
+                      const AppBarAuthentication().preferredSize.height -
+                      queryData.padding.top,
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      SizedBox(height: KSize.getProportionateScreenHeight(30)),
+                      title(context),
+                      SizedBox(height: KSize.getProportionateScreenHeight(20)),
+                      text(context),
+                      SizedBox(height: KSize.getProportionateScreenHeight(50)),
+                      textFieldEmail(context),
+                      const Spacer(),
+                      buttonConfirm(context),
+                      SizedBox(height: KSize.getProportionateScreenHeight(20)),
+                    ],
+                  ),
                 ),
               ),
             ),
@@ -82,12 +86,15 @@ class ForgetPasswordScreen extends StatelessWidget {
     );
   }
 
-  TextFieldWidget textFieldEmail(BuildContext context) {
-    return TextFieldWidget(
-      formKey: AuthenticationCubit.get(context).emailFormKeyForgetPassword,
-      enumTextField: EnumTextField.email,
-      controller:
-          AuthenticationCubit.get(context).emailEditingControllerForgetPassword,
+  Widget textFieldEmail(BuildContext context) {
+    return SizedBox(
+      height: KSize.getProportionateScreenHeight(70),
+      child: TextFieldWidget(
+        formKey: AuthenticationCubit.get(context).emailFormKeyForgetPassword,
+        enumTextField: EnumTextField.email,
+        controller:
+            AuthenticationCubit.get(context).emailEditingControllerForgetPassword,
+      ),
     );
   }
 
@@ -108,7 +115,7 @@ class ForgetPasswordScreen extends StatelessWidget {
           KConstant.toast(state.errorMessage);
         } else if (state is OnForgetPasswordSuccessState) {
           AuthenticationCubit.get(context).startTimer();
-          KConstant.navigateToNextScreen(
+          KConstant.navigateReplacementToNextScreen(
               context,
               VerificationScreen(
                 name: state.forgetPasswordData.name.split(" ")[0],
@@ -116,7 +123,7 @@ class ForgetPasswordScreen extends StatelessWidget {
                 register: false,
               ));
         } else if (state is OnCatchErrorState) {
-          // KConstant.navigateToNextScreen(context, ِ());
+          KConstant.navigateToNextScreen(context, const ErrorScreen());
           ///TO-DO
         }
       },

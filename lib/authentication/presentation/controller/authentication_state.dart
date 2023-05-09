@@ -91,6 +91,17 @@ class OnForgetPasswordErrorState extends AuthenticationState{
   OnForgetPasswordErrorState(this.errorMessage);
 }
 
+class OnLoadingResendPasswordState extends AuthenticationState{}
+class OnResendPasswordSuccessState extends AuthenticationState{
+  ForgetPasswordOrRecentCodeResponseData forgetPasswordData;
+  OnResendPasswordSuccessState(this.forgetPasswordData);
+}
+class OnResendPasswordErrorState extends AuthenticationState{
+  final String errorMessage;
+
+  OnResendPasswordErrorState(this.errorMessage);
+}
+
 class OnLoadingResetPasswordState extends AuthenticationState{}
 class OnResetPasswordSuccessState extends AuthenticationState{}
 class OnResetPasswordErrorState extends AuthenticationState{

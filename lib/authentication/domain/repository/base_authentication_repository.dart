@@ -2,13 +2,13 @@ import 'package:dartz/dartz.dart';
 
 import 'package:wqty/authentication/domain/entities/Register/DataRegister.dart';
 import 'package:wqty/authentication/domain/entities/Register/RegisterRequest.dart';
-import 'package:wqty/authentication/domain/entities/Register/Verify_Code_Request.dart';
-import 'package:wqty/authentication/domain/entities/Register/Verify_Code_Response.dart';
+import 'package:wqty/authentication/domain/entities/verify_code/Verify_Code_Request.dart';
+import 'package:wqty/authentication/domain/entities/verify_code/Verify_Code_Response.dart';
 import 'package:wqty/authentication/domain/entities/Register/errors/error_gender_response.dart';
 import 'package:wqty/authentication/domain/entities/Register/errors/error_register_response.dart';
 import 'package:wqty/authentication/domain/entities/Register/errors/error_verify_code_response.dart';
-import 'package:wqty/authentication/domain/entities/Register/gender_Request.dart';
-import 'package:wqty/authentication/domain/entities/Register/gender_Response.dart';
+import 'package:wqty/authentication/domain/entities/gender/gender_Request.dart';
+import 'package:wqty/authentication/domain/entities/gender/gender_Response.dart';
 import 'package:wqty/authentication/domain/entities/login/Login.dart';
 import 'package:wqty/authentication/domain/entities/login/Login_send_data.dart';
 import 'package:wqty/authentication/domain/entities/login/error/error_Login_response.dart';

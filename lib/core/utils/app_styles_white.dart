@@ -17,7 +17,7 @@ class KStyles {
   );
   static TextStyle medium = GoogleFonts.inter(
     textStyle: TextStyle(
-        fontSize: 16,
+      fontSize: 16,
         fontWeight: FontWeight.w500,
         color: KColors.blackColorWithNotOpacity,
     ),

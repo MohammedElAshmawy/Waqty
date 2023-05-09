@@ -18,18 +18,19 @@ class ss extends StatelessWidget {
 
      return Scaffold(
       body: Center(
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            TextFieldWidget(formKey: gg, enumTextField:EnumTextField.email, controller: TextEditingController()),
-            TextButton(
-              child:Text("fghsd"),
-             onPressed: ()async {
-                print(gg);
-               KConstant.navigateToNextScreen(context, ss());
-                },
+        child: SizedBox(
+          height: 20,
+          child: SingleChildScrollView(
+            scrollDirection: Axis.vertical,
+            child: Column(
+              children: [
+                Text("hello"),
+                Text("hello"),
+                Text("hello"),
+                Text("hello"),
+              ],
             ),
-          ],
+          ),
         ),
       ),
     );

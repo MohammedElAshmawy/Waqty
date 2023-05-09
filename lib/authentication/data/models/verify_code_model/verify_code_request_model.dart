@@ -1,5 +1,5 @@
 
-import 'package:wqty/authentication/domain/entities/Register/Verify_Code_Request.dart';
+import 'package:wqty/authentication/domain/entities/verify_code/Verify_Code_Request.dart';
 
 class VerifyCodeRequestModel extends VerifyCodeRequest {
   const VerifyCodeRequestModel({

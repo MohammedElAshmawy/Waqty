@@ -1,14 +1,11 @@
 import 'package:dartz/dartz.dart';
 import 'package:wqty/authentication/data/data_source/authentication_data_source.dart';
-import 'package:wqty/authentication/data/models/Login/Login_model.dart';
-import 'package:wqty/authentication/data/models/Login/error/error_forget_password_or_resent_code_model.dart';
-import 'package:wqty/authentication/data/models/Login/error/error_reset_password_model.dart';
-import 'package:wqty/authentication/data/models/Register/DataRegisterModel.dart';
-import 'package:wqty/authentication/data/models/Register/gender_response_model.dart';
-import 'package:wqty/authentication/data/models/Register/verify_code_response_model.dart';
+import 'package:wqty/authentication/data/models/Login_models/Login_model.dart';
+import 'package:wqty/authentication/data/models/Register_models/DataRegisterModel.dart';
+import 'package:wqty/authentication/data/models/gender_model/gender_response_model.dart';
 import 'package:wqty/authentication/data/models/forget_password_models/forget_password_or_recent_code_response_model.dart';
 import 'package:wqty/authentication/data/models/reset_password_models/reset_password_response_model.dart';
-import 'package:wqty/authentication/domain/entities/login/Login.dart';
+import 'package:wqty/authentication/data/models/verify_code_model/verify_code_response_model.dart';
 import 'package:wqty/authentication/domain/repository/base_authentication_repository.dart';
 import 'package:wqty/authentication/domain/use_cases/Login_use_case.dart';
 import 'package:wqty/authentication/domain/use_cases/forget_password_or_recent_code_use_case.dart';
@@ -50,19 +47,19 @@ class AuthenticationRepository extends BaseAuthenticationRepository {
   Future<Either<Failure, GenderResponseModel>> genderMaleOrFemale(
       GenderParameter genderParameter) async {
     try {
-      return Right(await baseAuthenticationDataSource
-          .genderMaleOrFemale(genderParameter));
+      return await baseAuthenticationDataSource
+          .genderMaleOrFemale(genderParameter);
     } on ServerException catch (failure) {
       return Left(ServerFailure(message: failure.serverFailure.message));
     }
   }
 
   @override
-  Future<Either<Failure, VerifyCodeResponseModel>>
-  verifyCodeTrueOrFalse(VerifyCodeParameter verifyCodeParameter) async {
+  Future<Either<Failure, VerifyCodeResponseModel>> verifyCodeTrueOrFalse(
+      VerifyCodeParameter verifyCodeParameter) async {
     try {
-      return Right(await baseAuthenticationDataSource.verifyCodeTrueOrFalse(
-          verifyCodeParameter));
+      return await baseAuthenticationDataSource
+          .verifyCodeTrueOrFalse(verifyCodeParameter);
     } on ServerException catch (failure) {
       return Left(ServerFailure(message: failure.serverFailure.message));
     }

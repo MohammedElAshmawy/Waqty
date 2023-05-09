@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:shared_preferences/shared_preferences.dart';
 import 'package:toast/toast.dart';
 import 'package:wqty/authentication/presentation/controller/authentication_cubit.dart';
 import 'package:wqty/core/theme/app_colors/app_colors_white_theme.dart';
@@ -9,7 +8,7 @@ import 'package:wqty/core/utils/app_size.dart';
 import 'package:wqty/core/utils/app_strings.dart';
 import 'package:wqty/core/utils/app_constant.dart';
 import 'package:wqty/home/presentation/screens/bottomNavigation_screen.dart';
-
+import 'package:wqty/core/network/errors_screen/error_screen.dart';
 import '../Widgets/appBar_authentication.dart';
 import '../Widgets/button.dart';
 import '../Widgets/text_field.dart';
@@ -25,32 +24,40 @@ class SignInScreen extends StatelessWidget {
     MediaQueryData queryData=MediaQuery.of(context);
     ToastContext().init(context);
     KSize().init(context);
+
+
+
     return Scaffold(
       backgroundColor: KColors.backgroundColor,
       appBar: AppBarAuthentication(),
-      body: SingleChildScrollView(
-        padding:  EdgeInsets.symmetric(horizontal:KSize.screenWidth>400? 32: KSize.getProportionateScreenWidth(24)),
-        child: SizedBox(
-          height: queryData.size.height-AppBarAuthentication().preferredSize.height-queryData.padding.top,
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              SizedBox(height: KSize.getProportionateScreenHeight(20),),
-              title(context),
-             SizedBox(height: KSize.getProportionateScreenHeight(20),),
-              text(context),
-              SizedBox(height: KSize.getProportionateScreenHeight(20),),
-              emailTextFieldWidget(context),
-              SizedBox(height: KSize.getProportionateScreenHeight(20),),
-              passwordBlocConsumer(),
-              SizedBox(height: KSize.getProportionateScreenHeight(20),),
-              forgetPassword(context),
-              SizedBox(height: KSize.getProportionateScreenHeight(20),),
-              buttonSignIn(context),
-              const Spacer(),
-              textSpanHaveAccountOrRegister(context),
-              SizedBox(height: KSize.getProportionateScreenHeight(30),),
-            ],
+      body: SizedBox(
+         height: queryData.size.height-const AppBarAuthentication().preferredSize.height-queryData.padding.top,
+        child: SingleChildScrollView(
+          padding:  EdgeInsets.symmetric(horizontal:KSize.screenWidth>400? 32: KSize.getProportionateScreenWidth(24)),
+          child: SizedBox(
+            height:queryData.size.height>500?
+            queryData.size.height-const AppBarAuthentication().preferredSize.height-queryData.padding.top:
+            queryData.size.height>350? KSize.getProportionateScreenHeight(850):
+            KSize.getProportionateScreenHeight(900),            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                SizedBox(height: KSize.getProportionateScreenHeight(20),),
+                title(context),
+               SizedBox(height: KSize.getProportionateScreenHeight(20),),
+                text(context),
+                SizedBox(height: KSize.getProportionateScreenHeight(20),),
+                emailTextFieldWidget(context),
+                SizedBox(height: KSize.getProportionateScreenHeight(20),),
+                passwordBlocConsumer(),
+                SizedBox(height: KSize.getProportionateScreenHeight(20),),
+                forgetPassword(context),
+                SizedBox(height: KSize.getProportionateScreenHeight(20),),
+                buttonSignIn(context),
+                const Spacer(),
+                textSpanHaveAccountOrRegister(context),
+                SizedBox(height: KSize.getProportionateScreenHeight(30),),
+              ],
+            ),
           ),
         ),
       ),
@@ -84,11 +91,14 @@ class SignInScreen extends StatelessWidget {
     );
   }
 
-  TextFieldWidget emailTextFieldWidget(BuildContext context) {
-    return TextFieldWidget(
-      formKey: AuthenticationCubit.get(context).emailFormKeySignIn,
-      enumTextField: EnumTextField.email,
-      controller: AuthenticationCubit.get(context).emailEditingControllerSignIn,
+  Widget emailTextFieldWidget(BuildContext context) {
+    return SizedBox(
+      height: KSize.getProportionateScreenHeight(70),
+      child: TextFieldWidget(
+        formKey: AuthenticationCubit.get(context).emailFormKeySignIn,
+        enumTextField: EnumTextField.email,
+        controller: AuthenticationCubit.get(context).emailEditingControllerSignIn,
+      ),
     );
   }
 
@@ -108,15 +118,18 @@ class SignInScreen extends StatelessWidget {
     );
   }
 
-  TextFieldWidget passwordTextFieldWidget(BuildContext context) {
-    return TextFieldWidget(
-      formKey: AuthenticationCubit.get(context).passwordFormKeySignIn,
-      enumTextField: EnumTextField.password,
-      controller:
-      AuthenticationCubit.get(context).passwordEditingControllerSignIn,
-      obscureText: AuthenticationCubit.get(context).obscureText[0],
-      functionVisibility: () =>
-          AuthenticationCubit.get(context).changeObscureText(signIn: true),
+  Widget passwordTextFieldWidget(BuildContext context) {
+    return SizedBox(
+      height: KSize.getProportionateScreenHeight(70),
+      child: TextFieldWidget(
+        formKey: AuthenticationCubit.get(context).passwordFormKeySignIn,
+        enumTextField: EnumTextField.password,
+        controller:
+        AuthenticationCubit.get(context).passwordEditingControllerSignIn,
+        obscureText: AuthenticationCubit.get(context).obscureText[0],
+        functionVisibility: () =>
+            AuthenticationCubit.get(context).changeObscureText(signIn: true),
+      ),
     );
   }
 
@@ -129,7 +142,7 @@ class SignInScreen extends StatelessWidget {
           child: InkWell(
             onTap: () => KConstant.navigateToNextScreen(
               context,
-              ForgetPasswordScreen(),
+             const ForgetPasswordScreen(),
             ),
             child: Text(
               KString.signInForgetPassword,
@@ -168,7 +181,7 @@ class SignInScreen extends StatelessWidget {
         KApiConstant.userToken = state.data.token.accessToken;
         KConstant.navigateReplacementToNextScreen(context, BottomNavigationScreen());
       } else if (state is OnCatchErrorState) {
-        // KConstant.navigateToNextScreen(context, ِErrorSreen());
+        KConstant.navigateToNextScreen(context, const ErrorScreen());
       }
     }, builder: (context, state) {
       return Center(

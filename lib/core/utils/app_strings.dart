@@ -46,6 +46,8 @@ class KString{
  static const registerFormFieldPassword = "Password";
  static const textNext = "Next";
  static const  registerHaveAccount = "Already have account? ";
+ static const  genderChoose = "choose your gender ";
+
 
   static const verificationTitle = "Verification!";
   static const verificationTextHey = "Hey ";

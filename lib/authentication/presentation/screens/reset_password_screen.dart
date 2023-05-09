@@ -5,6 +5,7 @@ import 'package:wqty/Authentication/presentation/Screens/sign_in_screen.dart';
 import 'package:wqty/Authentication/presentation/Widgets/appBar_authentication.dart';
 import 'package:wqty/authentication/presentation/Widgets/text_field.dart';
 import 'package:wqty/authentication/presentation/controller/authentication_cubit.dart';
+import 'package:wqty/core/network/errors_screen/error_screen.dart';
 import 'package:wqty/core/utils/app_size.dart';
 import 'package:wqty/core/utils/app_strings.dart';
 import 'package:wqty/core/utils/app_constant.dart';
@@ -22,30 +23,31 @@ class ResetPasswordScreen extends StatelessWidget {
     ToastContext().init(context);
     KSize().init(context);
     MediaQueryData queryData=MediaQuery.of(context);
-print(KSize.screenWidth);
-print(KSize.screenHeight);
     return Scaffold(
-      appBar: AppBarAuthentication(),
+      appBar: const AppBarAuthentication(),
       body: SingleChildScrollView(
         child: SizedBox(
           height: queryData.size.height-const AppBarAuthentication().preferredSize.height-queryData.padding.top,
-          child: Padding(
+          child: SingleChildScrollView(
             padding:  EdgeInsets.symmetric(horizontal: KSize.screenWidth>400?24:KSize.getProportionateScreenWidth(24)),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                SizedBox(height: KSize.getProportionateScreenHeight(30),),
-                title(context),
-                SizedBox(height: KSize.getProportionateScreenHeight(20),),
-                text(context),
-                SizedBox(height: KSize.getProportionateScreenHeight(50),),
-                resetPasswordBlocConsumer(),
-                SizedBox(height: KSize.getProportionateScreenHeight(20),),
-                resetConfirmPasswordBlocConsumer(),
-                const Spacer(),
-                buttonConfirm(context),
-                SizedBox(height: KSize.getProportionateScreenHeight(20),),
-              ],
+            child: SizedBox(
+              height: queryData.size.height-const AppBarAuthentication().preferredSize.height-queryData.padding.top,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  SizedBox(height: KSize.getProportionateScreenHeight(30),),
+                  title(context),
+                  SizedBox(height: KSize.getProportionateScreenHeight(20),),
+                  text(context),
+                  SizedBox(height: KSize.getProportionateScreenHeight(50),),
+                  resetPasswordBlocConsumer(),
+                  SizedBox(height: KSize.getProportionateScreenHeight(20),),
+                  resetConfirmPasswordBlocConsumer(),
+                  const Spacer(),
+                  buttonConfirm(context),
+                  SizedBox(height: KSize.getProportionateScreenHeight(20),),
+                ],
+              ),
             ),
           ),
         ),
@@ -162,7 +164,7 @@ print(KSize.screenHeight);
           ///
           KConstant.navigateReplacementToNextScreen(context, SignInScreen());
         } else if (state is OnCatchErrorState) {
-          // KConstant.navigateToNextScreen(context, ِ());
+          KConstant.navigateToNextScreen(context, const ErrorScreen());
           ///TO-DO
         }
       },
