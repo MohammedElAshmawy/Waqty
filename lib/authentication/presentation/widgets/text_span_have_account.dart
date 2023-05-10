@@ -7,7 +7,8 @@ class TextSpanHaveAccount extends StatelessWidget {
   final String baseText;
   final String otherText;
   final Function onPressed;
-   const TextSpanHaveAccount({
+
+  const TextSpanHaveAccount({
     Key? key,
     required this.baseText,
     required this.otherText,
@@ -16,7 +17,6 @@ class TextSpanHaveAccount extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-
     return Center(
       child: RichText(
         text: TextSpan(children: [
@@ -26,6 +26,7 @@ class TextSpanHaveAccount extends StatelessWidget {
       ),
     );
   }
+
   TextSpan textSpanSignIn(BuildContext context) {
     return TextSpan(
       text: otherText,
@@ -35,19 +36,15 @@ class TextSpanHaveAccount extends StatelessWidget {
                 : KSize.getProportionateScreenWidth(15),
             color: KColors.blackColorWithNotOpacity,
           ),
-      recognizer: TapGestureRecognizer()
-        ..onTap = () =>onPressed(),
+      recognizer: TapGestureRecognizer()..onTap = () => onPressed(),
     );
   }
 
   TextSpan textSpanHaveAccount(BuildContext context) {
     return TextSpan(
       text: baseText,
-      style: Theme.of(context)
-          .textTheme
-          .headlineMedium!
-          .copyWith(
-        color: KColors.greyColorWithNotOpacityThink,
+      style: Theme.of(context).textTheme.headlineMedium!.copyWith(
+            color: KColors.greyColorWithNotOpacityThink,
             fontSize: KSize.screenWidth > 400
                 ? 16
                 : KSize.getProportionateScreenWidth(15),

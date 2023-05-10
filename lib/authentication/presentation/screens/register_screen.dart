@@ -8,11 +8,11 @@ import 'package:wqty/core/utils/api_constant.dart';
 import 'package:wqty/core/utils/app_constant.dart';
 import 'package:wqty/core/utils/app_size.dart';
 
+import '../../../Authentication/presentation/Widgets/text_field.dart';
 import '../../../core/theme/app_colors/app_colors_white_theme.dart';
 import '../../../core/utils/app_strings.dart';
-import '../Widgets/appBar_authentication.dart';
+import '../Widgets/app_bar_authentication.dart';
 import '../Widgets/button.dart';
-import '../Widgets/text_field.dart';
 import '../widgets/text_span_have_account.dart';
 import 'gender_screen.dart';
 
@@ -22,7 +22,6 @@ class RegisterScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     MediaQueryData queryData=MediaQuery.of(context);
-    print(queryData.size.height);
     ToastContext().init(context);
     KSize().init(context);
 
@@ -146,10 +145,8 @@ class RegisterScreen extends StatelessWidget {
           child: SizedBox(
             height: KSize.getProportionateScreenHeight(70),
             child: TextFieldWidget(
-              formKey: AuthenticationCubit.get(context).codeRegisterGlobalKey,
-              enumTextField: EnumTextField.stateCode,
-              controller:
-              AuthenticationCubit.get(context).codeEditingControllerRegister,
+                formKey: AuthenticationCubit.get(context).codeRegisterGlobalKey,
+              enumTextField:  EnumTextField.stateCode,
             ),
           ),
         ),

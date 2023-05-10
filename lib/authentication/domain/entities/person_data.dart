@@ -21,6 +21,13 @@ class PersonData extends Equatable {
   });
 
   @override
-  List<Object?> get props =>
-      [id, name, email, countryCode, phone, gender, token,];
+  List<Object?> get props => [
+        id,
+        name,
+        email,
+        countryCode,
+        phone,
+        gender,
+        token,
+      ];
 }

@@ -1,5 +1,4 @@
-
-import 'package:wqty/authentication/domain/entities/Register/base_Register_Response.dart';
+import 'package:wqty/authentication/domain/entities/Register/base_register_response.dart';
 
 class GenderResponse extends BaseRegisterResponse {
   const GenderResponse({

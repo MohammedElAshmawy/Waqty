@@ -1,13 +1,12 @@
-
 import 'package:wqty/authentication/data/models/person_data_model.dart';
-import 'package:wqty/authentication/domain/entities/Register/DataRegister.dart';
+import 'package:wqty/authentication/domain/entities/Register/rata_register.dart';
 
 class DataRegisterModel extends DataRegister {
   const DataRegisterModel({
     required super.status,
     required super.message,
-     required super.verifyCode,
-     required super.user,
+    required super.verifyCode,
+    required super.user,
   });
 
   factory DataRegisterModel.fromJson(Map<String, dynamic> json) =>

@@ -1,8 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:toast/toast.dart';
-import 'package:wqty/Authentication/presentation/Screens/sign_in_screen.dart';
-import 'package:wqty/Authentication/presentation/Widgets/appBar_authentication.dart';
+import 'package:wqty/Authentication/presentation/Widgets/app_bar_authentication.dart';
 import 'package:wqty/authentication/presentation/Widgets/text_field.dart';
 import 'package:wqty/authentication/presentation/controller/authentication_cubit.dart';
 import 'package:wqty/core/network/errors_screen/error_screen.dart';
@@ -14,8 +13,9 @@ import '../Widgets/button.dart';
 
 class ResetPasswordScreen extends StatelessWidget {
   final String email;
+  final String name;
 
-  const ResetPasswordScreen({required this.email, Key? key})
+  const ResetPasswordScreen({required this.email,required this.name, Key? key})
       : super(key: key);
 
   @override
@@ -38,7 +38,7 @@ class ResetPasswordScreen extends StatelessWidget {
                   SizedBox(height: KSize.getProportionateScreenHeight(30),),
                   title(context),
                   SizedBox(height: KSize.getProportionateScreenHeight(20),),
-                  text(context),
+                  text(context,name),
                   SizedBox(height: KSize.getProportionateScreenHeight(50),),
                   resetPasswordBlocConsumer(),
                   SizedBox(height: KSize.getProportionateScreenHeight(20),),
@@ -68,9 +68,9 @@ class ResetPasswordScreen extends StatelessWidget {
     );
   }
 
-  Text text(BuildContext context) {
+  Text text(BuildContext context,String name) {
     return Text(
-      KString.resetPasswordText,
+      KString.resetPasswordText(name),
       style: Theme.of(context).textTheme.headlineMedium!.copyWith(
             fontSize: (KSize.screenWidth > 400 && KSize.screenHeight > 550)
                 ? 26
@@ -86,9 +86,15 @@ class ResetPasswordScreen extends StatelessWidget {
   BlocConsumer<AuthenticationCubit, AuthenticationState>
   resetPasswordBlocConsumer() {
     return BlocConsumer<AuthenticationCubit, AuthenticationState>(
+      buildWhen: (previous,current){
+        if(current is OnObscureTextChangedResetPasswordState){
+          return true;
+        }else{
+          return false;
+        }
+      },
       listener: (context, state) {},
       builder: (context, state) {
-        print("hellooooo1111");
         return resetPasswordTextField(context);
       },
     );
@@ -97,12 +103,15 @@ class ResetPasswordScreen extends StatelessWidget {
   BlocConsumer<AuthenticationCubit, AuthenticationState>
       resetConfirmPasswordBlocConsumer() {
     return BlocConsumer<AuthenticationCubit, AuthenticationState>(
+      buildWhen: (previous,current){
+        if(current is OnObscureTextChangedConfirmResetPasswordState){
+          return true;
+        }else{
+          return false;
+        }
+      },
       listener: (context, state) {},
       builder: (context, state) {
-        // print(AuthenticationCubit.get(context)
-        //     .passwordEditingControllerResetPassword
-        //     .text);
-        print("hello22222");
         return resetConfirmPassword(
             context,
             AuthenticationCubit.get(context)
@@ -146,7 +155,6 @@ class ResetPasswordScreen extends StatelessWidget {
 
 
 
-  ///
   BlocConsumer<AuthenticationCubit, AuthenticationState> buttonConfirm(
       BuildContext context) {
     return BlocConsumer<AuthenticationCubit, AuthenticationState>(
@@ -161,8 +169,7 @@ class ResetPasswordScreen extends StatelessWidget {
         if (state is OnResetPasswordErrorState) {
           KConstant.toast(state.errorMessage);
         } else if (state is OnResetPasswordSuccessState) {
-          ///
-          KConstant.navigateReplacementToNextScreen(context, SignInScreen());
+          Navigator.of(context).pop();
         } else if (state is OnCatchErrorState) {
           KConstant.navigateToNextScreen(context, const ErrorScreen());
           ///TO-DO

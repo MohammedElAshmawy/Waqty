@@ -1,13 +1,13 @@
 import 'package:dartz/dartz.dart';
 import 'package:wqty/authentication/data/data_source/authentication_data_source.dart';
-import 'package:wqty/authentication/data/models/Login_models/Login_model.dart';
-import 'package:wqty/authentication/data/models/Register_models/DataRegisterModel.dart';
+import 'package:wqty/authentication/data/models/login_models/login_model.dart';
+import 'package:wqty/authentication/data/models/register_models/data_register_model.dart';
 import 'package:wqty/authentication/data/models/gender_model/gender_response_model.dart';
 import 'package:wqty/authentication/data/models/forget_password_models/forget_password_or_recent_code_response_model.dart';
 import 'package:wqty/authentication/data/models/reset_password_models/reset_password_response_model.dart';
 import 'package:wqty/authentication/data/models/verify_code_model/verify_code_response_model.dart';
 import 'package:wqty/authentication/domain/repository/base_authentication_repository.dart';
-import 'package:wqty/authentication/domain/use_cases/Login_use_case.dart';
+import 'package:wqty/authentication/domain/use_cases/login_use_case.dart';
 import 'package:wqty/authentication/domain/use_cases/forget_password_or_recent_code_use_case.dart';
 import 'package:wqty/authentication/domain/use_cases/gender_use_case.dart';
 import 'package:wqty/authentication/domain/use_cases/register_use_case.dart';
@@ -15,7 +15,6 @@ import 'package:wqty/authentication/domain/use_cases/reser_password_use_case.dar
 import 'package:wqty/authentication/domain/use_cases/verify_code_use_case.dart';
 import 'package:wqty/core/exceptions/exceptions.dart';
 import 'package:wqty/core/exceptions/failure.dart';
-
 
 class AuthenticationRepository extends BaseAuthenticationRepository {
   BaseAuthenticationDataSource baseAuthenticationDataSource;
@@ -78,9 +77,12 @@ class AuthenticationRepository extends BaseAuthenticationRepository {
   }
 
   @override
-  Future<Either<Failure,
-      ResetPasswordResponseModel>> resetPassword(
+  Future<Either<Failure, ResetPasswordResponseModel>> resetPassword(
       ResetParameter resetParameter) async {
-    return await baseAuthenticationDataSource.resetPassword(resetParameter);
+    try {
+      return await baseAuthenticationDataSource.resetPassword(resetParameter);
+    } on ServerException catch (failure) {
+      return Left(ServerFailure(message: failure.serverFailure.message));
+    }
   }
 }

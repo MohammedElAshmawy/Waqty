@@ -1,7 +1,6 @@
 import 'package:equatable/equatable.dart';
 import 'package:wqty/authentication/domain/entities/person_data.dart';
 
-
 class Login extends Equatable {
   final bool status;
   final PersonData data;

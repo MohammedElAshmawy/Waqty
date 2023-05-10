@@ -1,7 +1,7 @@
-
-import 'package:wqty/authentication/domain/entities/Register/base_Register_Response.dart';
+import 'package:wqty/authentication/domain/entities/Register/base_register_response.dart';
 import 'package:wqty/authentication/domain/entities/person_data.dart';
-class DataRegister extends BaseRegisterResponse  {
+
+class DataRegister extends BaseRegisterResponse {
   final int verifyCode;
   final PersonData user;
 

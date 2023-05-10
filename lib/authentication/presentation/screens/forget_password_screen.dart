@@ -10,7 +10,7 @@ import 'package:wqty/core/utils/app_size.dart';
 import 'package:wqty/core/utils/app_strings.dart';
 import 'package:wqty/core/utils/app_constant.dart';
 
-import '../Widgets/appBar_authentication.dart';
+import '../Widgets/app_bar_authentication.dart';
 
 class ForgetPasswordScreen extends StatelessWidget {
   const ForgetPasswordScreen({Key? key}) : super(key: key);
@@ -32,7 +32,6 @@ class ForgetPasswordScreen extends StatelessWidget {
                   queryData.padding.top,
               child: SingleChildScrollView(
                 padding: EdgeInsets.symmetric(horizontal: KSize.screenWidth > 400 ? 24 : KSize.getProportionateScreenWidth(24)),
-
                 child: SizedBox(
                   height: queryData.size.height -
                       const AppBarAuthentication().preferredSize.height -

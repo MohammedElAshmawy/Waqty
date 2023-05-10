@@ -1,19 +1,19 @@
 import 'dart:convert';
 import 'package:dartz/dartz.dart';
 import 'package:http/http.dart' as http;
-import 'package:wqty/authentication/data/models/Login_models/Login_model.dart';
-import 'package:wqty/authentication/data/models/Login_models/Login_send_data_model.dart';
+import 'package:wqty/authentication/data/models/login_models/login_model.dart';
+import 'package:wqty/authentication/data/models/login_models/login_send_data_model.dart';
 import 'package:wqty/authentication/data/models/forget_password_models/forget_password_or_recent_code_request_model.dart';
 import 'package:wqty/authentication/data/models/reset_password_models/reset_password_request_model.dart';
-import 'package:wqty/authentication/data/models/Register_models/DataRegisterModel.dart';
-import 'package:wqty/authentication/data/models/Register_models/RegisterRequestModel.dart';
+import 'package:wqty/authentication/data/models/register_models/data_register_model.dart';
+import 'package:wqty/authentication/data/models/register_models/register_request_model.dart';
 import 'package:wqty/authentication/data/models/gender_model/gender_request_model.dart';
 import 'package:wqty/authentication/data/models/gender_model/gender_response_model.dart';
 import 'package:wqty/authentication/data/models/verify_code_model/verify_code_request_model.dart';
 import 'package:wqty/authentication/data/models/verify_code_model/verify_code_response_model.dart';
 import 'package:wqty/authentication/data/models/forget_password_models/forget_password_or_recent_code_response_model.dart';
 import 'package:wqty/authentication/data/models/reset_password_models/reset_password_response_model.dart';
-import 'package:wqty/authentication/domain/use_cases/Login_use_case.dart';
+import 'package:wqty/authentication/domain/use_cases/login_use_case.dart';
 import 'package:wqty/authentication/domain/use_cases/forget_password_or_recent_code_use_case.dart';
 import 'package:wqty/authentication/domain/use_cases/gender_use_case.dart';
 import 'package:wqty/authentication/domain/use_cases/register_use_case.dart';
@@ -21,6 +21,7 @@ import 'package:wqty/authentication/domain/use_cases/reser_password_use_case.dar
 import 'package:wqty/authentication/domain/use_cases/verify_code_use_case.dart';
 import 'package:wqty/core/exceptions/exceptions.dart';
 import 'package:wqty/core/exceptions/failure.dart';
+import 'package:wqty/core/network/errors/code_error.dart';
 import 'package:wqty/core/network/errors/message_error.dart';
 import 'package:wqty/core/network/errors/email_error.dart';
 import 'package:wqty/core/utils/api_constant.dart';
@@ -32,19 +33,18 @@ abstract class BaseAuthenticationDataSource {
   Future<Either<Failure, DataRegisterModel>> register(
       RegisterParameter registerParameter);
 
-  Future<Either<Failure,GenderResponseModel>> genderMaleOrFemale(
+  Future<Either<Failure, GenderResponseModel>> genderMaleOrFemale(
       GenderParameter genderParameter);
 
-  Future<Either<Failure,VerifyCodeResponseModel>> verifyCodeTrueOrFalse(
+  Future<Either<Failure, VerifyCodeResponseModel>> verifyCodeTrueOrFalse(
       VerifyCodeParameter verifyCodeParameter);
 
-  Future<
-      Either<Failure,
-          ForgetPasswordOrRecentCodeResponseModel>> forgetPasswordOrRecentCode(
-      ForgetPasswordParameter forgetPasswordParameter);
+  Future<Either<Failure, ForgetPasswordOrRecentCodeResponseModel>>
+      forgetPasswordOrRecentCode(
+          ForgetPasswordParameter forgetPasswordParameter);
 
-  Future<Either<Failure, ResetPasswordResponseModel>>
-      resetPassword(ResetParameter resetParameter);
+  Future<Either<Failure, ResetPasswordResponseModel>> resetPassword(
+      ResetParameter resetParameter);
 }
 
 class AuthenticationDataSource implements BaseAuthenticationDataSource {
@@ -101,7 +101,7 @@ class AuthenticationDataSource implements BaseAuthenticationDataSource {
   }
 
   @override
-  Future<Either<Failure,GenderResponseModel>> genderMaleOrFemale(
+  Future<Either<Failure, GenderResponseModel>> genderMaleOrFemale(
       GenderParameter genderParameter) async {
     final url = KApiConstant.genderUrl();
     final response = await http.post(
@@ -116,10 +116,9 @@ class AuthenticationDataSource implements BaseAuthenticationDataSource {
     );
     if (response.statusCode == 200) {
       return Right(GenderResponseModel.fromJson(json.decode(response.body)));
-    }else if (response.statusCode == 401) {
+    } else if (response.statusCode == 401) {
       return Left(MessageError.fromJson(json.decode(response.body)));
-    }
-    else {
+    } else {
       throw ServerException(
           serverFailure: ServerFailure.fromJson(json.decode(response.body)));
     }
@@ -142,7 +141,7 @@ class AuthenticationDataSource implements BaseAuthenticationDataSource {
     if (response.statusCode == 200) {
       return Right(
           VerifyCodeResponseModel.fromJson(json.decode(response.body)));
-    } else if (response.statusCode == 200) {
+    } else if (response.statusCode == 400 || response.statusCode == 401) {
       return Left(MessageError.fromJson(json.decode(response.body)));
     } else {
       throw ServerException(
@@ -150,11 +149,10 @@ class AuthenticationDataSource implements BaseAuthenticationDataSource {
     }
   }
 
-  ///
   @override
-  Future<Either<Failure,
-          ForgetPasswordOrRecentCodeResponseModel>> forgetPasswordOrRecentCode(
-      ForgetPasswordParameter forgetPasswordParameter) async {
+  Future<Either<Failure, ForgetPasswordOrRecentCodeResponseModel>>
+      forgetPasswordOrRecentCode(
+          ForgetPasswordParameter forgetPasswordParameter) async {
     final url = KApiConstant.forgetPasswordUrl();
     final response = await http.post(
       Uri.parse(url),
@@ -172,13 +170,9 @@ class AuthenticationDataSource implements BaseAuthenticationDataSource {
         ForgetPasswordOrRecentCodeResponseModel.fromJson(
             json.decode(response.body)),
       );
-    } else if (response.statusCode ==400) {
-      print(json.decode(response.body));
-      print( EmailError.fromJson(
-          json.decode(response.body)).message);
+    } else if (response.statusCode == 400) {
       return Left(
-        EmailError.fromJson(
-            json.decode(response.body)),
+        EmailError.fromJson(json.decode(response.body)),
       );
     } else {
       throw ServerException(
@@ -187,10 +181,10 @@ class AuthenticationDataSource implements BaseAuthenticationDataSource {
   }
 
   @override
-  Future<Either<Failure, ResetPasswordResponseModel>>
-      resetPassword(ResetParameter resetParameter) async {
-    final url = KApiConstant.baseUrl + KApiConstant.resetPasswordUrl;
-    final Response = await http.post(
+  Future<Either<Failure, ResetPasswordResponseModel>> resetPassword(
+      ResetParameter resetParameter) async {
+    final url = KApiConstant.resetPasswordUrl();
+    final response = await http.post(
       Uri.parse(url),
       headers: {
         "Content-Type": "application/json",
@@ -204,12 +198,14 @@ class AuthenticationDataSource implements BaseAuthenticationDataSource {
             .toJson(),
       ),
     );
-    if (Response.statusCode == 200) {
+    if (response.statusCode == 200) {
       return Right(
-          ResetPasswordResponseModel.fromJson(json.decode(Response.body)));
+          ResetPasswordResponseModel.fromJson(json.decode(response.body)));
+    } else if (response.statusCode == 400) {
+      return Left(CodeError.fromJson(json.decode(response.body)));
     } else {
-      return Left(
-          EmailError.fromJson(json.decode(Response.body)));
+      throw ServerException(
+          serverFailure: ServerFailure.fromJson(json.decode(response.body)));
     }
   }
 }

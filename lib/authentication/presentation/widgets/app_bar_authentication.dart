@@ -8,7 +8,7 @@ class AppBarAuthentication extends StatelessWidget
 
   const AppBarAuthentication({
     Key? key,
-     this.height =kToolbarHeight,
+    this.height = kToolbarHeight,
   }) : super(key: key);
 
   @override

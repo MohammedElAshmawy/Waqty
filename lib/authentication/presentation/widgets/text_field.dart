@@ -9,7 +9,7 @@ import '../../../core/utils/app_constant.dart';
 class TextFieldWidget extends StatelessWidget {
   final GlobalKey<FormState> formKey;
   final EnumTextField enumTextField;
-  final TextEditingController controller;
+  final TextEditingController? controller;
   final bool obscureText;
   final Function? functionVisibility;
   final FocusNode? focusNode;
@@ -18,7 +18,7 @@ class TextFieldWidget extends StatelessWidget {
   const TextFieldWidget({
     required this.formKey,
     required this.enumTextField,
-    required this.controller,
+     this.controller,
      this.passwordToConfirm,
     this.obscureText = false,
     this.functionVisibility,
@@ -48,7 +48,6 @@ class TextFieldWidget extends StatelessWidget {
             FocusScope.of(context).requestFocus(nextFocusNode);
           }
         },
-        ///TO-Do
         inputFormatters: enumTextField == EnumTextField.verifyCode?[
           LengthLimitingTextInputFormatter(1),
         FilteringTextInputFormatter.digitsOnly,
@@ -91,7 +90,6 @@ class TextFieldWidget extends StatelessWidget {
     required EnumTextField enumTextField,
   }) {
     if (enumTextField == EnumTextField.phone) {
-      ///
       if (value!.isEmpty || (value.length != 11 && value.length != 10)) {
         return "Enter right Phone";
       }
@@ -103,7 +101,6 @@ class TextFieldWidget extends StatelessWidget {
       return null;
     }
 
-    ///TO-Do
     else if (enumTextField == EnumTextField.confirmPassword) {
       if (value!.isEmpty ||  value  != passwordToConfirm || value.length < 8  ) {
         return "Password not identical";

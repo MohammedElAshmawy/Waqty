@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:toast/toast.dart';
-import 'package:wqty/Authentication/presentation/Widgets/appBar_authentication.dart';
+import 'package:wqty/Authentication/presentation/Widgets/app_bar_authentication.dart';
 import 'package:wqty/authentication/presentation/Widgets/button.dart';
 import 'package:wqty/authentication/presentation/controller/authentication_cubit.dart';
 import 'package:wqty/authentication/presentation/screens/reset_password_screen.dart';
@@ -62,9 +62,7 @@ class VerificationScreen extends StatelessWidget {
                     buildWhen: (previous, current){
                       return current is OnVerifyCodeTimerState ;
                     },
-                    listener: (context, state) {
-                      print(state);
-                    },
+                    listener: (context, state) {},
                     builder: (context, state) {
                       return Center(
                         child: AuthenticationCubit.get(context).timer!.isActive?
@@ -268,7 +266,7 @@ class VerificationScreen extends StatelessWidget {
             KConstant.navigateReplacementToNextScreen(context, BottomNavigationScreen());
           } else {
             AuthenticationCubit.get(context).timer!.cancel();
-            KConstant.navigateReplacementToNextScreen(context, ResetPasswordScreen(email: email));
+            KConstant.navigateReplacementToNextScreen(context, ResetPasswordScreen(email: email,name: name,));
           }
         } else if (state is OnVerifyCodeErrorState) {
           KConstant.toast(state.errorMessage);

@@ -7,12 +7,14 @@ class ForgetPasswordOrRecentCodeResponseModel
     required super.message,
     required super.data,
   });
-  factory ForgetPasswordOrRecentCodeResponseModel.fromJson(Map<String, dynamic> json) =>
+
+  factory ForgetPasswordOrRecentCodeResponseModel.fromJson(
+          Map<String, dynamic> json) =>
       ForgetPasswordOrRecentCodeResponseModel(
         status: json["status"],
         message: json["message"],
-        data: ForgetPasswordOrRecentCodeResponseDataModel.fromJson(json["data"]),
-
+        data:
+            ForgetPasswordOrRecentCodeResponseDataModel.fromJson(json["data"]),
       );
 }
 
@@ -23,7 +25,9 @@ class ForgetPasswordOrRecentCodeResponseDataModel
     required super.name,
     required super.verifyCode,
   });
-  factory ForgetPasswordOrRecentCodeResponseDataModel.fromJson(Map<String, dynamic> json) =>
+
+  factory ForgetPasswordOrRecentCodeResponseDataModel.fromJson(
+          Map<String, dynamic> json) =>
       ForgetPasswordOrRecentCodeResponseDataModel(
         email: json["email"],
         name: json["name"],

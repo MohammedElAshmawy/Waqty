@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:wqty/core/theme/app_colors/app_colors_white_theme.dart';
 
 class CustomOnBoarding extends StatelessWidget {
   final String title;
@@ -27,7 +26,7 @@ class CustomOnBoarding extends StatelessWidget {
             style: Theme.of(context).textTheme.displayLarge!.copyWith(
                   fontSize: (size.height > 600 && size.width > 500)
                       ? 35
-                      : ((size.width + size.height )/ 2) * .05,
+                      : ((size.width + size.height) / 2) * .05,
                 ),
           ),
           SizedBox(

@@ -5,19 +5,17 @@ import 'package:wqty/authentication/domain/repository/base_authentication_reposi
 import 'package:wqty/core/exceptions/failure.dart';
 import 'package:wqty/core/use_case/base_use_case.dart';
 
-class ForgetPasswordOrRecentCodeUseCase extends BaseUseCase<
-    Failure,
-    ForgetPasswordOrRecentCodeResponse,
-    ForgetPasswordParameter> {
+class ForgetPasswordOrRecentCodeUseCase extends BaseUseCase<Failure,
+    ForgetPasswordOrRecentCodeResponse, ForgetPasswordParameter> {
   final BaseAuthenticationRepository baseAuthenticationRepository;
 
   ForgetPasswordOrRecentCodeUseCase(this.baseAuthenticationRepository);
- @override
-  Future<
-      Either<Failure,
-          ForgetPasswordOrRecentCodeResponse>> call(
+
+  @override
+  Future<Either<Failure, ForgetPasswordOrRecentCodeResponse>> call(
       ForgetPasswordParameter parameter) async {
-    return await baseAuthenticationRepository.forgetPasswordOrRecentCode(parameter);
+    return await baseAuthenticationRepository
+        .forgetPasswordOrRecentCode(parameter);
   }
 }
 

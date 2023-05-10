@@ -5,11 +5,11 @@ import 'package:wqty/core/utils/app_size.dart';
 class Button extends StatelessWidget {
   final String state;
   final Widget child;
- final Function onPressed;
+  final Function onPressed;
 
-   const Button({
+  const Button({
     Key? key,
-     required this.state,
+    required this.state,
     required this.child,
     required this.onPressed,
   }) : super(key: key);
@@ -17,9 +17,12 @@ class Button extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return SizedBox(
-      height:(KSize.screenWidth > 400 && KSize.screenHeight > 550)
-          ? 50 : KSize.getProportionateScreenHeight(55),
-      width: KSize.screenWidth>400?KSize.getProportionateScreenWidth(200):double.infinity,
+      height: (KSize.screenWidth > 400 && KSize.screenHeight > 550)
+          ? 50
+          : KSize.getProportionateScreenHeight(55),
+      width: KSize.screenWidth > 400
+          ? KSize.getProportionateScreenWidth(200)
+          : double.infinity,
       child: ElevatedButton(
         style: state == "OnLoadingState"
             ? ButtonStyle(

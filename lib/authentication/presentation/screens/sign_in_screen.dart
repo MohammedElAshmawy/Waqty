@@ -9,7 +9,7 @@ import 'package:wqty/core/utils/app_strings.dart';
 import 'package:wqty/core/utils/app_constant.dart';
 import 'package:wqty/home/presentation/screens/bottomNavigation_screen.dart';
 import 'package:wqty/core/network/errors_screen/error_screen.dart';
-import '../Widgets/appBar_authentication.dart';
+import '../Widgets/app_bar_authentication.dart';
 import '../Widgets/button.dart';
 import '../Widgets/text_field.dart';
 import '../widgets/text_span_have_account.dart';
@@ -29,7 +29,7 @@ class SignInScreen extends StatelessWidget {
 
     return Scaffold(
       backgroundColor: KColors.backgroundColor,
-      appBar: AppBarAuthentication(),
+      appBar: const AppBarAuthentication(),
       body: SizedBox(
          height: queryData.size.height-const AppBarAuthentication().preferredSize.height-queryData.padding.top,
         child: SingleChildScrollView(

@@ -1,6 +1,6 @@
 import 'package:dartz/dartz.dart';
 import 'package:equatable/equatable.dart';
-import 'package:wqty/authentication/domain/entities/login/Login.dart';
+import 'package:wqty/authentication/domain/entities/login/login.dart';
 import 'package:wqty/authentication/domain/repository/base_authentication_repository.dart';
 import 'package:wqty/core/exceptions/failure.dart';
 import 'package:wqty/core/use_case/base_use_case.dart';

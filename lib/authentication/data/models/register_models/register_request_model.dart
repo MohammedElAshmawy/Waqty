@@ -1,6 +1,4 @@
-
-
-import 'package:wqty/authentication/domain/entities/Register/RegisterRequest.dart';
+import 'package:wqty/authentication/domain/entities/Register/register_request.dart';
 
 class RegisterRequestModel extends RegisterRequest {
   const RegisterRequestModel({

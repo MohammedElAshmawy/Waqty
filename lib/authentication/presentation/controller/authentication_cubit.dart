@@ -2,10 +2,10 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:wqty/authentication/domain/entities/Register/DataRegister.dart';
+import 'package:wqty/authentication/domain/entities/Register/rata_register.dart';
 import 'package:wqty/authentication/domain/entities/forget_password/forget_password_or_recent_code_response.dart';
 import 'package:wqty/authentication/domain/entities/person_data.dart';
-import 'package:wqty/authentication/domain/use_cases/Login_use_case.dart';
+import 'package:wqty/authentication/domain/use_cases/login_use_case.dart';
 import 'package:wqty/authentication/domain/use_cases/forget_password_or_recent_code_use_case.dart';
 import 'package:wqty/authentication/domain/use_cases/gender_use_case.dart';
 import 'package:wqty/authentication/domain/use_cases/register_use_case.dart';
@@ -68,8 +68,6 @@ class AuthenticationCubit extends Cubit<AuthenticationState> {
     if (currentPage != 2) {
       nextPageView(context);
     } else if (currentPage == 2) {
-      ///
-
       KConstant.setDataInShared(key: "boarding", value: false);
       KConstant.navigateReplacementToNextScreen(
           context, const BoardingScreen());
@@ -98,8 +96,6 @@ class AuthenticationCubit extends Cubit<AuthenticationState> {
     }
   }
 
-  //...
-
   TextEditingController emailEditingControllerSignIn = TextEditingController();
   TextEditingController passwordEditingControllerSignIn = TextEditingController();
   final GlobalKey<FormState> emailFormKeySignIn = GlobalKey();
@@ -117,14 +113,13 @@ class AuthenticationCubit extends Cubit<AuthenticationState> {
         emit(OnLoginErrorState(l.message));
       }, (r) {
         emit(OnLoginSuccessState(r.data));
+        clearTextController();
       });
-      // clearTextController();
     }).catchError((error) {
       emit(OnCatchErrorState());
     });
   }
 
-  //.............
 
   GlobalKey<FormState> firstNameRegisterGlobalKey = GlobalKey();
   GlobalKey<FormState> lastNameRegisterGlobalKey = GlobalKey();
@@ -162,7 +157,6 @@ class AuthenticationCubit extends Cubit<AuthenticationState> {
       value.fold((l) {
         emit(OnRegisterErrorState(l.message));
       }, (r) {
-        print(r.verifyCode);
         emit(OnRegisterSuccessState(r));
       });
     }).catchError((onError) {
@@ -170,7 +164,6 @@ class AuthenticationCubit extends Cubit<AuthenticationState> {
     });
   }
 
-  //...
   String? gender;
 
   setGenderZeroOrOne(String genderZeroOrOne) {
@@ -190,12 +183,10 @@ class AuthenticationCubit extends Cubit<AuthenticationState> {
         emit(OnGenderSuccessState());
       });
     }).catchError((error) {
-      print(error);
       emit(OnCatchErrorState());
     });
   }
 
-  //...
   GlobalKey<FormState> globalKeyValidationRegister1 = GlobalKey();
   GlobalKey<FormState> globalKeyValidationRegister2 = GlobalKey();
   GlobalKey<FormState> globalKeyValidationRegister3 = GlobalKey();
@@ -215,20 +206,17 @@ class AuthenticationCubit extends Cubit<AuthenticationState> {
   FocusNode focusNodeValidationRegister3 = FocusNode();
   FocusNode focusNodeValidationRegister4 = FocusNode();
 
-  ///
-  int second = 9;
-  int minutes = 0;
+  int second = 59;
+  int minutes = 01;
   Timer? timer;
 
   void startTimer() {
-    second = 9;
-    minutes = 0;
+    second = 59;
+    minutes = 01;
     const oneSec = Duration(seconds: 1);
     timer = Timer.periodic(
       oneSec,
       (Timer timer) {
-        print("min $minutes");
-        print("Sec$second");
         if (second == 0 && minutes != 0) {
           minutes--;
           second = 59;
@@ -254,42 +242,35 @@ class AuthenticationCubit extends Cubit<AuthenticationState> {
               editingControllerValidationRegister4.text),
     ).then((value) {
       value.fold((l) {
-        print(l.message);
         emit(OnVerifyCodeErrorState(l.message));
       }, (r) {
-        print(r.message);
         emit(OnVerifyCodeSuccessState());
+        clearTextController();
       });
     }).catchError((error) {
-      print(error);
       emit(OnCatchErrorState());
     });
+    clearTextController();
   }
 
-  //...
   TextEditingController emailEditingControllerForgetPassword =
       TextEditingController();
 
   final GlobalKey<FormState> emailFormKeyForgetPassword = GlobalKey();
 int? verifyCodeOrResetCode;
   forgetPassword() {
-    print("ooooooooo");
+    // clearTextController();
     emit(OnLoadingForgetPasswordState());
     forgetPasswordOrRecentCodeUseCase(
       ForgetPasswordParameter(email: emailEditingControllerForgetPassword.text),
     ).then((value) {
       value.fold((l) {
-        print(l.message[0]);
         emit(OnForgetPasswordErrorState(l.message));
       }, (r) {
-        print("forget");
         verifyCodeOrResetCode=r.data.verifyCode;
-        print(r.data.email);
-        print(r.data.verifyCode);
         emit(OnForgetPasswordSuccessState(r.data));
       });
     }).catchError((error) {
-      print(error);
       emit(OnCatchErrorState());
     });
   }
@@ -301,22 +282,17 @@ int? verifyCodeOrResetCode;
       ),
     ).then((value) {
       value.fold((l) {
-        print(l.message[0]);
         emit(OnResendPasswordErrorState(l.message));
       }, (r) {
-        print("resent");
         verifyCodeOrResetCode=r.data.verifyCode;
-        print(r.data.email);
-        print(r.data.verifyCode);
         emit(OnResendPasswordSuccessState(r.data));
       });
     }).catchError((error) {
-      print(error);
       emit(OnCatchErrorState());
     });
   }
 
-  //...
+
   GlobalKey<FormState> globalKeyValidationResetPassword1 = GlobalKey();
   GlobalKey<FormState> globalKeyValidationResetPassword2 = GlobalKey();
   GlobalKey<FormState> globalKeyValidationResetPassword3 = GlobalKey();
@@ -335,7 +311,7 @@ int? verifyCodeOrResetCode;
   FocusNode focusNodeValidationResetPassword2 = FocusNode();
   FocusNode focusNodeValidationResetPassword3 = FocusNode();
   FocusNode focusNodeValidationResetPassword4 = FocusNode();
-///
+
   verifyCodeForgetPasswordTrueOrFalse() {
     emit(OnLoadingVerifyCodeState());
     try {
@@ -345,8 +321,6 @@ int? verifyCodeOrResetCode;
               editingControllerCodeValidationResetPassword3.text +
               editingControllerCodeValidationResetPassword4.text) {
         emit(OnVerifyCodeSuccessState(code: verifyCodeOrResetCode!.toString()));
-        ///
-        clearTextController();
       } else {
         emit(OnVerifyCodeErrorState("verification code is not valid."));
       }
@@ -355,7 +329,6 @@ int? verifyCodeOrResetCode;
     }
   }
 
-  //...
 
   TextEditingController passwordEditingControllerResetPassword =
       TextEditingController();
@@ -380,25 +353,36 @@ int? verifyCodeOrResetCode;
         emit(OnResetPasswordErrorState(l.message));
       }, (r) {
         emit(OnResetPasswordSuccessState());
-        passwordEditingControllerResetPassword.clear();
-        confirmPasswordEditingControllerResetPassword.clear();
+        clearTextController();
       });
     }).catchError((error) {
-      print(error);
       emit(OnCatchErrorState());
     });
   }
 
   clearTextController(){
+    firstNameEditingControllerRegister.clear();
+    lastNameEditingControllerRegister.clear();
+    emailEditingControllerRegister.clear();
+    passwordEditingControllerRegister.clear();
+    gender=null;
+    editingControllerValidationRegister1.clear();
+    editingControllerValidationRegister2.clear();
+    editingControllerValidationRegister3.clear();
+    editingControllerValidationRegister4.clear();
     emailEditingControllerSignIn.clear();
     passwordEditingControllerSignIn.clear();
+    emailEditingControllerForgetPassword.clear();
+    verifyCodeOrResetCode=null;
     editingControllerCodeValidationResetPassword1.clear();
     editingControllerCodeValidationResetPassword2.clear();
     editingControllerCodeValidationResetPassword3.clear();
     editingControllerCodeValidationResetPassword4.clear();
+
+    passwordEditingControllerResetPassword.clear();
+    confirmPasswordEditingControllerResetPassword.clear();
   }
 
-  //...
 
   static AuthenticationCubit get(context) => BlocProvider.of(context);
 }

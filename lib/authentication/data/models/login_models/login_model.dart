@@ -1,5 +1,5 @@
 import 'package:wqty/authentication/data/models/person_data_model.dart';
-import 'package:wqty/authentication/domain/entities/login/Login.dart';
+import 'package:wqty/authentication/domain/entities/login/login.dart';
 
 class LoginModel extends Login {
   const LoginModel({

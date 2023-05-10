@@ -1,4 +1,4 @@
-import 'package:wqty/authentication/domain/entities/login/Login_send_data.dart';
+import 'package:wqty/authentication/domain/entities/login/login_request_data.dart';
 
 class LoginSendDataModel extends LoginSendData {
   const LoginSendDataModel({

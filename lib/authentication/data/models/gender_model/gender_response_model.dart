@@ -1,5 +1,4 @@
-
-import 'package:wqty/authentication/domain/entities/gender/gender_Response.dart';
+import 'package:wqty/authentication/domain/entities/gender/gender_response.dart';
 
 class GenderResponseModel extends GenderResponse {
   const GenderResponseModel({

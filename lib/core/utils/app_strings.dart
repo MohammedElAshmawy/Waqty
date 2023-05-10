@@ -67,7 +67,7 @@ class KString{
 
 
   static const  resetPasswordTitle="Reset Password";
-  static const  resetPasswordText="Hey ahmed\nRemember this time!";
+  static String resetPasswordText(String name)=>"Hey $name\nRemember this time!";
 
   static const  confirmPassword="Confirm Password";
 

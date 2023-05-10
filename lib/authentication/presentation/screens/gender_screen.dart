@@ -11,7 +11,7 @@ import 'package:wqty/core/utils/app_constant.dart';
 import 'package:wqty/core/utils/app_size.dart';
 
 import '../../../core/utils/app_strings.dart';
-import '../Widgets/appBar_authentication.dart';
+import '../Widgets/app_bar_authentication.dart';
 
 class GenderScreen extends StatelessWidget {
   const GenderScreen({Key? key}) : super(key: key);
