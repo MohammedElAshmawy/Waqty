@@ -157,6 +157,7 @@ class AuthenticationCubit extends Cubit<AuthenticationState> {
       value.fold((l) {
         emit(OnRegisterErrorState(l.message));
       }, (r) {
+        print(r.verifyCode);
         emit(OnRegisterSuccessState(r));
       });
     }).catchError((onError) {
@@ -259,7 +260,6 @@ class AuthenticationCubit extends Cubit<AuthenticationState> {
   final GlobalKey<FormState> emailFormKeyForgetPassword = GlobalKey();
 int? verifyCodeOrResetCode;
   forgetPassword() {
-    // clearTextController();
     emit(OnLoadingForgetPasswordState());
     forgetPasswordOrRecentCodeUseCase(
       ForgetPasswordParameter(email: emailEditingControllerForgetPassword.text),
@@ -268,6 +268,7 @@ int? verifyCodeOrResetCode;
         emit(OnForgetPasswordErrorState(l.message));
       }, (r) {
         verifyCodeOrResetCode=r.data.verifyCode;
+        print(r.data.verifyCode);
         emit(OnForgetPasswordSuccessState(r.data));
       });
     }).catchError((error) {
@@ -285,6 +286,8 @@ int? verifyCodeOrResetCode;
         emit(OnResendPasswordErrorState(l.message));
       }, (r) {
         verifyCodeOrResetCode=r.data.verifyCode;
+        print(r.data.verifyCode);
+
         emit(OnResendPasswordSuccessState(r.data));
       });
     }).catchError((error) {

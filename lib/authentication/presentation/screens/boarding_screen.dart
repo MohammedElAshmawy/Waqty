@@ -1,5 +1,7 @@
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
+import 'package:wqty/authentication/presentation/controller/authentication_cubit.dart';
+import 'package:wqty/authentication/presentation/controller/authentication_cubit.dart';
 import 'package:wqty/core/theme/app_colors/app_colors_white_theme.dart';
 import 'package:wqty/core/utils/app_constant.dart';
 import 'package:wqty/core/utils/app_size.dart';
@@ -109,6 +111,7 @@ class BoardingScreen extends StatelessWidget {
   TextButton signInTextOnButton(BuildContext context) {
     return TextButton(
       onPressed: () {
+        AuthenticationCubit.get(context).clearTextController();
         KConstant.navigateToNextScreen(context, const SignInScreen());
       },
       child: Padding(
@@ -151,6 +154,7 @@ class BoardingScreen extends StatelessWidget {
   TextButton registerTextOnButton(BuildContext context) {
     return TextButton(
       onPressed: () {
+        AuthenticationCubit.get(context).clearTextController();
         KConstant.navigateToNextScreen(context, const RegisterScreen());
       },
       child: Text(

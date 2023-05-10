@@ -38,7 +38,8 @@ class SignInScreen extends StatelessWidget {
             height:queryData.size.height>500?
             queryData.size.height-const AppBarAuthentication().preferredSize.height-queryData.padding.top:
             queryData.size.height>350? KSize.getProportionateScreenHeight(850):
-            KSize.getProportionateScreenHeight(900),            child: Column(
+            KSize.getProportionateScreenHeight(900),
+            child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 SizedBox(height: KSize.getProportionateScreenHeight(20),),
@@ -140,10 +141,13 @@ class SignInScreen extends StatelessWidget {
         Padding(
           padding:  EdgeInsets.only(right:KSize.screenWidth>400? 24 : KSize.getProportionateScreenWidth(24)),
           child: InkWell(
-            onTap: () => KConstant.navigateToNextScreen(
-              context,
-             const ForgetPasswordScreen(),
-            ),
+            onTap: () {
+              AuthenticationCubit.get(context).clearTextController();
+              KConstant.navigateToNextScreen(
+                context,
+                const ForgetPasswordScreen(),
+              );
+            },
             child: Text(
               KString.signInForgetPassword,
               style: Theme.of(context).textTheme.headlineMedium!.copyWith(
