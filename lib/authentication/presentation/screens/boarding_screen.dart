@@ -112,7 +112,7 @@ class BoardingScreen extends StatelessWidget {
     return TextButton(
       onPressed: () {
         AuthenticationCubit.get(context).clearTextController();
-        KConstant.navigateToNextScreen(context, const SignInScreen());
+        KConstant.navigateToNextScreen(context,  SignInScreen());
       },
       child: Padding(
         padding: EdgeInsets.only(

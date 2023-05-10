@@ -173,7 +173,7 @@ class RegisterScreen extends StatelessWidget {
       otherText: KString.textSignIn,
       onPressed: () => KConstant.navigateReplacementToNextScreen(
         context,
-       const SignInScreen(),
+        SignInScreen(),
       ),
     );
   }
