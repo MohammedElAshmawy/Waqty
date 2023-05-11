@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_offline/flutter_offline.dart';
 import 'package:toast/toast.dart';
 import 'package:wqty/Authentication/presentation/Screens/sign_in_screen.dart';
 import 'package:wqty/authentication/presentation/controller/authentication_cubit.dart';
@@ -17,8 +18,8 @@ import '../widgets/text_span_have_account.dart';
 import 'gender_screen.dart';
 
 class RegisterScreen extends StatelessWidget {
-  const RegisterScreen({Key? key}) : super(key: key);
-
+   RegisterScreen({Key? key}) : super(key: key);
+  bool? connected;
   @override
   Widget build(BuildContext context) {
     MediaQueryData queryData=MediaQuery.of(context);
@@ -28,41 +29,55 @@ class RegisterScreen extends StatelessWidget {
     return Scaffold(
         backgroundColor: KColors.backgroundColor,
         appBar: const AppBarAuthentication(),
-        body: SizedBox(
-          height: queryData.size.height-const AppBarAuthentication().preferredSize.height-queryData.padding.top,
+      body: OfflineBuilder(connectivityBuilder: (BuildContext context,
+          ConnectivityResult connectivity, Widget child) {
+        connected = connectivity != ConnectivityResult.none;
+        return SizedBox(
+          height: queryData.size.height -
+              const AppBarAuthentication().preferredSize.height -
+              queryData.padding.top,
           child: SingleChildScrollView(
-            padding: EdgeInsets.symmetric(horizontal: KSize.screenWidth > 400 ? 32 : KSize.getProportionateScreenWidth(24)),
+            padding: EdgeInsets.symmetric(
+                horizontal: KSize.screenWidth > 400
+                    ? 32
+                    : KSize.getProportionateScreenWidth(24)),
             physics: const BouncingScrollPhysics(),
-              child: SizedBox(
-                height:queryData.size.height>500?
-                queryData.size.height-const AppBarAuthentication().preferredSize.height-queryData.padding.top:
-                queryData.size.height>350? KSize.getProportionateScreenHeight(850):
-                KSize.getProportionateScreenHeight(900),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    SizedBox(height: KSize.getProportionateScreenHeight(40)),
-                    title(context),
-                    SizedBox(height: KSize.getProportionateScreenHeight(5)),
-                    text(context),
-                    SizedBox(height: KSize.getProportionateScreenHeight(40)),
-                    firstNameAndLastName(context),
-                    SizedBox(height: KSize.getProportionateScreenHeight(15)),
-                    emailTextField(context),
-                    SizedBox(height: KSize.getProportionateScreenHeight(10)),
-                    codeAndPhone(context),
-                    SizedBox(height: KSize.getProportionateScreenHeight(10)),
-                    passwordField(),
-                    SizedBox(height: KSize.getProportionateScreenHeight(35)),
-                    nextButton(context),
-                    const Spacer(),
-                    methodTextSpanHaveAccountOrSignIn(context),
-                    SizedBox(height: KSize.getProportionateScreenHeight(30)),
-                  ],
-            ),
+            child: SizedBox(
+              height: queryData.size.height > 500
+                  ? queryData.size.height -
+                      const AppBarAuthentication().preferredSize.height -
+                      queryData.padding.top
+                  : queryData.size.height > 350
+                      ? KSize.getProportionateScreenHeight(850)
+                      : KSize.getProportionateScreenHeight(900),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  SizedBox(height: KSize.getProportionateScreenHeight(40)),
+                  title(context),
+                  SizedBox(height: KSize.getProportionateScreenHeight(5)),
+                  text(context),
+                  SizedBox(height: KSize.getProportionateScreenHeight(40)),
+                  firstNameAndLastName(context),
+                  SizedBox(height: KSize.getProportionateScreenHeight(15)),
+                  emailTextField(context),
+                  SizedBox(height: KSize.getProportionateScreenHeight(10)),
+                  codeAndPhone(context),
+                  SizedBox(height: KSize.getProportionateScreenHeight(10)),
+                  passwordField(),
+                  SizedBox(height: KSize.getProportionateScreenHeight(35)),
+                  nextButton(context),
+                  const Spacer(),
+                  methodTextSpanHaveAccountOrSignIn(context),
+                  SizedBox(height: KSize.getProportionateScreenHeight(30)),
+                ],
               ),
+            ),
           ),
-        ),
+        );
+      },
+        child: const CircularProgressIndicator(),
+      ),
     );
   }
 
@@ -219,10 +234,8 @@ class RegisterScreen extends StatelessWidget {
           KConstant.toast(state.errorMessage);
         } else if (state is OnRegisterSuccessState) {
           KConstant.setDataInShared(key: 'token',value: state.data.user.token.accessToken);
-          KApiConstant.userToken = state.data.user.token.accessToken;
-          KConstant.navigateReplacementToNextScreen(context,const GenderScreen());
+          KConstant.navigateReplacementToNextScreen(context, GenderScreen());
         } else if (state is OnCatchErrorState) {
-          ///
           KConstant.navigateToNextScreen(context,const ErrorScreen());
         }
 
@@ -235,50 +248,55 @@ class RegisterScreen extends StatelessWidget {
                 KString.textNext,
               ),
               onPressed: () {
-                if (!AuthenticationCubit.get(context)
-                        .firstNameRegisterGlobalKey
-                        .currentState!
-                        .validate() ||
-                    !AuthenticationCubit.get(context)
-                        .lastNameRegisterGlobalKey
-                        .currentState!
-                        .validate() ||
-                    !AuthenticationCubit.get(context)
-                        .emailRegisterGlobalKey
-                        .currentState!
-                        .validate() ||
-                    !AuthenticationCubit.get(context)
-                        .phoneRegisterGlobalKey
-                        .currentState!
-                        .validate() ||
-                    !AuthenticationCubit.get(context)
-                        .passwordRegisterGlobalKey
-                        .currentState!
-                        .validate()) {
-                  return;
+                if(connected!){
+                  if (!AuthenticationCubit.get(context)
+                      .firstNameRegisterGlobalKey
+                      .currentState!
+                      .validate() ||
+                      !AuthenticationCubit.get(context)
+                          .lastNameRegisterGlobalKey
+                          .currentState!
+                          .validate() ||
+                      !AuthenticationCubit.get(context)
+                          .emailRegisterGlobalKey
+                          .currentState!
+                          .validate() ||
+                      !AuthenticationCubit.get(context)
+                          .phoneRegisterGlobalKey
+                          .currentState!
+                          .validate() ||
+                      !AuthenticationCubit.get(context)
+                          .passwordRegisterGlobalKey
+                          .currentState!
+                          .validate()) {
+                    return;
+                  }
+                  FocusScope.of(context).unfocus();
+                  AuthenticationCubit.get(context)
+                      .firstNameRegisterGlobalKey
+                      .currentState!
+                      .save;
+                  AuthenticationCubit.get(context)
+                      .lastNameRegisterGlobalKey
+                      .currentState!
+                      .save;
+                  AuthenticationCubit.get(context)
+                      .emailRegisterGlobalKey
+                      .currentState!
+                      .save;
+                  AuthenticationCubit.get(context)
+                      .phoneRegisterGlobalKey
+                      .currentState!
+                      .save;
+                  AuthenticationCubit.get(context)
+                      .passwordRegisterGlobalKey
+                      .currentState!
+                      .save;
+                  AuthenticationCubit.get(context).register();
+                }else {
+                KConstant.toast(KString.errorToast);
                 }
-                FocusScope.of(context).unfocus();
-                AuthenticationCubit.get(context)
-                    .firstNameRegisterGlobalKey
-                    .currentState!
-                    .save;
-                AuthenticationCubit.get(context)
-                    .lastNameRegisterGlobalKey
-                    .currentState!
-                    .save;
-                AuthenticationCubit.get(context)
-                    .emailRegisterGlobalKey
-                    .currentState!
-                    .save;
-                AuthenticationCubit.get(context)
-                    .phoneRegisterGlobalKey
-                    .currentState!
-                    .save;
-                AuthenticationCubit.get(context)
-                    .passwordRegisterGlobalKey
-                    .currentState!
-                    .save;
-                AuthenticationCubit.get(context).register();
+
               }),
         );
       },

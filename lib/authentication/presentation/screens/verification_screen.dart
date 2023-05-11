@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_offline/flutter_offline.dart';
 import 'package:toast/toast.dart';
 import 'package:wqty/Authentication/presentation/Widgets/app_bar_authentication.dart';
 import 'package:wqty/authentication/presentation/Widgets/button.dart';
@@ -17,8 +18,9 @@ class VerificationScreen extends StatelessWidget {
   final bool register;
   final String name;
   final String email;
+  bool? connected;
 
-  const VerificationScreen(
+   VerificationScreen(
       {required this.register,
       required this.name,
       required this.email,
@@ -32,62 +34,88 @@ class VerificationScreen extends StatelessWidget {
     KSize().init(context);
     return Scaffold(
       appBar: const AppBarAuthentication(),
-      body: SizedBox(
-        height: queryData.size.height-const AppBarAuthentication().preferredSize.height-queryData.padding.top,
-        child: SingleChildScrollView(
-          child: SizedBox(
-            height: queryData.size.height-const AppBarAuthentication().preferredSize.height-queryData.padding.top,
-            child: Padding(
-              padding:  EdgeInsets.symmetric(horizontal: KSize.screenWidth>400?24:KSize.getProportionateScreenWidth(24)),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  SizedBox(height: KSize.getProportionateScreenHeight(20)),
-                  title(context),
-                  SizedBox(height: KSize.getProportionateScreenHeight(10)),
-                  text(context, KString.verificationTextHey + name),
-                  SizedBox(height: KSize.getProportionateScreenHeight(10)),
-                  text(context, KString.verificationTextVerify),
-                  SizedBox(height: KSize.getProportionateScreenHeight(10)),
-                  subText(
-                      context,
-                      "${KString.verificationSubTextVerification}${email.substring(0, (email.indexOf("@") / 2).floor())}***"
-                          "${email.substring(email.indexOf("@") +
-                              ((email.length - email.indexOf("@")) / 2).floor())}",false),
-                  SizedBox(height: KSize.getProportionateScreenHeight(20)),
-                  verifyCodeTextField(context, register),
-                  SizedBox(height: KSize.getProportionateScreenHeight(20)),
-                  if(!register)
-                  BlocConsumer<AuthenticationCubit, AuthenticationState>(
-                    buildWhen: (previous, current){
-                      return current is OnVerifyCodeTimerState ;
-                    },
-                    listener: (context, state) {},
-                    builder: (context, state) {
-                      return Center(
-                        child: AuthenticationCubit.get(context).timer!.isActive?
-                        subText(context,
-                            "${KString.verificationResendIn} ${AuthenticationCubit.get(context).minutes.toString().padLeft(2, '0')}:"
-                                "${AuthenticationCubit.get(context).second.toString().padLeft(2, '0')}",false):
-                         TextButton(child:  subText(context,KString.verificationResendIn.split(" ")[0],true),
-                           onPressed: (){
-                           AuthenticationCubit.get(context).startTimer();
-                           AuthenticationCubit.get(context).resendPassword();
-                         },),
-                      );
-                    },
-                  ),
-                  const Spacer(),
-                  buttonConfirm(context, register),
-                  SizedBox(height: KSize.getProportionateScreenHeight(20)),
-                ],
+      body: OfflineBuilder(connectivityBuilder: (BuildContext context,
+          ConnectivityResult connectivity, Widget child) {
+        connected = connectivity != ConnectivityResult.none;
+        return SizedBox(
+          height: queryData.size.height -
+              const AppBarAuthentication().preferredSize.height -
+              queryData.padding.top,
+          child: SingleChildScrollView(
+            child: SizedBox(
+              height: queryData.size.height -
+                  const AppBarAuthentication().preferredSize.height -
+                  queryData.padding.top,
+              child: Padding(
+                padding: EdgeInsets.symmetric(
+                    horizontal: KSize.screenWidth > 400
+                        ? 24
+                        : KSize.getProportionateScreenWidth(24)),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    SizedBox(height: KSize.getProportionateScreenHeight(20)),
+                    title(context),
+                    SizedBox(height: KSize.getProportionateScreenHeight(10)),
+                    text(context, KString.verificationTextHey + name),
+                    SizedBox(height: KSize.getProportionateScreenHeight(10)),
+                    text(context, KString.verificationTextVerify),
+                    SizedBox(height: KSize.getProportionateScreenHeight(10)),
+                    subText(
+                        context,
+                        "${KString.verificationSubTextVerification}${email.substring(0, (email.indexOf("@") / 2).floor())}***"
+                        "${email.substring(email.indexOf("@") + ((email.length - email.indexOf("@")) / 2).floor())}",
+                        false),
+                    SizedBox(height: KSize.getProportionateScreenHeight(20)),
+                    verifyCodeTextField(context, register),
+                    SizedBox(height: KSize.getProportionateScreenHeight(20)),
+                    if (!register)
+                      BlocConsumer<AuthenticationCubit, AuthenticationState>(
+                        buildWhen: (previous, current) {
+                          return current is OnVerifyCodeTimerState;
+                        },
+                        listener: (context, state) {},
+                        builder: (context, state) {
+                          return Center(
+                            child: AuthenticationCubit.get(context)
+                                    .timer!
+                                    .isActive
+                                ? subText(
+                                    context,
+                                    "${KString.verificationResendIn} ${AuthenticationCubit.get(context).minutes.toString().padLeft(2, '0')}:"
+                                    "${AuthenticationCubit.get(context).second.toString().padLeft(2, '0')}",
+                                    false)
+                                : TextButton(
+                                    child: subText(
+                                        context,
+                                        KString.verificationResendIn
+                                            .split(" ")[0],
+                                        true),
+                                    onPressed: () {
+                                      AuthenticationCubit.get(context)
+                                          .startTimer();
+                                      AuthenticationCubit.get(context)
+                                          .resendPassword();
+                                    },
+                                  ),
+                          );
+                        },
+                      ),
+                    const Spacer(),
+                    buttonConfirm(context, register),
+                    SizedBox(height: KSize.getProportionateScreenHeight(20)),
+                  ],
+                ),
               ),
             ),
           ),
-        ),
+        );
+      },
+        child: const CircularProgressIndicator(),
       ),
     );
   }
+
   Text title(BuildContext context) {
     return Text(
       KString.verificationTitle,
@@ -283,84 +311,88 @@ class VerificationScreen extends StatelessWidget {
                 : "notOnLoadingState",
             child: const Text(KString.textConfirm),
             onPressed: () {
-              if (register) {
-                if (!AuthenticationCubit
-                    .get(context)
-                    .globalKeyValidationRegister1
-                    .currentState!
-                    .validate() ||
-                    !AuthenticationCubit
+                if (connected!) {
+                  if (register) {
+                    if (!AuthenticationCubit
                         .get(context)
+                        .globalKeyValidationRegister1
+                        .currentState!
+                        .validate() ||
+                        !AuthenticationCubit
+                            .get(context)
+                            .globalKeyValidationRegister2
+                            .currentState!
+                            .validate() ||
+                        !AuthenticationCubit.get(context)
+                            .globalKeyValidationRegister3
+                            .currentState!
+                            .validate() ||
+                        !AuthenticationCubit.get(context)
+                            .globalKeyValidationRegister4
+                            .currentState!
+                            .validate()) {
+                      return;
+                    }
+                    FocusScope.of(context).unfocus();
+                    AuthenticationCubit.get(context)
+                        .globalKeyValidationRegister1
+                        .currentState!
+                        .save;
+                    AuthenticationCubit.get(context)
                         .globalKeyValidationRegister2
                         .currentState!
-                        .validate() ||
-                    !AuthenticationCubit.get(context)
+                        .save;
+                    AuthenticationCubit.get(context)
                         .globalKeyValidationRegister3
                         .currentState!
-                        .validate() ||
-                    !AuthenticationCubit.get(context)
+                        .save;
+                    AuthenticationCubit.get(context)
                         .globalKeyValidationRegister4
                         .currentState!
-                        .validate()) {
-                  return;
-                }
-                FocusScope.of(context).unfocus();
-                AuthenticationCubit.get(context)
-                    .globalKeyValidationRegister1
-                    .currentState!
-                    .save;
-                AuthenticationCubit.get(context)
-                    .globalKeyValidationRegister2
-                    .currentState!
-                    .save;
-                AuthenticationCubit.get(context)
-                    .globalKeyValidationRegister3
-                    .currentState!
-                    .save;
-                AuthenticationCubit.get(context)
-                    .globalKeyValidationRegister4
-                    .currentState!
-                    .save;
-                AuthenticationCubit.get(context).verifyCodeRegisterTrueOrFalse();
-              } else if (!register) {
-                if (!AuthenticationCubit
-                    .get(context)
-                    .globalKeyValidationResetPassword1
-                    .currentState!
-                    .validate() ||
-                    !AuthenticationCubit
+                        .save;
+                    AuthenticationCubit.get(context).verifyCodeRegisterTrueOrFalse();
+                  } else if (!register) {
+                    if (!AuthenticationCubit
                         .get(context)
-                        .globalKeyValidationResetPassword2
+                        .globalKeyValidationResetPassword1
                         .currentState!
                         .validate() ||
-                    !AuthenticationCubit.get(context)
+                        !AuthenticationCubit
+                            .get(context)
+                            .globalKeyValidationResetPassword2
+                            .currentState!
+                            .validate() ||
+                        !AuthenticationCubit.get(context)
+                            .globalKeyValidationResetPassword3
+                            .currentState!.validate() ||
+                        !AuthenticationCubit.get(context)
+                            .globalKeyValidationResetPassword4
+                            .currentState!
+                            .validate()) {
+                      return;
+                    }
+                    FocusScope.of(context).unfocus();
+                    AuthenticationCubit.get(context)
+                        .globalKeyValidationResetPassword1
+                        .currentState!
+                        .save;
+                    AuthenticationCubit.get(context)
+                        .globalKeyValidationResetPassword2
+                        .currentState!
+                        .save;
+                    AuthenticationCubit.get(context)
                         .globalKeyValidationResetPassword3
-                        .currentState!.validate() ||
-                    !AuthenticationCubit.get(context)
+                        .currentState!
+                        .save;
+                    AuthenticationCubit.get(context)
                         .globalKeyValidationResetPassword4
                         .currentState!
-                        .validate()) {
-                  return;
+                        .save;
+                    AuthenticationCubit.get(context).verifyCodeForgetPasswordTrueOrFalse();
+                  }
+                } else {
+                  KConstant.toast(KString.errorToast);
                 }
-                FocusScope.of(context).unfocus();
-                AuthenticationCubit.get(context)
-                    .globalKeyValidationResetPassword1
-                    .currentState!
-                    .save;
-                AuthenticationCubit.get(context)
-                    .globalKeyValidationResetPassword2
-                    .currentState!
-                    .save;
-                AuthenticationCubit.get(context)
-                    .globalKeyValidationResetPassword3
-                    .currentState!
-                    .save;
-                AuthenticationCubit.get(context)
-                    .globalKeyValidationResetPassword4
-                    .currentState!
-                    .save;
-                AuthenticationCubit.get(context).verifyCodeForgetPasswordTrueOrFalse();
-              }
             }
           ),
         );

@@ -95,7 +95,7 @@ class MyApp extends StatelessWidget {
 
         // home:   RegisterScreen()
         // home:   ss(),
-        // home: tee(),
+        // home: ErrorScreen(),
         home: const SplashScreen(),
       ),
     );

@@ -12,19 +12,22 @@ class ErrorScreen extends StatelessWidget {
 
     return Scaffold(
       body: Center(
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            const Spacer(),
-            errorImage(context),
-            SizedBox(height: KSize.getProportionateScreenHeight(20),),
-            errorText(context),
-            SizedBox(height: KSize.getProportionateScreenHeight(20),),
-            checkConnectionText(context),
-            const Spacer(),
-            button(context),
-            SizedBox(height: KSize.getProportionateScreenHeight(20),),
-          ],
+        child: Padding(
+          padding: EdgeInsets.symmetric(horizontal: KSize.getProportionateScreenWidth(24.0)),
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              const Spacer(),
+              errorImage(context),
+              SizedBox(height: KSize.getProportionateScreenHeight(20),),
+              errorText(context),
+              SizedBox(height: KSize.getProportionateScreenHeight(20),),
+              checkConnectionText(context),
+              const Spacer(),
+              button(context),
+              SizedBox(height: KSize.getProportionateScreenHeight(20),),
+            ],
+          ),
         ),
       ),
     );
@@ -79,7 +82,7 @@ class ErrorScreen extends StatelessWidget {
           : double.infinity,
       child: ElevatedButton(
         onPressed: () {
-          // KConstant.navigateToNextScreen(context, BottomNavigationScreen());
+          Navigator.pop(context);
         },
         style: ButtonStyle(
           textStyle: MaterialStateProperty.all(
@@ -91,6 +94,7 @@ class ErrorScreen extends StatelessWidget {
               ),
             ),
           ),
+        ///
         child:  const Text(
           KString.backToHome,
         ),

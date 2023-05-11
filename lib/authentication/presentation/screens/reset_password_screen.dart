@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_offline/flutter_offline.dart';
 import 'package:toast/toast.dart';
 import 'package:wqty/Authentication/presentation/Widgets/app_bar_authentication.dart';
 import 'package:wqty/authentication/presentation/Widgets/text_field.dart';
@@ -14,43 +15,68 @@ import '../Widgets/button.dart';
 class ResetPasswordScreen extends StatelessWidget {
   final String email;
   final String name;
+  bool? connected;
 
-  const ResetPasswordScreen({required this.email,required this.name, Key? key})
+   ResetPasswordScreen({required this.email,required this.name, Key? key})
       : super(key: key);
 
   @override
   Widget build(BuildContext context) {
     ToastContext().init(context);
     KSize().init(context);
-    MediaQueryData queryData=MediaQuery.of(context);
+    MediaQueryData queryData = MediaQuery.of(context);
     return Scaffold(
       appBar: const AppBarAuthentication(),
-      body: SingleChildScrollView(
-        child: SizedBox(
-          height: queryData.size.height-const AppBarAuthentication().preferredSize.height-queryData.padding.top,
-          child: SingleChildScrollView(
-            padding:  EdgeInsets.symmetric(horizontal: KSize.screenWidth>400?24:KSize.getProportionateScreenWidth(24)),
+      body: OfflineBuilder(
+        connectivityBuilder: (BuildContext context,
+            ConnectivityResult connectivity, Widget child) {
+          connected = connectivity != ConnectivityResult.none;
+          return SingleChildScrollView(
             child: SizedBox(
-              height: queryData.size.height-const AppBarAuthentication().preferredSize.height-queryData.padding.top,
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  SizedBox(height: KSize.getProportionateScreenHeight(30),),
-                  title(context),
-                  SizedBox(height: KSize.getProportionateScreenHeight(20),),
-                  text(context,name),
-                  SizedBox(height: KSize.getProportionateScreenHeight(50),),
-                  resetPasswordBlocConsumer(),
-                  SizedBox(height: KSize.getProportionateScreenHeight(20),),
-                  resetConfirmPasswordBlocConsumer(),
-                  const Spacer(),
-                  buttonConfirm(context),
-                  SizedBox(height: KSize.getProportionateScreenHeight(20),),
-                ],
+              height: queryData.size.height -
+                  const AppBarAuthentication().preferredSize.height -
+                  queryData.padding.top,
+              child: SingleChildScrollView(
+                padding: EdgeInsets.symmetric(
+                    horizontal: KSize.screenWidth > 400
+                        ? 24
+                        : KSize.getProportionateScreenWidth(24)),
+                child: SizedBox(
+                  height: queryData.size.height -
+                      const AppBarAuthentication().preferredSize.height -
+                      queryData.padding.top,
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      SizedBox(
+                        height: KSize.getProportionateScreenHeight(30),
+                      ),
+                      title(context),
+                      SizedBox(
+                        height: KSize.getProportionateScreenHeight(20),
+                      ),
+                      text(context, name),
+                      SizedBox(
+                        height: KSize.getProportionateScreenHeight(50),
+                      ),
+                      resetPasswordBlocConsumer(),
+                      SizedBox(
+                        height: KSize.getProportionateScreenHeight(20),
+                      ),
+                      resetConfirmPasswordBlocConsumer(),
+                      const Spacer(),
+                      buttonConfirm(context),
+                      SizedBox(
+                        height: KSize.getProportionateScreenHeight(20),
+                      ),
+                    ],
+                  ),
+                ),
               ),
             ),
-          ),
-        ),
+          );
+        },
+        child: const CircularProgressIndicator(),
       ),
     );
   }
@@ -183,26 +209,31 @@ class ResetPasswordScreen extends StatelessWidget {
                 KString.textConfirm,
               ),
               onPressed: () {
-                if (!AuthenticationCubit.get(context)
-                        .passwordFormKeyResetPassword
-                        .currentState!
-                        .validate() ||
-                    !AuthenticationCubit.get(context)
-                        .confirmPasswordFormKeyResetPassword
-                        .currentState!
-                        .validate()) {
-                  return;
+                if(connected!){
+                  if (!AuthenticationCubit.get(context)
+                      .passwordFormKeyResetPassword
+                      .currentState!
+                      .validate() ||
+                      !AuthenticationCubit.get(context)
+                          .confirmPasswordFormKeyResetPassword
+                          .currentState!
+                          .validate()) {
+                    return;
+                  }
+                  FocusScope.of(context).unfocus();
+                  AuthenticationCubit.get(context)
+                      .passwordFormKeyResetPassword
+                      .currentState!
+                      .save;
+                  AuthenticationCubit.get(context)
+                      .confirmPasswordFormKeyResetPassword
+                      .currentState!
+                      .save;
+                  AuthenticationCubit.get(context).resetPassword(email);
+                } else {
+                  KConstant.toast(KString.errorToast);
                 }
-                FocusScope.of(context).unfocus();
-                AuthenticationCubit.get(context)
-                    .passwordFormKeyResetPassword
-                    .currentState!
-                    .save;
-                AuthenticationCubit.get(context)
-                    .confirmPasswordFormKeyResetPassword
-                    .currentState!
-                    .save;
-                AuthenticationCubit.get(context).resetPassword(email);
+
               }),
         );
       },

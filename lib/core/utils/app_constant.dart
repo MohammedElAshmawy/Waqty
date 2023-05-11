@@ -136,6 +136,6 @@ class KConstant {
     });  }
 
   static dynamic getDataFromShared({required String key}){
-    return getIt<SharedPreferences>().get(key)??true;
+    return getIt<SharedPreferences>().get(key);
   }
 }

@@ -155,7 +155,7 @@ class BoardingScreen extends StatelessWidget {
     return TextButton(
       onPressed: () {
         AuthenticationCubit.get(context).clearTextController();
-        KConstant.navigateToNextScreen(context, const RegisterScreen());
+        KConstant.navigateToNextScreen(context,  RegisterScreen());
       },
       child: Text(
         KString.textRegister,

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_offline/flutter_offline.dart';
 import 'package:toast/toast.dart';
 import 'package:wqty/Authentication/presentation/Screens/register_screen.dart';
 import 'package:wqty/Authentication/presentation/Widgets/button.dart';
@@ -14,40 +15,52 @@ import '../../../core/utils/app_strings.dart';
 import '../Widgets/app_bar_authentication.dart';
 
 class GenderScreen extends StatelessWidget {
-  const GenderScreen({Key? key}) : super(key: key);
+   GenderScreen({Key? key}) : super(key: key);
 
+   bool? connected;
   @override
   Widget build(BuildContext context) {
     ToastContext().init(context);
-    MediaQueryData queryData=MediaQuery.of(context);
+    MediaQueryData queryData = MediaQuery.of(context);
     KSize().init(context);
 
     return Scaffold(
       appBar: const AppBarAuthentication(),
-      body: SingleChildScrollView(
-        padding: EdgeInsets.symmetric(
-            horizontal: KSize.getProportionateScreenWidth(16)),
-        child: SizedBox(
-          height: queryData.size.height-const AppBarAuthentication().preferredSize.height-queryData.padding.top,
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.center,
-            children: [
-              SizedBox(
-                height: KSize.getProportionateScreenHeight(60),
-              ),
-              title(context),
-              SizedBox(
-                height: KSize.getProportionateScreenHeight(80),
-              ),
-              genderType(context),
-              const Spacer(),
-              buttonRegister(context),
-              SizedBox(
-                height: KSize.getProportionateScreenHeight(20),
-              ),
-            ],
+      body: OfflineBuilder(
+          connectivityBuilder: (BuildContext context,
+          ConnectivityResult connectivity, Widget child) {
+        connected = connectivity != ConnectivityResult.none;
+        return SingleChildScrollView(
+          padding: EdgeInsets.symmetric(
+              horizontal: KSize.getProportionateScreenWidth(16)),
+          child: SizedBox(
+            height: queryData.size.height -
+                const AppBarAuthentication().preferredSize.height -
+                queryData.padding.top,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: [
+                SizedBox(
+                  height: KSize.getProportionateScreenHeight(60),
+                ),
+                title(context),
+                SizedBox(
+                  height: KSize.getProportionateScreenHeight(80),
+                ),
+                genderType(context),
+                const Spacer(),
+                buttonRegister(context),
+                SizedBox(
+                  height: KSize.getProportionateScreenHeight(20),
+                ),
+              ],
+            ),
           ),
-        ),
+
+        );
+      },
+        child: const CircularProgressIndicator(),
+
       ),
     );
   }
@@ -240,7 +253,7 @@ class GenderScreen extends StatelessWidget {
         if (state is OnGenderErrorState) {
           KConstant.navigateReplacementToNextScreen(
               context,
-             const RegisterScreen());
+              RegisterScreen());
         } else if (state is OnGenderSuccessState) {
           AuthenticationCubit.get(context).startTimer();
           KConstant.navigateReplacementToNextScreen(
@@ -269,11 +282,15 @@ class GenderScreen extends StatelessWidget {
               KString.textRegister,
             ),
             onPressed: () {
-              if (AuthenticationCubit.get(context).gender == null) {
-                KConstant.toast(KString.genderChoose);
-                return;
+              if (connected!) {
+                if (AuthenticationCubit.get(context).gender == null) {
+                  KConstant.toast(KString.genderChoose);
+                  return;
+                }
+                AuthenticationCubit.get(context).setGenderMaleOrFemale();
+              } else {
+                KConstant.toast(KString.errorToast);
               }
-              AuthenticationCubit.get(context).setGenderMaleOrFemale();
             },
           ),
         );

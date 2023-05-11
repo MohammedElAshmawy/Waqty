@@ -10,6 +10,7 @@ class KString{
   static const onBoarding2Image = "assets/images/OnBoard2.png";
   static const onBoarding3Image = "assets/images/OnBoard3.png";
   static const errorImage=  "assets/images/error_image.png";
+  ///
   static const PopularImage=  "assets/images/popular_image.png";
   static const defaultImageAccountInfo=  "assets/images/male.png";
 
@@ -140,6 +141,10 @@ class KString{
   static const  logout="Log out" ;
   static const  typeHere="Type here" ;
   static const  feedbackText="Your feedback will apper on AppStore & PlayStore feedback section" ;
+
+
+
+  static const  errorToast="check your internet connection" ;
 
 
 

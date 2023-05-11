@@ -17,10 +17,12 @@ import '../widgets/text_span_have_account.dart';
 import 'forget_password_screen.dart';
 import 'register_screen.dart';
 
-class SignInScreen extends StatelessWidget {
-  SignInScreen({Key? key}) : super(key: key);
 
-  bool? connected;
+class SignInScreen extends StatelessWidget {
+
+   SignInScreen({Key? key}) : super(key: key);
+
+    bool? connected;
 
   @override
   Widget build(BuildContext context) {
@@ -179,7 +181,7 @@ class SignInScreen extends StatelessWidget {
               AuthenticationCubit.get(context).clearTextController();
               KConstant.navigateToNextScreen(
                 context,
-                const ForgetPasswordScreen(),
+                 ForgetPasswordScreen(),
               );
             },
             child: Text(
@@ -218,11 +220,7 @@ class SignInScreen extends StatelessWidget {
       if (state is OnLoginErrorState) {
         KConstant.toast(state.errorMessage);
       } else if (state is OnLoginSuccessState) {
-        KConstant.setDataInShared(
-            key: 'token', value: state.data.token.accessToken);
-
-        ///
-        KApiConstant.userToken = state.data.token.accessToken;
+        KConstant.setDataInShared(key: 'token', value: state.data.token.accessToken);
         KConstant.navigateReplacementToNextScreen(
             context, BottomNavigationScreen());
       } else if (state is OnCatchErrorState) {
@@ -261,7 +259,7 @@ class SignInScreen extends StatelessWidget {
               AuthenticationCubit.get(context)
                   .loginWithEmailAndPassword(context);
             } else {
-              KConstant.toast("check your internet connection");
+              KConstant.toast(KString.errorToast);
             }
           },
         ),
@@ -276,7 +274,7 @@ class SignInScreen extends StatelessWidget {
         onPressed: () {
           KConstant.navigateReplacementToNextScreen(
             context,
-            const RegisterScreen(),
+             RegisterScreen(),
           );
           AuthenticationCubit.get(context).clearTextController();
         });

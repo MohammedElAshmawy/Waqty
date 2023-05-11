@@ -3,12 +3,11 @@ import 'package:flutter/material.dart';
 import 'package:page_transition/page_transition.dart';
 import 'package:wqty/authentication/presentation/screens/boarding_screen.dart';
 import 'package:wqty/core/utils/app_constant.dart';
-
+import 'package:wqty/home/presentation/screens/bottomNavigation_screen.dart';
 import '../../../core/theme/app_colors/app_colors_white_theme.dart';
 import 'on_boarding_screen.dart';
 
-
-///To--Do
+///TO-DO
 class SplashScreen extends StatelessWidget {
   const SplashScreen({Key? key}) : super(key: key);
 
@@ -20,9 +19,12 @@ class SplashScreen extends StatelessWidget {
         child: AnimatedSplashScreen(
           duration: 900,
           splash: Image.asset('assets/Logo/splash.png'),
-          ///
-          nextScreen: OnBoardingScreen(),
-          // nextScreen: !KConstant.getDataFromShared(key: "boarding")? const BoardingScreen():const OnBoardingScreen(),
+          nextScreen: KConstant.getDataFromShared(key: "boarding") == null
+              ? const OnBoardingScreen()
+              : KConstant.getDataFromShared(key: "token") == null
+                  ? const BoardingScreen()
+                  : BottomNavigationScreen(),
+
           splashTransition: SplashTransition.fadeTransition,
           pageTransitionType: PageTransitionType.fade,
           backgroundColor: Colors.white,

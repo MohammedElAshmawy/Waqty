@@ -1,8 +1,10 @@
 
 
+import 'package:wqty/core/utils/app_constant.dart';
+
 class KApiConstant {
  ///
- static  String? userToken="eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJodHRwczovL2JhY2tlbmQud2FxdHkubWwvYXBpL2F1dGgvbG9naW4iLCJpYXQiOjE2ODMyMDY0MDksImV4cCI6MTY4NTc5ODQwOSwibmJmIjoxNjgzMjA2NDA5LCJqdGkiOiI0anNhTW1mc3FoWnBKOGh0Iiwic3ViIjoiMSIsInBydiI6IjIzYmQ1Yzg5NDlmNjAwYWRiMzllNzAxYzQwMDg3MmRiN2E1OTc2ZjcifQ.a3DLAcuwedXleJgeb3xj-bacmAHAWcyqG45PwqGw8O4";
+ static String? userToken=KConstant.getDataFromShared(key: "token");
   static const baseUrl="https://backend.waqty.ml/";
  static const homeCategoriesUrl="api/category";
  static const subCategoriesUrl="api/category/sub/";
