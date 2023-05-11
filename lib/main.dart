@@ -8,6 +8,7 @@ import 'package:wqty/authentication/presentation/Screens/register_screen.dart';
 import 'package:wqty/authentication/presentation/Screens/sign_in_screen.dart';
 import 'package:wqty/authentication/presentation/controller/authentication_cubit.dart';
 import 'package:wqty/authentication/presentation/controller/observer.dart';
+import 'package:wqty/authentication/presentation/screens/boarding_screen.dart';
 import 'package:wqty/authentication/presentation/screens/on_boarding_screen.dart';
 import 'package:wqty/authentication/presentation/screens/reset_password_screen.dart';
 import 'package:wqty/authentication/presentation/screens/splash_screen.dart';
@@ -95,7 +96,7 @@ class MyApp extends StatelessWidget {
 
         // home:   RegisterScreen()
         // home:   ss(),
-        // home: ErrorScreen(),
+        // home: BoardingScreen(),
         home: const SplashScreen(),
       ),
     );
