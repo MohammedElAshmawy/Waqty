@@ -16,7 +16,7 @@ class OnBoardingScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     Size size = MediaQuery.of(context).size;
     return Scaffold(
-      backgroundColor: KColors.whiteColor,
+        backgroundColor: KColors.backgroundColor,
       body:  BlocConsumer<AuthenticationCubit, AuthenticationState>(
             buildWhen: (current, previous) {
               if (current is OnPageChangedState &&

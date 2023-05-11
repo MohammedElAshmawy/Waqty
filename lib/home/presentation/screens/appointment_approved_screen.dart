@@ -3,7 +3,7 @@ import 'package:wqty/core/theme/app_colors/app_colors_white_theme.dart';
 import 'package:wqty/core/utils/app_constant.dart';
 import 'package:wqty/home/presentation/screens/bottomNavigation_screen.dart';
 import 'package:wqty/home/presentation/widgets/button.dart';
-import 'package:wqty/home/presentation/widgets/home_body.dart';
+import 'package:wqty/home/presentation/screens/home_screen.dart';
 
 class AppointmentApprovedScreen extends StatelessWidget {
   const AppointmentApprovedScreen({Key? key}) : super(key: key);
@@ -59,7 +59,7 @@ class AppointmentApprovedScreen extends StatelessWidget {
            const Spacer(),
             ButtonHome(
                 state: "", child: Text("Back to home"), onPressed: () {
-                  KConstant.navigateToNextScreen(context, BottomNavigationScreen());
+                  KConstant.navigateToNextScreen(context, const BottomNavigationScreen());
             }),
             const SizedBox(
               height: 15,

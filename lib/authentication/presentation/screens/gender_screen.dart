@@ -25,6 +25,7 @@ class GenderScreen extends StatelessWidget {
     KSize().init(context);
 
     return Scaffold(
+      backgroundColor: KColors.backgroundColor,
       appBar: const AppBarAuthentication(),
       body: OfflineBuilder(
           connectivityBuilder: (BuildContext context,

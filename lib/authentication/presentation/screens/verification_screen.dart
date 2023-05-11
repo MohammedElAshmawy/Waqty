@@ -33,6 +33,7 @@ class VerificationScreen extends StatelessWidget {
     ToastContext().init(context);
     KSize().init(context);
     return Scaffold(
+      backgroundColor: KColors.backgroundColor,
       appBar: const AppBarAuthentication(),
       body: OfflineBuilder(connectivityBuilder: (BuildContext context,
           ConnectivityResult connectivity, Widget child) {
@@ -291,7 +292,7 @@ class VerificationScreen extends StatelessWidget {
         if (state is OnVerifyCodeSuccessState) {
           if (register) {
             AuthenticationCubit.get(context).timer!.cancel();
-            KConstant.navigateReplacementToNextScreen(context, BottomNavigationScreen());
+            KConstant.navigateReplacementToNextScreen(context, const BottomNavigationScreen());
           } else {
             AuthenticationCubit.get(context).timer!.cancel();
             KConstant.navigateReplacementToNextScreen(context, ResetPasswordScreen(email: email,name: name,));

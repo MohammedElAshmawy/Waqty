@@ -7,6 +7,7 @@ import 'package:wqty/Authentication/presentation/Widgets/text_field.dart';
 import 'package:wqty/authentication/presentation/controller/authentication_cubit.dart';
 import 'package:wqty/authentication/presentation/screens/verification_screen.dart';
 import 'package:wqty/core/network/errors_screen/error_screen.dart';
+import 'package:wqty/core/theme/app_colors/app_colors_white_theme.dart';
 import 'package:wqty/core/utils/app_size.dart';
 import 'package:wqty/core/utils/app_strings.dart';
 import 'package:wqty/core/utils/app_constant.dart';
@@ -22,49 +23,46 @@ class ForgetPasswordScreen extends StatelessWidget {
     KSize().init(context);
     MediaQueryData queryData = MediaQuery.of(context);
     ToastContext().init(context);
-
-    return GestureDetector(
-      behavior: HitTestBehavior.opaque,
-      child: Scaffold(
-          appBar: const AppBarAuthentication(),
-          body: OfflineBuilder(
-              connectivityBuilder: (BuildContext context,
-                  ConnectivityResult connectivity, Widget child) {
-                connected = connectivity != ConnectivityResult.none;
-              return SingleChildScrollView(
-                child: SizedBox(
-                  height: queryData.size.height -
-                      const AppBarAuthentication().preferredSize.height -
-                      queryData.padding.top,
-                  child: SingleChildScrollView(
-                    padding: EdgeInsets.symmetric(horizontal: KSize.screenWidth > 400 ? 24 : KSize.getProportionateScreenWidth(24)),
-                    child: SizedBox(
-                      height: queryData.size.height -
-                          const AppBarAuthentication().preferredSize.height -
-                          queryData.padding.top,
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          SizedBox(height: KSize.getProportionateScreenHeight(30)),
-                          title(context),
-                          SizedBox(height: KSize.getProportionateScreenHeight(20)),
-                          text(context),
-                          SizedBox(height: KSize.getProportionateScreenHeight(50)),
-                          textFieldEmail(context),
-                          const Spacer(),
-                          buttonConfirm(context),
-                          SizedBox(height: KSize.getProportionateScreenHeight(20)),
-                        ],
-                      ),
+    return Scaffold(
+      backgroundColor: KColors.backgroundColor,
+      appBar: const AppBarAuthentication(),
+        body: OfflineBuilder(
+            connectivityBuilder: (BuildContext context,
+                ConnectivityResult connectivity, Widget child) {
+              connected = connectivity != ConnectivityResult.none;
+            return SingleChildScrollView(
+              child: SizedBox(
+                height: queryData.size.height -
+                    const AppBarAuthentication().preferredSize.height -
+                    queryData.padding.top,
+                child: SingleChildScrollView(
+                  padding: EdgeInsets.symmetric(horizontal: KSize.screenWidth > 400 ? 24 : KSize.getProportionateScreenWidth(24)),
+                  child: SizedBox(
+                    height: queryData.size.height -
+                        const AppBarAuthentication().preferredSize.height -
+                        queryData.padding.top,
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        SizedBox(height: KSize.getProportionateScreenHeight(30)),
+                        title(context),
+                        SizedBox(height: KSize.getProportionateScreenHeight(20)),
+                        text(context),
+                        SizedBox(height: KSize.getProportionateScreenHeight(50)),
+                        textFieldEmail(context),
+                        const Spacer(),
+                        buttonConfirm(context),
+                        SizedBox(height: KSize.getProportionateScreenHeight(20)),
+                      ],
                     ),
                   ),
                 ),
-              );
-              },
-            child: const CircularProgressIndicator(),
-          ),
+              ),
+            );
+            },
+          child: const CircularProgressIndicator(),
+        ),
 
-      ),
     );
   }
 

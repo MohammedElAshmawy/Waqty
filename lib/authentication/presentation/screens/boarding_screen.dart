@@ -1,14 +1,13 @@
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:wqty/authentication/presentation/controller/authentication_cubit.dart';
-import 'package:wqty/authentication/presentation/controller/authentication_cubit.dart';
 import 'package:wqty/core/theme/app_colors/app_colors_white_theme.dart';
 import 'package:wqty/core/utils/app_constant.dart';
 import 'package:wqty/core/utils/app_size.dart';
 import '../../../core/utils/app_strings.dart';
 import 'register_screen.dart';
 import 'sign_in_screen.dart';
-
+///ToDa
 class BoardingScreen extends StatelessWidget {
   const BoardingScreen({Key? key}) : super(key: key);
 
@@ -16,7 +15,7 @@ class BoardingScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     KSize().init(context);
     return Scaffold(
-      backgroundColor: KColors.whiteColor,
+      backgroundColor: KColors.backgroundColor,
       body: Center(
         child: Column(
           children: [

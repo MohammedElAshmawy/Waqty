@@ -150,6 +150,7 @@ class TextFieldWidget extends StatelessWidget {
                         : ((KSize.screenWidth + KSize.screenHeight) / 2) * .02,
             color: KColors.greyColorWithNotOpacityThink,
           ),
+      contentPadding: const EdgeInsets.symmetric(horizontal: 10,vertical: 5),
       filled: true,
       fillColor: KColors.whiteColor,
       enabledBorder: textFormFieldBorder(KColors.greyOfWhite, 14),
