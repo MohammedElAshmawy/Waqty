@@ -5,7 +5,6 @@ import 'package:toast/toast.dart';
 import 'package:wqty/Authentication/presentation/Screens/sign_in_screen.dart';
 import 'package:wqty/authentication/presentation/controller/authentication_cubit.dart';
 import 'package:wqty/core/network/errors_screen/error_screen.dart';
-import 'package:wqty/core/utils/api_constant.dart';
 import 'package:wqty/core/utils/app_constant.dart';
 import 'package:wqty/core/utils/app_size.dart';
 
@@ -234,6 +233,7 @@ class RegisterScreen extends StatelessWidget {
           KConstant.toast(state.errorMessage);
         } else if (state is OnRegisterSuccessState) {
           KConstant.setDataInShared(key: 'token',value: state.data.user.token.accessToken);
+          KConstant.setDataInShared(key: 'name', value: state.data.user.name.split(" ")[0]);
           KConstant.navigateReplacementToNextScreen(context, GenderScreen());
         } else if (state is OnCatchErrorState) {
           KConstant.navigateToNextScreen(context,const ErrorScreen());

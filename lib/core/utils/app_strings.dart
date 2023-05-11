@@ -1,3 +1,5 @@
+import 'package:wqty/core/utils/app_constant.dart';
+
 class KString{
   static const appName="Waqty";
   static const textSkipOnBoarding="Skip";
@@ -72,6 +74,9 @@ class KString{
 
   static const  confirmPassword="Confirm Password";
 
+
+
+  static String homeNameText="Good ${KConstant.getTimeOfDay()} ! ${KConstant.userName}";
 
   static const  homeText1="How are you today?" ;
   static const  homeCategoriesText="Categories" ;

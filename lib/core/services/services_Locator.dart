@@ -98,14 +98,4 @@ class ServicesLocator {
     getIt.registerSingletonAsync<SharedPreferences>(()async =>await SharedPreferences.getInstance());
 
   }
-  //
-  // Future<void> _initSharedPref() async {
-  //   // getIt.registerLazySingletonAsync<SharedPreferences>(SharedPreferences.getInstance);
-  //
-  //
-  // }
-
-  void _initSession() {
-    // getIt.registerLazySingleton<Session>(() => SessionImpl(serviceLocator()));
-  }
 }

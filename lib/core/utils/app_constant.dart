@@ -4,7 +4,7 @@ import 'package:intl/intl.dart';
 import 'package:toast/toast.dart';
 import 'package:wqty/core/services/services_Locator.dart';
 import 'package:wqty/core/theme/app_colors/app_colors_white_theme.dart';
-import 'package:wqty/home/presentation/widgets/home_body.dart';
+import 'package:wqty/home/presentation/screens/home_screen.dart';
 import 'package:wqty/nearby/presentation/screens/nearby_screen.dart';
 import 'package:wqty/schedule/presentation/widgets/schedule_body.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -39,8 +39,6 @@ enum monthsOfYear {
 }
 
 class KConstant {
-
-
   static List onBoardingList = const [
     CustomOnBoarding(
       title: KString.onBoarding1Title,
@@ -58,16 +56,30 @@ class KConstant {
       description: KString.onBoarding3Description,
     ),
   ];
+  static String userName = getDataFromShared(key: "name");
 
+  static String getTimeOfDay() {
+    var currentHour = DateTime.now().hour;
+
+    if (DateTime.now().hour >= 3 && DateTime.now().hour < 12) {
+      return "morning";
+    } else if (DateTime.now().hour >= 12 && DateTime.now().hour < 18) {
+      return "afternoon";
+    } else {
+      return "evening";
+    }
+  }
+
+
+  ///
   static List bottomNavBarBodyList = const [
-    HomeBody(),
+    HomeBodyScreen(),
     ScheduleBody(),
     NearbyScreen(),
-    HomeBody(),
+    HomeBodyScreen(),
   ];
 
   static bool isFirstOnBoardScreen = true;
-  static String? userToken ;
  static void navigateReplacementToNextScreen(context,Widget nextScreen) {
     Navigator.of(context).pushReplacement(
       MaterialPageRoute(builder: (context) => nextScreen),
@@ -139,3 +151,9 @@ class KConstant {
     return getIt<SharedPreferences>().get(key);
   }
 }
+
+/*shared
+* taken
+* name
+* boarding
+* */

@@ -4,7 +4,6 @@ import 'package:flutter_offline/flutter_offline.dart';
 import 'package:toast/toast.dart';
 import 'package:wqty/authentication/presentation/controller/authentication_cubit.dart';
 import 'package:wqty/core/theme/app_colors/app_colors_white_theme.dart';
-import 'package:wqty/core/utils/api_constant.dart';
 import 'package:wqty/core/utils/app_size.dart';
 import 'package:wqty/core/utils/app_strings.dart';
 import 'package:wqty/core/utils/app_constant.dart';
@@ -221,8 +220,9 @@ class SignInScreen extends StatelessWidget {
         KConstant.toast(state.errorMessage);
       } else if (state is OnLoginSuccessState) {
         KConstant.setDataInShared(key: 'token', value: state.data.token.accessToken);
+        KConstant.setDataInShared(key: 'name', value: state.data.name.split(" ")[0]);
         KConstant.navigateReplacementToNextScreen(
-            context, BottomNavigationScreen());
+            context,const BottomNavigationScreen());
       } else if (state is OnCatchErrorState) {
         KConstant.navigateToNextScreen(context, const ErrorScreen());
       }

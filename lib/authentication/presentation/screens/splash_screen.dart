@@ -14,7 +14,7 @@ class SplashScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: KColors.whiteColor,
+      backgroundColor: KColors.backgroundColor,
       body: SafeArea(
         child: AnimatedSplashScreen(
           duration: 900,

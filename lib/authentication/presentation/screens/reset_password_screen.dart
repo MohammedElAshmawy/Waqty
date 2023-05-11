@@ -6,6 +6,7 @@ import 'package:wqty/Authentication/presentation/Widgets/app_bar_authentication.
 import 'package:wqty/authentication/presentation/Widgets/text_field.dart';
 import 'package:wqty/authentication/presentation/controller/authentication_cubit.dart';
 import 'package:wqty/core/network/errors_screen/error_screen.dart';
+import 'package:wqty/core/theme/app_colors/app_colors_white_theme.dart';
 import 'package:wqty/core/utils/app_size.dart';
 import 'package:wqty/core/utils/app_strings.dart';
 import 'package:wqty/core/utils/app_constant.dart';
@@ -26,6 +27,7 @@ class ResetPasswordScreen extends StatelessWidget {
     KSize().init(context);
     MediaQueryData queryData = MediaQuery.of(context);
     return Scaffold(
+      backgroundColor: KColors.backgroundColor,
       appBar: const AppBarAuthentication(),
       body: OfflineBuilder(
         connectivityBuilder: (BuildContext context,

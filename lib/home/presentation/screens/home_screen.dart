@@ -5,6 +5,7 @@ import 'package:hexcolor/hexcolor.dart';
 import 'package:wqty/core/theme/app_colors/app_colors_white_theme.dart';
 import 'package:wqty/core/utils/api_constant.dart';
 import 'package:wqty/core/utils/app_constant.dart';
+import 'package:wqty/core/utils/app_size.dart';
 import 'package:wqty/core/utils/app_strings.dart';
 import 'package:wqty/home/domain/entities/categories/categories_response.dart';
 import 'package:wqty/home/presentation/controller/cuibit/home_cubit.dart';
@@ -14,9 +15,8 @@ import 'package:wqty/home/presentation/screens/search_screen.dart';
 import 'package:wqty/home/presentation/screens/sub_category_screen.dart';
 import 'package:wqty/home/presentation/widgets/search_by_name.dart';
 
-class HomeBody extends StatelessWidget {
-  const HomeBody({Key? key}) : super(key: key);
-
+class HomeBodyScreen extends StatelessWidget {
+  const HomeBodyScreen({Key? key}) : super(key: key);
   @override
   Widget build(BuildContext context) {
     return SingleChildScrollView(
@@ -26,46 +26,18 @@ class HomeBody extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-         const SizedBox(
-            height: 15,
-          ),
-          ///
-          Text(
-            "Good Morning ! Ahmed",
-            style: Theme.of(context).textTheme.headline1!.copyWith(
-                  fontSize: 15,
-                  color: KColors.greyColorWithNotOpacityThink,
-                ),
-          ),
-          Text(
-            KString.homeText1,
-            style: Theme.of(context).textTheme.subtitle1!.copyWith(
-                  fontSize: 26,
-                  color: KColors.babyDarkColor,
-                ),
-          ),
-         const SizedBox(
-            height: 20,
-          ),
-          ///
+          SizedBox(height: KSize.getProportionateScreenHeight(20)),
+          welcomeText(context),
+          SizedBox(height: KSize.getProportionateScreenHeight(10)),
+          howAreYouText(context),
+          SizedBox(height: KSize.getProportionateScreenHeight(20)),
           buildSearchWidget(context),
-          const SizedBox(
-            height: 20,
-          ),
-          Text(
-            KString.homeCategoriesText,
-            style: Theme.of(context).textTheme.subtitle1!.copyWith(
-                  fontSize: 15,
-                  color: KColors.blackColorWithNotOpacity,
-                ),
-          ),
-          const SizedBox(
-            height: 20,
-          ),
+          SizedBox(height: KSize.getProportionateScreenHeight(20)),
+          categoriesText(context),
+          SizedBox(height: KSize.getProportionateScreenHeight(20)),
           buildCategories(context),
-          const SizedBox(
-            height: 20,
-          ),
+          SizedBox(height: KSize.getProportionateScreenHeight(20)),
+          ///.............................///...............///
           Row(
             children: [
               Text(
@@ -190,11 +162,68 @@ class HomeBody extends StatelessWidget {
     );
   }
 
+
+
+  Text welcomeText(BuildContext context) {
+    return Text(
+      KString.homeNameText,
+      style: Theme.of(context).textTheme.headlineMedium!.copyWith(
+            fontSize: (KSize.screenWidth > 400 && KSize.screenHeight > 550)
+                ? 15
+                : KSize.screenWidth > 400
+                    ? KSize.getProportionateScreenHeight(15)
+                    : ((KSize.screenWidth + KSize.screenHeight) / 2) * .03,
+            color: KColors.greyColorWithNotOpacityThink,
+          ),
+    );
+  }
+
+  Text howAreYouText(BuildContext context) {
+    return Text(
+      KString.homeText1,
+      style: Theme.of(context).textTheme.headlineLarge!.copyWith(
+            fontSize: (KSize.screenWidth > 400 && KSize.screenHeight > 550)
+                ? 25
+                : KSize.screenWidth > 400
+                    ? KSize.getProportionateScreenHeight(25)
+                    : ((KSize.screenWidth + KSize.screenHeight) / 2) * .05,
+            color: KColors.babyDarkColor,
+          ),
+    );
+  }
+
+  Widget buildSearchWidget(context) {
+    return GestureDetector(
+      onTap: () {
+        KConstant.navigateToNextScreen(context, const SearchScreen());
+      },
+      child: const SearchByName(
+        isSearch: false,
+      ),
+    );
+  }
+
+  Text categoriesText(BuildContext context) {
+    return Text(
+      KString.homeCategoriesText,
+      style: Theme.of(context).textTheme.headlineLarge!.copyWith(
+            fontSize: (KSize.screenWidth > 400 && KSize.screenHeight > 550)
+                ? 15
+                : KSize.screenWidth > 400
+                    ? KSize.getProportionateScreenHeight(15)
+                    : ((KSize.screenWidth + KSize.screenHeight) / 2) * .03,
+            color: KColors.blackColorWithNotOpacity,
+          ),
+    );
+  }
+
   BlocConsumer<HomeCubit, HomeState> buildCategories(BuildContext context) {
     return BlocConsumer<HomeCubit, HomeState>(
+      buildWhen: (previous, current){
+        return true;
+      },
       listener: (context, state) {},
       builder: (context, state) {
-        ///
         if (state is OnGetCategoriesLoadingState) {
           return Center(
               child: CircularProgressIndicator(
@@ -202,11 +231,11 @@ class HomeBody extends StatelessWidget {
           ));
         } else {
           return  SizedBox(
-            height: 90,
+            height: KSize.getProportionateScreenHeight(100),
             child: ListView.separated(
                 separatorBuilder: (context, index) {
-                  return const SizedBox(
-                    width: 20,
+                  return  SizedBox(
+                    width: KSize.getProportionateScreenWidth(20),
                   );
                 },
                 scrollDirection: Axis.horizontal,
@@ -231,7 +260,6 @@ class HomeBody extends StatelessWidget {
     return InkWell(
       onTap: () async {
         if (category.categoryCounts == 0) {
-          ///
             HomeCubit.get(context).getProviders(category.id);
             KConstant.navigateToNextScreen(context, ProvidersScreen(majorName: category.title,));
 
@@ -242,28 +270,32 @@ class HomeBody extends StatelessWidget {
         }
       },
       child: Container(
-        width: 90,
-        height: 90,
+        width: KSize.getProportionateScreenHeight(100),
+        height: KSize.getProportionateScreenHeight(100),
         decoration: BoxDecoration(
           color: KColors.categoriesColor,
           borderRadius: BorderRadius.circular(10),
         ),
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-          children: [
-            CachedNetworkImage(
-              imageUrl: KApiConstant.baseUrl+category.image,
-              placeholder: (context, url) => const CircularProgressIndicator(),
-              errorWidget: (context, url, error) => const Icon(Icons.error),
-            ),
-            Text(
-              category.title,
-              style: Theme.of(context).textTheme.subtitle1!.copyWith(
-                fontSize: 15,
-                color: KColors.blackColorWithNotOpacity,
-              ),
-            ),
-          ],
+        child: LayoutBuilder(
+          builder: (BuildContext context , BoxConstraints constraints){
+            return Column(
+              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+              children: [
+                CachedNetworkImage(
+                  imageUrl: KApiConstant.baseUrl+category.image,
+                  placeholder: (context, url) => const CircularProgressIndicator(),
+                  errorWidget: (context, url, error) => const Icon(Icons.error),
+                ),
+                Text(
+                  category.title,
+                  style: Theme.of(context).textTheme.displayMedium!.copyWith(
+                    fontSize: constraints.maxWidth /6,
+                    color: KColors.blackColorWithNotOpacity,
+                  ),
+                ),
+              ],
+            );
+          },
         ),
       ),
     );
@@ -346,19 +378,7 @@ class HomeBody extends StatelessWidget {
     );
   }
 
-  Widget buildSearchWidget(context) {
-    return GestureDetector(
-      onTap: (){
-        KConstant.navigateToNextScreen(context,const SearchScreen());
-      },
-      child:  SearchByName(
-        globalKey: GlobalKey<FormState>(),
-        textController: TextEditingController(),
-        isSearch: false,
 
-      ),
-    );
-  }
 
   Widget buildPopular() {
     return Container(
