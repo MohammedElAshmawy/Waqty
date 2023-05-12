@@ -35,8 +35,11 @@ class KApiConstant {
  static String forgetPasswordUrl()=>"${baseUrl}api/auth/password/forget";
  static String resetPasswordUrl()=>"${baseUrl}api/auth/password/reset";
 
+ ///home
+ static String subCategoryImage(String imageUrl)=> baseUrl +imageUrl;
 
-///nearby
+
+ ///nearby
  static String searchLocationUrl(String place)=>"${baseUrl}api/search/location/$place";
  static String searchLocationImageUrl(String imageUrl)=> baseUrl +imageUrl;
 

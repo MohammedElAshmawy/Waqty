@@ -3,16 +3,18 @@ import 'package:wqty/core/theme/app_colors/app_colors_white_theme.dart';
 import 'package:wqty/core/utils/app_size.dart';
 import 'package:wqty/core/utils/app_strings.dart';
 
-class SearchByName extends StatelessWidget {
+class SearchByNameOrCategory extends StatelessWidget {
   final TextEditingController? textController;
   final GlobalKey<FormState>? globalKey;
   final bool isSearch;
+  final bool nameForName;
   final Function(String)? onSubmitted;
 
-  const SearchByName({
+  const SearchByNameOrCategory({
+    required this.isSearch,
+    required this.nameForName,
       this.textController,
       this.globalKey,
-      required this.isSearch,
       this.onSubmitted,
       Key? key})
       : super(key: key);
@@ -43,6 +45,12 @@ class SearchByName extends StatelessWidget {
             ),
         onFieldSubmitted: (String? value) {
           if (isSearch) {
+            ///
+            if(nameForName){
+
+            }else{
+
+            }
             onSubmitted!(value!);
           }
         },

@@ -14,7 +14,6 @@ class BottomNavigationScreen extends StatelessWidget {
   const BottomNavigationScreen({Key? key}) : super(key: key);
   @override
   Widget build(BuildContext context) {
-    MediaQueryData queryData = MediaQuery.of(context);
     KSize().init(context);
     print(KSize.getProportionateScreenWidth(90));
     return Scaffold(
