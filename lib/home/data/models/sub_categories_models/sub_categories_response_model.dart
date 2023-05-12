@@ -1,4 +1,5 @@
 
+import 'package:wqty/core/utils/api_constant.dart';
 import 'package:wqty/home/domain/entities/sub_categories/sub_categories_response.dart';
 
 class SubCategoriesResponseModel extends SubCategoriesResponse {
@@ -33,11 +34,13 @@ class CategoryModel extends SubCategory {
     required super.id,
     required super.title,
     required super.categoryCounts,
+    required super.image,
   });
 
   factory CategoryModel.fromJson(Map<String, dynamic> json) => CategoryModel(
         id: json["id"],
         title: json["title"],
         categoryCounts: json["cats_count"],
+        image: KApiConstant.subCategoryImage(json["image"]),
       );
 }

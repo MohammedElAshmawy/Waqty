@@ -46,7 +46,9 @@ class SearchScreen extends StatelessWidget {
                   const SizedBox(
                     height: 20,
                   ),
-                  SearchByName(
+                  SearchByNameOrCategory(
+                    ///
+                      nameForName: true,
                       textController:
                           HomeCubit.get(context).searchTextController,
                       globalKey: HomeCubit.get(context).searchGlobalKey,

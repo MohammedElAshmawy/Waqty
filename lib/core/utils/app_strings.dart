@@ -77,7 +77,6 @@ class KString{
 
 
   static String homeNameText="Good ${KConstant.getTimeOfDay()} ! ${KConstant.userName}";
-
   static const  homeText1="How are you today?" ;
   static const  homeCategoriesText="Categories" ;
   static const  homeComingAppointmentText="Upcoming appointment" ;
@@ -86,11 +85,13 @@ class KString{
   static const  homeSearch="Search" ;
 
 
+
   static const  subCategoryTitle="Search for a Doctor" ;
   static const  subCategoryMajorText="Most Chosen Majors" ;
   static const  subCategoryOtherMajorText="Other Majors" ;
   static const  subCategoryComingSoonText="Coming Soon" ;
 
+  static const  providersTextFee="\n/fee" ;
   static const  providersDateAndTimeText="Date & Time" ;
 
   static const  appointmentSlotsText="Slots" ;

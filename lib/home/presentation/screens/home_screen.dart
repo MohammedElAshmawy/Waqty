@@ -197,8 +197,9 @@ class HomeBodyScreen extends StatelessWidget {
       onTap: () {
         KConstant.navigateToNextScreen(context, const SearchScreen());
       },
-      child: const SearchByName(
+      child: const SearchByNameOrCategory(
         isSearch: false,
+        nameForName: true,
       ),
     );
   }
@@ -281,6 +282,7 @@ class HomeBodyScreen extends StatelessWidget {
             return Column(
               mainAxisAlignment: MainAxisAlignment.spaceEvenly,
               children: [
+                ///
                 CachedNetworkImage(
                   imageUrl: KApiConstant.baseUrl+category.image,
                   placeholder: (context, url) => const CircularProgressIndicator(),
