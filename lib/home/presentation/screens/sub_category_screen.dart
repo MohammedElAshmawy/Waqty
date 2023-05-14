@@ -1,11 +1,12 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:wqty/core/network/errors_screen/error_screen.dart';
 import 'package:wqty/core/theme/app_colors/app_colors_white_theme.dart';
 import 'package:wqty/core/utils/app_constant.dart';
 import 'package:wqty/core/utils/app_size.dart';
 import 'package:wqty/core/utils/app_strings.dart';
-import 'package:wqty/home/domain/entities/sub_categories/sub_categories_response.dart';
+import 'package:wqty/home/domain/entities/category.dart';
 import 'package:wqty/home/presentation/controller/cuibit/home_cubit.dart';
 import 'package:wqty/home/presentation/controller/state/home_state.dart';
 import 'package:wqty/home/presentation/screens/providers_screen.dart';
@@ -13,9 +14,7 @@ import 'package:wqty/home/presentation/screens/search_screen.dart';
 import 'package:wqty/home/presentation/widgets/search_by_name.dart';
 
 class SubCategoriesScreen extends StatelessWidget {
-
-  const SubCategoriesScreen({ Key? key})
-      : super(key: key);
+  const SubCategoriesScreen({Key? key}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -60,7 +59,7 @@ class SubCategoriesScreen extends StatelessWidget {
               SizedBox(height: KSize.getProportionateScreenHeight(20)),
               majorsText(context, KString.subCategoryOtherMajorText),
               SizedBox(height: KSize.getProportionateScreenHeight(20)),
-              majorDesign(context,subCategory: null),
+              majorDesign(context, subCategory: null),
               Divider(color: Colors.grey.withOpacity(.4)),
             ],
           ),
@@ -69,8 +68,7 @@ class SubCategoriesScreen extends StatelessWidget {
     );
   }
 
-
-  Text majorsText(BuildContext context,String text) {
+  Text majorsText(BuildContext context, String text) {
     return Text(
       text,
       style: Theme.of(context).textTheme.headlineLarge!.copyWith(
@@ -92,14 +90,27 @@ class SubCategoriesScreen extends StatelessWidget {
       child: const SearchByNameOrCategory(
         isSearch: false,
         nameForName: false,
-
       ),
     );
   }
 
   BlocConsumer<HomeCubit, HomeState> subCategoriesMethod() {
     return BlocConsumer<HomeCubit, HomeState>(
-      listener: (context, state) {},
+      buildWhen: (previous, current) {
+        if (current is OnGetSubCategoriesLoadingState ||
+            current is OnGetSubCategoriesSuccessState ||
+            current is OnGetSubCategoriesErrorState ||
+            current is OnCatchErrorHomeState) {
+          return true;
+        } else {
+          return false;
+        }
+      },
+      listener: (context, state) {
+        if (state is OnCatchErrorHomeState) {
+          KConstant.navigateToNextScreen(context, const ErrorScreen());
+        }
+      },
       builder: (context, state) {
         if (state is OnGetSubCategoriesLoadingState) {
           return Center(
@@ -107,6 +118,10 @@ class SubCategoriesScreen extends StatelessWidget {
               color: KColors.blackColor,
             ),
           );
+        } else if (state is OnGetSubCategoriesErrorState) {
+          return const Text("No SubCategories Yet! You must be login ");
+        } else if (HomeCubit.get(context).allSubCategories.isEmpty) {
+          return const Text("No SubCategories Yet");
         } else {
           return ListView.separated(
             scrollDirection: Axis.vertical,
@@ -118,49 +133,48 @@ class SubCategoriesScreen extends StatelessWidget {
             itemBuilder: (context, index) {
               return InkWell(
                 onTap: () async {
-                  HomeCubit.get(context).getProviders(HomeCubit.get(context)
-                      .dataOfAllSubCategories
-                      .subCategories[index]
-                      .id);
+                  HomeCubit.get(context).getProviders(
+                      HomeCubit.get(context).allSubCategories[index].id);
                   KConstant.navigateToNextScreen(
                       context,
                       ProvidersScreen(
                         majorName: HomeCubit.get(context)
-                            .dataOfAllSubCategories
-                            .subCategories[index]
+                            .allSubCategories[index]
                             .title,
                       ));
                 },
                 child: majorDesign(context,
-                    subCategory: HomeCubit.get(context)
-                        .dataOfAllSubCategories
-                        .subCategories[index]),
+                    subCategory:
+                        HomeCubit.get(context).allSubCategories[index]),
               );
             },
-            itemCount: HomeCubit.get(context)
-                .dataOfAllSubCategories
-                .subCategories
-                .length,
+            itemCount: HomeCubit.get(context).allSubCategories.length,
           );
         }
       },
     );
   }
 
-  Row majorDesign(context,{required SubCategory? subCategory }) {
+  Row majorDesign(context, {required Category? subCategory}) {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
         subCategory != null
             ? CachedNetworkImage(
-                imageUrl: subCategory!.image,
-                placeholder: (context, url) =>
-                    const CircularProgressIndicator(),
-                errorWidget: (context, url, error) => const Icon(Icons.error),
+                imageUrl: subCategory.image,
+                placeholder: (context, url) => CircularProgressIndicator(
+                  color: KColors.blackColor,
+                ),
+                errorWidget: (context, url, error) => const Icon(
+                  Icons.error,
+                ),
               )
             : Image.asset("assets/images/coming_soon.png"),
         SizedBox(width: KSize.getProportionateScreenWidth(10)),
-        Text(subCategory !=null ?subCategory.title :KString.subCategoryComingSoonText,
+        Text(
+          subCategory != null
+              ? subCategory.title
+              : KString.subCategoryComingSoonText,
           style: Theme.of(context).textTheme.headlineMedium!.copyWith(
                 fontSize: (KSize.screenWidth > 400 && KSize.screenHeight > 550)
                     ? 20
@@ -168,9 +182,10 @@ class SubCategoriesScreen extends StatelessWidget {
                         ? KSize.getProportionateScreenHeight(20)
                         : ((KSize.screenWidth + KSize.screenHeight) / 2) * .028,
                 color: KColors.blackColorWithNotOpacity,
-              ),),
+              ),
+        ),
         const Spacer(),
-         Icon(
+        Icon(
           Icons.arrow_forward_ios_rounded,
           size: 20,
           color: KColors.blackColorWithNotOpacity,
@@ -178,5 +193,4 @@ class SubCategoriesScreen extends StatelessWidget {
       ],
     );
   }
-
 }

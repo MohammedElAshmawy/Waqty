@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:readmore/readmore.dart';
-import 'package:url_launcher/url_launcher.dart';
 import 'package:wqty/core/theme/app_colors/app_colors_white_theme.dart';
 import 'package:wqty/core/utils/app_constant.dart';
+import 'package:wqty/core/utils/app_size.dart';
 import 'package:wqty/core/utils/app_strings.dart';
 import 'package:wqty/home/presentation/controller/cuibit/home_cubit.dart';
 import 'package:wqty/home/presentation/controller/state/home_state.dart';
@@ -15,24 +15,15 @@ import 'package:wqty/home/presentation/widgets/button.dart';
 class ProviderDetailsScreen extends StatelessWidget {
   const ProviderDetailsScreen({Key? key}) : super(key: key);
 
-  void openGoogleMaps(double latitude, double longitude) async {
-    final url = 'https://www.google.com/maps/search/?api=1&query=$latitude,$longitude';
-    try{
-      if (await canLaunchUrl(Uri.parse(url))) {
-        ///
-        await launchUrl(Uri.parse(url),mode: LaunchMode.inAppWebView);
-      } else {
-        throw 'Could not open Google Maps';
-      }
-    }catch(error){
-      print(error);
-    }
 
-  }
 
   @override
   Widget build(BuildContext context) {
+    KSize().init(context);
+    print(KSize.screenWidth.toString()+"11");
+
     return Scaffold(
+      backgroundColor: KColors.backgroundColor,
       body: BlocConsumer<HomeCubit, HomeState>(
         listener: (context, state) {},
         builder: (context, state) {
@@ -50,7 +41,7 @@ class ProviderDetailsScreen extends StatelessWidget {
               slivers: [
                 SliverAppBar(
                   ///
-                  backgroundColor: KColors.whiteColor,
+                  backgroundColor: KColors.backgroundColor,
                   elevation: 0,
                   pinned: true,
                   leading: IconButton(
@@ -75,255 +66,176 @@ class ProviderDetailsScreen extends StatelessWidget {
                   delegate: SliverChildBuilderDelegate(
                     (BuildContext context, index) {
                       return Padding(
-                        padding: EdgeInsets.symmetric(horizontal: 24),
+                        padding: EdgeInsets.symmetric(horizontal: KSize.getProportionateScreenWidth(24)),
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                           const SizedBox(
-                              height: 20,
-                            ),
+                            SizedBox(height: KSize.getProportionateScreenHeight(20)),
                             Text(
+                              "DR Peter DR Peter ",
                               // providerDetails.name,
-                              HomeCubit.get(context).providerDetails.name,
+                              // HomeCubit.get(context).providerDetails.name,
                               style: Theme.of(context)
                                   .textTheme
-                                  .subtitle1!
+                                  .headlineLarge!
                                   .copyWith(
-                                    fontSize: 20,
+                                    fontSize: KSize.screenWidth > 400
+                                        ? 20
+                                        : KSize.getProportionateScreenWidth(20),
                                     color: KColors.blackColorWithNotOpacity,
                                   ),
                             ),
-                            SizedBox(height: 10),
+                            SizedBox(height:  KSize.getProportionateScreenHeight(10)),
                             Text(
                               "Physiatrist",
                               style: Theme.of(context)
                                   .textTheme
-                                  .headline1!
+                                  .headlineMedium!
                                   .copyWith(
-                                    fontSize: 16,
-                                    color: KColors.greyColorWithNotOpacityThink,
+                                fontSize: KSize.screenWidth > 400
+                                    ? 16
+                                    : KSize.getProportionateScreenWidth(16),
+                                color: KColors.greyColorWithNotOpacityThink,
                                   ),
                             ),
-                            SizedBox(height: 30),
+                            SizedBox(height: KSize.getProportionateScreenHeight(30)),
                             Row(
                               children: [
-                                Flexible(
-                                  flex: 6,
-                                  child: Row(
-                                      crossAxisAlignment:
-                                          CrossAxisAlignment.center,
-                                      children: [
-                                        Container(
-                                          width: 30,
-                                          height: 30,
-                                          alignment: Alignment.center,
-                                          decoration: BoxDecoration(
-                                            color: KColors.whiteColor,
-                                            borderRadius:
-                                                BorderRadius.circular(10),
-                                          ),
-                                          child: Icon(
-                                            Icons.star,
-                                            color: KColors.yellowColor,
-                                            size: 15,
-                                          ),
-                                        ),
-                                        Expanded(
-                                          flex: 1,
-                                          child: SizedBox(),
-                                        ),
-                                        Expanded(
-                                          flex: 12,
-                                          child: Column(
-                                            crossAxisAlignment:
-                                                CrossAxisAlignment.start,
-                                            children: [
-                                              Text(
-                                                "Rating",
-                                                style: Theme.of(context)
-                                                    .textTheme
-                                                    .headline1!
-                                                    .copyWith(
-                                                      fontSize: 10,
-                                                      color: KColors
-                                                          .greyColorWithNotOpacityThink,
-                                                    ),
-                                              ),
-                                              Text(
-                                                "4.0 out of 5.0",
-                                                style: Theme.of(context)
-                                                    .textTheme
-                                                    .subtitle2!
-                                                    .copyWith(
-                                                      fontSize: 12,
-                                                      color: KColors
-                                                          .blackColorWithNotOpacity,
-                                                    ),
-                                              ),
-                                            ],
-                                          ),
-                                        ),
-                                      ]),
-                                ),
-                                Flexible(
-                                  flex: 5,
-                                  child: Row(
-                                      crossAxisAlignment:
-                                          CrossAxisAlignment.center,
-                                      children: [
-                                        Container(
-                                          width: 30,
-                                          height: 30,
-                                          alignment: Alignment.center,
-                                          decoration: BoxDecoration(
-                                            color: Colors.white,
-                                            borderRadius:
-                                                BorderRadius.circular(10),
-                                          ),
-                                          child: Icon(
-                                            Icons.people,
-                                            color: KColors.blueColor,
-                                            size: 15,
-                                          ),
-                                        ),
-                                        Expanded(flex: 1, child: SizedBox()),
-                                        Expanded(
-                                          flex: 12,
-                                          child: Column(
-                                            crossAxisAlignment:
-                                                CrossAxisAlignment.start,
-                                            children: [
-                                              Text(
-                                                "Clients",
-                                                style: Theme.of(context)
-                                                    .textTheme
-                                                    .headline1!
-                                                    .copyWith(
-                                                      fontSize: 10,
-                                                      color: KColors
-                                                          .greyColorWithNotOpacityThink,
-                                                    ),
-                                              ),
-                                              Text(
-                                                "500+",
-                                                style: Theme.of(context)
-                                                    .textTheme
-                                                    .subtitle2!
-                                                    .copyWith(
-                                                      fontSize: 12,
-                                                      color: KColors
-                                                          .blackColorWithNotOpacity,
-                                                    ),
-                                              ),
-                                            ],
-                                          ),
-                                        ),
-                                      ]),
-                                ),
+                                ///
+                                rateAndUsers(context,true),
+                                const Spacer(),
+                                rateAndUsers(context,false),
+                                const Spacer()
                               ],
                             ),
-                            SizedBox(
-                              height: 20,
-                            ),
+                            SizedBox(height: KSize.getProportionateScreenHeight(20)),
                             Text(
                               "About",
                               style: Theme.of(context)
                                   .textTheme
-                                  .subtitle1!
+                                  .headlineLarge!
                                   .copyWith(
-                                    fontSize: 20,
-                                    color: KColors.blackColorWithNotOpacity,
+                                fontSize: KSize.screenWidth > 400
+                                    ? 20
+                                    : KSize.getProportionateScreenWidth(20),
+                                color: KColors.blackColorWithNotOpacity,
                                   ),
                             ),
-                            SizedBox(height: 10),
+                            SizedBox(height: KSize.getProportionateScreenHeight(20)),
                             ReadMoreText(
                               'Physical Medicine and Rehabilitation (PM&R) physicians, also known as physiatrists, treat a wide variety of medical conditions affecting,treat a wide variety of medical conditions affecting  ',
-                              trimLines: 2,
-                              colorClickableText: Colors.pink,
                               trimMode: TrimMode.Line,
-                              trimCollapsedText: 'Read more',
-                              trimExpandedText: 'Read less',
+                              trimCollapsedText: KString.providerDetailsReadMore,
+                              trimExpandedText: KString.providerDetailsReadLess,
                               style: Theme.of(context)
                                   .textTheme
-                                  .headline1!
+                                  .headlineMedium!
                                   .copyWith(
-                                    fontSize: 14,
+                                    fontSize: KSize.screenWidth>400?14:KSize.getProportionateScreenWidth(14),
                                     color: KColors.greyColorWithNotOpacityThink,
                                   ),
                               moreStyle: Theme.of(context)
                                   .textTheme
-                                  .subtitle2!
+                                  .displayMedium!
                                   .copyWith(
-                                    fontSize: 14,
-                                    color: KColors.blackColorWithNotOpacity,
+                                fontSize: KSize.screenWidth>400?14:KSize.getProportionateScreenWidth(14),
+                                color: KColors.blackColorWithNotOpacity,
                                     decoration: TextDecoration.underline,
                                   ),
                               lessStyle: Theme.of(context)
                                   .textTheme
-                                  .subtitle2!
+                                  .displayMedium!
                                   .copyWith(
-                                    fontSize: 14,
-                                    color: KColors.blackColorWithNotOpacity,
+                                fontSize: KSize.screenWidth>400?14:KSize.getProportionateScreenWidth(14),
+                                color: KColors.blackColorWithNotOpacity,
                                     decoration: TextDecoration.underline,
                                   ),
                             ),
-                            SizedBox(
-                              height: 20,
+                            SizedBox(height: KSize.getProportionateScreenHeight(20)),
+                            Text(
+                              "Services",
+                              style: Theme.of(context)
+                                  .textTheme
+                                  .headlineLarge!
+                                  .copyWith(
+                                fontSize: KSize.screenWidth > 400
+                                    ? 20
+                                    : KSize.getProportionateScreenWidth(20),
+                                color: KColors.blackColorWithNotOpacity,
+                              ),
                             ),
+                            SizedBox(height: KSize.getProportionateScreenHeight(20)),
+                            Wrap(
+                              spacing: 15.0,
+                              runSpacing: 15.0,
+                              children: [
+                                chipService(context,"Examination"),
+                                chipService(context,"Re-Examination"),
+                                chipService(context,"Suturing wounds"),
+                                chipService(context,"wound dressing"),
+                                chipService(context,"Emergency cases"),
+                              ],
+                            ),
+                            SizedBox(height: KSize.getProportionateScreenHeight(20)),
                             Text(
                               "Location",
                               style: Theme.of(context)
                                   .textTheme
-                                  .subtitle1!
+                                  .headlineLarge!
                                   .copyWith(
-                                    fontSize: 20,
-                                    color: KColors.blackColorWithNotOpacity,
-                                  ),
-                            ),
-                            SizedBox(height: 10),
-                            ///
-
-                            GestureDetector(
-                              onTap: (){
-                                openGoogleMaps(-3.823216,-38.481700);
-                                print("hello ahmed");
-                              },
-                              child: Stack(
-                                alignment: Alignment.center,
-                                children: [
-                                  Image.asset("assets/images/map_img.png"),
-                                  SizedBox(
-                                    height: 42,
-                                    width: 42,
-                                    child: CustomPaint(
-                                      painter: PPPPainter(),
-                                      child: Stack(
-                                        alignment: Alignment.center,
-                                        children: [
-                                          Container(
-                                            height: 30,
-                                            width: 30,
-                                            decoration: BoxDecoration(
-                                              image: DecorationImage(
-                                                  image: AssetImage("assets/images/doctor.png")
-                                              ),
-                                              border: Border.all(
-                                                color: Colors.green,
-                                                width: 2,
-                                              ),
-                                              shape: BoxShape.circle,
-                                            ),
-                                          ),
-                                        ],
-                                      ),
-                                    ),
-                                  ),
-                                ],
+                                fontSize: KSize.screenWidth > 400
+                                    ? 20
+                                    : KSize.getProportionateScreenWidth(20),
+                                color: KColors.blackColorWithNotOpacity,
                               ),
                             ),
-                            SizedBox(
-                              height: 20,
-                            ),
+                            SizedBox(height: KSize.getProportionateScreenHeight(20)),
+                            GestureDetector(
+                                onTap: (){
+                                  KConstant.openGoogleMaps(-3.823216,-38.481700);
+                                  print("hello ahmed");
+                                },
+                              child: SizedBox(
+                                height:200,
+                                width:double.infinity,
+                                child: Stack(
+                                          alignment: Alignment.center,
+                                          children: [
+
+                                            Positioned.fill(
+                                                child: Image.asset("assets/images/map_img.png",fit: BoxFit.fill,),
+                                            ),
+                                            SizedBox(
+                                              height: 42,
+                                              width: 42,
+                                              child: CustomPaint(
+                                                painter: PPPPainter(),
+                                                child: Stack(
+                                                  alignment: Alignment.center,
+                                                  children: [
+                                                    Container(
+                                                      height: 30,
+                                                      width: 30,
+                                                      decoration: BoxDecoration(
+                                                        image:const DecorationImage(
+                                                            image: AssetImage("assets/images/doctor.png")
+                                                        ),
+                                                        border: Border.all(
+                                                          color: Colors.green,
+                                                          width: 2,
+                                                        ),
+                                                        shape: BoxShape.circle,
+                                                      ),
+                                                    ),
+                                                  ],
+                                                ),
+                                              ),
+                                            ),
+                                          ],
+                                        ),
+                              ),
+                                ),
+                            SizedBox(height: KSize.getProportionateScreenHeight(20)),
                             Row(
                               mainAxisAlignment: MainAxisAlignment.spaceBetween,
                               children: [
@@ -366,16 +278,18 @@ class ProviderDetailsScreen extends StatelessWidget {
                                     }),
                               ],
                             ),
-                            SizedBox(height: 10),
+                            SizedBox(height: KSize.getProportionateScreenHeight(10)),
+                            ///..........///........///.......
+                            ///
+                            ///
+                            ///
                             BlocConsumer<HomeCubit, HomeState>(
                               listener: (context, state) {},
                               builder: (context, state) {
                                 return buildAllReviews(context);
                               },
                             ),
-                           const SizedBox(
-                              height: 20,
-                            ),
+                            SizedBox(height: KSize.getProportionateScreenHeight(20)),
                             ButtonHome(
                               state: "",
                               child: const Text(KString.providerDetailsButtonText),
@@ -385,9 +299,7 @@ class ProviderDetailsScreen extends StatelessWidget {
                                     context, MakeAppointmentScreen());
                               },
                             ),
-                            SizedBox(
-                              height: 30,
-                            ),
+                             SizedBox(height: KSize.getProportionateScreenHeight(30)),
                           ],
                         ),
                       );
@@ -399,6 +311,74 @@ class ProviderDetailsScreen extends StatelessWidget {
             );
           }
         },
+      ),
+    );
+  }
+
+  Chip chipService(BuildContext context, String text) {
+    return Chip(
+      labelPadding: const EdgeInsets.all(5.0),
+      label: Text(
+        text,
+        style: Theme.of(context).textTheme.headlineLarge!.copyWith(
+              fontSize: KSize.screenWidth > 400
+                  ? 14
+                  : KSize.getProportionateScreenWidth(14),
+            ),
+      ),
+      side: BorderSide(
+        color: KColors.servicesBoarderColor,
+      ),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(40)),
+      backgroundColor: KColors.servicesColor,
+    );
+  }
+
+  SizedBox rateAndUsers(BuildContext context,bool isRate) {
+    return SizedBox(
+      width: KSize.screenWidth * .35,
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceAround,
+        crossAxisAlignment: CrossAxisAlignment.center,
+        children: [
+          Container(
+            width: KSize.screenWidth > 400 ? 40 : KSize.screenWidth * .08,
+            height: KSize.screenWidth > 400 ? 40 : KSize.screenWidth * .08,
+            alignment: Alignment.center,
+            decoration: BoxDecoration(
+              color: KColors.whiteColor,
+              borderRadius: BorderRadius.circular(10),
+            ),
+            child: Icon(
+              isRate ? Icons.star : Icons.people,
+              color:isRate ? KColors.yellowColor:KColors.blueColor,
+              size: KSize.screenWidth > 400 ? 20 : KSize.screenWidth * .04,
+            ),
+          ),
+          Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                isRate?"Rating":"Clients",
+                style: Theme.of(context).textTheme.headlineMedium!.copyWith(
+                      fontSize: KSize.screenWidth > 400
+                          ? 10
+                          : KSize.getProportionateScreenWidth(10),
+                      color: KColors.greyColorWithNotOpacityThink,
+                    ),
+              ),
+              Text(
+                isRate?"4.0 out of 5.0":"500+",
+                style: Theme.of(context).textTheme.displayMedium!.copyWith(
+                      fontSize: KSize.screenWidth > 400
+                          ? 12
+                          : KSize.getProportionateScreenWidth(12),
+                      color: KColors.blackColorWithNotOpacity,
+                    ),
+              ),
+            ],
+          ),
+        ],
       ),
     );
   }

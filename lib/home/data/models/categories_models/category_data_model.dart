@@ -1,0 +1,13 @@
+import 'package:wqty/home/data/models/category_model.dart';
+import 'package:wqty/home/domain/entities/categories/category_data.dart';
+
+class CategoryDataModel extends CategoryData {
+  const CategoryDataModel({
+    required super.categories,
+  });
+
+  factory CategoryDataModel.fromJson(Map<String, dynamic> json) => CategoryDataModel(
+        categories: List<CategoryModel>.from(json["category"]
+            .map((category) => CategoryModel.fromJson(category))),
+      );
+}

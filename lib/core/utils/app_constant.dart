@@ -2,6 +2,7 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:toast/toast.dart';
+import 'package:url_launcher/url_launcher.dart';
 import 'package:wqty/core/services/services_Locator.dart';
 import 'package:wqty/core/theme/app_colors/app_colors_white_theme.dart';
 import 'package:wqty/home/presentation/screens/home_screen.dart';
@@ -59,8 +60,6 @@ class KConstant {
   static String userName = getDataFromShared(key: "name");
 
   static String getTimeOfDay() {
-    var currentHour = DateTime.now().hour;
-
     if (DateTime.now().hour >= 3 && DateTime.now().hour < 12) {
       return "morning";
     } else if (DateTime.now().hour >= 12 && DateTime.now().hour < 18) {
@@ -70,6 +69,29 @@ class KConstant {
     }
   }
 
+  static Color getColorOfWaitingTime(int time) {
+    if (time>0 && time <= 20) {
+      return KColors.greenColor ;
+    } else if (time>20 && time <= 40) {
+      return KColors.yellowColor;
+    } else {
+      return KColors.redColor;
+    }
+  }
+  static void openGoogleMaps(double latitude, double longitude) async {
+    final url = 'https://www.google.com/maps/search/?api=1&query=$latitude,$longitude';
+    try{
+      if (await canLaunchUrl(Uri.parse(url))) {
+        ///
+        await launchUrl(Uri.parse(url),mode: LaunchMode.inAppWebView);
+      } else {
+        throw 'Could not open Google Maps';
+      }
+    }catch(error){
+      print(error);
+    }
+
+  }
 
   ///
   static List bottomNavBarBodyList = const [

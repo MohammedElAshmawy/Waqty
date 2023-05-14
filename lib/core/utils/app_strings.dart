@@ -93,6 +93,8 @@ class KString{
 
   static const  providersTextFee="\n/fee" ;
   static const  providersDateAndTimeText="Date & Time" ;
+  static const  providerDetailsReadMore="Read more" ;
+  static const  providerDetailsReadLess="Read less" ;
 
   static const  appointmentSlotsText="Slots" ;
   static const  appointmentMorningText="Morning" ;

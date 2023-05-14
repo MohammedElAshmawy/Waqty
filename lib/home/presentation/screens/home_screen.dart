@@ -2,12 +2,13 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:hexcolor/hexcolor.dart';
+import 'package:wqty/core/network/errors_screen/error_screen.dart';
 import 'package:wqty/core/theme/app_colors/app_colors_white_theme.dart';
 import 'package:wqty/core/utils/api_constant.dart';
 import 'package:wqty/core/utils/app_constant.dart';
 import 'package:wqty/core/utils/app_size.dart';
 import 'package:wqty/core/utils/app_strings.dart';
-import 'package:wqty/home/domain/entities/categories/categories_response.dart';
+import 'package:wqty/home/domain/entities/category.dart';
 import 'package:wqty/home/presentation/controller/cuibit/home_cubit.dart';
 import 'package:wqty/home/presentation/controller/state/home_state.dart';
 import 'package:wqty/home/presentation/screens/providers_screen.dart';
@@ -217,83 +218,96 @@ class HomeBodyScreen extends StatelessWidget {
           ),
     );
   }
-
+///done ///
   BlocConsumer<HomeCubit, HomeState> buildCategories(BuildContext context) {
     return BlocConsumer<HomeCubit, HomeState>(
-      buildWhen: (previous, current){
-        return true;
+      buildWhen: (previous, current) {
+        if (current is OnGetCategoriesLoadingState ||
+            current is OnGetCategoriesErrorState ||
+            current is OnGetCategoriesSuccessState ||
+            current is OnCatchErrorHomeState) {
+          return true;
+        } else {
+          return false;
+        }
       },
-      listener: (context, state) {},
+      listener: (context, state) {
+        if (state is OnCatchErrorHomeState) {
+          KConstant.navigateToNextScreen(context, const ErrorScreen());
+        }
+      },
       builder: (context, state) {
         if (state is OnGetCategoriesLoadingState) {
           return Center(
               child: CircularProgressIndicator(
             color: KColors.blackColor,
           ));
+        } else if (state is OnGetCategoriesErrorState) {
+          return const Text("No Categories Yet! You must be login ");
+        } else if (HomeCubit.get(context).allCategories.isEmpty) {
+          return const Text("No Categories Yet");
         } else {
-          return  SizedBox(
-            height: KSize.getProportionateScreenHeight(100),
+          return SizedBox(
+            height: KSize.getProportionateScreenWidth(105),
             child: ListView.separated(
                 separatorBuilder: (context, index) {
-                  return  SizedBox(
+                  return SizedBox(
                     width: KSize.getProportionateScreenWidth(20),
                   );
                 },
                 scrollDirection: Axis.horizontal,
-                physics:const BouncingScrollPhysics(),
+                physics: const BouncingScrollPhysics(),
                 shrinkWrap: true,
-                itemCount: HomeCubit.get(context)
-                    .dataOfAllCategories
-                    .categories
-                    .length,
+                itemCount: HomeCubit.get(context).allCategories.length,
                 itemBuilder: (context, index) {
-                  return buildCategory(HomeCubit.get(context)
-                      .dataOfAllCategories
-                      .categories[index],context);
+                  return buildCategory(
+                      HomeCubit.get(context).allCategories[index], context);
                 }),
           );
         }
       },
     );
   }
-
-  Widget buildCategory(Category category,context) {
+  Widget buildCategory(Category category, context) {
     return InkWell(
       onTap: () async {
         if (category.categoryCounts == 0) {
-            HomeCubit.get(context).getProviders(category.id);
-            KConstant.navigateToNextScreen(context, ProvidersScreen(majorName: category.title,));
-
+          HomeCubit.get(context).getProviders(category.id);
+          KConstant.navigateToNextScreen(
+              context,
+              ProvidersScreen(
+                majorName: category.title,
+              ));
         } else {
           HomeCubit.get(context).getSubCategories(category.id);
-          KConstant.navigateToNextScreen(
-              context, const SubCategoriesScreen());
+          KConstant.navigateToNextScreen(context, const SubCategoriesScreen());
         }
       },
       child: Container(
-        width: KSize.getProportionateScreenHeight(100),
-        height: KSize.getProportionateScreenHeight(100),
+        width: KSize.getProportionateScreenWidth(105),
+        height: KSize.getProportionateScreenWidth(105),
         decoration: BoxDecoration(
           color: KColors.categoriesColor,
           borderRadius: BorderRadius.circular(10),
         ),
         child: LayoutBuilder(
-          builder: (BuildContext context , BoxConstraints constraints){
+          builder: (BuildContext context, BoxConstraints constraints) {
             return Column(
               mainAxisAlignment: MainAxisAlignment.spaceEvenly,
               children: [
-                ///
                 CachedNetworkImage(
-                  imageUrl: KApiConstant.baseUrl+category.image,
-                  placeholder: (context, url) => const CircularProgressIndicator(),
+                  imageUrl:category.image,
+                  placeholder: (context, url) => CircularProgressIndicator(
+                    color: KColors.blackColor,
+                  ),
                   errorWidget: (context, url, error) => const Icon(Icons.error),
                 ),
                 Text(
                   category.title,
                   style: Theme.of(context).textTheme.displayMedium!.copyWith(
-                    fontSize: constraints.maxWidth /6,
-                    color: KColors.blackColorWithNotOpacity,
-                  ),
+                        fontSize: constraints.minHeight / 7,
+                        color: KColors.blackColorWithNotOpacity,
+                      ),
                 ),
               ],
             );
@@ -302,7 +316,7 @@ class HomeBodyScreen extends StatelessWidget {
       ),
     );
   }
-
+///done ///
   Widget buildUpComingAppointment() {
     return Container(
       height: 110,

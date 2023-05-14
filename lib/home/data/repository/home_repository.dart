@@ -26,13 +26,22 @@ class HomeRepository extends BaseHomeRepository {
   HomeRepository(this.baseHomeDataSource);
 
   @override
-  Future<Either<ErrorResponseModel, CategoriesResponseModel>>
-      getCategories() async {
-    return await baseHomeDataSource.getCategories();
+  Future<Either<Failure, CategoriesResponseModel>> getCategories() async {
+    try {
+      return await baseHomeDataSource.getCategories();
+    } on ServerException catch (failure) {
+      return Left(ServerFailure(message: failure.serverFailure.message));
+    }
   }
+
   @override
-  Future<Either<ErrorResponseModel, SubCategoriesResponseModel>> getSubCategories(IdParameter idParameter)async {
-    return await baseHomeDataSource.getSubCategories(idParameter);
+  Future<Either<Failure, SubCategoriesResponseModel>> getSubCategories(
+      IdParameter idParameter) async {
+    try {
+      return await baseHomeDataSource.getSubCategories(idParameter);
+    } on ServerException catch (failure) {
+      return Left(ServerFailure(message: failure.serverFailure.message));
+    }
   }
 
   @override
