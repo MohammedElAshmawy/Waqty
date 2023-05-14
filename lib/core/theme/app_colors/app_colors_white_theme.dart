@@ -35,6 +35,8 @@ class KColors{
   // static Color forgetPasswordColor=HexColor("071731");
 
   static Color categoriesColor=HexColor("F2F3FF");
+  static Color servicesColor=HexColor("F2F9FB");
+  static Color servicesBoarderColor=HexColor("D6E5EA");
 
   static Color popularTimeColor=HexColor("FAFAFF");
 

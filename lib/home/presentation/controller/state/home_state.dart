@@ -51,3 +51,6 @@ class OnAddAppointmentSuccessState extends HomeState{}
 class OnSearchLoadingState extends HomeState{}
 class OnSearchErrorState extends HomeState{}
 class OnSearchSuccessState extends HomeState{}
+
+class OnCatchErrorHomeState extends HomeState{}
+

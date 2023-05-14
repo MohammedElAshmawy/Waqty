@@ -17,10 +17,10 @@ class Button extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return SizedBox(
-      height: (KSize.screenWidth > 400 && KSize.screenHeight > 550)
+      height: (KSize.screenWidth > 500 && KSize.screenHeight > 550)
           ? 50
           : KSize.getProportionateScreenHeight(55),
-      width: KSize.screenWidth > 400
+      width: KSize.screenWidth > 500
           ? KSize.getProportionateScreenWidth(200)
           : double.infinity,
       child: ElevatedButton(

@@ -1,11 +1,10 @@
 import 'package:flutter/cupertino.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:intl/intl.dart';
 import 'package:wqty/core/use_case/base_use_case.dart';
 
 import 'package:wqty/core/utils/app_strings.dart';
-import 'package:wqty/home/domain/entities/categories/categories_response.dart'
-    as cat;
+import 'package:wqty/home/domain/entities/category.dart' as category;
 import 'package:wqty/home/domain/entities/provider_times/provider_times_response.dart';
 import 'package:wqty/home/domain/entities/providers_details/provide_details_response.dart'
     as provDetail;
@@ -46,25 +45,25 @@ class HomeCubit extends Cubit<HomeState> {
       this.searchUseCase,
       ) : super(InitialState());
 
-  cat.Data dataOfAllCategories = cat.Data(categories: []);
-
+  List<category.Category> allCategories =[];
 
   getCategories() {
     emit(OnGetCategoriesLoadingState());
     print("categoris done");
     categoriesUseCase(const NoParameter()).then((value) {
       value.fold((l) {
-        print("hello ");
-        print(l.message);
         emit(OnGetCategoriesErrorState());
       }, (r) {
-        dataOfAllCategories = r.data;
+        allCategories = r.data.categories;
         emit(OnGetCategoriesSuccessState());
-      });
-    });
-  }
 
-  subCat.Data dataOfAllSubCategories = subCat.Data(subCategories: []);
+      });
+    }).catchError(((error) {
+      emit(OnCatchErrorHomeState());
+    }));
+  }
+  List<category.Category> allSubCategories =[];
+
   getSubCategories(int id) {
     emit(OnGetSubCategoriesLoadingState());
     print("SubCategoris done");
@@ -72,9 +71,13 @@ class HomeCubit extends Cubit<HomeState> {
       value.fold((l) {
         emit(OnGetSubCategoriesErrorState());
       }, (r) {
-        dataOfAllSubCategories = r.data;
+        print("hhh");
+        allSubCategories = r.data.subCategories;
         emit(OnGetSubCategoriesSuccessState());
+
       });
+    }).catchError((error){
+      emit(OnCatchErrorHomeState());
     });
   }
 
@@ -86,12 +89,13 @@ class HomeCubit extends Cubit<HomeState> {
       value.fold((l) {
         emit(OnGetProviderDetailsErrorState());
       }, (r) {
+
         providerDetails = r.data.provider;
         emit(OnGetProviderDetailsSuccessState());
       });
     });
   }
-
+///
   List<provs.Provider> dataOfAllProviders = [];
   getProviders(int id) {
     emit(OnGetProvidersLoadingState());

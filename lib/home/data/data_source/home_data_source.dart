@@ -1,9 +1,9 @@
 import 'dart:convert';
 import 'package:http/http.dart' as http;
-
 import 'package:dartz/dartz.dart';
 import 'package:wqty/core/exceptions/exceptions.dart';
 import 'package:wqty/core/exceptions/failure.dart';
+import 'package:wqty/core/network/errors/message_error.dart';
 import 'package:wqty/core/use_case/base_use_case.dart';
 import 'package:wqty/core/utils/api_constant.dart';
 import 'package:wqty/home/data/models/Last_appointment_model/Last_appointment_model.dart';
@@ -24,8 +24,9 @@ import 'package:wqty/home/domain/use_cases/get_provider_times_use_case.dart';
 import 'package:wqty/home/domain/use_cases/search_use_case.dart';
 
 abstract class BaseHomeDataSource {
-  Future<Either<ErrorResponseModel, CategoriesResponseModel>> getCategories();
-  Future<Either<ErrorResponseModel, SubCategoriesResponseModel>> getSubCategories(IdParameter idParameter);
+  Future<Either<Failure, CategoriesResponseModel>> getCategories();
+  Future<Either<Failure, SubCategoriesResponseModel>> getSubCategories(IdParameter idParameter);
+  //
   Future<Either<ErrorResponseModel, ProviderResponseModel>>
   getProviders(IdParameter idParameter);
   Future<Either<ErrorResponseModel, ProviderDetailsResponseModel>>
@@ -43,8 +44,8 @@ abstract class BaseHomeDataSource {
 class HomeDataSource implements BaseHomeDataSource {
 
   @override
-  Future<Either<ErrorResponseModel, CategoriesResponseModel>> getCategories() async {
-    final url = KApiConstant.baseUrl + KApiConstant.homeCategoriesUrl;
+  Future<Either<Failure, CategoriesResponseModel>> getCategories() async {
+    final url = KApiConstant.homeCategoriesUrl();
     final response = await http.get(
       Uri.parse(url),
       headers: {
@@ -55,8 +56,33 @@ class HomeDataSource implements BaseHomeDataSource {
     if (response.statusCode == 200) {
       return Right(
           CategoriesResponseModel.fromJson(json.decode(response.body)));
+    } else if (response.statusCode == 401) {
+      return Left(MessageError.fromJson(json.decode(response.body)));
     } else {
-      return Left(ErrorResponseModel.fromJson(json.decode(response.body)));
+      throw ServerException(
+          serverFailure: ServerFailure.fromJson(json.decode(response.body)));
+    }
+  }
+
+  @override
+  Future<Either<Failure, SubCategoriesResponseModel>> getSubCategories(
+      IdParameter idParameter) async {
+    final url = KApiConstant.homeSubCategoriesUrl(idParameter.id);
+    final response = await http.get(
+      Uri.parse(url),
+      headers: {
+        "Content-Type": "application/json",
+        "Authorization": "Bearer ${KApiConstant.userToken}",
+      },
+    );
+    if (response.statusCode == 200) {
+      return Right(
+          SubCategoriesResponseModel.fromJson(json.decode(response.body)));
+    } else if (response.statusCode == 401) {
+      return Left(MessageError.fromJson(json.decode(response.body)));
+    } else {
+      throw ServerException(
+          serverFailure: ServerFailure.fromJson(json.decode(response.body)));
     }
   }
 
@@ -78,23 +104,7 @@ class HomeDataSource implements BaseHomeDataSource {
     }
   }
 
-  @override
-  Future<Either<ErrorResponseModel, SubCategoriesResponseModel>> getSubCategories(IdParameter idParameter)async {
-    final url = KApiConstant.baseUrl + KApiConstant.subCategoriesUrl+"${idParameter.id}";
-    final response = await http.get(
-      Uri.parse(url),
-      headers: {
-        "Content-Type": "application/json",
-        "Authorization": "Bearer ${KApiConstant.userToken}",
-      },
-    );
-    if (response.statusCode == 200) {
-      return Right(
-          SubCategoriesResponseModel.fromJson(json.decode(response.body)));
-    } else {
-      return Left(ErrorResponseModel.fromJson(json.decode(response.body)));
-    }
-  }
+
 
   @override
   Future<Either<ErrorResponseModel, ProviderDetailsResponseModel>>
