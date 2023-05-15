@@ -45,11 +45,14 @@ class HomeRepository extends BaseHomeRepository {
   }
 
   @override
-  Future<Either<ErrorResponseModel, ProviderResponseModel>> getProviders(IdParameter idParameter)async {
-    return await baseHomeDataSource.getProviders(idParameter);
+  Future<Either<Failure, ProviderResponseModel>> getProviders(
+      IdParameter idParameter) async {
+    try {
+      return await baseHomeDataSource.getProviders(idParameter);
+    } on ServerException catch (failure) {
+      return Left(ServerFailure(message: failure.serverFailure.message));
+    }
   }
-
-
 
   @override
   Future<Either<ErrorResponseModel, ProviderDetailsResponseModel>>

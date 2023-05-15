@@ -247,6 +247,7 @@ class HomeBodyScreen extends StatelessWidget {
         } else if (HomeCubit.get(context).allCategories.isEmpty) {
           return const Text("No Categories Yet");
         } else {
+
           return SizedBox(
             height: KSize.getProportionateScreenWidth(105),
             child: ListView.separated(

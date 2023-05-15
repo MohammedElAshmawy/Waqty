@@ -3,18 +3,19 @@ import 'package:wqty/core/theme/app_colors/app_colors_white_theme.dart';
 import 'package:wqty/core/utils/app_constant.dart';
 import 'package:wqty/core/utils/app_size.dart';
 import 'package:wqty/core/utils/app_strings.dart';
+import 'package:wqty/home/domain/entities/provider.dart';
 import 'package:wqty/home/presentation/controller/cuibit/home_cubit.dart';
 import 'package:wqty/home/presentation/screens/provider_details_screen.dart';
 
 class ProviderDesign extends StatelessWidget {
-  final int id;
-  const ProviderDesign({required this.id,Key? key}) : super(key: key);
+  final Provider provider;
+  const ProviderDesign({required this.provider,Key? key}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
     return GestureDetector(
       onTap: () async {
-        HomeCubit.get(context).getProviderDetails(id);
+        HomeCubit.get(context).getProviderDetails(provider.id);
         KConstant.navigateToNextScreen(
             context,
             const ProviderDetailsScreen());
@@ -50,20 +51,20 @@ class ProviderDesign extends StatelessWidget {
       ),
     );
   }
-
   Row providerDataAndMoneyWidget(
       BoxConstraints constraints, BuildContext context) {
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const CircleAvatar(
-          backgroundColor: Colors.greenAccent,
-          radius: 25,
+         CircleAvatar(
+          backgroundColor: Colors.grey[300],
+          radius: KSize.screenWidth>400?25:KSize.screenWidth>350?23:17,
+          backgroundImage: NetworkImage(provider.photo)
         ),
         SizedBox(width: constraints.minWidth * .07),
         providerData(constraints, context),
         const Spacer(),
-        moneyText(context, "150EGP", constraints),
+        moneyText(context,"${provider.budget.split(".")[0]}EGP" , constraints),
       ],
     );
   }
@@ -85,7 +86,7 @@ class ProviderDesign extends StatelessWidget {
     return SizedBox(
       width: constraints.minWidth * .47,
       child: Text(
-        "Dr.Peter",
+        provider.name,
         maxLines: 1,
         overflow: TextOverflow.ellipsis,
         style: Theme.of(context).textTheme.headlineLarge!.copyWith(
@@ -102,7 +103,7 @@ class ProviderDesign extends StatelessWidget {
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
         Text(
-          "Physiatrist",
+          provider.specialist??"",
           maxLines: 1,
           style: Theme.of(context).textTheme.headlineMedium!.copyWith(
               fontSize:
@@ -113,7 +114,9 @@ class ProviderDesign extends StatelessWidget {
           width: constraints.minWidth * .05,
         ),
         Text(
-          " 4.0",
+          provider.averageRating == null
+              ? "0"
+              : provider.averageRating.toString(),
           style: Theme.of(context).textTheme.displayMedium!.copyWith(
                 fontSize:
                     KSize.screenWidth > 400 ? 15 : constraints.minWidth * .043,
@@ -192,31 +195,36 @@ class ProviderDesign extends StatelessWidget {
     );
   }
 
-  RichText moneyText(
+  SizedBox moneyText(
       BuildContext context, String text, BoxConstraints constraints) {
-    return RichText(
-      text: TextSpan(
-        children: [
-          TextSpan(
-            text: text,
-            style: Theme.of(context).textTheme.headlineLarge!.copyWith(
-              color: KColors.greyColorWithNotOpacityThink,
-              fontSize:
-              KSize.screenWidth > 400 ? 15 : constraints.minWidth * .05,
+    return SizedBox(
+      width: constraints.minWidth * .2,
+      child: RichText(
+        text: TextSpan(
+          children: [
+            TextSpan(
+              text: text,
+              style: Theme.of(context).textTheme.headlineLarge!.copyWith(
+                color: KColors.greyColorWithNotOpacityThink,
+                fontSize:
+                KSize.screenWidth > 400 ? 15 : constraints.minWidth * .05,
+              ),
             ),
-          ),
-          TextSpan(
-            text: KString.providersTextFee,
-            style: Theme.of(context).textTheme.headlineMedium!.copyWith(
-              color: KColors.greyColorWithNotOpacityThink,
-              fontSize: KSize.screenWidth > 400
-                  ? 13
-                  : constraints.minWidth * .043,
+            TextSpan(
+              text: KString.providersTextFee,
+              style: Theme.of(context).textTheme.headlineMedium!.copyWith(
+                color: KColors.greyColorWithNotOpacityThink,
+                fontSize: KSize.screenWidth > 400
+                    ? 13
+                    : constraints.minWidth * .043,
+              ),
             ),
-          ),
-        ],
+          ],
+        ),
+        textAlign: TextAlign.end,
+          overflow:TextOverflow.ellipsis,
+        maxLines: 2,
       ),
-      textAlign: TextAlign.end,
     );
   }
 
