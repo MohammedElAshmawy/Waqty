@@ -2,7 +2,6 @@ import 'package:dartz/dartz.dart';
 import 'package:equatable/equatable.dart';
 import 'package:wqty/core/use_case/base_use_case.dart';
 import 'package:wqty/home/domain/entities/errors_response/error_response_unauthenticated.dart';
-import 'package:wqty/home/domain/entities/reviews_by_provider/add_review_response_by_provider.dart';
 import 'package:wqty/home/domain/entities/reviews_by_provider/add_reviews_by_provider.dart';
 import 'package:wqty/home/domain/entities/success_response/success_response.dart';
 import 'package:wqty/home/domain/repository/base_home_repository.dart';

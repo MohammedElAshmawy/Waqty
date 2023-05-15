@@ -20,7 +20,6 @@ class ProvidersScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     KSize().init(context);
-    print(KSize.screenHeight);
     return Scaffold(
       backgroundColor: KColors.backgroundColor,
       appBar: AppBar(
@@ -37,24 +36,19 @@ class ProvidersScreen extends StatelessWidget {
           },
         ),
       ),
-      body: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 24.0),
-        child: SingleChildScrollView(
-        physics: const BouncingScrollPhysics(),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              SizedBox(height: KSize.getProportionateScreenHeight(20)),
-              popularMajor(context),
-              SizedBox(height: KSize.getProportionateScreenHeight(20)),
-              buildSearchWidget(context),
-              SizedBox(height: KSize.getProportionateScreenHeight(20)),
-              showProviders(),
-              SizedBox(height: KSize.getProportionateScreenHeight(20)),
-            ],
-          ),),
-
-      ),
+      body: SingleChildScrollView(
+        padding:  EdgeInsets.symmetric(horizontal: KSize.getProportionateScreenWidth(24),vertical: KSize.getProportionateScreenHeight(20)),
+      physics: const BouncingScrollPhysics(),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            popularMajor(context),
+            SizedBox(height: KSize.getProportionateScreenHeight(20)),
+            buildSearchWidget(context),
+            SizedBox(height: KSize.getProportionateScreenHeight(20)),
+            showProviders(),
+          ],
+        ),),
     );
   }
 
