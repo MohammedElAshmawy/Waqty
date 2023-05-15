@@ -1,3 +1,4 @@
+import 'package:wqty/home/data/models/provider_model.dart';
 import 'package:wqty/home/domain/entities/providers/provider_response.dart';
 
 class ProviderResponseModel extends ProviderResponse {
@@ -27,20 +28,20 @@ class DataModel extends Data {
       );
 }
 
-class ProviderModel extends Provider {
-  const ProviderModel({
-    required super.id,
-    required super.name,
-    required super.photo,
-    required super.createdAt,
-    required super.rate,
-  });
-
-  factory ProviderModel.fromJson(Map<String, dynamic> json) => ProviderModel(
-        id: json["id"],
-        name: json["name"],
-        photo: json["avtar"],
-        createdAt: json["created_at"],
-        rate: json["avg_rating"],
-      );
-}
+// class ProviderModel extends Provider {
+//   const ProviderModel({
+//     required super.id,
+//     required super.name,
+//     required super.photo,
+//     required super.createdAt,
+//     required super.rate,
+//   });
+//
+//   factory ProviderModel.fromJson(Map<String, dynamic> json) => ProviderModel(
+//         id: json["id"],
+//         name: json["name"],
+//         photo: json["avtar"],
+//         createdAt: json["created_at"],
+//         rate: json["avg_rating"],
+//       );
+// }

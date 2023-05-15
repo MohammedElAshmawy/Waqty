@@ -11,8 +11,8 @@ import 'package:wqty/home/domain/entities/providers_details/provide_details_resp
 import 'package:wqty/home/domain/entities/search/search_response.dart';
 import 'package:wqty/home/domain/entities/sub_categories/sub_categories_response.dart'
     as subCat;
-import 'package:wqty/home/domain/entities/providers/provider_response.dart'
-    as provs;
+import 'package:wqty/home/domain/entities/provider.dart'
+    as prov;
 import 'package:wqty/home/domain/use_cases/add_appointment_use_case.dart';
 import 'package:wqty/home/domain/use_cases/add_review_use_case.dart';
 
@@ -48,6 +48,7 @@ class HomeCubit extends Cubit<HomeState> {
   List<category.Category> allCategories =[];
 
   getCategories() {
+    allCategories =[];
     emit(OnGetCategoriesLoadingState());
     print("categoris done");
     categoriesUseCase(const NoParameter()).then((value) {
@@ -65,13 +66,13 @@ class HomeCubit extends Cubit<HomeState> {
   List<category.Category> allSubCategories =[];
 
   getSubCategories(int id) {
+    allSubCategories =[];
     emit(OnGetSubCategoriesLoadingState());
     print("SubCategoris done");
     subCategoriesUseCase(IdParameter(id: id)).then((value) {
       value.fold((l) {
         emit(OnGetSubCategoriesErrorState());
       }, (r) {
-        print("hhh");
         allSubCategories = r.data.subCategories;
         emit(OnGetSubCategoriesSuccessState());
 
@@ -80,6 +81,26 @@ class HomeCubit extends Cubit<HomeState> {
       emit(OnCatchErrorHomeState());
     });
   }
+
+  List<prov.Provider> allProviders = [];
+  getProviders(int id) {
+    allProviders=[];
+    emit(OnGetProvidersLoadingState());
+    print("Providers done");
+    providersUseCase(IdParameter(id: id)).then((value) {
+      value.fold((l) {
+        emit(OnGetProvidersErrorState());
+      }, (r) {
+        allProviders = r.data.providers;
+        emit(OnGetProvidersSuccessState());
+      });
+    }).catchError((error){
+      emit(OnCatchErrorHomeState());
+    });
+  }
+  ///
+  ///
+  ///
 
   late provDetail.Provider providerDetails;
   getProviderDetails(int id) {
@@ -96,19 +117,7 @@ class HomeCubit extends Cubit<HomeState> {
     });
   }
 ///
-  List<provs.Provider> dataOfAllProviders = [];
-  getProviders(int id) {
-    emit(OnGetProvidersLoadingState());
-    print("Provider done");
-    providersUseCase(IdParameter(id: id)).then((value) {
-      value.fold((l) {
-        emit(OnGetProvidersErrorState());
-      }, (r) {
-        dataOfAllProviders = r.data.providers;
-        emit(OnGetProvidersSuccessState());
-      });
-    });
-  }
+
 
   // String monthValue = DateFormat.MMM().format(DateTime.now());
   String monthValue = DateTime.now().month.toString();

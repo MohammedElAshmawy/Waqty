@@ -26,9 +26,8 @@ import 'package:wqty/home/domain/use_cases/search_use_case.dart';
 abstract class BaseHomeDataSource {
   Future<Either<Failure, CategoriesResponseModel>> getCategories();
   Future<Either<Failure, SubCategoriesResponseModel>> getSubCategories(IdParameter idParameter);
+  Future<Either<Failure, ProviderResponseModel>> getProviders(IdParameter idParameter);
   //
-  Future<Either<ErrorResponseModel, ProviderResponseModel>>
-  getProviders(IdParameter idParameter);
   Future<Either<ErrorResponseModel, ProviderDetailsResponseModel>>
       getProviderDetails(IdParameter idParameter);
 ///
@@ -87,8 +86,9 @@ class HomeDataSource implements BaseHomeDataSource {
   }
 
   @override
-  Future<Either<ErrorResponseModel, ProviderResponseModel>> getProviders(IdParameter idParameter)async {
-    final url = KApiConstant.baseUrl + KApiConstant.providersUrl+"${idParameter.id}";
+  Future<Either<Failure, ProviderResponseModel>> getProviders(
+      IdParameter idParameter) async {
+    final url = KApiConstant.homeProvidersUrl(idParameter.id);
     final response = await http.get(
       Uri.parse(url),
       headers: {
@@ -97,14 +97,14 @@ class HomeDataSource implements BaseHomeDataSource {
       },
     );
     if (response.statusCode == 200) {
-      return Right(
-          ProviderResponseModel.fromJson(json.decode(response.body)));
+      return Right(ProviderResponseModel.fromJson(json.decode(response.body)));
+    } else if (response.statusCode == 401) {
+      return Left(MessageError.fromJson(json.decode(response.body)));
     } else {
-      return Left(ErrorResponseModel.fromJson(json.decode(response.body)));
+      throw ServerException(
+          serverFailure: ServerFailure.fromJson(json.decode(response.body)));
     }
   }
-
-
 
   @override
   Future<Either<ErrorResponseModel, ProviderDetailsResponseModel>>

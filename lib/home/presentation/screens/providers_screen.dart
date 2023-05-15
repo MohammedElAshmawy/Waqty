@@ -1,10 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:wqty/core/network/errors_screen/error_screen.dart';
 import 'package:wqty/core/theme/app_colors/app_colors_white_theme.dart';
 import 'package:wqty/core/utils/app_constant.dart';
 import 'package:wqty/core/utils/app_size.dart';
 import 'package:wqty/core/utils/app_strings.dart';
-import 'package:wqty/home/domain/entities/providers/provider_response.dart';
+import 'package:wqty/home/domain/entities/provider.dart';
 import 'package:wqty/home/presentation/controller/cuibit/home_cubit.dart';
 import 'package:wqty/home/presentation/controller/state/home_state.dart';
 import 'package:wqty/home/presentation/screens/search_screen.dart';
@@ -37,83 +38,104 @@ class ProvidersScreen extends StatelessWidget {
         ),
       ),
       body: Padding(
-        padding:  EdgeInsets.symmetric(horizontal: 24.0),
+        padding: const EdgeInsets.symmetric(horizontal: 24.0),
         child: SingleChildScrollView(
         physics: const BouncingScrollPhysics(),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              SizedBox(height: KSize.getProportionateScreenHeight(20)),
+              popularMajor(context),
+              SizedBox(height: KSize.getProportionateScreenHeight(20)),
+              buildSearchWidget(context),
+              SizedBox(height: KSize.getProportionateScreenHeight(20)),
+              showProviders(),
+              SizedBox(height: KSize.getProportionateScreenHeight(20)),
+            ],
+          ),),
+
+      ),
+    );
+  }
+
+  BlocConsumer<HomeCubit, HomeState> showProviders() {
+    return BlocConsumer<HomeCubit, HomeState>(
+      buildWhen: (previous, current) {
+        if (current is OnGetProvidersLoadingState ||
+            current is OnGetProvidersErrorState ||
+            current is OnGetProvidersSuccessState ||
+            current is OnCatchErrorHomeState) {
+          return true;
+        } else {
+          return false;
+        }
+      },
+      listener: (context, state) {
+        if (state is OnCatchErrorHomeState) {
+          KConstant.navigateToNextScreen(context, const ErrorScreen());
+        }
+      },
+      builder: (context, state) {
+        List<Provider> providers = HomeCubit.get(context).allProviders;
+        if (state is OnGetProvidersLoadingState) {
+          return Center(
+              child: CircularProgressIndicator(
+            color: KColors.blackColor,
+          ));
+        } else if (state is OnGetProvidersErrorState) {
+          return const Text("No Providers Yet! You must be login ");
+        } else if (HomeCubit.get(context).allProviders.isEmpty) {
+          return const Text("No Providers Yet");
+        } else {
+          return SingleChildScrollView(
+            physics: const BouncingScrollPhysics(),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-              Row(
-                mainAxisAlignment: MainAxisAlignment.start,
-                children: [
-                  Image.asset(
-                    KString.PopularImage,
-                  ),
-                   SizedBox(
-                    width: KSize.getProportionateScreenWidth(10),
-                  ),
-                  SizedBox(
-                    width: KSize.screenWidth*.67,
-                    child: FittedBox(
-                      child: Text(
-                        KString.homePopularText + majorName,
-                        style: Theme.of(context).textTheme.headlineLarge!.copyWith(
-                              fontSize: KSize.screenWidth>400?24:KSize.getProportionateScreenWidth(24),
-                              color: KColors.blackColorWithNotOpacity,
-                            ),
-                      ),
-                    ),
-                  ),
-                ],
-              ),
-               SizedBox(
-                height: KSize.getProportionateScreenHeight(20)
-              ),
-              buildSearchWidget(context),
-               SizedBox(
-                  height: KSize.getProportionateScreenHeight(20)
-              ),
-                BlocConsumer<HomeCubit, HomeState>(
-                  listener: (context, state) {},
-                  builder: (context, state) {
-                    List<Provider> providers =
-                        HomeCubit.get(context).dataOfAllProviders;
-                    if (state is OnGetProvidersLoadingState) {
-                      return Center(
-                          child: CircularProgressIndicator(
-                        color: KColors.blackColor,
-                      ));
-                    } else {
-                      return SingleChildScrollView(
-                        physics: const BouncingScrollPhysics(),
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            ListView.separated(
-                                shrinkWrap: true,
-                                physics: const BouncingScrollPhysics(),
-                                separatorBuilder: (context, index) {
-                                  return  SizedBox(
-                                      height: KSize.getProportionateScreenHeight(20)                                  );
-                                },
-                                itemBuilder: (context, index) {
-                                  ///
-                                  return ProviderDesign(id: providers[index].id);
-                                },
-                                itemCount: providers.length),
-                          ],
-                        ),
-                      );
-                    }
-                  },
-                ),
-            ],
+                ListView.separated(
+                    shrinkWrap: true,
+                    physics: const BouncingScrollPhysics(),
+                    separatorBuilder: (context, index) {
+                      return SizedBox(
+                          height: KSize.getProportionateScreenHeight(20));
+                    },
+                    itemBuilder: (context, index) {
+                      return ProviderDesign(provider: providers[index]);
+                    },
+                    itemCount: providers.length),
+              ],
+            ),
+          );
+        }
+      },
+    );
+  }
 
-            ),),
-
-        ///
-
-      ),
+  Row popularMajor(BuildContext context) {
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.start,
+      children: [
+        Image.asset(
+          KString.PopularImage,
+        ),
+        SizedBox(
+          width: KSize.getProportionateScreenWidth(10),
+        ),
+        SizedBox(
+          width: KSize.screenWidth * .5,
+          child: FittedBox(
+            child: Text(
+              KString.homePopularText + majorName,
+              style: Theme.of(context).textTheme.headlineLarge!.copyWith(
+                    fontSize: KSize.screenWidth > 400
+                        ? 24
+                        : KSize.getProportionateScreenWidth(24),
+                    color: KColors.blackColorWithNotOpacity,
+                  ),
+            ),
+          ),
+        ),
+      ],
     );
   }
 
@@ -125,7 +147,6 @@ class ProvidersScreen extends StatelessWidget {
       child: const SearchByNameOrCategory(
         isSearch: false,
         nameForName: true,
-
       ),
     );
   }

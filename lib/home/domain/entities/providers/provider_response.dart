@@ -1,4 +1,5 @@
 import 'package:equatable/equatable.dart';
+import 'package:wqty/home/domain/entities/provider.dart';
 
 class ProviderResponse extends Equatable {
   final bool status;
@@ -25,31 +26,31 @@ class Data extends Equatable {
   @override
   List<Object> get props => [providers];
 }
-
-class Provider extends Equatable {
-  /// النوع بيتاعه اسنان مثلا
-  ///
-  final int id;
-  final String name;
-  final String photo;
-  final String createdAt;
-  ///
-  final dynamic rate;
-
-  const Provider({
-    required this.id,
-    required this.name,
-    required this.photo,
-    required this.createdAt,
-    required this.rate,
-  });
-
-  @override
-  List<Object> get props => [
-        id,
-        name,
-        photo,
-        createdAt,
-        rate,
-      ];
-}
+//
+// class Provider extends Equatable {
+//   /// النوع بيتاعه اسنان مثلا
+//   ///
+//   final int id;
+//   final String name;
+//   final String photo;
+//   final String createdAt;
+//   ///
+//   final dynamic rate;
+//
+//   const Provider({
+//     required this.id,
+//     required this.name,
+//     required this.photo,
+//     required this.createdAt,
+//     required this.rate,
+//   });
+//
+//   @override
+//   List<Object> get props => [
+//         id,
+//         name,
+//         photo,
+//         createdAt,
+//         rate,
+//       ];
+// }

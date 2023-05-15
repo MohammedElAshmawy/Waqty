@@ -8,7 +8,7 @@ class KApiConstant {
   static const baseUrl="https://backend.waqty.ml/";
  // static const homeCategoriesUrl="api/category";
  // static const subCategoriesUrl="api/category/sub/";
- static const providersUrl="api/providers/";
+ // static const providersUrl="api/providers/";
  static const providersDetailsUrl="api/provider/details/";
  // static const allReviewsUrl="api/feedback/provider/get/one/7";
  static const addReviewUrl="api/feedback/provider/add";
@@ -38,6 +38,7 @@ class KApiConstant {
  ///home
  static String homeCategoriesUrl()=> "${baseUrl}api/category";
  static String homeSubCategoriesUrl(int id)=> "${baseUrl}api/category/sub/$id";
+ static String homeProvidersUrl(int id)=> "${baseUrl}api/providers/$id";
 
 
  static String getImageFromApi(String imageUrl)=> baseUrl +imageUrl;
