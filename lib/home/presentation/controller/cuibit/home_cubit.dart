@@ -1,13 +1,11 @@
 import 'package:flutter/cupertino.dart';
-import 'package:flutter/foundation.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:wqty/core/use_case/base_use_case.dart';
 
 import 'package:wqty/core/utils/app_strings.dart';
 import 'package:wqty/home/domain/entities/category.dart' as category;
 import 'package:wqty/home/domain/entities/provider_times/provider_times_response.dart';
-import 'package:wqty/home/domain/entities/providers_details/provide_details_response.dart'
-    as provDetail;
+
 import 'package:wqty/home/domain/entities/search/search_response.dart';
 import 'package:wqty/home/domain/entities/sub_categories/sub_categories_response.dart'
     as subCat;
@@ -102,7 +100,7 @@ class HomeCubit extends Cubit<HomeState> {
   ///
   ///
 
-  late provDetail.Provider providerDetails;
+  late  prov.Provider  providerDetails;
   getProviderDetails(int id) {
     emit(OnGetProviderDetailsLoadingState());
     print("ProviderDetails done");
@@ -110,10 +108,11 @@ class HomeCubit extends Cubit<HomeState> {
       value.fold((l) {
         emit(OnGetProviderDetailsErrorState());
       }, (r) {
-
         providerDetails = r.data.provider;
         emit(OnGetProviderDetailsSuccessState());
       });
+    }).catchError((error){
+      emit(OnCatchErrorHomeState());
     });
   }
 ///
@@ -133,31 +132,6 @@ class HomeCubit extends Cubit<HomeState> {
     emit(OnSelectedDayState());
   }
 
-  // getReviews(){
-  //   emit(OnGetReviewsLoadingState());
-  //   print("reviews done");
-  //   allReviewsForProviderUseCase(NoParameter()).then((value){
-  //     value.fold((l) {
-  //       emit(OnGetReviewsErrorState());
-  //     }, (r) {
-  //       dataOfAllReviews = r ;
-  //       emit(OnGetReviewsSuccessState());
-  //     });    } );
-  // }
-
-  String getDaysLeft(int index) {
-    String date = providerDetails.review[index].createdAt
-        .substring(0, providerDetails.review[index].createdAt.indexOf("T"));
-    int daysLeft = DateTime.now()
-        .difference(DateTime(int.parse(date.split("-")[0]),
-            int.parse(date.split("-")[1]), int.parse(date.split("-")[2])))
-        .inDays;
-    return daysLeft == 0
-        ? KString.allReviewsTodayText
-        : daysLeft == 1
-            ? "${daysLeft}  ${KString.allReviewsDayAgoText}"
-            : "${daysLeft}  ${KString.allReviewsDaysAgoText}";
-  }
 
   GlobalKey<FormState> writeReviewGlobalKey = GlobalKey();
   TextEditingController writeReviewController = TextEditingController();

@@ -12,7 +12,7 @@ import 'package:wqty/home/data/models/categories_models/categories_response_mode
 import 'package:wqty/home/data/models/errors_response_models/error_response_unauthenticated_model.dart';
 import 'package:wqty/home/data/models/provider_times_model/provider_times_request_model.dart';
 import 'package:wqty/home/data/models/provider_times_model/provider_times_response_model.dart';
-import 'package:wqty/home/data/models/providers_details_models/provide_response.dart';
+import 'package:wqty/home/data/models/providers_details_models/provider_details_response_model.dart';
 import 'package:wqty/home/data/models/providers_models/provider_response.dart';
 import 'package:wqty/home/data/models/reviews_models/add_reviews_by_provider_model.dart';
 import 'package:wqty/home/data/models/search_models/search_response_model.dart';

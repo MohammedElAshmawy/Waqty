@@ -5,6 +5,7 @@ import 'package:wqty/core/theme/app_colors/app_colors_white_theme.dart';
 import 'package:wqty/core/utils/app_constant.dart';
 import 'package:wqty/core/utils/app_size.dart';
 import 'package:wqty/core/utils/app_strings.dart';
+import 'package:wqty/home/domain/entities/provider.dart';
 import 'package:wqty/home/presentation/controller/cuibit/home_cubit.dart';
 import 'package:wqty/home/presentation/controller/state/home_state.dart';
 import 'package:wqty/home/presentation/screens/make_appointment_screen.dart';
@@ -20,7 +21,6 @@ class ProviderDetailsScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     KSize().init(context);
-    print(KSize.screenWidth.toString()+"11");
 
     return Scaffold(
       backgroundColor: KColors.backgroundColor,
@@ -71,44 +71,13 @@ class ProviderDetailsScreen extends StatelessWidget {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             SizedBox(height: KSize.getProportionateScreenHeight(20)),
-                            Text(
-                              "DR Peter DR Peter ",
-                              // providerDetails.name,
-                              // HomeCubit.get(context).providerDetails.name,
-                              style: Theme.of(context)
-                                  .textTheme
-                                  .headlineLarge!
-                                  .copyWith(
-                                    fontSize: KSize.screenWidth > 400
-                                        ? 20
-                                        : KSize.getProportionateScreenWidth(20),
-                                    color: KColors.blackColorWithNotOpacity,
-                                  ),
-                            ),
+                            providerNameAndBudget(context, providerDetails),
                             SizedBox(height:  KSize.getProportionateScreenHeight(10)),
-                            Text(
-                              "Physiatrist",
-                              style: Theme.of(context)
-                                  .textTheme
-                                  .headlineMedium!
-                                  .copyWith(
-                                fontSize: KSize.screenWidth > 400
-                                    ? 16
-                                    : KSize.getProportionateScreenWidth(16),
-                                color: KColors.greyColorWithNotOpacityThink,
-                                  ),
-                            ),
+                            majorText(providerDetails, context),
                             SizedBox(height: KSize.getProportionateScreenHeight(30)),
-                            Row(
-                              children: [
-                                ///
-                                rateAndUsers(context,true),
-                                const Spacer(),
-                                rateAndUsers(context,false),
-                                const Spacer()
-                              ],
-                            ),
+                            ratingAndClients(context, providerDetails),
                             SizedBox(height: KSize.getProportionateScreenHeight(20)),
+                            ///
                             Text(
                               "About",
                               style: Theme.of(context)
@@ -253,7 +222,7 @@ class ProviderDetailsScreen extends StatelessWidget {
                                 BlocConsumer<HomeCubit, HomeState>(
                                     listener: (context, state) {},
                                     builder: (context, state) {
-                                      if (HomeCubit.get(context).providerDetails.review.length == 0) {
+                                      if (HomeCubit.get(context).providerDetails.review!.length == 0) {
                                         return Container();
                                       } else {
                                         return InkWell(
@@ -315,6 +284,142 @@ class ProviderDetailsScreen extends StatelessWidget {
     );
   }
 
+  Row providerNameAndBudget(BuildContext context, Provider providerDetails) {
+    return Row(
+      children: [
+        SizedBox(
+          width: KSize.screenWidth*.6,
+          child: Text(
+            providerDetails.name,
+            style: Theme.of(context).textTheme.headlineLarge!.copyWith(
+                  fontSize: KSize.screenWidth > 400
+                      ? 20
+                      : KSize.getProportionateScreenWidth(20),
+                  color: KColors.blackColorWithNotOpacity,
+                ),
+          ),
+        ),
+        const Spacer(),
+        moneyText(context, "${providerDetails.budget.split(".")[0]}EGP"),
+      ],
+    );
+  }
+
+  SizedBox moneyText(BuildContext context, String text) {
+    return SizedBox(
+      width: KSize.screenWidth*.77 * .2,
+      child: RichText(
+        text: TextSpan(
+          children: [
+            TextSpan(
+              text: text,
+              style: Theme.of(context).textTheme.headlineLarge!.copyWith(
+                color: KColors.greyColorWithNotOpacityThink,
+                fontSize: KSize.screenWidth > 400
+                    ? 15
+                    : KSize.screenWidth*.77 * .05,
+              ),
+            ),
+            TextSpan(
+              text: KString.providersTextFee,
+              style: Theme.of(context).textTheme.headlineMedium!.copyWith(
+                color: KColors.greyColorWithNotOpacityThink,
+                fontSize: KSize.screenWidth > 400
+                    ? 13
+                    : KSize.screenWidth*.77 * .043,
+              ),
+            ),
+          ],
+        ),
+        textAlign: TextAlign.end,
+        overflow: TextOverflow.ellipsis,
+        maxLines: 2,
+      ),
+    );
+  }
+
+  Text majorText(Provider providerDetails, BuildContext context) {
+    return Text(
+      providerDetails.specialist ?? "",
+      style: Theme.of(context).textTheme.headlineMedium!.copyWith(
+        fontSize: KSize.screenWidth > 400
+            ? 16
+            : KSize.getProportionateScreenWidth(16),
+        color: KColors.greyColorWithNotOpacityThink,
+      ),
+    );
+  }
+
+  Row ratingAndClients(BuildContext context, Provider providerDetails) {
+    return Row(
+      children: [
+        rateAndUsers(context, true, providerDetails),
+        const Spacer(),
+        rateAndUsers(context, false, providerDetails),
+        const Spacer()
+      ],
+    );
+  }
+
+  SizedBox rateAndUsers(BuildContext context,bool isRate,Provider providerDetails) {
+    return SizedBox(
+      width: KSize.screenWidth * .35,
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceAround,
+        crossAxisAlignment: CrossAxisAlignment.center,
+        children: [
+          ratingIconWidget(isRate),
+          rateTextAndClients(isRate, context, providerDetails),
+        ],
+      ),
+    );
+  }
+
+  Column rateTextAndClients(bool isRate, BuildContext context, Provider providerDetails) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          isRate ? "Rating" : "Clients",
+          style: Theme.of(context).textTheme.headlineMedium!.copyWith(
+                fontSize: KSize.screenWidth > 400
+                    ? 10
+                    : KSize.getProportionateScreenWidth(10),
+                color: KColors.greyColorWithNotOpacityThink,
+              ),
+        ),
+        Text(
+          isRate
+              ? "${providerDetails.averageRating == null ? 0 : providerDetails.averageRating.toDouble().toStringAsFixed(1)} ${KString.providerDetailsRating}"
+              : "${providerDetails.appointmentsCount ?? 0}+",
+          style: Theme.of(context).textTheme.displayMedium!.copyWith(
+                fontSize: KSize.screenWidth > 400
+                    ? 12
+                    : KSize.getProportionateScreenWidth(12),
+                color: KColors.blackColorWithNotOpacity,
+              ),
+        ),
+      ],
+    );
+  }
+
+  Container ratingIconWidget(bool isRate) {
+    return Container(
+          width: KSize.screenWidth > 400 ? 40 : KSize.screenWidth * .08,
+          height: KSize.screenWidth > 400 ? 40 : KSize.screenWidth * .08,
+          alignment: Alignment.center,
+          decoration: BoxDecoration(
+            color: KColors.whiteColor,
+            borderRadius: BorderRadius.circular(10),
+          ),
+          child: Icon(
+            isRate ? Icons.star : Icons.people,
+            color:isRate ? KColors.yellowColor:KColors.blueColor,
+            size: KSize.screenWidth > 400 ? 20 : KSize.screenWidth * .04,
+          ),
+        );
+  }
+///
   Chip chipService(BuildContext context, String text) {
     return Chip(
       labelPadding: const EdgeInsets.all(5.0),
@@ -334,60 +439,12 @@ class ProviderDetailsScreen extends StatelessWidget {
     );
   }
 
-  SizedBox rateAndUsers(BuildContext context,bool isRate) {
-    return SizedBox(
-      width: KSize.screenWidth * .35,
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceAround,
-        crossAxisAlignment: CrossAxisAlignment.center,
-        children: [
-          Container(
-            width: KSize.screenWidth > 400 ? 40 : KSize.screenWidth * .08,
-            height: KSize.screenWidth > 400 ? 40 : KSize.screenWidth * .08,
-            alignment: Alignment.center,
-            decoration: BoxDecoration(
-              color: KColors.whiteColor,
-              borderRadius: BorderRadius.circular(10),
-            ),
-            child: Icon(
-              isRate ? Icons.star : Icons.people,
-              color:isRate ? KColors.yellowColor:KColors.blueColor,
-              size: KSize.screenWidth > 400 ? 20 : KSize.screenWidth * .04,
-            ),
-          ),
-          Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                isRate?"Rating":"Clients",
-                style: Theme.of(context).textTheme.headlineMedium!.copyWith(
-                      fontSize: KSize.screenWidth > 400
-                          ? 10
-                          : KSize.getProportionateScreenWidth(10),
-                      color: KColors.greyColorWithNotOpacityThink,
-                    ),
-              ),
-              Text(
-                isRate?"4.0 out of 5.0":"500+",
-                style: Theme.of(context).textTheme.displayMedium!.copyWith(
-                      fontSize: KSize.screenWidth > 400
-                          ? 12
-                          : KSize.getProportionateScreenWidth(12),
-                      color: KColors.blackColorWithNotOpacity,
-                    ),
-              ),
-            ],
-          ),
-        ],
-      ),
-    );
-  }
 
   Container buildAllReviews(context) {
     return Container(
       height: 160,
       ///
-      child: HomeCubit.get(context).providerDetails.review.length == 0
+      child: HomeCubit.get(context).providerDetails.review!.length == 0
           ? InkWell(
               onTap: () {
                 ///
@@ -408,7 +465,7 @@ class ProviderDetailsScreen extends StatelessWidget {
               itemBuilder: (context, index) {
                 return buildReview(context, index);
               },
-              itemCount: HomeCubit.get(context).providerDetails.review.length,
+              itemCount: HomeCubit.get(context).providerDetails.review!.length,
             ),
     );
   }
@@ -449,7 +506,7 @@ class ProviderDetailsScreen extends StatelessWidget {
                       child: Text(
                         HomeCubit.get(context)
                             .providerDetails
-                            .review[index]
+                            .review![index]
                             .user
                             .name,
                         maxLines: 1,
@@ -464,7 +521,8 @@ class ProviderDetailsScreen extends StatelessWidget {
                       height: 5,
                     ),
                     Text(
-                      "${HomeCubit.get(context).getDaysLeft(index)}",
+                      "hh4",
+                      // "${HomeCubit.get(context).getDaysLeft(index)}",
                       style: Theme.of(context).textTheme.headline1!.copyWith(
                             fontSize: 10,
                             color: KColors.greyColorWithNotOpacityThink,
@@ -487,7 +545,7 @@ class ProviderDetailsScreen extends StatelessWidget {
                       Text(
                         HomeCubit.get(context)
                             .providerDetails
-                            .review[index]
+                            .review![index]
                             .rate
                             .toDouble()
                             .toString(),
@@ -507,7 +565,8 @@ class ProviderDetailsScreen extends StatelessWidget {
               ],
             ),
             Text(
-              HomeCubit.get(context).providerDetails.review[index].review,
+              "dd",
+              // HomeCubit.get(context).providerDetails.review[index].review,
               maxLines: 3,
               overflow: TextOverflow.ellipsis,
               style: Theme.of(context).textTheme.headline1!.copyWith(

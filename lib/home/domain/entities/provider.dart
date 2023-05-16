@@ -1,5 +1,6 @@
 
 import 'package:equatable/equatable.dart';
+import 'package:wqty/home/domain/entities/providers_details/reviews.dart';
 
 class Provider extends Equatable {
   final int id;
@@ -17,7 +18,7 @@ class Provider extends Equatable {
   ///services
   ///Time and date in providers
 
-  // final List<Rating> review;
+  final List<Reviews>? review;
 
   const Provider({
     required this.id,
@@ -30,7 +31,7 @@ class Provider extends Equatable {
     required this.longitude,
     required this.description,
     required this.budget,
-    // required this.review,
+    required this.review,
   });
 
   @override
@@ -45,6 +46,6 @@ class Provider extends Equatable {
         latitude,
         longitude,
         description,
-        // review,
+        review,
       ];
 }

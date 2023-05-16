@@ -1,12 +1,20 @@
 import 'package:flutter/material.dart';
 import 'package:wqty/core/theme/app_colors/app_colors_white_theme.dart';
+import 'package:wqty/core/utils/app_constant.dart';
+import 'package:wqty/core/utils/app_size.dart';
+import 'package:wqty/home/domain/entities/providers_details/reviews.dart';
 
-class Review extends StatelessWidget {
-  const Review({Key? key}) : super(key: key);
+class ReviewDesign extends StatelessWidget {
+  final Reviews review;
+  const ReviewDesign({required this.review,Key? key}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
     return Container(
+      padding: EdgeInsets.symmetric(
+        horizontal: KSize.getProportionateScreenWidth(18),
+        vertical: KSize.getProportionateScreenWidth(18),
+      ),
       decoration: BoxDecoration(
         color: KColors.whiteColor,
         borderRadius: BorderRadius.circular(20),
@@ -14,106 +22,118 @@ class Review extends StatelessWidget {
           color: KColors.greyOfWhite,
         ),
       ),
-      child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
-        child: Column(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        mainAxisAlignment: MainAxisAlignment.spaceAround,
+        children: [
+          providerDataAndReviewRate(context),
+          SizedBox(height: KSize.getProportionateScreenHeight(30)),
+          reviewText(context),
+        ],
+      ),
+    );
+  }
+  Row providerDataAndReviewRate(BuildContext context) {
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.center,
+      children: [
+        CircleAvatar(
+          backgroundColor: Colors.grey[300],
+          radius: KSize.screenWidth > 400
+              ? 25
+              : KSize.screenWidth > 350
+              ? 23
+              : 17,
+          backgroundImage: review.user.photo ==null ?null :NetworkImage(review.user.photo),
+        ),
+        SizedBox(width: KSize.getProportionateScreenWidth(20)),
+        Column(
           crossAxisAlignment: CrossAxisAlignment.start,
-          mainAxisAlignment: MainAxisAlignment.spaceAround,
           children: [
-            Row(
-              crossAxisAlignment: CrossAxisAlignment.center,
-              children: [
-                CircleAvatar(
-                  backgroundColor: Colors.greenAccent,
-                  radius: 25,
-                ),
-                SizedBox(
-                  width: 20,
-                ),
-                Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    SizedBox(
-                      width: 130,
-                      child: Text(
-                        "h1",
-                        // HomeCubit.get(context)
-                        //     .providerDetails
-                        //     .review[index]
-                        //     .user
-                        //     .name,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: Theme.of(context).textTheme.subtitle1!.copyWith(
-                          fontSize: 14,
-                          color: KColors.babyDarkColor,
-                        ),
-                      ),
-                    ),
-                    SizedBox(
-                      height: 5,
-                    ),
-                    Text(
-                      "hh1",
-                      // "${HomeCubit.get(context).getDaysLeft(index)}",
-                      style: Theme.of(context).textTheme.headline1!.copyWith(
-                        fontSize: 10,
-                        color: KColors.greyColorWithNotOpacityThink,
-                      ),
-                    ),
-                  ],
-                ),
-                Spacer(),
-                Container(
-                  alignment: Alignment.center,
-                  height: 25,
-                  width: 50,
-                  decoration: BoxDecoration(
-                    color: KColors.rateColor,
-                    borderRadius: BorderRadius.circular(6),
-                  ),
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                    children: [
-                      Text(
-                        "hhh1",
-                        // "${HomeCubit.get(context)
-                        //     .providerDetails
-                        //     .review[index]
-                        //     .rate
-                        //     .toDouble()
-                        //     .toString()}",
-                        style: Theme.of(context).textTheme.subtitle2!.copyWith(
-                          fontSize: 10,
-                          color: KColors.greenColor,
-                        ),
-                      ),
-                      Icon(
-                        Icons.star,
-                        color: KColors.greenColor,
-                        size: 15,
-                      ),
-                    ],
-                  ),
-                ),
-              ],
-            ),
-            SizedBox(
-              height: 10,
-            ),
-            Text(
-              "hhhh1",
-              // HomeCubit.get(context).providerDetails.review[index].review,
-              style: Theme.of(context).textTheme.headline1!.copyWith(
-                height: 1.4,
-                fontSize: 12,
-                color: KColors.greyColorWithNotOpacityThink,
-              ),
-            ),
+            providerName(context),
+            SizedBox(height: KSize.getProportionateScreenHeight(5)),
+            providerMajor(context),
           ],
+        ),
+        const Spacer(),
+        rateWidget(context),
+      ],
+    );
+  }
+
+  Text providerMajor(BuildContext context) {
+    return Text(
+      KConstant.getDaysOrMonthsLeft(review.createdAt.substring(0,review.createdAt.indexOf("T"))),
+      style: Theme.of(context).textTheme.headlineMedium!.copyWith(
+        fontSize: KSize.screenWidth > 400
+            ? 10
+            : KSize.getProportionateScreenWidth(10),
+        color: KColors.writeReviewColor,
+      ),
+    );
+  }
+
+  SizedBox providerName(BuildContext context) {
+    return SizedBox(
+      width: KSize.screenWidth * .77 * .47,
+      child: Text(
+        review.user.name,
+        maxLines: 1,
+        overflow: TextOverflow.ellipsis,
+        style: Theme.of(context).textTheme.headlineLarge!.copyWith(
+          fontSize: KSize.screenWidth > 400
+              ? 17
+              : KSize.getProportionateScreenWidth(17),
+          color: KColors.babyDarkColor,
         ),
       ),
     );
   }
+
+  Container rateWidget(BuildContext context) {
+    return Container(
+      alignment: Alignment.center,
+      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 5),
+      decoration: BoxDecoration(
+        color: KColors.rateColor,
+        borderRadius: BorderRadius.circular(6),
+      ),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+        children: [
+          Text(
+            review.rate.toDouble().toStringAsFixed(1),
+            style: Theme.of(context).textTheme.displayMedium!.copyWith(
+              fontSize: KSize.screenWidth > 400
+                  ? 10
+                  : KSize.getProportionateScreenWidth(10),
+              color: KColors.greenColor,
+            ),
+          ),
+          Icon(
+            Icons.star,
+            color: KColors.greenColor,
+            size: KSize.screenWidth > 400
+                ? 15
+                : KSize.getProportionateScreenWidth(15),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Text reviewText(BuildContext context) {
+    return Text(
+      review.description,
+      style: Theme.of(context).textTheme.headlineMedium!.copyWith(
+        height: 1.5,
+        fontSize: KSize.screenWidth > 400
+            ? 12
+            : KSize.getProportionateScreenWidth(12),
+        color: KColors.greyColorWithNotOpacityThink,
+      ),
+    );
+  }
 }
+
+

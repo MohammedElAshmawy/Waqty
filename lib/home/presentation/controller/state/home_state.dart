@@ -23,9 +23,9 @@ class OnSelectedMonthState extends HomeState{}
 class OnSelectedDayState extends HomeState{}
 class OnSelectMonthAndChangeTheDayState extends HomeState{}
 
-class OnGetReviewsLoadingState extends HomeState{}
-class OnGetReviewsErrorState extends HomeState{}
-class OnGetReviewsSuccessState extends HomeState{}
+// class OnGetReviewsLoadingState extends HomeState{}
+// class OnGetReviewsErrorState extends HomeState{}
+// class OnGetReviewsSuccessState extends HomeState{}
 
 class OnChangeRecommendedYesOrNotState extends HomeState{}
 class OnChangeRateState extends HomeState{}

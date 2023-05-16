@@ -13,6 +13,8 @@ class KColors{
   static Color genderMaleOrFemaleSelectColor= HexColor("050505").withOpacity(0.2);
 
   static Color greenColor = HexColor("00EBAB");
+  static Color greenWithOpacityColor = HexColor("A0FFD7");
+
   static Color yellowColor=HexColor("FFD855");
   static Color redColor=HexColor("FF1A0C");
   static Color blueColor=HexColor("3043E9");
