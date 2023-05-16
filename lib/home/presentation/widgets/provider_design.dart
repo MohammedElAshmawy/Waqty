@@ -14,6 +14,7 @@ class ProviderDesign extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    print(provider.id);
     return GestureDetector(
       onTap: () async {
         HomeCubit.get(context).getProviderDetails(provider.id);

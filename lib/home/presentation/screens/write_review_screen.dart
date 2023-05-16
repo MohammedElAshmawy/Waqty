@@ -61,7 +61,7 @@ class WriteReviewScreen extends StatelessWidget {
               ),
               SizedBox(height: 5),
               Text(
-                HomeCubit.get(context).providerDetails.specialist,
+                HomeCubit.get(context).providerDetails.specialist!,
                 textAlign: TextAlign.center,
                 style: Theme.of(context).textTheme.headline1!.copyWith(
                       fontSize: 14,

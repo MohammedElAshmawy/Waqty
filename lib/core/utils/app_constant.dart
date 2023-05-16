@@ -93,7 +93,17 @@ class KConstant {
 
   }
 
-  ///
+  static String getDaysOrMonthsLeft(String date) {
+    int daysLeft = DateTime.now().difference(DateTime.parse(date)).inDays;
+    if (daysLeft == 0) {
+      return KString.allReviewsTodayText;
+    } else if (daysLeft <= 30) {
+      return "$daysLeft${KString.allReviewsDaysAgoText}";
+    } else {
+      return '${daysLeft ~/ 30} months left';
+    }
+  }
+
   static List bottomNavBarBodyList = const [
     HomeBodyScreen(),
     ScheduleBody(),

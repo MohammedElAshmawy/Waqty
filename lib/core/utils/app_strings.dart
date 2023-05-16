@@ -93,6 +93,7 @@ class KString{
 
   static const  providersTextFee="\n/fee" ;
   static const  providersDateAndTimeText="Date & Time" ;
+  static const  providerDetailsRating="out of 5.0" ;
   static const  providerDetailsReadMore="Read more" ;
   static const  providerDetailsReadLess="Read less" ;
 
@@ -116,7 +117,6 @@ class KString{
 
   static const  allReviewsText="All Review" ;
   static const  allReviewsTodayText="Today" ;
-  static const  allReviewsDayAgoText="Day Ago" ;
   static const  allReviewsDaysAgoText="Days Ago" ;
   static const  allReviewsButtonAgoText="Write a Review" ;
   static const  passwordUpdatedSuccessfully="Password updated Successfully" ;
