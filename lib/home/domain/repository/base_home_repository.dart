@@ -10,7 +10,7 @@ import 'package:wqty/home/domain/entities/providers/provider_response.dart';
 import 'package:wqty/home/domain/entities/providers_details/provide_details_response.dart';
 import 'package:wqty/home/domain/entities/search/search_response.dart';
 import 'package:wqty/home/domain/entities/sub_categories/sub_categories_response.dart';
-import 'package:wqty/home/domain/entities/success_response/success_response.dart';
+import 'package:wqty/core/network/success/success_response.dart';
 import 'package:wqty/home/domain/use_cases/add_appointment_use_case.dart';
 import 'package:wqty/home/domain/use_cases/add_review_use_case.dart';
 import 'package:wqty/home/domain/use_cases/get_provider_times_use_case.dart';
@@ -20,13 +20,13 @@ abstract class BaseHomeRepository{
  ///
   Future<Either<Failure,CategoriesResponse>> getCategories();
   Future<Either<Failure,SubCategoriesResponse>> getSubCategories(IdParameter idParameter);
-  ///
   Future<Either<Failure,ProviderResponse>> getProviders(IdParameter idParameter);
-  Future<Either<ErrorResponse,ProviderDetailsResponse>> getProviderDetails(IdParameter idParameter);
-  Future<Either<ErrorResponse,SuccessResponse>> addReviewForProvider(AddReviewParameter addReviewParameter);
+  Future<Either<Failure,ProviderDetailsResponse>> getProviderDetails(IdParameter idParameter);
+  Future<Either<Failure,SuccessResponseModel>> addReviewForProvider(AddReviewParameter addReviewParameter);
+  ///
   Future<Either<ErrorResponse,ProviderTimesResponse>> getProviderTimes(ProviderTimesParameter providerTimesParameter);
   Future<Either<ErrorResponse,SearchResponse>> searchNameOrCategory(SearchParameter searchParameter);
-  Future<Either<ErrorResponse,SuccessResponse>> addAppointment(AddAppointmentParameter addAppointmentParameter);
+  Future<Either<ErrorResponse,SuccessResponseModel>> addAppointment(AddAppointmentParameter addAppointmentParameter);
   Future<Either<Failure,LastAppointment>> lastAppointment();
 
 }

@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:wqty/authentication/presentation/controller/authentication_cubit.dart';
 import 'package:wqty/core/utils/app_size.dart';
 import '../../../core/theme/app_colors/app_colors_white_theme.dart';
 import '../../../core/utils/app_strings.dart';
@@ -32,17 +31,14 @@ class TextFieldWidget extends StatelessWidget {
     return Form(
       key: formKey,
       child: TextFormField(
+        maxLines: enumTextField == EnumTextField.writeReview?8:1,
         textInputAction: enumTextField == EnumTextField.verifyCode
             ? focusNode != null && nextFocusNode != null
                 ? TextInputAction.next
                 : TextInputAction.done
             : TextInputAction.done,
         focusNode: enumTextField == EnumTextField.verifyCode ? focusNode : null,
-        onChanged: (value){
-          if(enumTextField == EnumTextField.confirmPassword){
-            AuthenticationCubit.get(context).changeStateInScreen();
-          }
-        },
+
         onFieldSubmitted: (value) {
           if (enumTextField == EnumTextField.verifyCode) {
             FocusScope.of(context).requestFocus(nextFocusNode);
@@ -131,7 +127,12 @@ class TextFieldWidget extends StatelessWidget {
         return "";
       }
       return null;
-    } else {}
+    }else if (enumTextField == EnumTextField.writeReview) {
+      if (value!.isEmpty) {
+        return "you should write review";
+      }
+      return null;
+    }  else {}
   }
 
   InputDecoration textFormFieldInputDecoration(BuildContext context) {
@@ -150,18 +151,18 @@ class TextFieldWidget extends StatelessWidget {
                         : ((KSize.screenWidth + KSize.screenHeight) / 2) * .02,
             color: KColors.greyColorWithNotOpacityThink,
           ),
-      contentPadding: const EdgeInsets.symmetric(horizontal: 10,vertical: 5),
+      contentPadding:  EdgeInsets.symmetric(horizontal: 10,vertical: enumTextField== EnumTextField.writeReview?20:5),
       filled: true,
       fillColor: KColors.whiteColor,
       enabledBorder: textFormFieldBorder(KColors.greyOfWhite, 14),
       focusedBorder: textFormFieldBorder(KColors.greyOfWhite, 14),
-      suffixIcon: suffixIcon(enumTextField == EnumTextField.password ||
-          enumTextField == EnumTextField.confirmPassword),
+      suffixIcon: suffixIcon(),
     );
   }
 
-  IconButton? suffixIcon(bool password) {
-    return password
+  IconButton? suffixIcon() {
+    return enumTextField == EnumTextField.password ||
+        enumTextField == EnumTextField.confirmPassword
         ? IconButton(
             splashColor: KColors.whiteColor,
             onPressed: () => functionVisibility!(),
@@ -191,6 +192,8 @@ class TextFieldWidget extends StatelessWidget {
       return TextInputType.phone;
     } else if (enumTextField == EnumTextField.verifyCode) {
       return TextInputType.number;
+    } else if (enumTextField == EnumTextField.writeReview) {
+      return TextInputType.text;
     } else {
       return TextInputType.none;
     }
@@ -222,7 +225,9 @@ class TextFieldWidget extends StatelessWidget {
       return KString.registerFormFieldCode;
     } else if (enumTextField == EnumTextField.verifyCode) {
       return "_";
-    } else {
+    } else if (enumTextField == EnumTextField.writeReview) {
+      return KString.writeReviewsHintControllerText;
+    }else {
       return "";
     }
   }

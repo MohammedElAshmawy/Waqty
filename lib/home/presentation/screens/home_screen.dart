@@ -4,7 +4,6 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:hexcolor/hexcolor.dart';
 import 'package:wqty/core/network/errors_screen/error_screen.dart';
 import 'package:wqty/core/theme/app_colors/app_colors_white_theme.dart';
-import 'package:wqty/core/utils/api_constant.dart';
 import 'package:wqty/core/utils/app_constant.dart';
 import 'package:wqty/core/utils/app_size.dart';
 import 'package:wqty/core/utils/app_strings.dart';
@@ -233,7 +232,7 @@ class HomeBodyScreen extends StatelessWidget {
       },
       listener: (context, state) {
         if (state is OnCatchErrorHomeState) {
-          KConstant.navigateToNextScreen(context, const ErrorScreen());
+          // KConstant.navigateToNextScreen(context, const ErrorScreen());
         }
       },
       builder: (context, state) {

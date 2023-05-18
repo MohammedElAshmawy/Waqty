@@ -96,9 +96,6 @@ class HomeCubit extends Cubit<HomeState> {
       emit(OnCatchErrorHomeState());
     });
   }
-  ///
-  ///
-  ///
 
   late  prov.Provider  providerDetails;
   getProviderDetails(int id) {
@@ -115,8 +112,48 @@ class HomeCubit extends Cubit<HomeState> {
       emit(OnCatchErrorHomeState());
     });
   }
-///
 
+
+  GlobalKey<FormState> writeReviewGlobalKey = GlobalKey();
+  TextEditingController writeReviewController = TextEditingController();
+  int recommendedOrNot = 1;
+  int rate =0;
+
+  changeRecommendedYesOrNot(int value) {
+    recommendedOrNot = value;
+    emit(OnChangeRecommendedYesOrNotState());
+  }
+
+  changeRate(int value) {
+    rate = value;
+    emit(OnChangeRateState());
+  }
+
+  addReview(int id) {
+    emit(OnAddReviewLoadingState());
+    print("addReview ");
+    addReviewsForProviderUseCase(AddReviewParameter(
+            providerId: id,
+        rate: rate,
+        review:writeReviewController.text ,
+        recommended: recommendedOrNot))
+        .then((value) {
+          value.fold((l) {
+            emit(OnAddReviewErrorState());
+          }, (r) {
+          emit(OnAddReviewSuccessState());
+          clearReview();
+
+          });
+    }).catchError((error){
+
+    });
+  }
+  clearReview(){
+    writeReviewController.clear();
+    recommendedOrNot = 1;
+    rate =0;
+  }
 
   // String monthValue = DateFormat.MMM().format(DateTime.now());
   String monthValue = DateTime.now().month.toString();
@@ -133,35 +170,6 @@ class HomeCubit extends Cubit<HomeState> {
   }
 
 
-  GlobalKey<FormState> writeReviewGlobalKey = GlobalKey();
-  TextEditingController writeReviewController = TextEditingController();
-  int recommendedOrNot=0 ;
-  int rate =0;
-
-  changeRecommendedYesOrNot(int value) {
-    recommendedOrNot = value;
-    emit(OnChangeRecommendedYesOrNotState());
-  }
-
-  changeRate(int value) {
-    rate = value;
-    emit(OnChangeRateState());
-  }
-
-  addReview(int id) {
-    emit(OnAddReviewLoadingState());
-    addReviewsForProviderUseCase(AddReviewParameter(
-            providerId: id, rate: rate, review:writeReviewController.text , recommended: recommendedOrNot))
-        .then((value) {
-          value.fold((l) {
-            print(l.message);
-            emit(OnAddReviewErrorState());
-          }, (r) {
-          print( r.message);
-          emit(OnAddReviewSuccessState());
-          });
-    });
-  }
   List<String> slotsData = [];
   List<Time> timeMorningData=[];
   List<Time> timeAfternoonData=[];

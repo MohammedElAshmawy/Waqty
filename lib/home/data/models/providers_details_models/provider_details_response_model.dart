@@ -1,5 +1,5 @@
 
-import 'package:wqty/home/data/models/provider_model.dart';
+import 'package:wqty/home/data/models/providers_details_models/provider_details_data_model.dart';
 import 'package:wqty/home/domain/entities/providers_details/provide_details_response.dart';
 
 class ProviderDetailsResponseModel extends ProviderDetailsResponse {
@@ -16,16 +16,16 @@ class ProviderDetailsResponseModel extends ProviderDetailsResponse {
       );
 }
 
-class ProviderDetailsDataModel extends ProviderDetailsData {
-
-  const ProviderDetailsDataModel({
-    required super.provider,
-  });
-  factory ProviderDetailsDataModel.fromJson(Map<String, dynamic> json) =>
-      ProviderDetailsDataModel(
-        provider: ProviderModel.fromJson(json["provider"]),
-      );
-}
+// class ProviderDetailsDataModel extends ProviderDetailsData {
+//
+//   const ProviderDetailsDataModel({
+//     required super.provider,
+//   });
+//   factory ProviderDetailsDataModel.fromJson(Map<String, dynamic> json) =>
+//       ProviderDetailsDataModel(
+//         provider: ProviderModel.fromJson(json["provider"]),
+//       );
+// }
 
 // class ProviderModel extends Provider {
 //

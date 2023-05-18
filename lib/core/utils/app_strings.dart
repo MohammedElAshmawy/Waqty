@@ -94,6 +94,11 @@ class KString{
   static const  providersTextFee="\n/fee" ;
   static const  providersDateAndTimeText="Date & Time" ;
   static const  providerDetailsRating="out of 5.0" ;
+  static const  providerDetailsAbout="About" ;
+  static const  providerDetailsServices="Services" ;
+  static const  providerDetailsLocation="Location" ;
+  static const  providerDetailsReviews="Review" ;
+
   static const  providerDetailsReadMore="Read more" ;
   static const  providerDetailsReadLess="Read less" ;
 

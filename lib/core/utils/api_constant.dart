@@ -6,12 +6,7 @@ class KApiConstant {
  ///
  static String? userToken=KConstant.getDataFromShared(key: "token");
   static const baseUrl="https://backend.waqty.ml/";
- // static const homeCategoriesUrl="api/category";
- // static const subCategoriesUrl="api/category/sub/";
- // static const providersUrl="api/providers/";
- static const providersDetailsUrl="api/provider/details/";
- // static const allReviewsUrl="api/feedback/provider/get/one/7";
- static const addReviewUrl="api/feedback/provider/add";
+ // static const addReviewUrl="api/feedback/provider/add";
  static const providerTimesUrl="api/provider/time";
  static const addAppointmentUrl="api/request/appointment";
 
@@ -39,6 +34,8 @@ class KApiConstant {
  static String homeCategoriesUrl()=> "${baseUrl}api/category";
  static String homeSubCategoriesUrl(int id)=> "${baseUrl}api/category/sub/$id";
  static String homeProvidersUrl(int id)=> "${baseUrl}api/providers/$id";
+ static String homeProviderDetailsUrl(int id)=> "${baseUrl}api/provider/details/$id";
+ static String homeAddReviewForProviderUrl()=> "${baseUrl}api/feedback/provider/add";
 
 
  static String getImageFromApi(String imageUrl)=> baseUrl +imageUrl;

@@ -2,11 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:wqty/core/theme/app_colors/app_colors_white_theme.dart';
 import 'package:wqty/core/utils/app_constant.dart';
 import 'package:wqty/core/utils/app_size.dart';
-import 'package:wqty/home/domain/entities/providers_details/reviews.dart';
+import 'package:wqty/home/domain/entities/providers_details/review.dart';
 
 class ReviewDesign extends StatelessWidget {
-  final Reviews review;
-  const ReviewDesign({required this.review,Key? key}) : super(key: key);
+  final Review review;
+  final bool details;
+  const ReviewDesign({required this.review,required this.details,Key? key}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -27,7 +28,7 @@ class ReviewDesign extends StatelessWidget {
         mainAxisAlignment: MainAxisAlignment.spaceAround,
         children: [
           providerDataAndReviewRate(context),
-          SizedBox(height: KSize.getProportionateScreenHeight(30)),
+          SizedBox(height: KSize.getProportionateScreenHeight(20)),
           reviewText(context),
         ],
       ),
@@ -52,7 +53,7 @@ class ReviewDesign extends StatelessWidget {
           children: [
             providerName(context),
             SizedBox(height: KSize.getProportionateScreenHeight(5)),
-            providerMajor(context),
+            reviewDaysLeftWidget(context),
           ],
         ),
         const Spacer(),
@@ -61,7 +62,7 @@ class ReviewDesign extends StatelessWidget {
     );
   }
 
-  Text providerMajor(BuildContext context) {
+  Text reviewDaysLeftWidget(BuildContext context) {
     return Text(
       KConstant.getDaysOrMonthsLeft(review.createdAt.substring(0,review.createdAt.indexOf("T"))),
       style: Theme.of(context).textTheme.headlineMedium!.copyWith(
@@ -125,6 +126,8 @@ class ReviewDesign extends StatelessWidget {
   Text reviewText(BuildContext context) {
     return Text(
       review.description,
+      maxLines: details?1:1000,
+      overflow: TextOverflow.ellipsis,
       style: Theme.of(context).textTheme.headlineMedium!.copyWith(
         height: 1.5,
         fontSize: KSize.screenWidth > 400

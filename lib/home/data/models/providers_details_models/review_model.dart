@@ -1,7 +1,7 @@
 import 'package:wqty/home/data/models/providers_details_models/review_user_data_model.dart';
-import 'package:wqty/home/domain/entities/providers_details/reviews.dart';
+import 'package:wqty/home/domain/entities/providers_details/review.dart';
 
-class ReviewsModel extends Reviews {
+class ReviewsModel extends Review {
   const ReviewsModel({
     required super.id,
     required super.providerId,
