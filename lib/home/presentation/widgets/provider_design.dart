@@ -14,7 +14,6 @@ class ProviderDesign extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    print(provider.id);
     return GestureDetector(
       onTap: () async {
         HomeCubit.get(context).getProviderDetails(provider.id);
@@ -68,11 +67,12 @@ class ProviderDesign extends StatelessWidget {
                 : KSize.screenWidth > 350
                     ? 23
                     : 17,
-            backgroundImage: NetworkImage(provider.photo)),
+            backgroundImage:
+                provider.photo == null ? null : NetworkImage(provider.photo!)),
         SizedBox(width: KSize.screenWidth*.77 * .07),
         providerData(context),
         const Spacer(),
-        moneyText(context, "${provider.budget.split(".")[0]}EGP"),
+        moneyText(context, "${provider.budget!.split(".")[0]}EGP"),
       ],
     );
   }

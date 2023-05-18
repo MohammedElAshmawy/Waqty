@@ -1,7 +1,7 @@
 import 'package:equatable/equatable.dart';
 import 'package:wqty/home/domain/entities/providers_details/review_user_data.dart';
 
-class Reviews extends Equatable {
+class Review extends Equatable {
   final int id;
   final int providerId;
   final int rate;
@@ -9,7 +9,7 @@ class Reviews extends Equatable {
   final ReviewUserData user;
   final String createdAt;
 
-  const Reviews({
+  const Review({
     required this.id,
     required this.providerId,
     required this.rate,
