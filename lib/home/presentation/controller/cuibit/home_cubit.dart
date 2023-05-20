@@ -231,15 +231,17 @@ class HomeCubit extends Cubit<HomeState> {
     slotId=value;
   }
 
-  List<String> appointmentData=[KString.appointmentTypeExaminationText,KString.appointmentTypeReExaminationText];
-  String appointmentType="";
-  int? appointmentIndexValue ;
-  choseType(String value){
-    appointmentType=value;
-    appointmentIndexValue=  appointmentData.indexOf(appointmentType);
+  List<String> appointmentData=[];
 
-    emit(OnChangeTypeNameState());
+  addItemToAppointmentData(String item){
+    appointmentData.add(item);
+    emit(OnChangeAppointmentState());
   }
+  deleteItemFromAppointmentData(String item){
+    appointmentData.remove(item);
+    emit(OnChangeAppointmentState());
+  }
+
   bool bookForAnother=true;
   changeBookForAnother(bool value){
     bookForAnother =value;
@@ -276,7 +278,8 @@ class HomeCubit extends Cubit<HomeState> {
           date: appointmentDate!,
           time: timeChosenName!,
           slotId: slotId!.toString(),
-          examinationType: appointmentIndexValue!),
+          ///
+          examinationType:0),
     ).then((value) {
       value.fold((l) {
         ///
