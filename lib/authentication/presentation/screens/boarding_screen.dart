@@ -10,7 +10,7 @@ import 'sign_in_screen.dart';
 
 class BoardingScreen extends StatelessWidget {
   const BoardingScreen({Key? key}) : super(key: key);
-
+///
   @override
   Widget build(BuildContext context) {
     KSize().init(context);
