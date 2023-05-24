@@ -3,7 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_offline/flutter_offline.dart';
 import 'package:toast/toast.dart';
 import 'package:wqty/Authentication/presentation/Widgets/app_bar_authentication.dart';
-import 'package:wqty/authentication/presentation/Widgets/text_field.dart';
+import 'package:wqty/core/widgets/text_field.dart';
 import 'package:wqty/authentication/presentation/controller/authentication_cubit.dart';
 import 'package:wqty/core/network/errors_screen/error_screen.dart';
 import 'package:wqty/core/theme/app_colors/app_colors_white_theme.dart';
@@ -160,6 +160,7 @@ class ResetPasswordScreen extends StatelessWidget {
         obscureText: AuthenticationCubit.get(context).obscureText[2],
         functionVisibility: () => AuthenticationCubit.get(context)
             .changeObscureText(resetPassword: true),
+        isCircularBoarder: true,
       ),
     );
   }
@@ -177,6 +178,7 @@ class ResetPasswordScreen extends StatelessWidget {
         functionVisibility: () => AuthenticationCubit.get(context)
             .changeObscureText(confirmResetPassword: true),
         passwordToConfirm: password,
+        isCircularBoarder: true,
       ),
     );
   }

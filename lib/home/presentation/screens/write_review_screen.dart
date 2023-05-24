@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_rating_bar/flutter_rating_bar.dart';
-import 'package:wqty/authentication/presentation/Widgets/text_field.dart';
 import 'package:wqty/core/theme/app_colors/app_colors_white_theme.dart';
 import 'package:wqty/core/utils/app_constant.dart';
 import 'package:wqty/core/utils/app_size.dart';
 import 'package:wqty/core/utils/app_strings.dart';
+import 'package:wqty/core/widgets/text_field.dart';
 import 'package:wqty/home/presentation/controller/cuibit/home_cubit.dart';
 import 'package:wqty/home/presentation/controller/state/home_state.dart';
 import 'package:wqty/home/presentation/widgets/button.dart';
@@ -18,7 +18,7 @@ class WriteReviewScreen extends StatelessWidget {
     KSize().init(context);
     return Scaffold(
       appBar: AppBar(
-        backgroundColor: Colors.white,
+        backgroundColor: KColors.backgroundColor,
         elevation: 0,
         leading: IconButton(
           icon: Icon(
@@ -218,6 +218,7 @@ class WriteReviewScreen extends StatelessWidget {
       formKey: HomeCubit.get(context).writeReviewGlobalKey,
       controller: HomeCubit.get(context).writeReviewController,
       enumTextField: EnumTextField.writeReview,
+      isCircularBoarder: true,
     );
   }
 
@@ -255,7 +256,7 @@ class WriteReviewScreen extends StatelessWidget {
       decoration: BoxDecoration(
         color: Colors.grey[300],
         shape: BoxShape.circle,
-        image: DecorationImage(
+        image: HomeCubit.get(context).providerDetails.photo ==null ? null:DecorationImage(
           image: NetworkImage(
               HomeCubit.get(context).providerDetails.photo.toString()),
           fit: BoxFit.fitHeight,

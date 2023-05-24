@@ -13,7 +13,7 @@ class KString{
   static const onBoarding3Image = "assets/images/OnBoard3.png";
   static const errorImage=  "assets/images/error_image.png";
   ///
-  static const PopularImage=  "assets/images/popular_image.png";
+  static const popularImage=  "assets/images/popular_image.png";
   static const defaultImageAccountInfo=  "assets/images/male.png";
 
   static const onBoarding1Description = "Explore Hundreds of salons, barber and clinics around you.";
@@ -112,6 +112,20 @@ class KString{
   static const  appointmentTypeReExaminationText="Re-Examination" ;
   static const  makeAppointmentButtonText="Confirm Appointment" ;
   static const  confirmAppointmentAnotherOne="I book for another one" ;
+  static const  confirmAppointmentName="Name *" ;
+  static const  confirmAppointmentPhoneNumber="Phone Number *" ;
+  static const  confirmAppointmentGender="Gender *" ;
+  static const  confirmAppointmentAge="Age *" ;
+  static const  confirmAppointmentBookingDetails="Booking details";
+  static const  confirmAppointmentTypes= "Appointment Type";
+
+
+
+  static const  approvedConfirmAppointment= "Appointment Approved!";
+  static const  approvedConfirmAppointmentId= "Your appointment is confirmed your id is ";
+  static const  approvedConfirmAppointmentButton= "Back to home";
+  static const  approvedConfirmAppointmentImage= "assets/images/approved.png";
+
 
 
 

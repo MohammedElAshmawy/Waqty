@@ -20,6 +20,7 @@ class MakeAppointmentScreen extends StatelessWidget {
     MediaQueryData queryData = MediaQuery.of(context);
     KSize().init(context);
     return Scaffold(
+      backgroundColor: KColors.backgroundColor,
       appBar: AppBar(
         backgroundColor: Colors.white,
         elevation: 0,
@@ -147,7 +148,7 @@ class MakeAppointmentScreen extends StatelessWidget {
                     //     HomeCubit.get(context).appointmentType=="" ||HomeCubit.get(context).appointmentIndexValue ==null){
                     //   print(HomeCubit.get(context).appointmentIndexValue);
                     // }else{
-                    //   KConstant.navigateToNextScreen(context, AppointmentConfirmation());
+                      KConstant.navigateToNextScreen(context, AppointmentConfirmation());
                     //   print(HomeCubit.get(context).appointmentIndexValue);
                     // }
                   },

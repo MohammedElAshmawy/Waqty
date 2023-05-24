@@ -12,7 +12,7 @@ import 'package:wqty/core/utils/app_size.dart';
 import 'package:wqty/home/presentation/screens/bottomNavigation_screen.dart';
 import '../../../core/utils/app_strings.dart';
 import '../../../core/utils/app_constant.dart';
-import '../Widgets/text_field.dart';
+import 'package:wqty/core/widgets/text_field.dart';
 
 class VerificationScreen extends StatelessWidget {
   final bool register;
@@ -202,6 +202,7 @@ class VerificationScreen extends StatelessWidget {
           ? AuthenticationCubit.get(context).focusNodeValidationRegister4
           : AuthenticationCubit.get(context)
           .focusNodeValidationResetPassword4,
+      isCircularBoarder: true,
     );
   }
 
@@ -225,6 +226,7 @@ class VerificationScreen extends StatelessWidget {
           ? AuthenticationCubit.get(context).focusNodeValidationRegister4
           : AuthenticationCubit.get(context)
           .focusNodeValidationResetPassword4,
+      isCircularBoarder: true,
     );
   }
 
@@ -248,6 +250,7 @@ class VerificationScreen extends StatelessWidget {
           ? AuthenticationCubit.get(context).focusNodeValidationRegister3
           : AuthenticationCubit.get(context)
           .focusNodeValidationResetPassword3,
+      isCircularBoarder: true,
     );
   }
 
@@ -271,6 +274,7 @@ class VerificationScreen extends StatelessWidget {
           ? AuthenticationCubit.get(context).focusNodeValidationRegister2
           : AuthenticationCubit.get(context)
           .focusNodeValidationResetPassword2,
+      isCircularBoarder: true,
     );
   }
 

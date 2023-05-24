@@ -109,7 +109,7 @@ class ProvidersScreen extends StatelessWidget {
       mainAxisAlignment: MainAxisAlignment.start,
       children: [
         Image.asset(
-          KString.PopularImage,
+          KString.popularImage,
         ),
         SizedBox(
           width: KSize.getProportionateScreenWidth(10),

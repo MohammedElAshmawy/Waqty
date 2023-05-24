@@ -8,7 +8,7 @@ import 'package:wqty/core/network/errors_screen/error_screen.dart';
 import 'package:wqty/core/utils/app_constant.dart';
 import 'package:wqty/core/utils/app_size.dart';
 
-import '../../../Authentication/presentation/Widgets/text_field.dart';
+import 'package:wqty/core/widgets/text_field.dart';
 import '../../../core/theme/app_colors/app_colors_white_theme.dart';
 import '../../../core/utils/app_strings.dart';
 import '../Widgets/app_bar_authentication.dart';
@@ -119,6 +119,7 @@ class RegisterScreen extends StatelessWidget {
               enumTextField: EnumTextField.firstName,
               controller: AuthenticationCubit.get(context)
                   .firstNameEditingControllerRegister,
+              isCircularBoarder: true,
             ),
           ),
         ),
@@ -132,6 +133,7 @@ class RegisterScreen extends StatelessWidget {
               enumTextField: EnumTextField.lastName,
               controller: AuthenticationCubit.get(context)
                   .lastNameEditingControllerRegister,
+              isCircularBoarder: true,
             ),
           ),
         ),
@@ -147,6 +149,7 @@ class RegisterScreen extends StatelessWidget {
         enumTextField: EnumTextField.email,
         controller:
         AuthenticationCubit.get(context).emailEditingControllerRegister,
+        isCircularBoarder: true,
       ),
     );
   }
@@ -161,6 +164,7 @@ class RegisterScreen extends StatelessWidget {
             child: TextFieldWidget(
                 formKey: AuthenticationCubit.get(context).codeRegisterGlobalKey,
               enumTextField:  EnumTextField.stateCode,
+              isCircularBoarder: true,
             ),
           ),
         ),
@@ -174,6 +178,7 @@ class RegisterScreen extends StatelessWidget {
               enumTextField: EnumTextField.phone,
               controller:
               AuthenticationCubit.get(context).phoneEditingControllerRegister,
+              isCircularBoarder: true,
             ),
           ),
         ),
@@ -213,6 +218,7 @@ class RegisterScreen extends StatelessWidget {
             obscureText: AuthenticationCubit.get(context).obscureText[1],
             functionVisibility: () => AuthenticationCubit.get(context)
                 .changeObscureText(register: true),
+            isCircularBoarder: true,
           ),
         );
       },

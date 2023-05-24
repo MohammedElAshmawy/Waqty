@@ -3,7 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_offline/flutter_offline.dart';
 import 'package:toast/toast.dart';
 import 'package:wqty/Authentication/presentation/Widgets/button.dart';
-import 'package:wqty/Authentication/presentation/Widgets/text_field.dart';
+import 'package:wqty/core/widgets/text_field.dart';
 import 'package:wqty/authentication/presentation/controller/authentication_cubit.dart';
 import 'package:wqty/authentication/presentation/screens/verification_screen.dart';
 import 'package:wqty/core/network/errors_screen/error_screen.dart';
@@ -102,6 +102,7 @@ class ForgetPasswordScreen extends StatelessWidget {
         enumTextField: EnumTextField.email,
         controller:
             AuthenticationCubit.get(context).emailEditingControllerForgetPassword,
+        isCircularBoarder: true,
       ),
     );
   }
