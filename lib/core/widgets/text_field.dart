@@ -14,11 +14,14 @@ class TextFieldWidget extends StatelessWidget {
   final FocusNode? focusNode;
   final FocusNode? nextFocusNode;
   final String? passwordToConfirm;
+  final bool isCircularBoarder;
+
   const TextFieldWidget({
     required this.formKey,
     required this.enumTextField,
-     this.controller,
-     this.passwordToConfirm,
+    required this.isCircularBoarder,
+    this.controller,
+    this.passwordToConfirm,
     this.obscureText = false,
     this.functionVisibility,
     this.focusNode,
@@ -31,23 +34,24 @@ class TextFieldWidget extends StatelessWidget {
     return Form(
       key: formKey,
       child: TextFormField(
-        maxLines: enumTextField == EnumTextField.writeReview?8:1,
+        maxLines: enumTextField == EnumTextField.writeReview ? 8 : 1,
         textInputAction: enumTextField == EnumTextField.verifyCode
             ? focusNode != null && nextFocusNode != null
                 ? TextInputAction.next
                 : TextInputAction.done
             : TextInputAction.done,
         focusNode: enumTextField == EnumTextField.verifyCode ? focusNode : null,
-
         onFieldSubmitted: (value) {
           if (enumTextField == EnumTextField.verifyCode) {
             FocusScope.of(context).requestFocus(nextFocusNode);
           }
         },
-        inputFormatters: enumTextField == EnumTextField.verifyCode?[
-          LengthLimitingTextInputFormatter(1),
-        FilteringTextInputFormatter.digitsOnly,
-        ]:null,
+        inputFormatters: enumTextField == EnumTextField.verifyCode
+            ? [
+                LengthLimitingTextInputFormatter(1),
+                FilteringTextInputFormatter.digitsOnly,
+              ]
+            : null,
         textAlign: enumTextField == EnumTextField.verifyCode
             ? TextAlign.center
             : TextAlign.start,
@@ -56,7 +60,7 @@ class TextFieldWidget extends StatelessWidget {
         controller: controller,
         keyboardType: keyboardType(enumTextField),
         style: Theme.of(context).textTheme.displayMedium!.copyWith(
-            color: KColors.blackColor,
+              color: KColors.blackColor,
               fontSize: (KSize.screenWidth > 400 && KSize.screenHeight > 550)
                   ? 15
                   : KSize.screenWidth > 400
@@ -76,7 +80,6 @@ class TextFieldWidget extends StatelessWidget {
           value: value,
           enumTextField: enumTextField,
         ),
-
       ),
     );
   }
@@ -95,10 +98,8 @@ class TextFieldWidget extends StatelessWidget {
         return "Password is too short";
       }
       return null;
-    }
-
-    else if (enumTextField == EnumTextField.confirmPassword) {
-      if (value!.isEmpty ||  value  != passwordToConfirm || value.length < 8  ) {
+    } else if (enumTextField == EnumTextField.confirmPassword) {
+      if (value!.isEmpty || value != passwordToConfirm || value.length < 8) {
         return "Password not identical";
       }
       return null;
@@ -127,20 +128,41 @@ class TextFieldWidget extends StatelessWidget {
         return "";
       }
       return null;
-    }else if (enumTextField == EnumTextField.writeReview) {
+    } else if (enumTextField == EnumTextField.writeReview) {
       if (value!.isEmpty) {
         return "you should write review";
       }
       return null;
-    }  else {}
+    } else if (enumTextField == EnumTextField.name) {
+      if (value!.isEmpty) {
+        return "Enter Name";
+      }
+      return null;
+    } else if (enumTextField == EnumTextField.age) {
+      if (value!.isEmpty) {
+        return "Enter The age";
+      }
+      return null;
+    } else {}
   }
 
   InputDecoration textFormFieldInputDecoration(BuildContext context) {
     return InputDecoration(
       counterText: "",
-      hintText: hintTextForTextFormField(enumTextField),
-      focusedErrorBorder: textFormFieldBorder(KColors.errorColor, 14),
-      errorBorder: textFormFieldBorder(KColors.errorColor, 14),
+      hintText:
+          isCircularBoarder ? hintTextForTextFormField(enumTextField) : null,
+      labelText:
+          isCircularBoarder ? null : hintTextForTextFormField(enumTextField),
+      labelStyle: Theme.of(context).textTheme.headlineMedium!.copyWith(
+            fontSize: (KSize.screenWidth > 400 && KSize.screenHeight > 550)
+                ? 15
+                : KSize.screenWidth > 400
+                    ? KSize.getProportionateScreenHeight(15)
+                    : KSize.screenHeight > 400
+                        ? KSize.getProportionateScreenWidth(15)
+                        : ((KSize.screenWidth + KSize.screenHeight) / 2) * .02,
+            color: KColors.greyColorWithNotOpacityThink,
+          ),
       hintStyle: Theme.of(context).textTheme.headlineMedium!.copyWith(
             fontSize: (KSize.screenWidth > 400 && KSize.screenHeight > 550)
                 ? 15
@@ -151,18 +173,61 @@ class TextFieldWidget extends StatelessWidget {
                         : ((KSize.screenWidth + KSize.screenHeight) / 2) * .02,
             color: KColors.greyColorWithNotOpacityThink,
           ),
-      contentPadding:  EdgeInsets.symmetric(horizontal: 10,vertical: enumTextField== EnumTextField.writeReview?20:5),
+      contentPadding: EdgeInsets.symmetric(
+          horizontal: 10,
+          vertical: enumTextField == EnumTextField.writeReview ? 20 : 5),
       filled: true,
-      fillColor: KColors.whiteColor,
-      enabledBorder: textFormFieldBorder(KColors.greyOfWhite, 14),
-      focusedBorder: textFormFieldBorder(KColors.greyOfWhite, 14),
+      fillColor: isCircularBoarder?KColors.whiteColor:KColors.backgroundColor,
+      enabledBorder: isCircularBoarder
+          ? textFormFieldCircularBorder(KColors.greyOfWhite, 14)
+          : textFormFieldBorder(KColors.blackColor),
+      focusedBorder: isCircularBoarder
+          ? textFormFieldCircularBorder(KColors.greyOfWhite, 14)
+          : textFormFieldBorder(KColors.blackColor),
+      focusedErrorBorder: isCircularBoarder
+          ? textFormFieldCircularBorder(KColors.errorColor, 14)
+          : textFormFieldBorder(KColors.errorColor),
+      errorBorder: isCircularBoarder
+          ? textFormFieldCircularBorder(KColors.errorColor, 14)
+          : textFormFieldBorder(KColors.errorColor),
       suffixIcon: suffixIcon(),
+      prefix: !isCircularBoarder && enumTextField == EnumTextField.phone ?prefixIcon(context):null,
+    );
+  }
+
+  Row prefixIcon(BuildContext context){
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.start,
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Text(
+          "+20 ",
+          style: Theme.of(context)
+              .textTheme
+              .headlineMedium!
+              .copyWith(
+            fontSize: (KSize.screenWidth > 400 && KSize.screenHeight > 550)
+                ? 15
+                : KSize.screenWidth > 400
+                ? KSize.getProportionateScreenHeight(15)
+                : KSize.screenHeight > 400
+                ? KSize.getProportionateScreenWidth(15)
+                : ((KSize.screenWidth + KSize.screenHeight) / 2) * .02,
+            color: KColors.blackThinkColor,
+          ),
+        ),
+        Icon(
+          Icons.arrow_drop_down,
+          size: KSize.screenWidth > 400?15:12,
+          color: KColors.blackThinkColor,
+        ),
+      ],
     );
   }
 
   IconButton? suffixIcon() {
     return enumTextField == EnumTextField.password ||
-        enumTextField == EnumTextField.confirmPassword
+            enumTextField == EnumTextField.confirmPassword
         ? IconButton(
             splashColor: KColors.whiteColor,
             onPressed: () => functionVisibility!(),
@@ -194,12 +259,16 @@ class TextFieldWidget extends StatelessWidget {
       return TextInputType.number;
     } else if (enumTextField == EnumTextField.writeReview) {
       return TextInputType.text;
+    } else if (enumTextField == EnumTextField.name) {
+      return TextInputType.name;
+    } else if (enumTextField == EnumTextField.age) {
+      return TextInputType.number;
     } else {
-      return TextInputType.none;
+      return TextInputType.name;
     }
   }
 
-  OutlineInputBorder textFormFieldBorder(Color color, double radius) {
+  OutlineInputBorder textFormFieldCircularBorder(Color color, double radius) {
     return OutlineInputBorder(
       borderSide: BorderSide(
         color: color,
@@ -208,9 +277,20 @@ class TextFieldWidget extends StatelessWidget {
     );
   }
 
+  UnderlineInputBorder textFormFieldBorder(Color color) {
+    return UnderlineInputBorder(
+        borderSide: BorderSide(
+      color: color.withOpacity(.12),
+    ));
+  }
+
   String hintTextForTextFormField(EnumTextField enumTextField) {
     if (enumTextField == EnumTextField.phone) {
-      return KString.registerFormFieldPhone;
+      if(isCircularBoarder){
+        return KString.registerFormFieldPhone;
+      }else{
+        return KString.confirmAppointmentPhoneNumber;
+      }
     } else if (enumTextField == EnumTextField.password) {
       return KString.registerFormFieldPassword;
     } else if (enumTextField == EnumTextField.confirmPassword) {
@@ -227,7 +307,11 @@ class TextFieldWidget extends StatelessWidget {
       return "_";
     } else if (enumTextField == EnumTextField.writeReview) {
       return KString.writeReviewsHintControllerText;
-    }else {
+    } else if (enumTextField == EnumTextField.name) {
+      return KString.confirmAppointmentName;
+    } else if (enumTextField == EnumTextField.age) {
+      return KString.confirmAppointmentAge;
+    } else {
       return "";
     }
   }

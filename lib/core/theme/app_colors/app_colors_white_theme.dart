@@ -21,6 +21,8 @@ class KColors{
   static Color unratedStarColor=HexColor("E8E8F4");
   static Color babyDarkColor=HexColor("071731");
   static Color arrowColor=HexColor("818385");
+  static Color blackThinkColor=HexColor("323542");
+  static Color whiteThinkColor=HexColor("E4E2EA");
 
   static Color greenColorWithOpacity = HexColor("#6600EBAB");
 

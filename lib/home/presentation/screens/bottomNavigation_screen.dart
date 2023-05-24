@@ -15,8 +15,8 @@ class BottomNavigationScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     KSize().init(context);
-    print("fff");
-    print(KSize.screenWidth);
+    // print("fff");
+    // print(KSize.screenWidth);
     return Scaffold(
       backgroundColor: KColors.backgroundColor,
       appBar: AppBar(

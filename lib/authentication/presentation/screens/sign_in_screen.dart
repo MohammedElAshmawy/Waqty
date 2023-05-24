@@ -11,7 +11,7 @@ import 'package:wqty/home/presentation/screens/bottomNavigation_screen.dart';
 import 'package:wqty/core/network/errors_screen/error_screen.dart';
 import '../Widgets/app_bar_authentication.dart';
 import '../Widgets/button.dart';
-import '../Widgets/text_field.dart';
+import 'package:wqty/core/widgets/text_field.dart';
 import '../widgets/text_span_have_account.dart';
 import 'forget_password_screen.dart';
 import 'register_screen.dart';
@@ -130,6 +130,7 @@ class SignInScreen extends StatelessWidget {
         enumTextField: EnumTextField.email,
         controller:
             AuthenticationCubit.get(context).emailEditingControllerSignIn,
+        isCircularBoarder: true,
       ),
     );
   }
@@ -162,6 +163,7 @@ class SignInScreen extends StatelessWidget {
         obscureText: AuthenticationCubit.get(context).obscureText[0],
         functionVisibility: () =>
             AuthenticationCubit.get(context).changeObscureText(signIn: true),
+        isCircularBoarder: true,
       ),
     );
   }

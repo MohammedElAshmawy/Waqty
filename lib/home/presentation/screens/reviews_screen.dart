@@ -18,7 +18,7 @@ class AllReviewsScreen extends StatelessWidget {
 
     return Scaffold(
       appBar: AppBar(
-        backgroundColor: Colors.white,
+        backgroundColor: KColors.backgroundColor,
         elevation: 0,
         leading: IconButton(
           icon: const Icon(

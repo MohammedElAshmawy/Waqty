@@ -14,17 +14,18 @@ import '../../Authentication/presentation/Widgets/custom_on_boarding.dart';
 import 'app_strings.dart';
 
 
-enum EnumTextField{
-    phone,
-    password,
-    firstName,
-    lastName,
-    email,
-    stateCode,
+enum EnumTextField {
+  name,
+  phone,
+  password,
+  firstName,
+  lastName,
+  email,
+  stateCode,
   verifyCode,
   confirmPassword,
   writeReview,
-
+  age,
 }
 // enum monthsOfYear {
 //   January,

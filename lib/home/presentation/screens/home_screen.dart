@@ -2,7 +2,6 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:hexcolor/hexcolor.dart';
-import 'package:wqty/core/network/errors_screen/error_screen.dart';
 import 'package:wqty/core/theme/app_colors/app_colors_white_theme.dart';
 import 'package:wqty/core/utils/app_constant.dart';
 import 'package:wqty/core/utils/app_size.dart';
@@ -217,7 +216,6 @@ class HomeBodyScreen extends StatelessWidget {
           ),
     );
   }
-///done ///
   BlocConsumer<HomeCubit, HomeState> buildCategories(BuildContext context) {
     return BlocConsumer<HomeCubit, HomeState>(
       buildWhen: (previous, current) {
@@ -319,81 +317,120 @@ class HomeBodyScreen extends StatelessWidget {
 ///done ///
   Widget buildUpComingAppointment() {
     return Container(
-      height: 110,
+      height: 120,
       decoration: BoxDecoration(
-        color: HexColor("0A2640"),
+        color: KColors.blackColorWithNotOpacity,
         borderRadius: BorderRadius.circular(20),
       ),
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-        children: [
-          Container(
-            height: 84,
-            padding: const EdgeInsets.all(5),
-            decoration: BoxDecoration(
-                color: Colors.greenAccent,
-                borderRadius: BorderRadius.circular(8)),
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-              children: const[
-                Text("Monday"),
-                Text("16"),
-                Text("Dec"),
-              ],
-            ),
-          ),
-          Container(
-            width: 130,
-            color: Colors.transparent,
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                const Text(
-                  "Dr.Mohammed ",
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: TextStyle(
-                      color: Colors.white,
-                      fontSize: 18,
-                      fontWeight: FontWeight.bold),
-                ),
-                const Text(
-                  "Dental Specialist",
-                  style: TextStyle(
-                      color: Colors.white,
-                      fontSize: 11,
-                      fontWeight: FontWeight.w400),
-                ),
-                const SizedBox(
-                  height: 10,
-                ),
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: const[
-                     Icon(
-                      Icons.access_time,
-                      color: Colors.white,
-                      size: 15,
+      child: LayoutBuilder(
+        builder: (BuildContext context, BoxConstraints constraints){
+          return Row(
+            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+            children: [
+              Container(
+                height: constraints.maxHeight*.7,
+                width: 60,
+                padding: const EdgeInsets.all(5),
+                decoration: BoxDecoration(
+                    color: KColors.greenColor,
+                    borderRadius: BorderRadius.circular(8)),
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                  children: [
+                    Text(
+                      "Monday",
+                      style:
+                          Theme.of(context).textTheme.displayMedium!.copyWith(
+                                fontSize: 10,
+                            color: KColors.blackColorWithNotOpacity,
+                              ),
                     ),
                     Text(
-                      "11:00 - 12:00 PM",
-                      style: TextStyle(color: Colors.white),
+                      "16",
+                      style: Theme.of(context).textTheme.headlineLarge!.copyWith(
+                        fontSize: 16,
+                        color: KColors.blackColorWithNotOpacity,
+                      ),
+                    ),
+                    Text(
+                      "Dec",
+                      style: Theme.of(context).textTheme.headlineLarge!.copyWith(
+                        fontSize: 12,
+                        color: KColors.blackColorWithNotOpacity,
+                      ),
                     ),
                   ],
                 ),
-              ],
-            ),
-          ),
-          const CircleAvatar(
-            radius: 35,
-            backgroundColor: Colors.greenAccent,
-          ),
-        ],
+              ),
+              Container(
+                width: 130,
+                color: Colors.transparent,
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                     Text(
+                      "Dr.Mohammed ",
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: Theme.of(context).textTheme.headlineLarge!.copyWith(
+                        fontSize: 18,
+                        color: KColors.whiteColor,
+                      ),
+                    ),
+                    SizedBox(
+                      height: constraints.minHeight*.025,
+                    ),
+                     Text(
+                      "Dental Specialist",
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: Theme.of(context).textTheme.headlineMedium!.copyWith(
+                        fontSize: 10,
+                        color: KColors.whiteThinkColor,
+                      ),
+                    ),
+                     SizedBox(
+                      height: constraints.minHeight*.08,
+                    ),
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.start,
+                      children: [
+                       const Icon(
+                          Icons.access_time,
+                          color: Colors.white,
+                          size: 15,
+                        ),
+                        SizedBox(width: KSize.getProportionateScreenWidth(5),),
+                        SizedBox(
+                          width: 110,
+                          child: Text(
+                            "11:00-12:00 PM",
+                            maxLines: 2,
+                            overflow: TextOverflow.ellipsis,
+                            style: Theme.of(context).textTheme.displayMedium!.copyWith(
+                              fontSize: 10,
+                              color: KColors.whiteColor,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
+              ),
+              CircleAvatar(
+                ///
+                radius: constraints.minHeight*.3,
+                backgroundColor: KColors.greenColor,
+              ),
+            ],
+          );
+        },
       ),
     );
   }
-
+///
 
 
   Widget buildPopular() {
