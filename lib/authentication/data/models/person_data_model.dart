@@ -18,7 +18,7 @@ class PersonDataModel extends PersonData {
         name: json["name"],
         email: json["email"],
         countryCode: json["country_code"],
-        gender: json["gender"],
+        gender: json["gender"].toString(),
         phone: json["phone"],
         token: TokenModel.fromJson(json["token"]),
       );

@@ -92,10 +92,10 @@ class HomeRepository extends BaseHomeRepository {
   @override
   Future<Either<Failure, LastAppointment>> lastAppointment() async {
     try {
-      return Right(await baseHomeDataSource.lastAppointment());
+      // print(baseHomeDataSource.lastAppointment());
+      return await baseHomeDataSource.lastAppointment();
     } on ServerException catch (failure) {
       return Left(ServerFailure(message: failure.serverFailure.message));
     }
   }
-
 }

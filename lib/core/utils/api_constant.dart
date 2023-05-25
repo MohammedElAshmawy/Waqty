@@ -36,6 +36,7 @@ class KApiConstant {
  static String homeProvidersUrl(int id)=> "${baseUrl}api/providers/$id";
  static String homeProviderDetailsUrl(int id)=> "${baseUrl}api/provider/details/$id";
  static String homeAddReviewForProviderUrl()=> "${baseUrl}api/feedback/provider/add";
+ static String homeLastAppointmentUrl()=> "${baseUrl}api/last/appointment";
 
 
  static String getImageFromApi(String imageUrl)=> baseUrl +imageUrl;
@@ -48,7 +49,7 @@ class KApiConstant {
 
  ///home
 
- static String lastAppointmentUrl= "${baseUrl}api/last/appointments";
+ // static String lastAppointmentUrl= "${baseUrl}api/last/appointments";
 
 
 

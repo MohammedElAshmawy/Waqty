@@ -36,7 +36,7 @@ abstract class BaseHomeDataSource {
   Future<Either<ErrorResponseModel, ProviderTimesResponseModel>> getProviderTimes(ProviderTimesParameter providerTimesParameter);
   Future<Either<ErrorResponseModel, SearchResponseModel>> searchNameOrCategory(SearchParameter searchParameter);
   Future<Either<ErrorResponseModel, SuccessResponseModel>> addAppointment(AddAppointmentParameter addAppointmentParameter);
-  Future< LastAppointmentModel> lastAppointment();
+  Future<Either<Failure,LastAppointmentModel>> lastAppointment();
 
 }
 
@@ -236,23 +236,22 @@ class HomeDataSource implements BaseHomeDataSource {
   }
 
   @override
-  Future<LastAppointmentModel> lastAppointment() async{
-    final url = KApiConstant.lastAppointmentUrl;
-      final response = await http.get(
-        Uri.parse(url),
-        headers: {
-          "Content-Type": "application/json",
-          "Authorization": "Bearer ${KApiConstant.userToken}",
-        },
-      );
-      if (response.statusCode == 200) {
-        return
-          LastAppointmentModel.fromJson(json.decode(response.body));
-      } else {
-        throw ServerException(
-            serverFailure:
-            ServerFailure.fromJson(json.decode(response.body)));
-      }
+  Future<Either<Failure, LastAppointmentModel>> lastAppointment() async {
+    final url = KApiConstant.homeLastAppointmentUrl();
+    final response = await http.get(
+      Uri.parse(url),
+      headers: {
+        "Content-Type": "application/json",
+        "Authorization": "Bearer ${KApiConstant.userToken}",
+      },
+    );
+    if (response.statusCode == 200) {
+      return Right(LastAppointmentModel.fromJson(json.decode(response.body)));
+    } else if (response.statusCode == 401) {
+      return Left(MessageError.fromJson(json.decode(response.body)));
+    } else {
+      throw ServerException(
+          serverFailure: ServerFailure.fromJson(json.decode(response.body)));
     }
   }
-
+}

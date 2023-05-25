@@ -62,6 +62,7 @@ class AuthenticationDataSource implements BaseAuthenticationDataSource {
       ),
     );
     if (response.statusCode == 200) {
+      print(json.decode(response.body));
       return Right(LoginModel.fromJson(json.decode(response.body)));
     } else if (response.statusCode == 400) {
       return Left(MessageError.fromJson(json.decode(response.body)));

@@ -1,24 +1,19 @@
+import 'package:wqty/home/data/models/provider_model.dart';
 import 'package:wqty/home/domain/entities/Last_appointment/appointment.dart';
 
-class AppointmentModel extends Appointment {
+class AppointmentModel extends AppointmentData {
   const AppointmentModel({
     required super.id,
-    required super.name,
-    required super.specialist,
-    required super.image,
     required super.date,
     required super.time,
+    required super.provider,
   });
 
   factory AppointmentModel.fromJson(Map<String, dynamic> json) =>
       AppointmentModel(
         id: json["id"],
-        name: json["name"],
-
-        ///
-        specialist: json[""],
-        image: json[""],
         date: json["date"],
         time: json["time"],
+        provider: ProviderModel.fromJson(json["provider"]),
       );
 }

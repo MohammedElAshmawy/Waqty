@@ -28,20 +28,4 @@ class DataModel extends Data {
       );
 }
 
-// class ProviderModel extends Provider {
-//   const ProviderModel({
-//     required super.id,
-//     required super.name,
-//     required super.photo,
-//     required super.createdAt,
-//     required super.rate,
-//   });
-//
-//   factory ProviderModel.fromJson(Map<String, dynamic> json) => ProviderModel(
-//         id: json["id"],
-//         name: json["name"],
-//         photo: json["avtar"],
-//         createdAt: json["created_at"],
-//         rate: json["avg_rating"],
-//       );
-// }
+

@@ -1,5 +1,6 @@
 
 import 'package:flutter/material.dart';
+import 'package:geolocator/geolocator.dart';
 import 'package:intl/intl.dart';
 import 'package:toast/toast.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -162,6 +163,47 @@ class KConstant {
 
     return DateFormat('MMM').format(DateTime(DateTime.now().year, monthNumber));
   }
+
+  static String getDayName(String date) {
+    final DateFormat formatter = DateFormat('EEEE');
+    return formatter.format(DateTime.parse(date));
+  }
+  //
+  // static Future<void> getLocation() async {
+  //   LocationPermission permission;
+  //   // Check if location services are enabled
+  //   bool serviceEnabled = await Geolocator.isLocationServiceEnabled();
+  //   if (!serviceEnabled) {
+  //     // Location services are disabled, handle accordingly
+  //     return;
+  //   }
+  //
+  //   // Check if the app has permission to access the location
+  //   permission = await Geolocator.checkPermission();
+  //   if (permission == LocationPermission.deniedForever) {
+  //     // Location permissions are permanently denied, handle accordingly
+  //     return;
+  //   }
+  //
+  //   if (permission == LocationPermission.denied) {
+  //     // Location permissions are denied, request permissions
+  //     permission = await Geolocator.requestPermission();
+  //     if (permission != LocationPermission.whileInUse &&
+  //         permission != LocationPermission.always) {
+  //       // Location permissions are denied, handle accordingly
+  //       return;
+  //     }
+  //   }
+  //
+  //   // Get the user's current location
+  //   Position position = await Geolocator.getCurrentPosition(
+  //       desiredAccuracy: LocationAccuracy.high);
+  //
+  //   // Print the latitude and longitude
+  //   print('Latitude: ${position.latitude}');
+  //   print('Longitude: ${position.longitude}');
+  // }
+
 
   static Future<bool> setDataInShared(
       {required String key, required dynamic value}) async {
