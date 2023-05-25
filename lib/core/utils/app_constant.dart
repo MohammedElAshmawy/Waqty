@@ -1,5 +1,6 @@
 
 import 'package:flutter/material.dart';
+import 'package:geocoding/geocoding.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:intl/intl.dart';
 import 'package:toast/toast.dart';
@@ -97,6 +98,24 @@ class KConstant {
 
   }
 
+
+  static Future<String> getLocationFromCoordinates(double latitude, double longitude) async {
+    try {
+      List<Placemark> placeMarks = await placemarkFromCoordinates(latitude, longitude);
+
+      if (placeMarks != null && placeMarks.isNotEmpty) {
+        Placemark placeMark = placeMarks[0];
+        String address = '${placeMark.name!}, ${placeMark.subLocality!}, ${placeMark.locality!}, ${placeMark.administrativeArea!}, ${placeMark.country!}';
+        print(address);
+        return address;
+      }
+    } catch (e) {
+      print('Error retrieving location: $e');
+    }
+    return 'Location not found';
+  }
+
+
   static String getDaysOrMonthsLeft(String date) {
     int daysLeft = DateTime.now().difference(DateTime.parse(date)).inDays;
     if (daysLeft == 0) {
@@ -168,41 +187,6 @@ class KConstant {
     final DateFormat formatter = DateFormat('EEEE');
     return formatter.format(DateTime.parse(date));
   }
-  //
-  // static Future<void> getLocation() async {
-  //   LocationPermission permission;
-  //   // Check if location services are enabled
-  //   bool serviceEnabled = await Geolocator.isLocationServiceEnabled();
-  //   if (!serviceEnabled) {
-  //     // Location services are disabled, handle accordingly
-  //     return;
-  //   }
-  //
-  //   // Check if the app has permission to access the location
-  //   permission = await Geolocator.checkPermission();
-  //   if (permission == LocationPermission.deniedForever) {
-  //     // Location permissions are permanently denied, handle accordingly
-  //     return;
-  //   }
-  //
-  //   if (permission == LocationPermission.denied) {
-  //     // Location permissions are denied, request permissions
-  //     permission = await Geolocator.requestPermission();
-  //     if (permission != LocationPermission.whileInUse &&
-  //         permission != LocationPermission.always) {
-  //       // Location permissions are denied, handle accordingly
-  //       return;
-  //     }
-  //   }
-  //
-  //   // Get the user's current location
-  //   Position position = await Geolocator.getCurrentPosition(
-  //       desiredAccuracy: LocationAccuracy.high);
-  //
-  //   // Print the latitude and longitude
-  //   print('Latitude: ${position.latitude}');
-  //   print('Longitude: ${position.longitude}');
-  // }
 
 
   static Future<bool> setDataInShared(

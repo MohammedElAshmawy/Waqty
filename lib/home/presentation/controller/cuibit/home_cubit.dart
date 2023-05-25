@@ -330,7 +330,7 @@ class HomeCubit extends Cubit<HomeState> {
   late AppointmentData lastAppointmentData;
 
   lastAppointment() {
-    // YourLocation.getLocation();
+
     emit(OnGetLastAppointmentLoadingState());
     lastAppointmentUseCase(const NoParameter()).then((value) {
       value.fold((l) {

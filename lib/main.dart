@@ -14,6 +14,7 @@ import 'package:wqty/authentication/presentation/screens/reset_password_screen.d
 import 'package:wqty/authentication/presentation/screens/splash_screen.dart';
 import 'package:wqty/authentication/presentation/screens/verification_screen.dart';
 import 'package:wqty/core/network/errors_screen/error_screen.dart';
+import 'package:wqty/core/services/location.dart';
 import 'package:wqty/core/services/services_Locator.dart';
 import 'package:wqty/core/theme/theme_data/theme_data_white_theme.dart';
 import 'package:wqty/core/utils/app_strings.dart';
@@ -31,6 +32,8 @@ Future<void> main() async {
 
    await ServicesLocator().init();
    await getIt.isReady<SharedPreferences>();
+   await YourLocation.getLocation();
+
 
   // runApp(MyApp());
   // runApp(

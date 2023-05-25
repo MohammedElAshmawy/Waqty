@@ -74,8 +74,8 @@ class KString{
 
   static const  confirmPassword="Confirm Password";
 
-
-
+  static String homeNameLocation =
+      "${KConstant.getDataFromShared(key: 'latitude') ?? "empty1"},,,,,,${KConstant.getDataFromShared(key: 'longitude') ?? "empty2"}";
   static String homeNameText="Good ${KConstant.getTimeOfDay()} ! ${KConstant.userName}";
   static const  homeText1="How are you today?" ;
   static const  homeCategoriesText="Categories" ;
