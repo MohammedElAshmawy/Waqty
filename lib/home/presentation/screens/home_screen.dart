@@ -2,6 +2,7 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:hexcolor/hexcolor.dart';
+import 'package:wqty/core/services/location.dart';
 import 'package:wqty/core/theme/app_colors/app_colors_white_theme.dart';
 import 'package:wqty/core/utils/app_constant.dart';
 import 'package:wqty/core/utils/app_size.dart';
@@ -39,7 +40,15 @@ class HomeBodyScreen extends StatelessWidget {
           SizedBox(height: KSize.getProportionateScreenHeight(20)),
           upComingAppointmentTextWidget(context),
           SizedBox(height: KSize.getProportionateScreenHeight(20)),
-          buildUpComingAppointment(),
+          InkWell(
+              onTap:(){
+
+                KConstant.getLocationFromCoordinates(30.7265197,30.6502361);
+                print(KString.homeNameLocation);
+                // KConstant.printLocationStatus();
+                // YourLocation.getLocation();
+              },
+              child: buildUpComingAppointment()),
           SizedBox(height: KSize.getProportionateScreenHeight(20)),
 
           /// ///.............................///...............///
