@@ -1,14 +1,17 @@
+
 import 'package:flutter/cupertino.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:wqty/core/services/location.dart';
 import 'package:wqty/core/use_case/base_use_case.dart';
+import 'package:wqty/core/utils/app_constant.dart';
 
 import 'package:wqty/core/utils/app_strings.dart';
+import 'package:wqty/home/domain/entities/Last_appointment/appointment.dart';
 import 'package:wqty/home/domain/entities/category.dart' as category;
 import 'package:wqty/home/domain/entities/provider_times/provider_times_response.dart';
 
 import 'package:wqty/home/domain/entities/search/search_response.dart';
-import 'package:wqty/home/domain/entities/sub_categories/sub_categories_response.dart'
-    as subCat;
+
 import 'package:wqty/home/domain/entities/provider.dart'
     as prov;
 import 'package:wqty/home/domain/use_cases/add_appointment_use_case.dart';
@@ -16,6 +19,7 @@ import 'package:wqty/home/domain/use_cases/add_review_use_case.dart';
 
 import 'package:wqty/home/domain/use_cases/categories_use_case.dart';
 import 'package:wqty/home/domain/use_cases/get_provider_times_use_case.dart';
+import 'package:wqty/home/domain/use_cases/last_appointment_use_case.dart';
 import 'package:wqty/home/domain/use_cases/provider_details_use_case.dart';
 import 'package:wqty/home/domain/use_cases/providers_use_case.dart';
 import 'package:wqty/home/domain/use_cases/search_use_case.dart';
@@ -31,6 +35,7 @@ class HomeCubit extends Cubit<HomeState> {
   final ProviderTimesUseCase providerTimesUseCase;
   final AddAppointmentUseCase addAppointmentUseCase ;
   final SearchUseCase searchUseCase ;
+  final LastAppointmentUseCase lastAppointmentUseCase ;
 
   HomeCubit(
       this.categoriesUseCase,
@@ -41,6 +46,7 @@ class HomeCubit extends Cubit<HomeState> {
       this.providerTimesUseCase,
       this.addAppointmentUseCase,
       this.searchUseCase,
+      this.lastAppointmentUseCase,
       ) : super(InitialState());
 
   List<category.Category> allCategories =[];
@@ -320,9 +326,31 @@ class HomeCubit extends Cubit<HomeState> {
     } );
   }
 
+  List? lastAppointmentISEmpty;
+  late AppointmentData lastAppointmentData;
 
-
-
+  lastAppointment() {
+    // YourLocation.getLocation();
+    emit(OnGetLastAppointmentLoadingState());
+    lastAppointmentUseCase(const NoParameter()).then((value) {
+      value.fold((l) {
+        print(l.message);
+        emit(OnGetLastAppointmentErrorState());
+      }, (r) {
+        print("last done2");
+        if (r.appointment != null) {
+          lastAppointmentISEmpty = [];
+          lastAppointmentData=r.appointment!;
+          print(lastAppointmentData.date);
+        } else {
+          lastAppointmentISEmpty = null;
+        }
+        emit(OnGetLastAppointmentSuccessState());
+      });
+    }).catchError((error) {
+      print("last done33");
+    });
+  }
 
   static HomeCubit get(context) => BlocProvider.of(context);
 }

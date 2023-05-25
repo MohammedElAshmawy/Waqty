@@ -78,8 +78,7 @@ class MyApp extends StatelessWidget {
           create: (BuildContext context) => getIt(),
         ),
         BlocProvider<HomeCubit>(
-          ///
-          create: (BuildContext context) => getIt()..getCategories(),
+          create: (BuildContext context) => getIt()..getCategories()..lastAppointment(),
         ),
         BlocProvider<NearbyCubit>(
           create: (BuildContext context) => getIt(),
@@ -104,6 +103,6 @@ class MyApp extends StatelessWidget {
 /*
 * last and fist name between them space in register
 *button
-*
+*time in last appointment should be edited
 *
 * */

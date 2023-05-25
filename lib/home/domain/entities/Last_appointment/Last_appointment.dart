@@ -3,7 +3,7 @@ import 'package:wqty/home/domain/entities/Last_appointment/appointment.dart';
 
 class LastAppointment extends Equatable {
   final bool status;
-  final Appointment appointment;
+  final AppointmentData? appointment;
 
   const LastAppointment({
     required this.status,
@@ -11,5 +11,5 @@ class LastAppointment extends Equatable {
   });
 
   @override
-  List<Object> get props => [status, appointment];
+  List<Object?> get props => [status, appointment];
 }
