@@ -102,6 +102,7 @@ class KString{
   static const  providerDetailsReadMore="Read more" ;
   static const  providerDetailsReadLess="Read less" ;
 
+  static const  appointmentScheduleText="Schedule" ;
   static const  appointmentSlotsText="Slots" ;
   static const  appointmentMorningText="Morning" ;
   static const  appointmentAfternoonText="Afternoon" ;

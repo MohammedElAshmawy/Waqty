@@ -42,7 +42,7 @@ class HomeBodyScreen extends StatelessWidget {
           SizedBox(height: KSize.getProportionateScreenHeight(20)),
           InkWell(
               onTap:(){
-
+                ///
                 KConstant.getLocationFromCoordinates(30.7265197,30.6502361);
                 print(KString.homeNameLocation);
                 // KConstant.printLocationStatus();
