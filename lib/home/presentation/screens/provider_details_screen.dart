@@ -151,6 +151,8 @@ class ProviderDetailsScreen extends StatelessWidget {
           state: "",
           child: const Text(KString.providerDetailsButtonText),
           onPressed: () {
+
+            HomeCubit.get(context).onSelectedDay(DateTime.now());
             HomeCubit.get(context).getSlotsAndTime(
                 "${DateTime.now().year}-${DateTime.now().month}-${DateTime.now().day}");
             KConstant.navigateToNextScreen(

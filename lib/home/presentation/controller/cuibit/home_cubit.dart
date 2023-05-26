@@ -9,6 +9,7 @@ import 'package:wqty/core/utils/app_strings.dart';
 import 'package:wqty/home/domain/entities/Last_appointment/appointment.dart';
 import 'package:wqty/home/domain/entities/category.dart' as category;
 import 'package:wqty/home/domain/entities/provider_times/provider_times_response.dart';
+import 'package:wqty/home/domain/entities/providers_details/service.dart';
 
 import 'package:wqty/home/domain/entities/search/search_response.dart';
 
@@ -155,50 +156,42 @@ class HomeCubit extends Cubit<HomeState> {
 
     });
   }
+
   clearReview(){
     writeReviewController.clear();
     recommendedOrNot = 1;
     rate =0;
   }
 
-  // String monthValue = DateFormat.MMM().format(DateTime.now());
   String monthValue = DateTime.now().month.toString();
-
-  // onSelectedMonth(monthsOfYear value){
-  //   monthValue=KConstant.getNumberOfMonth(value.name.toString()).toString();
-  //   print(monthValue);
-  //   emit(OnSelectedMonthState());
-  // }
 
   onSelectedDay(DateTime dateTime) {
     monthValue = dateTime.month.toString();
     emit(OnSelectedDayState());
   }
 
-
+///كل لما تختار تاريخ جديد او وقت فهو بيرجع القيم للقيم الاصليه
+  ///
   List<String> slotsData = [];
   List<Time> timeMorningData=[];
   List<Time> timeAfternoonData=[];
   List<Time> timeEveningData=[];
   String? appointmentDate;
+
   getSlotsAndTime(String date) {
     emit(OnGetProviderTimesLoadingState());
-    print(providerDetails.id);
     providerTimesUseCase(ProviderTimesParameter(providerId: providerDetails.id, date: date))
         .then((value) {
       value.fold((l) {
         emit(OnGetProviderTimesErrorState());
       }, (r) {
-        print(r);
-        ///
         appointmentDate = date;
+        slotsChosenName="";
         slotsData.clear();
         timeMorningData.clear();
         timeAfternoonData.clear();
         timeEveningData.clear();
-        ///
           if(r.data.morning != null){
-            ///
             slotsData.add(KString.appointmentMorningText);
             timeMorningData.addAll(r.data.morning!.map((time) =>time).toList());
             print(timeMorningData);
@@ -213,40 +206,44 @@ class HomeCubit extends Cubit<HomeState> {
             timeEveningData.addAll(r.data.evening!.map((time) =>time).toList());
             print(timeEveningData);
           }
-          print(slotsData);
-        print(r.data.morning!.length);
+
         emit(OnGetProviderTimesSuccessState());
       });
-    }).catchError((){
+    }).catchError((error){
       print("kkkkkk");
     });
   }
 
-  String slotsChosenName=KString.appointmentMorningText;
+  String slotsChosenName="";
   choseSlots(String value){
+     timeChosenName="" ;
     slotsChosenName=value;
     emit(OnChangeSlotsNameState());
   }
-   String? timeChosenName ;
+   String timeChosenName="" ;
   choseTime(String value){
     timeChosenName=value;
     emit(OnChangeTimeNameState());
   }
+
   int? slotId;
   choseSlotId(int value){
     slotId=value;
   }
 
-  List<String> appointmentData=[];
+  List<ProviderService> appointmentData=[];
 
-  addItemToAppointmentData(String item){
-    appointmentData.add(item);
+  addItemToAppointmentData(ProviderService service){
+    appointmentData.add(service);
     emit(OnChangeAppointmentState());
   }
-  deleteItemFromAppointmentData(String item){
-    appointmentData.remove(item);
+  deleteItemFromAppointmentData(ProviderService service){
+    appointmentData.remove(service);
     emit(OnChangeAppointmentState());
   }
+
+
+  ///
 
   bool bookForAnother=true;
   changeBookForAnother(bool value){
