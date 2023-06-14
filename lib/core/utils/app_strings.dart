@@ -119,6 +119,9 @@ class KString{
   static const  confirmAppointmentAge="Age *" ;
   static const  confirmAppointmentBookingDetails="Booking details";
   static const  confirmAppointmentTypes= "Appointment Type";
+  static const  confirmAppointmentPrice= "Appointment Price";
+  static const  confirmAppointmentPriceEGP= "EGP";
+  static const  confirmAppointmentChooseGender= "choose the gender";
 
 
 

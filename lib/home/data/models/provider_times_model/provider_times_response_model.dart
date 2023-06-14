@@ -33,12 +33,14 @@ class TimeModel extends Time {
   const TimeModel({
     required super.slotId,
     required super.timeFrom,
+    required super.timeTo,
     required super.isBooked,
   });
   factory TimeModel.fromJson(Map<String, dynamic> json) =>
       TimeModel(
         slotId: json["slot_id"],
         timeFrom: json["from"],
+        timeTo: json["to"],
         isBooked: json["booked"],
       );
 

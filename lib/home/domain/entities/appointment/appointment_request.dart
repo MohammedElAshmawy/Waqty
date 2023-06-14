@@ -11,13 +11,13 @@ class AppointmentRequest extends Equatable {
   final String date;
   final String time;
   final String slotId;
-  final int examinationType;
+  final List<int> examinationType;
 
   const AppointmentRequest({
     required this.typeOfRequest,
-     this.name,
-     this.countryCode,
-     this.phone,
+    this.name,
+    this.countryCode,
+    this.phone,
     this.gender,
     this.age,
     required this.providerId,
@@ -28,8 +28,7 @@ class AppointmentRequest extends Equatable {
   });
 
   @override
-  List<Object?> get props =>
-      [
+  List<Object?> get props => [
         typeOfRequest,
         name,
         countryCode,

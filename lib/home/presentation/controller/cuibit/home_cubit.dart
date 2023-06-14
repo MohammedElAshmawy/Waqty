@@ -220,9 +220,12 @@ class HomeCubit extends Cubit<HomeState> {
     slotsChosenName=value;
     emit(OnChangeSlotsNameState());
   }
-   String timeChosenName="" ;
-  choseTime(String value){
-    timeChosenName=value;
+   String timeChosenName="";
+   String chooseToTime="";
+
+  choseTime(String timeFrom,String timeTo ){
+    timeChosenName=timeFrom;
+    chooseToTime=timeTo;
     emit(OnChangeTimeNameState());
   }
 
@@ -232,21 +235,23 @@ class HomeCubit extends Cubit<HomeState> {
   }
 
   List<ProviderService> appointmentData=[];
+  double appointmentPrice=0;
 
   addItemToAppointmentData(ProviderService service){
     appointmentData.add(service);
+    appointmentPrice += double.parse(service.price);
     emit(OnChangeAppointmentState());
   }
   deleteItemFromAppointmentData(ProviderService service){
     appointmentData.remove(service);
+    appointmentPrice -= double.parse(service.price);
     emit(OnChangeAppointmentState());
   }
 
 
-  ///
-
   bool bookForAnother=true;
   changeBookForAnother(bool value){
+    clearAnotherPersonData();
     bookForAnother =value;
     emit(OnChangeBookForMeState());
   }
@@ -264,7 +269,13 @@ class HomeCubit extends Cubit<HomeState> {
     emit(OnChangeGenderState());
   }
 
-  ///
+  clearAnotherPersonData(){
+    nameConfirmTextEditingController.clear();
+    phoneConfirmTextEditingController.clear();
+    ageConfirmTextEditingController.clear();
+    gender=null;
+  }
+
   confirmAppointment() {
     emit(OnAddAppointmentLoadingState());
     addAppointmentUseCase(
@@ -277,27 +288,23 @@ class HomeCubit extends Cubit<HomeState> {
           gender: gender == "Female" && gender != null
               ? genders.indexOf("Female")
               : genders.indexOf("Male"),
-          age: int.tryParse(ageConfirmTextEditingController.text),
+          age: int.tryParse(ageConfirmTextEditingController.text)??0,
           date: appointmentDate!,
-          time: timeChosenName!,
+          time: timeChosenName,
           slotId: slotId!.toString(),
-          ///
-          examinationType:0),
+          examinationType:appointmentData.map((e) => e.id).toList(),
+      ),
     ).then((value) {
       value.fold((l) {
-        ///
         print(l.message);
         emit(OnAddAppointmentErrorState());
-
       }, (r) {
-        print(r.status);
-        print(r.message);
-        emit(OnAddAppointmentSuccessState());
+        print(r);
+        emit(OnAddAppointmentSuccessState(r.appointmentId));
       });
     });
   }
 
-  ///
   GlobalKey<FormState> searchGlobalKey = GlobalKey();
   TextEditingController searchTextController = TextEditingController();
   List<SearchProvider> searchProviders=[];

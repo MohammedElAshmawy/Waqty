@@ -3,6 +3,7 @@ import 'package:wqty/core/exceptions/failure.dart';
 import 'package:wqty/core/network/errors/message_error.dart';
 import 'package:wqty/core/use_case/base_use_case.dart';
 import 'package:wqty/home/domain/entities/Last_appointment/Last_appointment.dart';
+import 'package:wqty/home/domain/entities/appointment/appointment_response.dart';
 import 'package:wqty/home/domain/entities/categories/categories_response.dart';
 import 'package:wqty/home/domain/entities/errors_response/error_response_unauthenticated.dart';
 import 'package:wqty/home/domain/entities/provider_times/provider_times_response.dart';
@@ -26,7 +27,7 @@ abstract class BaseHomeRepository{
   ///
   Future<Either<ErrorResponse,ProviderTimesResponse>> getProviderTimes(ProviderTimesParameter providerTimesParameter);
   Future<Either<ErrorResponse,SearchResponse>> searchNameOrCategory(SearchParameter searchParameter);
-  Future<Either<ErrorResponse,SuccessResponseModel>> addAppointment(AddAppointmentParameter addAppointmentParameter);
+  Future<Either<Failure,AppointmentResponse>> addAppointment(AddAppointmentParameter addAppointmentParameter);
   Future<Either<Failure,LastAppointment>> lastAppointment();
 
 }

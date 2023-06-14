@@ -38,22 +38,23 @@ class MakeAppointmentScreen extends StatelessWidget {
       ),
       body: SizedBox(
         height: queryData.size.height -
-             AppBar().preferredSize.height -
+            AppBar().preferredSize.height -
             queryData.padding.top,
         child: SingleChildScrollView(
-          padding:  EdgeInsets.symmetric(horizontal: KSize.getProportionateScreenWidth(24)),
+          padding: EdgeInsets.symmetric(
+              horizontal: KSize.getProportionateScreenWidth(24)),
           child: SizedBox(
             height: queryData.size.height > 500
-          ? queryData.size.height -
-               AppBar().preferredSize.height -
-              queryData.padding.top
+                ? queryData.size.height -
+                    AppBar().preferredSize.height -
+                    queryData.padding.top
                 : queryData.size.height > 350
-        ? KSize.getProportionateScreenHeight(850)
-              : KSize.getProportionateScreenHeight(900),
+                    ? KSize.getProportionateScreenHeight(850)
+                    : KSize.getProportionateScreenHeight(900),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                 SizedBox(
+                SizedBox(
                   height: KSize.getProportionateScreenHeight(20),
                 ),
                 monthAndScheduleWidget(context),
@@ -64,7 +65,7 @@ class MakeAppointmentScreen extends StatelessWidget {
                 SizedBox(
                   height: KSize.getProportionateScreenHeight(20),
                 ),
-                 slotsTextWidget(context),
+                slotsTextWidget(context),
                 SizedBox(
                   height: KSize.getProportionateScreenHeight(20),
                 ),
@@ -72,22 +73,22 @@ class MakeAppointmentScreen extends StatelessWidget {
                 SizedBox(
                   height: KSize.getProportionateScreenHeight(20),
                 ),
-                 timeTextWidget(context),
+                timeTextWidget(context),
                 SizedBox(
                   height: KSize.getProportionateScreenHeight(20),
                 ),
-                 SizedBox(height: 40, child: timeContainers()),
+                SizedBox(height: 40, child: timeContainers()),
                 SizedBox(
                   height: KSize.getProportionateScreenHeight(20),
                 ),
-                 appointmentTextWidget(context),
+                appointmentTextWidget(context),
                 SizedBox(
                   height: KSize.getProportionateScreenHeight(20),
                 ),
                 appointmentTypeContainers(context),
                 const Spacer(),
                 confirmButtonWidget(context),
-                 SizedBox(
+                SizedBox(
                   height: KSize.getProportionateScreenHeight(20),
                 ),
               ],
@@ -118,38 +119,38 @@ class MakeAppointmentScreen extends StatelessWidget {
 
   Text appointmentTextWidget(BuildContext context) {
     return Text(
-                KString.appointmentTypeText,
-                style: Theme.of(context).textTheme.headlineLarge!.copyWith(
-                  fontSize:  KSize.screenWidth > 400
-                      ? 20
-                      : KSize.getProportionateScreenWidth(20),
-                  color: KColors.blackColorWithNotOpacity,
-                ),
-               );
+      KString.appointmentTypeText,
+      style: Theme.of(context).textTheme.headlineLarge!.copyWith(
+            fontSize: KSize.screenWidth > 400
+                ? 20
+                : KSize.getProportionateScreenWidth(20),
+            color: KColors.blackColorWithNotOpacity,
+          ),
+    );
   }
 
   Text timeTextWidget(BuildContext context) {
     return Text(
-                KString.appointmentTimeText,
-                style: Theme.of(context).textTheme.headlineLarge!.copyWith(
-                  fontSize:  KSize.screenWidth > 400
-                      ? 20
-                      : KSize.getProportionateScreenWidth(20),
-                  color: KColors.blackColorWithNotOpacity,
-                ),
-               );
+      KString.appointmentTimeText,
+      style: Theme.of(context).textTheme.headlineLarge!.copyWith(
+            fontSize: KSize.screenWidth > 400
+                ? 20
+                : KSize.getProportionateScreenWidth(20),
+            color: KColors.blackColorWithNotOpacity,
+          ),
+    );
   }
 
   Text slotsTextWidget(BuildContext context) {
     return Text(
-                KString.appointmentSlotsText,
-                style: Theme.of(context).textTheme.headlineLarge!.copyWith(
-                fontSize:  KSize.screenWidth > 400
-                    ? 20
-                    : KSize.getProportionateScreenWidth(20),
-                color: KColors.blackColorWithNotOpacity,
-                ),
-               );
+      KString.appointmentSlotsText,
+      style: Theme.of(context).textTheme.headlineLarge!.copyWith(
+            fontSize: KSize.screenWidth > 400
+                ? 20
+                : KSize.getProportionateScreenWidth(20),
+            color: KColors.blackColorWithNotOpacity,
+          ),
+    );
   }
 
   Row monthAndScheduleWidget(BuildContext context) {
@@ -202,7 +203,6 @@ class MakeAppointmentScreen extends StatelessWidget {
             color: KColors.blackColorWithNotOpacity,
           ),
       onDateChange: (DateTime dateTime) {
-
         HomeCubit.get(context).onSelectedDay(dateTime);
         HomeCubit.get(context).getSlotsAndTime(
             "${dateTime.year}-${dateTime.month}-${dateTime.day}");
@@ -212,18 +212,19 @@ class MakeAppointmentScreen extends StatelessWidget {
 
   Widget slotsContainers(context) {
     return BlocConsumer<HomeCubit, HomeState>(
-      buildWhen: (previous, current){
-        return current is OnGetProviderTimesSuccessState || current is OnChangeSlotsNameState;
+      buildWhen: (previous, current) {
+        return current is OnGetProviderTimesSuccessState ||
+            current is OnChangeSlotsNameState;
       },
       listener: (context, state) {},
       builder: (context, state) {
-        if(state is OnGetProviderTimesLoadingState){
+        if (state is OnGetProviderTimesLoadingState) {
           return Center(
             child: CircularProgressIndicator(
               color: KColors.blackColor,
             ),
           );
-        }else{
+        } else {
           return SizedBox(
             height: 40,
             child: ListView.separated(
@@ -232,9 +233,12 @@ class MakeAppointmentScreen extends StatelessWidget {
               itemBuilder: (context, index) {
                 return InkWell(
                   onTap: () {
-                    HomeCubit.get(context).choseSlots(HomeCubit.get(context).slotsData[index]);
+                    HomeCubit.get(context)
+                        .choseSlots(HomeCubit.get(context).slotsData[index]);
                   },
-                  child: slotsContainer(context,HomeCubit.get(context).slotsData[index],
+                  child: slotsContainer(
+                      context,
+                      HomeCubit.get(context).slotsData[index],
                       HomeCubit.get(context).slotsChosenName),
                 );
               },
@@ -247,12 +251,12 @@ class MakeAppointmentScreen extends StatelessWidget {
             ),
           );
         }
-
       },
     );
   }
 
-  Container slotsContainer(BuildContext context,String text, String? selectedName) {
+  Container slotsContainer(
+      BuildContext context, String text, String? selectedName) {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 9),
       decoration: BoxDecoration(
@@ -262,18 +266,18 @@ class MakeAppointmentScreen extends StatelessWidget {
         borderRadius: BorderRadius.circular(10),
       ),
       child: Center(
-          child: Text(
-        text,
-        style: Theme.of(context).textTheme.displayMedium!.copyWith(
-          fontSize: KSize.screenWidth>400?
-              14:KSize.getProportionateScreenWidth(14),
-          color: selectedName != null
-        ? text == selectedName
-        ? KColors.whiteColor
-            : KColors.blackColor
-            : KColors.blackColorWithNotOpacity.withOpacity(.5),
-        ),
-
+        child: Text(
+          text,
+          style: Theme.of(context).textTheme.displayMedium!.copyWith(
+                fontSize: KSize.screenWidth > 400
+                    ? 14
+                    : KSize.getProportionateScreenWidth(14),
+                color: selectedName != null
+                    ? text == selectedName
+                        ? KColors.whiteColor
+                        : KColors.blackColor
+                    : KColors.blackColorWithNotOpacity.withOpacity(.5),
+              ),
         ),
       ),
     );
@@ -281,12 +285,12 @@ class MakeAppointmentScreen extends StatelessWidget {
 
   Widget timeContainers() {
     return BlocConsumer<HomeCubit, HomeState>(
-      buildWhen:(previous, current){
+      buildWhen: (previous, current) {
         if (current is OnChangeTimeNameState ||
             current is OnChangeSlotsNameState ||
             current is OnGetProviderTimesSuccessState) {
           return true;
-        }else{
+        } else {
           return false;
         }
       },
@@ -302,17 +306,16 @@ class MakeAppointmentScreen extends StatelessWidget {
         return ListView.separated(
           scrollDirection: Axis.horizontal,
           itemBuilder: (context, index) => item[index].isBooked == 1
-              ? slotsContainer(context,item[index].timeFrom,null)
-
+              ? slotsContainer(context, item[index].timeFrom, null)
               : InkWell(
                   onTap: () {
-                    HomeCubit.get(context).choseTime(item[index].timeFrom);
-                    HomeCubit.get(context).choseSlotId(item[index].slotId);
+                    HomeCubit.get(context).choseTime(item[index].timeFrom,item[index].timeTo);
 
+                    HomeCubit.get(context).choseSlotId(item[index].slotId);
                   },
-                  child: slotsContainer(context,item[index].timeFrom, HomeCubit.get(context).timeChosenName)
-                ),
-          separatorBuilder: (context, index) =>  SizedBox(
+                  child: slotsContainer(context, item[index].timeFrom,
+                      HomeCubit.get(context).timeChosenName)),
+          separatorBuilder: (context, index) => SizedBox(
             width: KSize.getProportionateScreenWidth(20),
           ),
           itemCount: item.length,
@@ -323,13 +326,13 @@ class MakeAppointmentScreen extends StatelessWidget {
 
   Widget appointmentTypeContainers(context) {
     return BlocConsumer<HomeCubit, HomeState>(
-      buildWhen: (previous, current){
-        if(current is OnChangeTimeNameState ||
+      buildWhen: (previous, current) {
+        if (current is OnChangeTimeNameState ||
             current is OnChangeSlotsNameState ||
             current is OnGetProviderTimesSuccessState ||
-            current is OnChangeAppointmentState){
+            current is OnChangeAppointmentState) {
           return true;
-        }else{
+        } else {
           return false;
         }
       },
@@ -337,20 +340,30 @@ class MakeAppointmentScreen extends StatelessWidget {
       builder: (context, state) {
         return SizedBox(
           height: 40,
-          child: HomeCubit.get(context).providerDetails.services==null ? Container():ListView.separated(
-            shrinkWrap: true,
-            scrollDirection: Axis.horizontal,
-            itemBuilder: (context, index) {
-              return InkWell(
-                onTap: () {
-                  if(HomeCubit.get(context).appointmentData.contains(HomeCubit.get(context).providerDetails.services![index])){
-
-                    HomeCubit.get(context).deleteItemFromAppointmentData(HomeCubit.get(context).providerDetails.services![index]);
-                  }else{
-                    HomeCubit.get(context).addItemToAppointmentData(HomeCubit.get(context).providerDetails.services![index]);
-                  }
-                },
-                child: appointmentTypeContainer(
+          child: HomeCubit.get(context).providerDetails.services == null
+              ? Container()
+              : ListView.separated(
+                  shrinkWrap: true,
+                  scrollDirection: Axis.horizontal,
+                  itemBuilder: (context, index) {
+                    return InkWell(
+                      onTap: () {
+                        if (HomeCubit.get(context).appointmentData.contains(
+                            HomeCubit.get(context)
+                                .providerDetails
+                                .services![index])) {
+                          HomeCubit.get(context).deleteItemFromAppointmentData(
+                              HomeCubit.get(context)
+                                  .providerDetails
+                                  .services![index]);
+                        } else {
+                          HomeCubit.get(context).addItemToAppointmentData(
+                              HomeCubit.get(context)
+                                  .providerDetails
+                                  .services![index]);
+                        }
+                      },
+                      child: appointmentTypeContainer(
                           context,
                           HomeCubit.get(context)
                               .providerDetails
@@ -361,20 +374,22 @@ class MakeAppointmentScreen extends StatelessWidget {
                                   .providerDetails
                                   .services![index])),
                     );
-            },
-            separatorBuilder: (context, index) {
-              return  SizedBox(
-                width: KSize.getProportionateScreenWidth(20),
-              );
-            },
-            itemCount: HomeCubit.get(context).providerDetails.services!.length,
-          ),
+                  },
+                  separatorBuilder: (context, index) {
+                    return SizedBox(
+                      width: KSize.getProportionateScreenWidth(20),
+                    );
+                  },
+                  itemCount:
+                      HomeCubit.get(context).providerDetails.services!.length,
+                ),
         );
       },
     );
   }
 
-  Container appointmentTypeContainer(BuildContext context ,String text, bool isFound) {
+  Container appointmentTypeContainer(
+      BuildContext context, String text, bool isFound) {
     return Container(
         padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 9),
         decoration: BoxDecoration(
