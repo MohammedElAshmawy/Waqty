@@ -47,7 +47,10 @@ class OnChangeAppointmentState extends HomeState{}
 
 class OnAddAppointmentLoadingState extends HomeState{}
 class OnAddAppointmentErrorState extends HomeState{}
-class OnAddAppointmentSuccessState extends HomeState{}
+class OnAddAppointmentSuccessState extends HomeState{
+  final int appointmentId;
+   OnAddAppointmentSuccessState(this.appointmentId);
+}
 
 class OnSearchLoadingState extends HomeState{}
 class OnSearchErrorState extends HomeState{}

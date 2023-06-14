@@ -1,13 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:wqty/core/theme/app_colors/app_colors_white_theme.dart';
-import 'package:wqty/core/utils/app_constant.dart';
 import 'package:wqty/core/utils/app_size.dart';
 import 'package:wqty/core/utils/app_strings.dart';
 import 'package:wqty/home/presentation/screens/bottomNavigation_screen.dart';
 import 'package:wqty/home/presentation/widgets/button.dart';
 
 class AppointmentApprovedScreen extends StatelessWidget {
-  const AppointmentApprovedScreen({Key? key}) : super(key: key);
+  final int appointmentId;
+
+  const AppointmentApprovedScreen({required this.appointmentId, Key? key})
+      : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -29,11 +31,11 @@ class AppointmentApprovedScreen extends StatelessWidget {
               KString.approvedConfirmAppointment,
               textAlign: TextAlign.center,
               style: Theme.of(context).textTheme.headlineLarge!.copyWith(
-                fontSize:  KSize.screenWidth > 400
-                    ? 26
-                    : KSize.getProportionateScreenWidth(26),
-                color: KColors.blackColorWithNotOpacity,
-              ),
+                    fontSize: KSize.screenWidth > 400
+                        ? 26
+                        : KSize.getProportionateScreenWidth(26),
+                    color: KColors.blackColorWithNotOpacity,
+                  ),
             ),
             SizedBox(
               height: KSize.getProportionateScreenHeight(15),
@@ -44,55 +46,53 @@ class AppointmentApprovedScreen extends StatelessWidget {
                       ? 32
                       : KSize.getProportionateScreenWidth(32)),
               child: RichText(
-                textAlign:TextAlign.center,
-                text: TextSpan(
-                  children: [
-                    TextSpan(
-                      text: KString.approvedConfirmAppointmentId,
-                      style: Theme.of(context).textTheme.headlineMedium!.copyWith(
-                        fontSize:  KSize.screenWidth > 400
+                textAlign: TextAlign.center,
+                text: TextSpan(children: [
+                  TextSpan(
+                    text: KString.approvedConfirmAppointmentId,
+                    style: Theme.of(context).textTheme.headlineMedium!.copyWith(
+                        fontSize: KSize.screenWidth > 400
                             ? 14
                             : KSize.getProportionateScreenWidth(14),
                         color: KColors.appointmentColor,
-                        height: 1.3
-                      ),
-
-                    ),
-                    TextSpan(
-                      text: "789756",
-                      style: Theme.of(context).textTheme.displayMedium!.copyWith(
+                        height: 1.3),
+                  ),
+                  TextSpan(
+                    text: appointmentId.toStringAsFixed(0),
+                    style: Theme.of(context).textTheme.displayMedium!.copyWith(
                         fontSize: KSize.screenWidth > 400
                             ? 14
                             : KSize.getProportionateScreenWidth(14),
                         color: KColors.blackColorWithNotOpacity,
-                        height: 1.7
-                      ),
-
-                    )
-                  ]
-                ),
+                        height: 1.7),
+                  )
+                ]),
               ),
             ),
             SizedBox(
               height: KSize.getProportionateScreenHeight(15),
             ),
             image(),
-           const Spacer(),
+            const Spacer(),
             ButtonHome(
                 state: "",
                 child: const Text(KString.approvedConfirmAppointmentButton),
                 onPressed: () {
-                  KConstant.navigateToNextScreen(
-                      context, const BottomNavigationScreen());
+                  Navigator.pushAndRemoveUntil(
+                      context,
+                      MaterialPageRoute(
+                          builder: (context) => const BottomNavigationScreen()),
+                      (route) => false);
                 }),
-            const SizedBox(
-              height: 15,
+            SizedBox(
+              height: KSize.getProportionateScreenHeight(15),
             ),
           ],
         ),
       ),
     );
   }
+
   Widget image() {
     return Expanded(
       flex: 4,

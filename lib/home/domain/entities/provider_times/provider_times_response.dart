@@ -31,14 +31,16 @@ class DayTimes extends Equatable {
 class Time extends Equatable {
   final int slotId;
   final String timeFrom;
+  final String timeTo;
   final int isBooked;
 
   const Time({
     required this.slotId,
     required this.timeFrom,
+    required this.timeTo,
     required this.isBooked,
   });
 
   @override
-  List<Object> get props => [slotId, timeFrom, isBooked];
+  List<Object> get props => [slotId, timeFrom, isBooked,timeTo];
 }

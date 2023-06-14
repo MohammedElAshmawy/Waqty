@@ -9,6 +9,7 @@ import 'package:wqty/core/use_case/base_use_case.dart';
 import 'package:wqty/core/utils/api_constant.dart';
 import 'package:wqty/home/data/models/Last_appointment_model/Last_appointment_model.dart';
 import 'package:wqty/home/data/models/appointment_models/appointment_request_model.dart';
+import 'package:wqty/home/data/models/appointment_models/appointment_response_model.dart';
 import 'package:wqty/home/data/models/categories_models/categories_response_model.dart';
 import 'package:wqty/home/data/models/errors_response_models/error_response_unauthenticated_model.dart';
 import 'package:wqty/home/data/models/provider_times_model/provider_times_request_model.dart';
@@ -35,7 +36,7 @@ abstract class BaseHomeDataSource {
   ///
   Future<Either<ErrorResponseModel, ProviderTimesResponseModel>> getProviderTimes(ProviderTimesParameter providerTimesParameter);
   Future<Either<ErrorResponseModel, SearchResponseModel>> searchNameOrCategory(SearchParameter searchParameter);
-  Future<Either<ErrorResponseModel, SuccessResponseModel>> addAppointment(AddAppointmentParameter addAppointmentParameter);
+  Future<Either<Failure, AppointmentResponseModel>> addAppointment(AddAppointmentParameter addAppointmentParameter);
   Future<Either<Failure,LastAppointmentModel>> lastAppointment();
 
 }
@@ -201,10 +202,14 @@ class HomeDataSource implements BaseHomeDataSource {
     }
   }
 
+  ///
+  ///
+  ///
+  ///
   @override
-  Future<Either<ErrorResponseModel, SuccessResponseModel>> addAppointment(AddAppointmentParameter addAppointmentParameter) async{
+  Future<Either<Failure, AppointmentResponseModel>> addAppointment(AddAppointmentParameter addAppointmentParameter) async{
 
-    final url = KApiConstant.baseUrl + KApiConstant.addAppointmentUrl;
+    final url = KApiConstant.addAppointmentUrl();
     final response = await http.post(
       Uri.parse(url),
       headers: {
@@ -228,10 +233,13 @@ class HomeDataSource implements BaseHomeDataSource {
       ),
     );
     if (response.statusCode == 200) {
-      return Right(SuccessResponseModel.fromJson(json.decode(response.body)));
-    } else {
-      print(response.body);
-      return Left(ErrorResponseModel.fromJson(json.decode(response.body)));
+      return Right(AppointmentResponseModel.fromJson(json.decode(response.body)));
+    } else if(response.statusCode == 400) {
+      ///
+      return Left(MessageError.fromJson(json.decode(response.body)));
+    }else {
+    throw ServerException(
+    serverFailure: ServerFailure.fromJson(json.decode(response.body)));
     }
   }
 
