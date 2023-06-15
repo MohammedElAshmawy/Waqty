@@ -186,7 +186,7 @@ class HomeDataSource implements BaseHomeDataSource {
   @override
   Future<Either<ErrorResponseModel, SearchResponseModel>> searchNameOrCategory(SearchParameter searchParameter) async{
 
-    final url = KApiConstant.baseUrl + KApiConstant.searchUrl+"${searchParameter.name}";
+    final url = KApiConstant.searchUrl(searchParameter.name);
     final response = await http.get(
       Uri.parse(url),
       headers: {
@@ -195,9 +195,11 @@ class HomeDataSource implements BaseHomeDataSource {
       },
     );
     if (response.statusCode == 200) {
+
       return Right(
           SearchResponseModel.fromJson(json.decode(response.body)));
     } else {
+
       return Left(ErrorResponseModel.fromJson(json.decode(response.body)));
     }
   }
