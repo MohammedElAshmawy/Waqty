@@ -87,6 +87,8 @@ class HomeCubit extends Cubit<HomeState> {
     });
   }
 
+
+
   List<prov.Provider> allProviders = [];
   getProviders(int id) {
     allProviders=[];
@@ -307,8 +309,9 @@ class HomeCubit extends Cubit<HomeState> {
 
   GlobalKey<FormState> searchGlobalKey = GlobalKey();
   TextEditingController searchTextController = TextEditingController();
-  List<SearchProvider> searchProviders=[];
+  List<prov.Provider> searchProviders=[];
   List<SearchCategory> searchCategories=[];
+
   search(){
     emit(OnSearchLoadingState());
     searchUseCase(SearchParameter(name: searchTextController.text)).then((value){

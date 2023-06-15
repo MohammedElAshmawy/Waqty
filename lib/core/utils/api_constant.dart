@@ -9,7 +9,7 @@ class KApiConstant {
  static const providerTimesUrl="api/provider/time";
 
  ///
- static const searchUrl="api/search/";
+ // static const searchUrl="api/search/";
  // static const searchLocationUrl="api/search/location/";
 
  static const getUserDataUrl="api/setting/get/data";
@@ -36,6 +36,7 @@ class KApiConstant {
  static String homeAddReviewForProviderUrl()=> "${baseUrl}api/feedback/provider/add";
  static String homeLastAppointmentUrl()=> "${baseUrl}api/last/appointment";
  static String addAppointmentUrl()=> "${baseUrl}api/request/appointment";
+ static String searchUrl(String name)=> "${baseUrl}api/search/$name";
 
 
  static String getImageFromApi(String imageUrl)=> baseUrl +imageUrl;
