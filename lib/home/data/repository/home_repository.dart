@@ -13,7 +13,6 @@ import 'package:wqty/home/data/models/providers_models/provider_response.dart';
 import 'package:wqty/home/data/models/search_models/search_response_model.dart';
 import 'package:wqty/home/data/models/sub_categories_models/sub_categories_response_model.dart';
 import 'package:wqty/home/domain/entities/Last_appointment/Last_appointment.dart';
-import 'package:wqty/home/domain/entities/errors_response/error_response_unauthenticated.dart';
 import 'package:wqty/home/domain/repository/base_home_repository.dart';
 import 'package:wqty/home/domain/use_cases/add_appointment_use_case.dart';
 import 'package:wqty/home/domain/use_cases/add_review_use_case.dart';
@@ -80,8 +79,12 @@ class HomeRepository extends BaseHomeRepository {
   }
 
   @override
-  Future<Either<ErrorResponseModel, SearchResponseModel>> searchNameOrCategory(SearchParameter searchParameter) async{
-    return await baseHomeDataSource.searchNameOrCategory(searchParameter);
+  Future<Either<Failure, SearchResponseModel>> searchNameOrCategory(SearchParameter searchParameter) async{
+    try {
+      return await baseHomeDataSource.searchNameOrCategory(searchParameter);
+    } on ServerException catch (failure) {
+      return Left(ServerFailure(message: failure.serverFailure.message));
+    }
   }
 
   @override
@@ -97,7 +100,6 @@ class HomeRepository extends BaseHomeRepository {
   @override
   Future<Either<Failure, LastAppointment>> lastAppointment() async {
     try {
-      // print(baseHomeDataSource.lastAppointment());
       return await baseHomeDataSource.lastAppointment();
     } on ServerException catch (failure) {
       return Left(ServerFailure(message: failure.serverFailure.message));

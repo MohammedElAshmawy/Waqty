@@ -4,6 +4,7 @@ import 'package:dartz/dartz.dart';
 import 'package:wqty/core/exceptions/exceptions.dart';
 import 'package:wqty/core/exceptions/failure.dart';
 import 'package:wqty/core/network/errors/message_error.dart';
+import 'package:wqty/core/network/errors/time_error.dart';
 import 'package:wqty/core/network/success/success_response.dart';
 import 'package:wqty/core/use_case/base_use_case.dart';
 import 'package:wqty/core/utils/api_constant.dart';
@@ -35,7 +36,7 @@ abstract class BaseHomeDataSource {
       addReviewForProvider(AddReviewParameter addReviewParameter);
   ///
   Future<Either<ErrorResponseModel, ProviderTimesResponseModel>> getProviderTimes(ProviderTimesParameter providerTimesParameter);
-  Future<Either<ErrorResponseModel, SearchResponseModel>> searchNameOrCategory(SearchParameter searchParameter);
+  Future<Either<Failure, SearchResponseModel>> searchNameOrCategory(SearchParameter searchParameter);
   Future<Either<Failure, AppointmentResponseModel>> addAppointment(AddAppointmentParameter addAppointmentParameter);
   Future<Either<Failure,LastAppointmentModel>> lastAppointment();
 
@@ -184,8 +185,8 @@ class HomeDataSource implements BaseHomeDataSource {
   }
 
   @override
-  Future<Either<ErrorResponseModel, SearchResponseModel>> searchNameOrCategory(SearchParameter searchParameter) async{
-
+  Future<Either<Failure, SearchResponseModel>> searchNameOrCategory(
+      SearchParameter searchParameter) async {
     final url = KApiConstant.searchUrl(searchParameter.name);
     final response = await http.get(
       Uri.parse(url),
@@ -195,22 +196,18 @@ class HomeDataSource implements BaseHomeDataSource {
       },
     );
     if (response.statusCode == 200) {
-
-      return Right(
-          SearchResponseModel.fromJson(json.decode(response.body)));
+      return Right(SearchResponseModel.fromJson(json.decode(response.body)));
+    } else if (response.statusCode == 401) {
+      return Left(MessageError.fromJson(json.decode(response.body)));
     } else {
-
-      return Left(ErrorResponseModel.fromJson(json.decode(response.body)));
+      throw ServerException(
+          serverFailure: ServerFailure.fromJson(json.decode(response.body)));
     }
   }
 
-  ///
-  ///
-  ///
-  ///
   @override
-  Future<Either<Failure, AppointmentResponseModel>> addAppointment(AddAppointmentParameter addAppointmentParameter) async{
-
+  Future<Either<Failure, AppointmentResponseModel>> addAppointment(
+      AddAppointmentParameter addAppointmentParameter) async {
     final url = KApiConstant.addAppointmentUrl();
     final response = await http.post(
       Uri.parse(url),
@@ -230,18 +227,18 @@ class HomeDataSource implements BaseHomeDataSource {
           date: addAppointmentParameter.date,
           time: addAppointmentParameter.time,
           slotId: addAppointmentParameter.slotId,
-          examinationType: addAppointmentParameter.examinationType,
+          serviceIds: addAppointmentParameter.serviceIds,
         ).toJson(),
       ),
     );
     if (response.statusCode == 200) {
-      return Right(AppointmentResponseModel.fromJson(json.decode(response.body)));
-    } else if(response.statusCode == 400) {
-      ///
-      return Left(MessageError.fromJson(json.decode(response.body)));
-    }else {
-    throw ServerException(
-    serverFailure: ServerFailure.fromJson(json.decode(response.body)));
+      return Right(
+          AppointmentResponseModel.fromJson(json.decode(response.body)));
+    } else if (response.statusCode == 400) {
+      return Left(TimeError.fromJson(json.decode(response.body)));
+    } else {
+      throw ServerException(
+          serverFailure: ServerFailure.fromJson(json.decode(response.body)));
     }
   }
 
