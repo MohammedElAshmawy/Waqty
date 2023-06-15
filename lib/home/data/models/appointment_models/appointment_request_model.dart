@@ -12,7 +12,7 @@ class AppointmentRequestModel extends AppointmentRequest {
     required super.date,
     required super.time,
     required super.slotId,
-    required super.examinationType,
+    required super.serviceIds,
   });
 
   Map<String, dynamic> toJson() => {
@@ -26,6 +26,6 @@ class AppointmentRequestModel extends AppointmentRequest {
         "date": date,
         "time": time,
         "slot_id": slotId,
-        "examination_type": examinationType,
+        "service_ids": serviceIds,
       };
 }

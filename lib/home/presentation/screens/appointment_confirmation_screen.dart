@@ -27,6 +27,7 @@ class AppointmentConfirmation extends StatelessWidget {
             color: Colors.black,
           ),
           onPressed: () {
+            // HomeCubit.get(context).getSlotsAndTime(HomeCubit.get(context).appointmentDate!);
             Navigator.of(context).pop();
           },
         ),
@@ -468,15 +469,17 @@ class AppointmentConfirmation extends StatelessWidget {
                 current is OnAddAppointmentSuccessState;
           },
           listener: (context, state) {
-            ///
-            ///
+
             if (state is OnAddAppointmentSuccessState) {
-              KConstant.navigateToNextScreen(
+              Navigator.pushAndRemoveUntil(
                   context,
-                  AppointmentApprovedScreen(
-                    appointmentId: state.appointmentId,
-                  ));
-            } else {
+                  MaterialPageRoute(
+                      builder: (context) =>  AppointmentApprovedScreen( appointmentId: state.appointmentId,)),
+                      (route) => route.isFirst);
+            }else if(state is OnAddAppointmentErrorState){
+              KConstant.toast("time is token");
+            }
+            else {
               print("that is an error");
             }
           },
