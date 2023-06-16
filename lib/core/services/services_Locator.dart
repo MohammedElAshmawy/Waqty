@@ -29,6 +29,7 @@ import 'package:wqty/nearby/data/repository/nearby_repository.dart';
 import 'package:wqty/nearby/domain/repository/base_nearby_repository.dart';
 import 'package:wqty/nearby/domain/use_cases/search_Location_use_case.dart';
 import 'package:wqty/nearby/presentation/controller/cubit/nearby_cubit.dart';
+import 'package:wqty/schedule/presentation/controller/cuibit/schedule_cubit.dart';
 
 final getIt = GetIt.instance;
 
@@ -41,6 +42,8 @@ class ServicesLocator {
             () => HomeCubit(getIt(),getIt(),getIt(),getIt(),getIt(),getIt(),getIt(),getIt(),getIt()));
     getIt.registerFactory<BottomNavBarCubit>(
             () => BottomNavBarCubit());
+    getIt.registerFactory<ScheduleCubit>(
+            () => ScheduleCubit());
     getIt.registerFactory<NearbyCubit>(
             () => NearbyCubit(getIt()));
 ///

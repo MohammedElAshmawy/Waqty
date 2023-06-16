@@ -5,5 +5,12 @@ class ScheduleCubit extends Cubit<ScheduleState> {
 
   ScheduleCubit() : super(InitialState());
 
+  int numberOfState=0;
+  changeStateOfAppointment(int number){
+    numberOfState=number;
+    emit(OnChangedStateAppointmentState());
+  }
+
+
   static ScheduleCubit get(context) => BlocProvider.of(context);
 }

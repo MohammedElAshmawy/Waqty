@@ -124,6 +124,14 @@ class KString{
   static const  confirmAppointmentChooseGender= "choose the gender";
 
 
+  ///schedule
+  static const  scheduleUpcoming= "Upcoming";
+  static const  scheduleCompleted= "Completed";
+  static const  scheduleCanceled= "Canceled";
+  static const  scheduleButtonCancel= "Cancel";
+  static const  scheduleButtonReschedule= "Reschedule";
+
+
 
   static const  approvedConfirmAppointment= "Appointment Approved!";
   static const  approvedConfirmAppointmentId= "Your appointment is confirmed your id is ";
