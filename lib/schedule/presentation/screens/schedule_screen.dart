@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:wqty/core/theme/app_colors/app_colors_white_theme.dart';
+import 'package:wqty/core/utils/app_size.dart';
 import 'package:wqty/core/utils/app_strings.dart';
 
 class ScheduleScreen extends StatelessWidget {
@@ -7,11 +8,17 @@ class ScheduleScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    KSize().init(context);
     return Scaffold(
       appBar: AppBar(
         backgroundColor: Colors.white,
         elevation: 0,
-        title: Text("Schedule"),
+        title: Text(
+          KString.appointmentScheduleText,
+          style: Theme.of(context).textTheme.displayMedium!.copyWith(
+            fontSize: 16,
+          color: KColors.blackColorWithNotOpacity,
+        ),),
         centerTitle: true,
       ),
       body: Padding(
@@ -23,7 +30,7 @@ class ScheduleScreen extends StatelessWidget {
             children: [
               slotsContainers(),
               SizedBox(
-                height: 20,
+                height: KSize.getProportionateScreenHeight(20),
               ),
               ListView.separated(
                   shrinkWrap: true,
@@ -48,12 +55,13 @@ class ScheduleScreen extends StatelessWidget {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
-        slotsContainer("Upcoming", false),
+        slotsContainer("Upcomin", false),
         slotsContainer("Completed", true),
         slotsContainer("Canceled", false),
       ],
     );
   }
+
 
   Container slotsContainer(String text, bool isSelected) {
     return Container(

@@ -40,16 +40,16 @@ class ProviderDesign extends StatelessWidget {
               height: KSize.getProportionateScreenWidth(35),
             ),
             Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              mainAxisAlignment: MainAxisAlignment.start,
               children: [
                 dateAndTimeWidget(context, "20 Dec 2022", true),
+                SizedBox(width: KSize.getProportionateScreenWidth(20),),
                 dateAndTimeWidget(context, "12pm-5pm", false),
               ],
             ),
             SizedBox(
               height: KSize.getProportionateScreenWidth(15),
             ),
-            // Text("hello Fake Text Message is a tool to create a Fake Text Conversation and a Fake iMessage."),
           ],
         ),
       ),
@@ -116,8 +116,8 @@ class ProviderDesign extends StatelessWidget {
           maxLines: 1,
           style: Theme.of(context).textTheme.headlineMedium!.copyWith(
               fontSize:
-                  KSize.screenWidth > 400 ? 17 : KSize.screenWidth*.77 * .054,
-              color: KColors.writeReviewColor),
+                  KSize.screenWidth > 400 ? 14 : KSize.getProportionateScreenWidth(14),
+              color: KColors.greyColorWithNotOpacityThink,),
         ),
         SizedBox(
           width: KSize.screenWidth*.77 * .05,
@@ -128,7 +128,7 @@ class ProviderDesign extends StatelessWidget {
               : provider.averageRating.toStringAsFixed(1),
           style: Theme.of(context).textTheme.displayMedium!.copyWith(
                 fontSize:
-                    KSize.screenWidth > 400 ? 15 : KSize.screenWidth*.77 * .043,
+                    KSize.screenWidth > 400 ? 15 :KSize.getProportionateScreenWidth(15),
                 color: KColors.greenColor,
               ),
         ),
@@ -169,9 +169,7 @@ class ProviderDesign extends StatelessWidget {
 
   Widget dateAndTimeWidget(context, String text, bool isDate) {
     return Container(
-      height:
-          KSize.screenWidth > 400 ? 40 : KSize.getProportionateScreenWidth(40),
-      width: KSize.screenWidth*.36,
+      padding: const EdgeInsets.symmetric(vertical: 10,horizontal: 5),
       decoration: BoxDecoration(
         color: KColors.popularTimeColor,
         borderRadius: BorderRadius.circular(6),
@@ -183,7 +181,7 @@ class ProviderDesign extends StatelessWidget {
             isDate
                 ? Icons.calendar_month_rounded
                 : Icons.access_time_filled_outlined,
-            size: KSize.screenWidth > 400 ? 20 : KSize.screenWidth*.77 * .068,
+            size: KSize.screenWidth > 400 ? 20 : KSize.screenWidth*.77 * .055,
             color: KColors.greyColorWithNotOpacityThink,
           ),
           SizedBox(width: KSize.screenWidth*.77 * .025),
@@ -193,11 +191,11 @@ class ProviderDesign extends StatelessWidget {
               child: Text(
                 text,
                 style: Theme.of(context).textTheme.headlineMedium!.copyWith(
-                      color: KColors.greyColorWithNotOpacityThink,
-                      fontSize: KSize.screenWidth > 400
-                          ? 10
-                          : KSize.screenWidth*.77* .036,
-                    ),
+                  color: KColors.greyColorWithNotOpacityThink,
+                  fontSize: KSize.screenWidth > 400
+                      ? 10
+                      : KSize.getProportionateScreenWidth(10),
+                ),
               ),
             ),
           ),
