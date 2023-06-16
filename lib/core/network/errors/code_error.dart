@@ -7,12 +7,12 @@ class CodeError extends Failure {
   });
 
   factory CodeError.fromJson(Map<String, dynamic> json) => CodeError(
-        message: Message.fromJson(json["message"]).code![0],
+        message: Message.fromJson(json["message"]).code[0],
       );
 }
 
 class Message extends Equatable {
-  final List<String>? code;
+  final List<String> code;
 
   const Message({
     required this.code,

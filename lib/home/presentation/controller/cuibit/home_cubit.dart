@@ -10,6 +10,7 @@ import 'package:wqty/home/domain/entities/Last_appointment/appointment.dart';
 import 'package:wqty/home/domain/entities/category.dart' as category;
 import 'package:wqty/home/domain/entities/provider_times/provider_times_response.dart';
 import 'package:wqty/home/domain/entities/providers_details/service.dart';
+import 'package:wqty/home/domain/entities/search/search_caregory.dart';
 
 import 'package:wqty/home/domain/entities/search/search_response.dart';
 
@@ -294,14 +295,15 @@ class HomeCubit extends Cubit<HomeState> {
           date: appointmentDate!,
           time: timeChosenName,
           slotId: slotId!.toString(),
-          examinationType:appointmentData.map((e) => e.id).toList(),
+        serviceIds:appointmentData.map((e) => e.id).toList(),
       ),
     ).then((value) {
       value.fold((l) {
+
         print(l.message);
+        getSlotsAndTime(appointmentDate!);
         emit(OnAddAppointmentErrorState());
       }, (r) {
-        print(r);
         emit(OnAddAppointmentSuccessState(r.appointmentId));
       });
     });
@@ -316,7 +318,6 @@ class HomeCubit extends Cubit<HomeState> {
     emit(OnSearchLoadingState());
     searchUseCase(SearchParameter(name: searchTextController.text)).then((value){
       value.fold((l) {
-        print(l.message);
         emit(OnSearchErrorState());
       }, (r) {
         searchProviders.clear();
@@ -331,6 +332,9 @@ class HomeCubit extends Cubit<HomeState> {
         emit(OnSearchSuccessState());
       });
     } );
+  }
+  clearSearchBar(){
+    searchTextController.clear();
   }
 
   List? lastAppointmentISEmpty;

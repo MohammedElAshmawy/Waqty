@@ -29,7 +29,7 @@ class AddAppointmentParameter extends Equatable {
   final String date;
   final String time;
   final String slotId;
-  final List<int> examinationType;
+  final List<int> serviceIds;
 
   const AddAppointmentParameter({
     required this.typeOfRequest,
@@ -42,7 +42,7 @@ class AddAppointmentParameter extends Equatable {
     required this.date,
     required this.time,
     required this.slotId,
-    required this.examinationType,
+    required this.serviceIds,
   });
 
   @override
@@ -57,6 +57,6 @@ class AddAppointmentParameter extends Equatable {
         date,
         time,
         slotId,
-        examinationType,
+    serviceIds,
       ];
 }

@@ -7,12 +7,12 @@ class EmailError extends Failure {
   });
 
   factory EmailError.fromJson(Map<String, dynamic> json) => EmailError(
-        message: Message.fromJson(json["message"]).email![0],
+        message: Message.fromJson(json["message"]).email[0],
       );
 }
 
 class Message extends Equatable {
-  final List<String>? email;
+  final List<String> email;
 
   const Message({
     required this.email,

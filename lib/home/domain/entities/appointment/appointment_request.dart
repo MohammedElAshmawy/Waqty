@@ -11,7 +11,7 @@ class AppointmentRequest extends Equatable {
   final String date;
   final String time;
   final String slotId;
-  final List<int> examinationType;
+  final List<int> serviceIds;
 
   const AppointmentRequest({
     required this.typeOfRequest,
@@ -24,7 +24,7 @@ class AppointmentRequest extends Equatable {
     required this.date,
     required this.time,
     required this.slotId,
-    required this.examinationType,
+    required this.serviceIds,
   });
 
   @override
@@ -39,6 +39,6 @@ class AppointmentRequest extends Equatable {
         date,
         time,
         slotId,
-        examinationType,
+        serviceIds,
       ];
 }

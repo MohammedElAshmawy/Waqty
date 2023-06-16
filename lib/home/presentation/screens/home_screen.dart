@@ -205,6 +205,7 @@ class HomeBodyScreen extends StatelessWidget {
   Widget buildSearchWidget(context) {
     return GestureDetector(
       onTap: () {
+        HomeCubit.get(context).clearSearchBar();
         KConstant.navigateToNextScreen(context, const SearchScreen());
       },
       child: const SearchByNameOrCategory(

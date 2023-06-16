@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:wqty/core/theme/app_colors/app_colors_white_theme.dart';
+import 'package:wqty/core/utils/app_constant.dart';
 import 'package:wqty/core/utils/app_size.dart';
 import 'package:wqty/core/utils/app_strings.dart';
 import 'package:wqty/home/presentation/screens/bottomNavigation_screen.dart';
@@ -78,11 +79,7 @@ class AppointmentApprovedScreen extends StatelessWidget {
                 state: "",
                 child: const Text(KString.approvedConfirmAppointmentButton),
                 onPressed: () {
-                  Navigator.pushAndRemoveUntil(
-                      context,
-                      MaterialPageRoute(
-                          builder: (context) => const BottomNavigationScreen()),
-                      (route) => false);
+                  Navigator.of(context).pop();
                 }),
             SizedBox(
               height: KSize.getProportionateScreenHeight(15),
