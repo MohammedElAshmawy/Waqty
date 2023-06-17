@@ -59,7 +59,7 @@ class ProviderDetailsScreen extends StatelessWidget {
                         elevation: 0,
                         pinned: true,
                         leading: IconButton(
-                          icon: Icon(
+                          icon:  Icon(
                             Icons.arrow_back_ios_new_rounded,
                             color: Colors.black,
                             size: 24,

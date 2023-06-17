@@ -1,15 +1,18 @@
 import 'package:flutter/material.dart';
 import 'package:wqty/core/theme/app_colors/app_colors_white_theme.dart';
+import 'package:wqty/core/utils/app_size.dart';
 
 class ScheduleDetailsScreen extends StatelessWidget {
   const ScheduleDetailsScreen({Key? key}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
+    KSize().init(context);
     return Scaffold(
-      body: CustomScrollView(slivers: [
+      backgroundColor: KColors.backgroundColor,
+      body: CustomScrollView(
+          slivers: [
         SliverAppBar(
-          ///
           backgroundColor: KColors.whiteColor,
           elevation: 0,
           pinned: true,
@@ -34,93 +37,7 @@ class ScheduleDetailsScreen extends StatelessWidget {
         SliverList(
           delegate: SliverChildBuilderDelegate(
             (BuildContext context, index) {
-              return Padding(
-                padding: EdgeInsets.symmetric(horizontal: 24),
-                child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.center,
-                    children: [
-                      SizedBox(
-                        height: 20,
-                      ),
-                      Text(
-                        "Dr. Peter",
-                        style: Theme.of(context).textTheme.subtitle1!.copyWith(
-                              fontSize: 20,
-                              color: KColors.blackColorWithNotOpacity,
-                            ),
-                      ),
-                      SizedBox(height: 10),
-                      Text(
-                        "Physiatrist",
-                        style: Theme.of(context).textTheme.headline1!.copyWith(
-                              fontSize: 16,
-                              color: KColors.greyColorWithNotOpacityThink,
-                            ),
-                      ),
-                      SizedBox(height: 30),
-                      Row(
-                        children: [
-                          Text("Date"),
-                          Spacer(),
-                          Text("15 Sep 2023"),
-                        ],
-                      ),
-                      Divider(
-                        color: Colors.grey.withOpacity(.4),
-                      ),
-                      Row(
-                        children: [
-                          Text("Slots"),
-                          Spacer(),
-                          Text("Afternoon"),
-                        ],
-                      ),
-                      Divider(
-                        color: Colors.grey.withOpacity(.4),
-                      ),
-                      Row(
-                        children: [
-                          Text("Time"),
-                          Spacer(),
-                          Text("12.30 PM"),
-                        ],
-                      ),
-                      Divider(
-                        color: Colors.grey.withOpacity(.4),
-                      ),
-                      Row(
-                        children: [
-                          Text("Your turn"),
-                          Spacer(),
-                          Text("15"),
-                        ],
-                      ),
-                      Divider(
-                        color: Colors.grey.withOpacity(.4),
-                      ),
-                      Row(
-                        children: [
-                          Text("Current appointment"),
-                          Spacer(),
-                          Text("3"),
-                        ],
-                      ),
-                      Divider(
-                        color: Colors.grey.withOpacity(.4),
-                      ),
-                      Text("Your approximate waiting time is"),
-                      Text("05hr. 30min. 20sec"),
-                      FloatingActionButton(
-                        backgroundColor: Colors.white,
-                        elevation: 10,
-                        shape: CircleBorder(),
-                        child: Icon(Icons.call),
-                        onPressed: (){},
-                      ),
-                      SizedBox(height: 20,),
-                      ///
-                    ]),
-              );
+              return scheduleDetailsWidget(context);
             },
             childCount: 1,
           ),
@@ -128,4 +45,128 @@ class ScheduleDetailsScreen extends StatelessWidget {
       ]),
     );
   }
+
+  Padding scheduleDetailsWidget(BuildContext context) {
+    return Padding(
+      padding: EdgeInsets.symmetric(
+          horizontal: KSize.getProportionateScreenWidth(24)),
+      child: Column(crossAxisAlignment: CrossAxisAlignment.center, children: [
+        SizedBox(height: KSize.getProportionateScreenHeight(20)),
+        providerNameWidget(context),
+        SizedBox(height: KSize.getProportionateScreenHeight(10)),
+        providerMajorWidget(context),
+        SizedBox(height: KSize.getProportionateScreenHeight(30)),
+        rowOfDataWidget(context, "Date", "15 Sep 2023"),
+        dividerWidget(),
+        rowOfDataWidget(context, "Slots", "Afternoon"),
+        dividerWidget(),
+        rowOfDataWidget(context, "Time", "12.30 PM"),
+        dividerWidget(),
+        rowOfDataWidget(context, "Your turn", "15"),
+        dividerWidget(),
+        rowOfDataWidget(context, "Current appointment", "3"),
+        dividerWidget(),
+        SizedBox(height: KSize.getProportionateScreenHeight(30)),
+        waitingTimeTextWidget(context),
+        SizedBox(height: KSize.getProportionateScreenHeight(10)),
+        waitingTimeWidget(context),
+        SizedBox(height: KSize.getProportionateScreenHeight(10)),
+        callingProviderButtonWidget(),
+        SizedBox(height: KSize.getProportionateScreenHeight(20)),
+      ]),
+    );
+  }
+
+  Text providerNameWidget(BuildContext context) {
+    return Text(
+      "Dr. Peter",
+      style: Theme.of(context).textTheme.headlineLarge!.copyWith(
+            fontSize: KSize.screenWidth > 400
+                ? 20
+                : KSize.getProportionateScreenWidth(20),
+            color: KColors.blackColorWithNotOpacity,
+          ),
+    );
+  }
+
+  Text providerMajorWidget(BuildContext context) {
+    return Text(
+      "Physiatrist",
+      style: Theme.of(context).textTheme.headlineMedium!.copyWith(
+            fontSize: KSize.screenWidth > 400
+                ? 16
+                : KSize.getProportionateScreenWidth(16),
+            color: KColors.greyColorWithNotOpacityThink,
+          ),
+    );
+  }
+
+  Row rowOfDataWidget(BuildContext context,String title,String data) {
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      children: [
+        Flexible(
+          flex: 2,
+          child: Text(
+              title,
+            style: Theme.of(context).textTheme.displayMedium!.copyWith(
+                  fontSize: KSize.screenWidth > 400
+                      ? 18
+                      : KSize.getProportionateScreenWidth(18),
+                  color: KColors.blackColorWithNotOpacity,
+            ),
+          ),
+        ),
+        Flexible(
+          child: Text(
+            data,
+            textAlign: TextAlign.end,
+            style: Theme.of(context).textTheme.headlineMedium!.copyWith(
+              fontSize: KSize.screenWidth > 400
+                  ? 16
+                  : KSize.getProportionateScreenWidth(16),
+              color: KColors.greyColorWithNotOpacityThink,
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+
+  Divider dividerWidget() {
+    return Divider(
+      color: Colors.grey.withOpacity(.4),
+    );
+  }
+
+  Text waitingTimeTextWidget(BuildContext context) => Text(
+        "Your approximate waiting time is",
+        style: Theme.of(context).textTheme.headlineMedium!.copyWith(
+              fontSize: KSize.screenWidth > 400
+                  ? 16
+                  : KSize.getProportionateScreenWidth(16),
+              color: KColors.greyColorWithNotOpacityThink,
+            ),
+      );
+
+  Text waitingTimeWidget(BuildContext context) => Text(
+      "05hr. 30min. 20sec",
+    style: Theme.of(context).textTheme.displayMedium!.copyWith(
+              fontSize: KSize.screenWidth > 400
+                  ? 20
+                  : KSize.getProportionateScreenWidth(20),
+              color: KColors.blackColorWithNotOpacity,
+    ),
+  );
+
+  FloatingActionButton callingProviderButtonWidget() {
+    return FloatingActionButton(
+      backgroundColor: KColors.whiteColor,
+      elevation: 10,
+      shape: const CircleBorder(),
+      child: const Icon(Icons.call),
+      onPressed: () {},
+    );
+  }
+
 }
