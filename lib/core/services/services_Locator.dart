@@ -29,6 +29,10 @@ import 'package:wqty/nearby/data/repository/nearby_repository.dart';
 import 'package:wqty/nearby/domain/repository/base_nearby_repository.dart';
 import 'package:wqty/nearby/domain/use_cases/search_Location_use_case.dart';
 import 'package:wqty/nearby/presentation/controller/cubit/nearby_cubit.dart';
+import 'package:wqty/schedule/data/data_source/schedule_data_source.dart';
+import 'package:wqty/schedule/data/repository/schedule_repository.dart';
+import 'package:wqty/schedule/domain/repository/base_schedule_repository.dart';
+import 'package:wqty/schedule/domain/use_cases/get_all_schedules_use_case.dart';
 import 'package:wqty/schedule/presentation/controller/cuibit/schedule_cubit.dart';
 
 final getIt = GetIt.instance;
@@ -43,14 +47,17 @@ class ServicesLocator {
     getIt.registerFactory<BottomNavBarCubit>(
             () => BottomNavBarCubit());
     getIt.registerFactory<ScheduleCubit>(
-            () => ScheduleCubit());
+            () => ScheduleCubit(getIt()));
     getIt.registerFactory<NearbyCubit>(
             () => NearbyCubit(getIt()));
+
 ///
     getIt.registerLazySingleton<BaseAuthenticationDataSource>(
         () => AuthenticationDataSource());
     getIt.registerLazySingleton<BaseHomeDataSource>(
             () => HomeDataSource());
+    getIt.registerLazySingleton<BaseScheduleDataSource>(
+            () => ScheduleDataSource());
     getIt.registerLazySingleton<BaseNearbyDataSource>(
             () => NearbyDataSource());
 
@@ -59,6 +66,9 @@ class ServicesLocator {
         () => AuthenticationRepository(getIt()));
     getIt.registerLazySingleton<BaseHomeRepository>(
             () => HomeRepository(getIt()));
+    getIt.registerLazySingleton<BaseScheduleRepository>(
+            () => ScheduleRepository(getIt()));
+
     getIt.registerLazySingleton<BaseNearbyRepository>(
             () => NearbyRepository(getIt()));
     ///
@@ -90,14 +100,19 @@ class ServicesLocator {
             () => ProviderTimesUseCase(getIt()));
     getIt.registerLazySingleton<SearchUseCase>(
             () => SearchUseCase(getIt()));
-
-
-    getIt.registerLazySingleton<SearchLocationUseCase>(
-            () => SearchLocationUseCase(getIt()));
     getIt.registerLazySingleton<AddAppointmentUseCase>(
             () => AddAppointmentUseCase(getIt()));
     getIt.registerLazySingleton<LastAppointmentUseCase>(
             () => LastAppointmentUseCase(getIt()));
+
+
+    getIt.registerLazySingleton<GetAllScheduleUseCase>(
+            () => GetAllScheduleUseCase(getIt()));
+
+
+
+    getIt.registerLazySingleton<SearchLocationUseCase>(
+            () => SearchLocationUseCase(getIt()));
 
     /// shared
 

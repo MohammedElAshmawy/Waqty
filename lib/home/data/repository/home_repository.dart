@@ -54,8 +54,8 @@ class HomeRepository extends BaseHomeRepository {
   }
 
   @override
-  Future<Either<Failure, ProviderDetailsResponseModel>>
-      getProviderDetails(IdParameter idParameter) async {
+  Future<Either<Failure, ProviderDetailsResponseModel>> getProviderDetails(
+      IdParameter idParameter) async {
     try {
       return await baseHomeDataSource.getProviderDetails(idParameter);
     } on ServerException catch (failure) {
@@ -64,8 +64,8 @@ class HomeRepository extends BaseHomeRepository {
   }
 
   @override
-  Future<Either<Failure, SuccessResponseModel>>
-      addReviewForProvider(AddReviewParameter addReviewParameter) async {
+  Future<Either<Failure, SuccessResponseModel>> addReviewForProvider(
+      AddReviewParameter addReviewParameter) async {
     try {
       return await baseHomeDataSource.addReviewForProvider(addReviewParameter);
     } on ServerException catch (failure) {
@@ -74,12 +74,14 @@ class HomeRepository extends BaseHomeRepository {
   }
 
   @override
-  Future<Either<ErrorResponseModel, ProviderTimesResponseModel>> getProviderTimes(ProviderTimesParameter providerTimesParameter) async {
+  Future<Either<ErrorResponseModel, ProviderTimesResponseModel>>
+      getProviderTimes(ProviderTimesParameter providerTimesParameter) async {
     return await baseHomeDataSource.getProviderTimes(providerTimesParameter);
   }
 
   @override
-  Future<Either<Failure, SearchResponseModel>> searchNameOrCategory(SearchParameter searchParameter) async{
+  Future<Either<Failure, SearchResponseModel>> searchNameOrCategory(
+      SearchParameter searchParameter) async {
     try {
       return await baseHomeDataSource.searchNameOrCategory(searchParameter);
     } on ServerException catch (failure) {

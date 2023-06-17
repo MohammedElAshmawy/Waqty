@@ -85,7 +85,7 @@ class MyApp extends StatelessWidget {
           create: (BuildContext context) => getIt()..getCategories()..lastAppointment(),
         ),
         BlocProvider<ScheduleCubit>(
-          create: (BuildContext context) => getIt(),
+          create: (BuildContext context) => getIt()..getAllSchedules(),
         ),
         BlocProvider<NearbyCubit>(
           create: (BuildContext context) => getIt(),

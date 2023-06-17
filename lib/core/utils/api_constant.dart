@@ -4,7 +4,8 @@ import 'package:wqty/core/utils/app_constant.dart';
 
 class KApiConstant {
  ///
- static String? userToken=KConstant.getDataFromShared(key: "token");
+ // static String? userToken=KConstant.getDataFromShared(key: "token");
+ static String? userToken="eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJodHRwczovL2JhY2tlbmQud2FxdHkubWwvYXBpL2F1dGgvbG9naW4iLCJpYXQiOjE2ODQ5NjYyODAsImV4cCI6MTY4NzU1ODI4MCwibmJmIjoxNjg0OTY2MjgwLCJqdGkiOiJxRWVmODZrZkdxMTVUb1U5Iiwic3ViIjoiMSIsInBydiI6IjIzYmQ1Yzg5NDlmNjAwYWRiMzllNzAxYzQwMDg3MmRiN2E1OTc2ZjcifQ.5wr58rAZ7JvSsZK6ZWBjI6hzFB7xgVWocMep7bUdHkM";
   static const baseUrl="https://backend.waqty.ml/";
  static const providerTimesUrl="api/provider/time";
 
@@ -38,8 +39,11 @@ class KApiConstant {
  static String addAppointmentUrl()=> "${baseUrl}api/request/appointment";
  static String searchUrl(String name)=> "${baseUrl}api/search/$name";
 
-
+/// image
  static String getImageFromApi(String imageUrl)=> baseUrl +imageUrl;
+
+ /// schedule
+ static String schedulesUrl()=> "${baseUrl}api/schedule";
 
 
  ///nearby

@@ -4,6 +4,7 @@ import 'package:wqty/core/theme/app_colors/app_colors_white_theme.dart';
 import 'package:wqty/core/utils/app_constant.dart';
 import 'package:wqty/core/utils/app_size.dart';
 import 'package:wqty/core/utils/app_strings.dart';
+import 'package:wqty/schedule/domain/entities/all_schedules/schedule.dart';
 import 'package:wqty/schedule/presentation/controller/cuibit/schedule_cubit.dart';
 import 'package:wqty/schedule/presentation/controller/state/schedule_state.dart';
 import 'package:wqty/schedule/presentation/screens/schedule_details_screen.dart';
@@ -53,6 +54,7 @@ class ScheduleBody extends StatelessWidget {
     return GestureDetector(
         onTap: () {
           ScheduleCubit.get(context).changeStateOfAppointment(0);
+          ScheduleCubit.get(context).getAllSchedules();
         },
         child: BlocConsumer<ScheduleCubit, ScheduleState>(
           buildWhen: (previous, current) {
@@ -70,6 +72,8 @@ class ScheduleBody extends StatelessWidget {
     return GestureDetector(
         onTap: () {
           ScheduleCubit.get(context).changeStateOfAppointment(1);
+          ScheduleCubit.get(context).getAllSchedules();
+
         },
         child: BlocConsumer<ScheduleCubit, ScheduleState>(
           buildWhen: (previous, current) {
@@ -87,6 +91,8 @@ class ScheduleBody extends StatelessWidget {
     return GestureDetector(
         onTap: () {
           ScheduleCubit.get(context).changeStateOfAppointment(2);
+          ScheduleCubit.get(context).getAllSchedules();
+
         },
         child: BlocConsumer<ScheduleCubit, ScheduleState>(
           buildWhen: (previous, current) {
@@ -120,24 +126,53 @@ class ScheduleBody extends StatelessWidget {
   SizedBox scheduleDataWidget() {
     return SizedBox(
       height: KSize.screenHeight - KSize.getProportionateScreenHeight(270),
-      child: Scrollbar(
-        child: ListView.separated(
-            shrinkWrap: true,
-            physics: const BouncingScrollPhysics(),
-            separatorBuilder: (context, index) {
-              return SizedBox(
-                height: KSize.getProportionateScreenHeight(15),
-              );
-            },
-            itemBuilder: (context, index) {
-              return buildProvider(context, index);
-            },
-            itemCount: 5),
+      child: BlocConsumer<ScheduleCubit, ScheduleState>(
+        buildWhen: (previous, current){
+          return current is OnGetAllSchedulesLoadingState ||
+              current is OnGetAllSchedulesErrorState ||
+              current is OnGetAllSchedulesSuccessState;
+        },
+        listener: (context, state) {},
+        builder: (context, state) {
+          List<Schedule> items = ScheduleCubit.get(context).numberOfState == 0
+              ? ScheduleCubit.get(context).upcomingSchedules
+              : ScheduleCubit.get(context).numberOfState == 1
+                  ? ScheduleCubit.get(context).completedSchedules
+                  : ScheduleCubit.get(context).canceledSchedules;
+          return state is OnGetAllSchedulesLoadingState
+              ? Center(
+                  child: CircularProgressIndicator(
+                  color: KColors.blackColor,
+                ))
+              : state is OnGetAllSchedulesErrorState
+                  ? const Text("something wrong yet")
+              : (ScheduleCubit.get(context).numberOfState == 0 &&
+              ScheduleCubit.get(context).upcomingSchedules.isEmpty) ||
+              (ScheduleCubit.get(context).numberOfState == 1 &&
+                  ScheduleCubit.get(context).completedSchedules.isEmpty) ||
+              (ScheduleCubit.get(context).numberOfState == 2 &&
+                  ScheduleCubit.get(context).canceledSchedules.isEmpty) ?
+          const Text("No Schedules yet") :
+          Scrollbar(
+            child: ListView.separated(
+                shrinkWrap: true,
+                physics: const BouncingScrollPhysics(),
+                separatorBuilder: (context, index) {
+                  return SizedBox(
+                    height: KSize.getProportionateScreenHeight(15),
+                  );
+                },
+                itemBuilder: (context, index) {
+                  return buildProvider(context, items[index]);
+                },
+                itemCount: items.length),
+          );
+        },
       ),
     );
   }
 
-  Widget buildProvider(context, int id) {
+  Widget buildProvider(context,Schedule item) {
     return GestureDetector(
       onTap: () async {
         KConstant.navigateToNextScreen(context, const ScheduleDetailsScreen());
@@ -157,7 +192,7 @@ class ScheduleBody extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            providerDataAndMoneyWidget(context),
+            providerDataAndTurnWidget(context,item),
             SizedBox(
               height: KSize.getProportionateScreenWidth(15),
             ),
@@ -165,7 +200,7 @@ class ScheduleBody extends StatelessWidget {
             SizedBox(
               height: KSize.getProportionateScreenWidth(15),
             ),
-            rowOfDateAndTimeWidget(context),
+            rowOfDateAndTimeWidget(context,item),
             SizedBox(
               height: KSize.getProportionateScreenWidth(15),
             ),
@@ -176,7 +211,7 @@ class ScheduleBody extends StatelessWidget {
     );
   }
 
-  Row providerDataAndMoneyWidget(BuildContext context) {
+  Row providerDataAndTurnWidget(BuildContext context,Schedule item) {
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -187,34 +222,33 @@ class ScheduleBody extends StatelessWidget {
               : KSize.screenWidth > 350
                   ? 23
                   : 17,
-          // backgroundImage:
-          // provider.photo == null ? null : NetworkImage(provider.photo!)),
-        ),
+          backgroundImage:
+          item.provider.image == null ? null : NetworkImage(item.provider.image!)),
         SizedBox(width: KSize.screenWidth * .77 * .07),
-        providerData(context),
+        providerData(context,item),
         const Spacer(),
-        turnWidget(context),
+        turnWidget(context,item),
       ],
     );
   }
 
-  Column providerData(BuildContext context) {
+  Column providerData(BuildContext context,Schedule item) {
     return Column(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        providerName(context),
+        providerName(context,item),
         SizedBox(height: KSize.getProportionateScreenHeight(5)),
-        providerMajor(context),
+        providerMajor(context,item),
       ],
     );
   }
 
-  SizedBox providerName(BuildContext context) {
+  SizedBox providerName(BuildContext context,Schedule item) {
     return SizedBox(
       width: KSize.screenWidth * .77 * .4,
       child: Text(
-        "ahmed khattab khattabkhattab",
+        item.provider.name,
         maxLines: 1,
         overflow: TextOverflow.ellipsis,
         style: Theme.of(context).textTheme.headlineLarge!.copyWith(
@@ -227,12 +261,12 @@ class ScheduleBody extends StatelessWidget {
     );
   }
 
-  Row providerMajor(BuildContext context) {
+  Row providerMajor(BuildContext context,Schedule item) {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
         Text(
-          "dentist",
+          item.provider.specialist,
           maxLines: 1,
           style: Theme.of(context).textTheme.headlineMedium!.copyWith(
               fontSize: KSize.screenWidth > 400
@@ -244,10 +278,9 @@ class ScheduleBody extends StatelessWidget {
           width: KSize.screenWidth * .77 * .05,
         ),
         Text(
-          "0",
-          // provider.averageRating == null
-          //     ? "0"
-          //     : provider.averageRating.toStringAsFixed(1),
+          item.provider.rate == null
+              ? "0"
+              : item.provider.rate!.toStringAsFixed(1),
           style: Theme.of(context).textTheme.displayMedium!.copyWith(
                 fontSize: KSize.screenWidth > 400
                     ? 12
@@ -264,7 +297,7 @@ class ScheduleBody extends StatelessWidget {
     );
   }
 
-  Container turnWidget(BuildContext context) {
+  Container turnWidget(BuildContext context,Schedule item) {
     return Container(
       alignment: Alignment.center,
       padding: const EdgeInsets.all(5),
@@ -274,9 +307,9 @@ class ScheduleBody extends StatelessWidget {
             color: KColors.greenColor,
           )),
       child: SizedBox(
-        width: "15".length > 2 ? KSize.screenWidth * .77 * .12 : null,
+        width: item.appointment.rank.toString().length > 2 ? KSize.screenWidth * .77 * .12 : null,
         child: Text(
-          "150",
+          item.appointment.rank.toString(),
           maxLines: 1,
           overflow: TextOverflow.ellipsis,
           textAlign: TextAlign.center,
@@ -303,15 +336,15 @@ class ScheduleBody extends StatelessWidget {
     );
   }
 
-  Row rowOfDateAndTimeWidget(context) {
+  Row rowOfDateAndTimeWidget(context,Schedule item) {
     return Row(
       mainAxisAlignment: MainAxisAlignment.start,
       children: [
-        dateAndTimeWidget(context, "20 Dec 2022", true),
+        dateAndTimeWidget(context,item.appointment.date.toString(), true),
         SizedBox(
           width: KSize.getProportionateScreenWidth(20),
         ),
-        dateAndTimeWidget(context, "12pm-5pm", false),
+        dateAndTimeWidget(context, item.appointment.time, false),
       ],
     );
   }

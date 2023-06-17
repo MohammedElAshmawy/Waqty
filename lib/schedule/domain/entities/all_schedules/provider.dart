@@ -2,9 +2,9 @@ import 'package:equatable/equatable.dart';
 
 class Provider extends Equatable {
   final String name;
-  final String image;
+  final String? image;
   final String specialist;
-  final double rate;
+  final double? rate;
 
   const Provider({
     required this.name,
@@ -14,5 +14,5 @@ class Provider extends Equatable {
   });
 
   @override
-  List<Object> get props => [name, image, specialist, rate];
+  List<Object?> get props => [name, image, specialist, rate];
 }
