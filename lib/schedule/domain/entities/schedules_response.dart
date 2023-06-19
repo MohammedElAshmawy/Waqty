@@ -1,11 +1,11 @@
 import 'package:equatable/equatable.dart';
-import 'package:wqty/schedule/domain/entities/all_schedules/schedule.dart';
+import 'package:wqty/schedule/domain/entities/schedule.dart';
 
-class ScheduleResponse extends Equatable {
+class SchedulesResponse extends Equatable {
   final bool status;
   final List<Schedule> data;
 
-  const ScheduleResponse({
+  const SchedulesResponse({
     required this.status,
     required this.data,
   });

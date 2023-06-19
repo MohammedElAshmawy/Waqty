@@ -6,6 +6,8 @@ class Appointment extends Equatable {
   final String time;
   final int status;
   final int rank;
+  final int? current;
+  final int? waitingTime;
 
   const Appointment({
     required this.id,
@@ -13,8 +15,10 @@ class Appointment extends Equatable {
     required this.time,
     required this.status,
     required this.rank,
+    required this.current,
+    required this.waitingTime,
   });
 
   @override
-  List<Object> get props => [id, date, time, status, rank];
+  List<Object?> get props => [id, date, time, status, rank, current,waitingTime];
 }

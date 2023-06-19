@@ -1,6 +1,11 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:wqty/core/theme/app_colors/app_colors_white_theme.dart';
+import 'package:wqty/core/utils/app_constant.dart';
 import 'package:wqty/core/utils/app_size.dart';
+import 'package:wqty/core/utils/app_strings.dart';
+import 'package:wqty/schedule/presentation/controller/cuibit/schedule_cubit.dart';
+import 'package:wqty/schedule/presentation/controller/state/schedule_state.dart';
 
 class ScheduleDetailsScreen extends StatelessWidget {
   const ScheduleDetailsScreen({Key? key}) : super(key: key);
@@ -10,39 +15,55 @@ class ScheduleDetailsScreen extends StatelessWidget {
     KSize().init(context);
     return Scaffold(
       backgroundColor: KColors.backgroundColor,
-      body: CustomScrollView(
-          slivers: [
-        SliverAppBar(
-          backgroundColor: KColors.whiteColor,
-          elevation: 0,
-          pinned: true,
-          leading: IconButton(
-            icon: Icon(
-              Icons.arrow_back_ios_new_rounded,
-              color: Colors.black,
-              size: 24,
+      body: BlocConsumer<ScheduleCubit, ScheduleState>(
+        buildWhen:(previous, current){
+          return current is OnGetScheduleDetailsLoadingState ||
+              current is OnGetScheduleDetailsErrorState ||
+              current is OnGetScheduleDetailsSuccessState;
+        } ,
+        listener: (context, state) {},
+        builder: (context, state) {
+          return state is OnGetScheduleDetailsLoadingState?
+          Center(
+              child: CircularProgressIndicator(
+                color: KColors.blackColor,
+              ))
+          :
+          CustomScrollView(
+              slivers: [
+            SliverAppBar(
+              backgroundColor: KColors.whiteColor,
+              elevation: 0,
+              pinned: true,
+              leading: IconButton(
+                icon: const Icon(
+                  Icons.arrow_back_ios_new_rounded,
+                  color: Colors.black,
+                  size: 24,
+                ),
+                onPressed: () {
+                  Navigator.of(context).pop();
+                },
+              ),
+              expandedHeight: 340,
+              flexibleSpace: FlexibleSpaceBar(
+                background: Image.network(
+                  ScheduleCubit.get(context).scheduleDetails.provider.image!,
+                  fit: BoxFit.fill,
+                ),
+              ),
             ),
-            onPressed: () {
-              Navigator.of(context).pop();
-            },
-          ),
-          expandedHeight: 340,
-          flexibleSpace: FlexibleSpaceBar(
-            background: Image.asset(
-              "assets/images/doctor.png",
-              fit: BoxFit.fill,
-            ),
-          ),
-        ),
-        SliverList(
-          delegate: SliverChildBuilderDelegate(
-            (BuildContext context, index) {
-              return scheduleDetailsWidget(context);
-            },
-            childCount: 1,
-          ),
-        )
-      ]),
+            SliverList(
+              delegate: SliverChildBuilderDelegate(
+                (BuildContext context, index) {
+                  return scheduleDetailsWidget(context);
+                },
+                childCount: 1,
+              ),
+            )
+          ]);
+        },
+      ),
     );
   }
 
@@ -56,15 +77,22 @@ class ScheduleDetailsScreen extends StatelessWidget {
         SizedBox(height: KSize.getProportionateScreenHeight(10)),
         providerMajorWidget(context),
         SizedBox(height: KSize.getProportionateScreenHeight(30)),
-        rowOfDataWidget(context, "Date", "15 Sep 2023"),
+        rowOfDataWidget(context, KString.scheduleDetailsDate, ScheduleCubit.get(context).scheduleDetails.appointment.date),
         dividerWidget(),
-        rowOfDataWidget(context, "Slots", "Afternoon"),
+        rowOfDataWidget(
+            context,
+            KString.scheduleDetailsSlots,
+            KConstant.getTimeOfDay(int.parse(ScheduleCubit.get(context)
+                .scheduleDetails
+                .appointment
+                .time
+                .split(":")[0]))),
         dividerWidget(),
-        rowOfDataWidget(context, "Time", "12.30 PM"),
+        rowOfDataWidget(context, KString.scheduleDetailsTime, ScheduleCubit.get(context).scheduleDetails.appointment.time),
         dividerWidget(),
-        rowOfDataWidget(context, "Your turn", "15"),
+        rowOfDataWidget(context, KString.scheduleDetailsTurn, ScheduleCubit.get(context).scheduleDetails.appointment.rank.toString()),
         dividerWidget(),
-        rowOfDataWidget(context, "Current appointment", "3"),
+        rowOfDataWidget(context, KString.scheduleDetailsCurrentAppointment, ScheduleCubit.get(context).scheduleDetails.appointment.current.toString()),
         dividerWidget(),
         SizedBox(height: KSize.getProportionateScreenHeight(30)),
         waitingTimeTextWidget(context),
@@ -79,7 +107,7 @@ class ScheduleDetailsScreen extends StatelessWidget {
 
   Text providerNameWidget(BuildContext context) {
     return Text(
-      "Dr. Peter",
+      ScheduleCubit.get(context).scheduleDetails.provider.name,
       style: Theme.of(context).textTheme.headlineLarge!.copyWith(
             fontSize: KSize.screenWidth > 400
                 ? 20
@@ -91,7 +119,7 @@ class ScheduleDetailsScreen extends StatelessWidget {
 
   Text providerMajorWidget(BuildContext context) {
     return Text(
-      "Physiatrist",
+        ScheduleCubit.get(context).scheduleDetails.provider.specialist,
       style: Theme.of(context).textTheme.headlineMedium!.copyWith(
             fontSize: KSize.screenWidth > 400
                 ? 16
@@ -140,7 +168,7 @@ class ScheduleDetailsScreen extends StatelessWidget {
   }
 
   Text waitingTimeTextWidget(BuildContext context) => Text(
-        "Your approximate waiting time is",
+        KString.scheduleDetailsWaitingTime,
         style: Theme.of(context).textTheme.headlineMedium!.copyWith(
               fontSize: KSize.screenWidth > 400
                   ? 16

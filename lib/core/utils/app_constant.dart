@@ -64,10 +64,10 @@ class KConstant {
   ];
   static String userName = getDataFromShared(key: "name");
 
-  static String getTimeOfDay() {
-    if (DateTime.now().hour >= 3 && DateTime.now().hour < 12) {
+  static String getTimeOfDay(int hour) {
+    if (hour >= 3 && hour < 12) {
       return "morning";
-    } else if (DateTime.now().hour >= 12 && DateTime.now().hour < 18) {
+    } else if (hour >= 12 && hour < 18) {
       return "afternoon";
     } else {
       return "evening";

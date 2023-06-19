@@ -32,7 +32,9 @@ import 'package:wqty/nearby/presentation/controller/cubit/nearby_cubit.dart';
 import 'package:wqty/schedule/data/data_source/schedule_data_source.dart';
 import 'package:wqty/schedule/data/repository/schedule_repository.dart';
 import 'package:wqty/schedule/domain/repository/base_schedule_repository.dart';
+import 'package:wqty/schedule/domain/use_cases/cancel_schedule_use_case.dart';
 import 'package:wqty/schedule/domain/use_cases/get_all_schedules_use_case.dart';
+import 'package:wqty/schedule/domain/use_cases/get_schedule_by_id_use_case.dart';
 import 'package:wqty/schedule/presentation/controller/cuibit/schedule_cubit.dart';
 
 final getIt = GetIt.instance;
@@ -47,7 +49,7 @@ class ServicesLocator {
     getIt.registerFactory<BottomNavBarCubit>(
             () => BottomNavBarCubit());
     getIt.registerFactory<ScheduleCubit>(
-            () => ScheduleCubit(getIt()));
+            () => ScheduleCubit(getIt(),getIt(),getIt()));
     getIt.registerFactory<NearbyCubit>(
             () => NearbyCubit(getIt()));
 
@@ -108,7 +110,10 @@ class ServicesLocator {
 
     getIt.registerLazySingleton<GetAllScheduleUseCase>(
             () => GetAllScheduleUseCase(getIt()));
-
+    getIt.registerLazySingleton<GetScheduleDetailsByIdUseCase>(
+            () => GetScheduleDetailsByIdUseCase(getIt()));
+    getIt.registerLazySingleton<CancelScheduleUseCase>(
+            () => CancelScheduleUseCase(getIt()));
 
 
     getIt.registerLazySingleton<SearchLocationUseCase>(

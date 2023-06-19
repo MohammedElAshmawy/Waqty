@@ -4,8 +4,8 @@ import 'package:wqty/core/utils/app_constant.dart';
 
 class KApiConstant {
  ///
- // static String? userToken=KConstant.getDataFromShared(key: "token");
- static String? userToken="eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJodHRwczovL2JhY2tlbmQud2FxdHkubWwvYXBpL2F1dGgvbG9naW4iLCJpYXQiOjE2ODQ5NjYyODAsImV4cCI6MTY4NzU1ODI4MCwibmJmIjoxNjg0OTY2MjgwLCJqdGkiOiJxRWVmODZrZkdxMTVUb1U5Iiwic3ViIjoiMSIsInBydiI6IjIzYmQ1Yzg5NDlmNjAwYWRiMzllNzAxYzQwMDg3MmRiN2E1OTc2ZjcifQ.5wr58rAZ7JvSsZK6ZWBjI6hzFB7xgVWocMep7bUdHkM";
+ static String? userToken=KConstant.getDataFromShared(key: "token");
+ // static String? userToken="eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJodHRwczovL2JhY2tlbmQud2FxdHkubWwvYXBpL2F1dGgvbG9naW4iLCJpYXQiOjE2ODQ5NjYyODAsImV4cCI6MTY4NzU1ODI4MCwibmJmIjoxNjg0OTY2MjgwLCJqdGkiOiJxRWVmODZrZkdxMTVUb1U5Iiwic3ViIjoiMSIsInBydiI6IjIzYmQ1Yzg5NDlmNjAwYWRiMzllNzAxYzQwMDg3MmRiN2E1OTc2ZjcifQ.5wr58rAZ7JvSsZK6ZWBjI6hzFB7xgVWocMep7bUdHkM";
   static const baseUrl="https://backend.waqty.ml/";
  static const providerTimesUrl="api/provider/time";
 
@@ -44,6 +44,8 @@ class KApiConstant {
 
  /// schedule
  static String schedulesUrl()=> "${baseUrl}api/schedule";
+ static String scheduleDetailsUrl(int id)=> "${baseUrl}api/schedule/details/$id";
+ static String scheduleCancelUrl()=> "${baseUrl}api/schedule/cancel";
 
 
  ///nearby

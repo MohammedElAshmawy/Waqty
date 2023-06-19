@@ -1,6 +1,6 @@
 import 'package:equatable/equatable.dart';
-import 'package:wqty/schedule/domain/entities/all_schedules/appointment.dart';
-import 'package:wqty/schedule/domain/entities/all_schedules/provider.dart';
+import 'package:wqty/schedule/domain/entities/appointment.dart';
+import 'package:wqty/schedule/domain/entities/provider.dart';
 
 class Schedule extends Equatable {
   final Provider provider;

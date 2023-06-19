@@ -8,3 +8,11 @@ class OnGetAllSchedulesLoadingState extends ScheduleState{}
 class OnGetAllSchedulesSuccessState extends ScheduleState{}
 class OnGetAllSchedulesErrorState extends ScheduleState{}
 
+class OnGetScheduleDetailsLoadingState extends ScheduleState{}
+class OnGetScheduleDetailsSuccessState extends ScheduleState{}
+class OnGetScheduleDetailsErrorState extends ScheduleState{}
+
+class OnCanceledScheduleLoadingState extends ScheduleState{}
+class OnCanceledScheduleSuccessState extends ScheduleState{}
+class OnCanceledScheduleErrorState extends ScheduleState{}
+
