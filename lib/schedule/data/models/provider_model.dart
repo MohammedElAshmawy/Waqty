@@ -1,5 +1,5 @@
 import 'package:wqty/core/utils/api_constant.dart';
-import 'package:wqty/schedule/domain/entities/all_schedules/provider.dart';
+import 'package:wqty/schedule/domain/entities/provider.dart';
 
 class ProviderModel extends Provider {
   const ProviderModel({

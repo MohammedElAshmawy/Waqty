@@ -1,6 +1,6 @@
-import 'package:wqty/schedule/data/models/all_schedules_models/appointment_model.dart';
-import 'package:wqty/schedule/data/models/all_schedules_models/provider_model.dart';
-import 'package:wqty/schedule/domain/entities/all_schedules/schedule.dart';
+import 'package:wqty/schedule/data/models/appointment_model.dart';
+import 'package:wqty/schedule/data/models/provider_model.dart';
+import 'package:wqty/schedule/domain/entities/schedule.dart';
 
 class ScheduleModel extends Schedule {
   const ScheduleModel({

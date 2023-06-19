@@ -76,7 +76,7 @@ class KString{
 
   static String homeNameLocation =
       "${KConstant.getDataFromShared(key: 'latitude') ?? "empty1"},,,,,,${KConstant.getDataFromShared(key: 'longitude') ?? "empty2"}";
-  static String homeNameText="Good ${KConstant.getTimeOfDay()} ! ${KConstant.userName}";
+  static String homeNameText="Good ${KConstant.getTimeOfDay(DateTime.now().hour)} ! ${KConstant.userName}";
   static const  homeText1="How are you today?" ;
   static const  homeCategoriesText="Categories" ;
   static const  homeComingAppointmentText="Upcoming appointment" ;
@@ -130,6 +130,14 @@ class KString{
   static const  scheduleCanceled= "Canceled";
   static const  scheduleButtonCancel= "Cancel";
   static const  scheduleButtonReschedule= "Reschedule";
+  static const  scheduleButtonWriteReview= "Write a Review";
+  static const  scheduleButtonRebook= "Re-book";
+  static const  scheduleDetailsDate= "Date";
+  static const  scheduleDetailsSlots= "Slots";
+  static const  scheduleDetailsTime= "Time";
+  static const  scheduleDetailsTurn= "Your turn";
+  static const  scheduleDetailsCurrentAppointment= "Current appointment";
+  static const  scheduleDetailsWaitingTime= "Your approximate waiting time is";
 
 
 

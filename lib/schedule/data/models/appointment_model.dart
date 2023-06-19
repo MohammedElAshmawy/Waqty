@@ -1,4 +1,4 @@
-import 'package:wqty/schedule/domain/entities/all_schedules/appointment.dart';
+import 'package:wqty/schedule/domain/entities/appointment.dart';
 
 class AppointmentModel extends Appointment {
   const AppointmentModel({
@@ -7,6 +7,8 @@ class AppointmentModel extends Appointment {
     required super.time,
     required super.status,
     required super.rank,
+    required super.current,
+    required super.waitingTime,
   });
 
   factory AppointmentModel.fromJson(Map<String, dynamic> json) =>
@@ -16,5 +18,7 @@ class AppointmentModel extends Appointment {
         time: json["time"],
         status: json["status"],
         rank: json["rank"],
+        current: json["current"],
+        waitingTime: json["waiting_time"],
       );
 }
