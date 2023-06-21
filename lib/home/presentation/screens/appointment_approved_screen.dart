@@ -1,10 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:wqty/core/theme/app_colors/app_colors_white_theme.dart';
-import 'package:wqty/core/utils/app_constant.dart';
 import 'package:wqty/core/utils/app_size.dart';
 import 'package:wqty/core/utils/app_strings.dart';
-import 'package:wqty/home/presentation/screens/bottomNavigation_screen.dart';
 import 'package:wqty/home/presentation/widgets/button.dart';
+import 'package:wqty/schedule/presentation/controller/cuibit/schedule_cubit.dart';
 
 class AppointmentApprovedScreen extends StatelessWidget {
   final int appointmentId;
@@ -78,8 +77,10 @@ class AppointmentApprovedScreen extends StatelessWidget {
             ButtonHome(
                 state: "",
                 child: const Text(KString.approvedConfirmAppointmentButton),
-                onPressed: () {
+                onPressed: ()async {
+                  await ScheduleCubit.get(context).getAllSchedules();
                   Navigator.of(context).pop();
+                  // Navigator.of(context).popUntil((route) => route.isFirst);
                 }),
             SizedBox(
               height: KSize.getProportionateScreenHeight(15),

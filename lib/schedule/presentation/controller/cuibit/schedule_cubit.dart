@@ -26,17 +26,17 @@ class ScheduleCubit extends Cubit<ScheduleState> {
   List<Schedule> completedSchedules=[];
   List<Schedule> canceledSchedules=[];
 
-  getAllSchedules(){
+  getAllSchedules()async{
     emit(OnGetAllSchedulesLoadingState());
-    allScheduleUseCase.call(const NoParameter()).then((value) {
+    await allScheduleUseCase.call(const NoParameter()).then((value) {
       value.fold((l) {
         print(l.message);
         emit(OnGetAllSchedulesErrorState());
       }, (r) {
+        print("h1");
         upcomingSchedules.clear();
         completedSchedules.clear();
         canceledSchedules.clear();
-        print(r.data.length);
         for (var element in r.data) {
           if (element.appointment.status.toInt() == -1) {
             canceledSchedules.add(element);
@@ -44,8 +44,10 @@ class ScheduleCubit extends Cubit<ScheduleState> {
             completedSchedules.add(element);
           } else {
             upcomingSchedules.add(element);
+
           }
         }
+        print(upcomingSchedules.length);
         emit(OnGetAllSchedulesSuccessState());
 
       });
@@ -88,8 +90,6 @@ class ScheduleCubit extends Cubit<ScheduleState> {
       // emit(OnGetAllSchedulesLoadingState());
     }));
   }
-
-
 
 
   static ScheduleCubit get(context) => BlocProvider.of(context);
