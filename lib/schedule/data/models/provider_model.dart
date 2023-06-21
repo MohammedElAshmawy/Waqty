@@ -3,6 +3,7 @@ import 'package:wqty/schedule/domain/entities/provider.dart';
 
 class ProviderModel extends Provider {
   const ProviderModel({
+    required super.id,
     required super.name,
     required super.image,
     required super.specialist,
@@ -10,6 +11,7 @@ class ProviderModel extends Provider {
   });
 
   factory ProviderModel.fromJson(Map<String, dynamic> json) => ProviderModel(
+        id: json["id"],
         name: json["name"],
         image: KApiConstant.getImageFromApi(json["avtar"]),
         specialist: json["specialization"],

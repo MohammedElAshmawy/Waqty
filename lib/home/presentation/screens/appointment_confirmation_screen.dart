@@ -8,6 +8,7 @@ import 'package:wqty/core/widgets/text_field.dart';
 import 'package:wqty/home/presentation/controller/cuibit/home_cubit.dart';
 import 'package:wqty/home/presentation/controller/state/home_state.dart';
 import 'package:wqty/home/presentation/screens/appointment_approved_screen.dart';
+import 'package:wqty/home/presentation/screens/bottomNavigation_screen.dart';
 import 'package:wqty/home/presentation/widgets/button.dart';
 
 class AppointmentConfirmation extends StatelessWidget {
@@ -471,6 +472,11 @@ class AppointmentConfirmation extends StatelessWidget {
           listener: (context, state) {
 
             if (state is OnAddAppointmentSuccessState) {
+              // Navigator.
+              // Navigator.push(context, MaterialPageRoute(
+              //             builder: (context) =>  AppointmentApprovedScreen( appointmentId: state.appointmentId,)),);
+              // Navigator.of(context).popUntil((route) => route.isFirst);
+              
               Navigator.pushAndRemoveUntil(
                   context,
                   MaterialPageRoute(

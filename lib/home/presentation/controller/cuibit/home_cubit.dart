@@ -108,14 +108,15 @@ class HomeCubit extends Cubit<HomeState> {
   }
 
   late  prov.Provider  providerDetails;
-  getProviderDetails(int id) {
+  getProviderDetails(int id)async{
     emit(OnGetProviderDetailsLoadingState());
     print("ProviderDetails done");
-    providerDetailsUseCase(IdParameter(id: id)).then((value) {
+   await  providerDetailsUseCase(IdParameter(id: id)).then((value) {
       value.fold((l) {
         emit(OnGetProviderDetailsErrorState());
       }, (r) {
         providerDetails = r.data.provider;
+
         emit(OnGetProviderDetailsSuccessState());
       });
     }).catchError((error){
@@ -341,7 +342,6 @@ class HomeCubit extends Cubit<HomeState> {
   late AppointmentData lastAppointmentData;
 
   lastAppointment() {
-
     emit(OnGetLastAppointmentLoadingState());
     lastAppointmentUseCase(const NoParameter()).then((value) {
       value.fold((l) {
