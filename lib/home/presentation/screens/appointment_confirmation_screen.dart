@@ -10,9 +10,11 @@ import 'package:wqty/home/presentation/controller/state/home_state.dart';
 import 'package:wqty/home/presentation/screens/appointment_approved_screen.dart';
 import 'package:wqty/home/presentation/screens/bottomNavigation_screen.dart';
 import 'package:wqty/home/presentation/widgets/button.dart';
+import 'package:wqty/schedule/presentation/controller/cuibit/schedule_cubit.dart';
 
 class AppointmentConfirmation extends StatelessWidget {
-  const AppointmentConfirmation({Key? key}) : super(key: key);
+  final int? newAppointmentID;
+  const AppointmentConfirmation({this.newAppointmentID,Key? key}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -28,7 +30,6 @@ class AppointmentConfirmation extends StatelessWidget {
             color: Colors.black,
           ),
           onPressed: () {
-            // HomeCubit.get(context).getSlotsAndTime(HomeCubit.get(context).appointmentDate!);
             Navigator.of(context).pop();
           },
         ),
@@ -469,18 +470,14 @@ class AppointmentConfirmation extends StatelessWidget {
                 current is OnAddAppointmentErrorState ||
                 current is OnAddAppointmentSuccessState;
           },
-          listener: (context, state) {
+          listener: (context, state) async{
 
-            if (state is OnAddAppointmentSuccessState) {
-              // Navigator.
-              // Navigator.push(context, MaterialPageRoute(
-              //             builder: (context) =>  AppointmentApprovedScreen( appointmentId: state.appointmentId,)),);
-              // Navigator.of(context).popUntil((route) => route.isFirst);
-              
+            if (state is OnAddAppointmentSuccessState){
+
               Navigator.pushAndRemoveUntil(
                   context,
                   MaterialPageRoute(
-                      builder: (context) =>  AppointmentApprovedScreen( appointmentId: state.appointmentId,)),
+                      builder: (context) =>  AppointmentApprovedScreen(newAppointmentId: newAppointmentID, appointmentId: state.appointmentId,)),
                       (route) => route.isFirst);
             }else if(state is OnAddAppointmentErrorState){
               KConstant.toast("time is token");

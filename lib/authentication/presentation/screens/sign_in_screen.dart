@@ -226,7 +226,8 @@ class SignInScreen extends StatelessWidget {
         KConstant.navigateReplacementToNextScreen(
             context,const BottomNavigationScreen());
       } else if (state is OnCatchErrorState) {
-        KConstant.navigateToNextScreen(context, const ErrorScreen());
+
+        // KConstant.navigateToNextScreen(context, const ErrorScreen());
       }
     }, builder: (context, state) {
       return Center(

@@ -6,17 +6,18 @@ import 'package:wqty/core/utils/app_size.dart';
 import 'package:wqty/core/utils/app_strings.dart';
 import 'package:wqty/home/presentation/controller/cuibit/home_cubit.dart';
 import 'package:wqty/home/presentation/screens/make_appointment_screen.dart';
+import 'package:wqty/home/presentation/screens/write_review_screen.dart';
 import 'package:wqty/schedule/domain/entities/schedule.dart';
 import 'package:wqty/schedule/presentation/controller/cuibit/schedule_cubit.dart';
 import 'package:wqty/schedule/presentation/controller/state/schedule_state.dart';
 import 'package:wqty/schedule/presentation/screens/schedule_details_screen.dart';
 
+
 class ScheduleBody extends StatelessWidget {
-  const ScheduleBody({Key? key}) : super(key: key);
-
+   const ScheduleBody({Key? key}) : super(key: key);
   @override
-
   Widget build(BuildContext context) {
+
     return Padding(
       padding: const EdgeInsets.only(left: 18.0, right: 18.0, top: 24),
       child: Column(
@@ -500,46 +501,30 @@ class ScheduleBody extends StatelessWidget {
       width: KSize.screenWidth*.38,
       child: ElevatedButton(
         onPressed: () async{
-          ///
-          ///
-          if(isCanceled == null ){
-            ///write review
+          if(isCanceled == null || (numOfState == 2 && isCanceled)){
+            await HomeCubit.get(context).getProviderDetails(item.provider.id);
+            KConstant.navigateToNextScreen(context, const WriteReviewScreen());
           }else if(numOfState == 0 && isCanceled){
             ScheduleCubit.get(context).cancelSchedule(item.appointment.id);
           }else if(numOfState == 0 && !isCanceled){
-            ///
-            ///
-            ///
-            ///
-            ///
 
            await HomeCubit.get(context).getProviderDetails(item.provider.id);
            HomeCubit.get(context).onSelectedDay(DateTime.now());
            HomeCubit.get(context).getSlotsAndTime(
                "${DateTime.now().year}-${DateTime.now().month}-${DateTime.now().day}");
+           Navigator.of(context).push(MaterialPageRoute(builder: (context) => MakeAppointmentScreen(newAppointmentID: item.appointment.id,)));
 
-          int oldUpcomingSchedules= ScheduleCubit.get(context).upcomingSchedules.length;
+          }else if(numOfState == 2 && !isCanceled){
 
-           print("oldUpcomingSchedules $oldUpcomingSchedules");
+            await HomeCubit.get(context).getProviderDetails(item.provider.id);
+            HomeCubit.get(context).onSelectedDay(DateTime.now());
+            HomeCubit.get(context).getSlotsAndTime(
+                "${DateTime.now().year}-${DateTime.now().month}-${DateTime.now().day}");
+            Navigator.of(context).push(MaterialPageRoute(builder: (context) => MakeAppointmentScreen(newAppointmentID: item.appointment.id,)));
 
-          await Navigator.of(context).push(MaterialPageRoute(builder: (context) =>const MakeAppointmentScreen()));
 
-          print("after return ");
-             int newUpcomingSchedules= ScheduleCubit.get(context).upcomingSchedules.length;
-             print("newUpcomingSchedules $newUpcomingSchedules");
-             if(oldUpcomingSchedules != newUpcomingSchedules){
-               print(oldUpcomingSchedules);
-               print(oldUpcomingSchedules);
-               // ScheduleCubit.get(context).cancelSchedule(item.appointment.id);
-             }
-
-          }else if(numOfState == 2 && isCanceled){
-            /// write review
-            // HomeCubit.get(context).addReview()
-
-          }else{
-            ///re-book
           }
+
         },
         style: ButtonStyle(
           backgroundColor: MaterialStateProperty.all<Color>(

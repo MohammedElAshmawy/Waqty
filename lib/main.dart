@@ -17,6 +17,7 @@ import 'package:wqty/core/network/errors_screen/error_screen.dart';
 import 'package:wqty/core/services/location.dart';
 import 'package:wqty/core/services/services_Locator.dart';
 import 'package:wqty/core/theme/theme_data/theme_data_white_theme.dart';
+import 'package:wqty/core/utils/app_size.dart';
 import 'package:wqty/core/utils/app_strings.dart';
 
 import 'package:wqty/home/presentation/controller/cuibit/bottom_nav_bar_cubit.dart';
@@ -73,6 +74,8 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // KSize.screenHeight;
+    // KSize.screenWidth;
     return MultiBlocProvider(
       providers: [
         BlocProvider<AuthenticationCubit>(
