@@ -155,7 +155,7 @@ class ProviderDetailsScreen extends StatelessWidget {
             HomeCubit.get(context).getSlotsAndTime(
                 "${DateTime.now().year}-${DateTime.now().month}-${DateTime.now().day}");
             KConstant.navigateToNextScreen(
-                context, const MakeAppointmentScreen());
+                context, const MakeAppointmentScreen(newAppointmentID: null,));
           },
         ),
       ),

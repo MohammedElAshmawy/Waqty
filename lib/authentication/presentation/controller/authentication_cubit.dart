@@ -110,12 +110,15 @@ class AuthenticationCubit extends Cubit<AuthenticationState> {
       ),
     ).then((value) {
       value.fold((l) {
+        print(l);
         emit(OnLoginErrorState(l.message));
       }, (r) {
+        print(r);
         emit(OnLoginSuccessState(r.data));
         clearTextController();
       });
     }).catchError((error) {
+      print("error");
       emit(OnCatchErrorState());
     });
   }

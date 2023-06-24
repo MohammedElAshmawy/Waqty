@@ -51,7 +51,9 @@ class AuthenticationDataSource implements BaseAuthenticationDataSource {
   @override
   Future<Either<Failure, LoginModel>> loginWithEmailAndPassword(
       LoginParameter loginParameter) async {
+    print(12388888);
     final url = KApiConstant.loginUrl();
+    print(188);
     final response = await http.post(
       Uri.parse(url),
       headers: {"Content-Type": "application/json"},
@@ -60,9 +62,12 @@ class AuthenticationDataSource implements BaseAuthenticationDataSource {
                 email: loginParameter.email, password: loginParameter.password)
             .toJson(),
       ),
-    );
+    ).catchError((error){
+      print(11);
+      print(error);
+    });
     if (response.statusCode == 200) {
-      print(json.decode(response.body));
+
       return Right(LoginModel.fromJson(json.decode(response.body)));
     } else if (response.statusCode == 400) {
       return Left(MessageError.fromJson(json.decode(response.body)));

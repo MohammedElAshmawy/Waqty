@@ -7,8 +7,9 @@ import 'package:wqty/schedule/presentation/controller/cuibit/schedule_cubit.dart
 
 class AppointmentApprovedScreen extends StatelessWidget {
   final int appointmentId;
+  final int? newAppointmentId;
 
-  const AppointmentApprovedScreen({required this.appointmentId, Key? key})
+  const AppointmentApprovedScreen({required this.appointmentId,this.newAppointmentId, Key? key})
       : super(key: key);
 
   @override
@@ -78,9 +79,10 @@ class AppointmentApprovedScreen extends StatelessWidget {
                 state: "",
                 child: const Text(KString.approvedConfirmAppointmentButton),
                 onPressed: ()async {
-                  await ScheduleCubit.get(context).getAllSchedules();
-                  Navigator.of(context).pop();
-                  // Navigator.of(context).popUntil((route) => route.isFirst);
+                  if(newAppointmentId != null){
+                    ScheduleCubit.get(context).cancelSchedule(newAppointmentId!);
+                  }
+                  Navigator.of(context).popUntil((route) => route.isFirst);
                 }),
             SizedBox(
               height: KSize.getProportionateScreenHeight(15),

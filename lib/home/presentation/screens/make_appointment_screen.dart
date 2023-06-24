@@ -13,7 +13,8 @@ import 'package:wqty/home/presentation/screens/appointment_confirmation_screen.d
 import 'package:wqty/home/presentation/widgets/button.dart';
 
 class MakeAppointmentScreen extends StatelessWidget {
-  const MakeAppointmentScreen({Key? key}) : super(key: key);
+  final int? newAppointmentID;
+  const MakeAppointmentScreen({this.newAppointmentID,Key? key}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -111,7 +112,7 @@ class MakeAppointmentScreen extends StatelessWidget {
           KConstant.toast("fill all fields");
         } else {
           KConstant.navigateToNextScreen(
-              context, const AppointmentConfirmation());
+              context,  AppointmentConfirmation(newAppointmentID: newAppointmentID,));
         }
       },
     );

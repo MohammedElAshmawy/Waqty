@@ -177,8 +177,8 @@ class ScheduleDetailsScreen extends StatelessWidget {
             ),
       );
 
-  Text waitingTimeWidget(BuildContext context) => Text(
-      "05hr. 30min. 20sec",
+  Text waitingTimeWidget(BuildContext context,) => Text(
+     KConstant.convertSecondsToTime(ScheduleCubit.get(context).scheduleDetails.appointment.waitingTime!),
     style: Theme.of(context).textTheme.displayMedium!.copyWith(
               fontSize: KSize.screenWidth > 400
                   ? 20

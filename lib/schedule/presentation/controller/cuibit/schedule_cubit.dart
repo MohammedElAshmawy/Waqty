@@ -33,7 +33,7 @@ class ScheduleCubit extends Cubit<ScheduleState> {
         print(l.message);
         emit(OnGetAllSchedulesErrorState());
       }, (r) {
-        print("h1");
+
         upcomingSchedules.clear();
         completedSchedules.clear();
         canceledSchedules.clear();
@@ -47,7 +47,9 @@ class ScheduleCubit extends Cubit<ScheduleState> {
 
           }
         }
-        print(upcomingSchedules.length);
+        upcomingSchedules = upcomingSchedules.reversed.toList();
+        completedSchedules = completedSchedules.reversed.toList();
+        canceledSchedules = canceledSchedules.reversed.toList();
         emit(OnGetAllSchedulesSuccessState());
 
       });
