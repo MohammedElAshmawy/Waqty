@@ -489,9 +489,7 @@ class ScheduleBody extends StatelessWidget {
                 "${DateTime.now().year}-${DateTime.now().month}-${DateTime.now().day}");
             Navigator.of(context).push(MaterialPageRoute(builder: (context) => MakeAppointmentScreen(newAppointmentID: item.appointment.id,)));
 
-
           }
-
         },
         style: ButtonStyle(
           backgroundColor: MaterialStateProperty.all<Color>(
