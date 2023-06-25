@@ -9,7 +9,7 @@ import 'package:wqty/core/services/services_Locator.dart';
 import 'package:wqty/core/theme/app_colors/app_colors_white_theme.dart';
 import 'package:wqty/home/presentation/screens/home_screen.dart';
 import 'package:wqty/nearby/presentation/screens/nearby_screen.dart';
-import 'package:wqty/schedule/presentation/widgets/schedule_body.dart';
+import 'package:wqty/schedule/presentation/screens/schedule_screen_body.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../Authentication/presentation/Widgets/custom_on_boarding.dart';
