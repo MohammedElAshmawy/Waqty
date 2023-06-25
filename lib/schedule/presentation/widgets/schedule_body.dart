@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:wqty/core/theme/app_colors/app_colors_white_theme.dart';
 import 'package:wqty/core/utils/app_constant.dart';
-import 'package:wqty/core/utils/app_size.dart';
 import 'package:wqty/core/utils/app_strings.dart';
 import 'package:wqty/home/presentation/controller/cuibit/home_cubit.dart';
 import 'package:wqty/home/presentation/screens/make_appointment_screen.dart';
@@ -17,15 +17,14 @@ class ScheduleBody extends StatelessWidget {
    const ScheduleBody({Key? key}) : super(key: key);
   @override
   Widget build(BuildContext context) {
-
     return Padding(
-      padding: const EdgeInsets.only(left: 18.0, right: 18.0, top: 24),
+      padding:  EdgeInsets.only(left: 24.0.w,right: 24.0.w, top: 30.h),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           slotsContainers(context),
           SizedBox(
-            height: KSize.getProportionateScreenHeight(25),
+            height: 30.h,
           ),
           Expanded(child: scheduleDataWidget(context)),
         ],
@@ -40,11 +39,11 @@ class ScheduleBody extends StatelessWidget {
         children: [
           upcomingWidget(context),
           SizedBox(
-            width: KSize.getProportionateScreenWidth(10),
+            width: 10.w,
           ),
           completedWidget(context),
           SizedBox(
-            width: KSize.getProportionateScreenWidth(10),
+            width: 10.w,
           ),
           canceledWidget(context),
         ],
@@ -110,29 +109,22 @@ class ScheduleBody extends StatelessWidget {
 
   Container slotsContainer(BuildContext context, String text, bool isSelected) {
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
+      padding:  EdgeInsets.symmetric(horizontal: 20.w, vertical: 10.h),
       decoration: BoxDecoration(
         color:
             isSelected ? KColors.blackColorWithNotOpacity : KColors.whiteColor,
-        borderRadius: BorderRadius.circular(10),
+        borderRadius: BorderRadius.circular(10.r),
       ),
       child: Center(
           child: Text(text,
               style: Theme.of(context).textTheme.displayMedium!.copyWith(
-                    fontSize: KSize.screenWidth > 400
-                        ? 14
-                        : KSize.getProportionateScreenWidth(14),
+                    fontSize: 14.sp,
                     color: isSelected ? KColors.whiteColor : KColors.blackColor,
                   ))),
     );
   }
-///
-  ///
-  ///
-  ///
+
   SizedBox scheduleDataWidget(BuildContext context) {
-    print(KSize.screenWidth);
-    print(KSize.screenHeight);
     return SizedBox(
       child: BlocConsumer<ScheduleCubit, ScheduleState>(
         buildWhen: (previous, current) {
@@ -179,8 +171,7 @@ class ScheduleBody extends StatelessWidget {
                               physics: const BouncingScrollPhysics(),
                               separatorBuilder: (context, index) {
                                 return SizedBox(
-                                  height:
-                                      KSize.getProportionateScreenHeight(15),
+                                  height:30.h,
                                 );
                               },
                               itemBuilder: (context, index) {
@@ -193,33 +184,31 @@ class ScheduleBody extends StatelessWidget {
     );
   }
 
-  Column noScheduleWidget(BuildContext context,String scheduleType) {
+  Widget noScheduleWidget(BuildContext context,String scheduleType) {
     return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         const Spacer(),
-        Center(
-          child: Flexible(
-            child: Image.asset("assets/images/no_item.png"),
-          ),
-        ),
-        SizedBox(
-          height: KSize.getProportionateScreenHeight(20)),
+        Flexible(child: Image.asset(KString.noScheduleImage)),
+        SizedBox(height: 20.h),
         RichText(
           text: TextSpan(
             style: Theme.of(context).textTheme.displayMedium!.copyWith(
-                  fontSize: KSize.screenWidth > 400
-                      ? 12
-                      : KSize.getProportionateScreenWidth(12),
-                  height: 1.4,
+                  fontSize: MediaQuery.of(context).size.height > 280
+                      ? 12.sp
+                      : MediaQuery.of(context).size.height > 260
+                          ? 5.sp
+                          : 3.sp,
+                  height: 1.4.h,
               color: KColors.blackColorWithNotOpacity,
             ),
             children:  [
-              textSpanWidget("Ready ",KColors.greenColor),
-              textSpanWidget("to book?\n No ",null),
+              textSpanWidget(KString.noScheduleReady,KColors.greenColor),
+              textSpanWidget(KString.noScheduleToBook,null),
               textSpanWidget(scheduleType,KColors.errorColor),
-              textSpanWidget(" appointments yet.\n",null),
-              textSpanWidget("Start ",KColors.greenColor),
-              textSpanWidget("scheduling and make the most of your time!",null),
+              textSpanWidget(KString.noScheduleAppointment,null),
+              textSpanWidget(KString.noScheduleStart,KColors.greenColor),
+              textSpanWidget(KString.noScheduleMakeNew,null),
             ],
           ),
           textAlign: TextAlign.center,
@@ -241,17 +230,19 @@ class ScheduleBody extends StatelessWidget {
   Widget buildProvider(context,Schedule item) {
     return GestureDetector(
       onTap: () async {
-        ScheduleCubit.get(context).getScheduleDetailsById(item.appointment.id);
-        KConstant.navigateToNextScreen(context, const ScheduleDetailsScreen());
+        if(item.appointment.status.toInt() !=-1 ){
+          ScheduleCubit.get(context).getScheduleDetailsById(item.appointment.id);
+          KConstant.navigateToNextScreen(context, const ScheduleDetailsScreen());
+        }
       },
       child: Container(
         padding: EdgeInsets.symmetric(
-          horizontal: KSize.getProportionateScreenWidth(20),
-          vertical: KSize.getProportionateScreenWidth(20),
+          horizontal: 20.w,
+          vertical: 20.h,
         ),
         decoration: BoxDecoration(
           color: KColors.whiteColor,
-          borderRadius: BorderRadius.circular(20),
+          borderRadius: BorderRadius.circular(20.r),
           border: Border.all(
             color: KColors.greyOfWhite,
           ),
@@ -261,15 +252,15 @@ class ScheduleBody extends StatelessWidget {
           children: [
             providerDataAndTurnWidget(context,item),
             SizedBox(
-              height: KSize.getProportionateScreenWidth(15),
+              height: 15.h,
             ),
             dateAndTimeTextWidget(context),
             SizedBox(
-              height: KSize.getProportionateScreenWidth(15),
+              height: 10.h,
             ),
             rowOfDateAndTimeWidget(context,item),
             SizedBox(
-              height: KSize.getProportionateScreenWidth(15),
+              height: 20.h,
             ),
             rowOfCanceledAndRescheduleWidget(context,item),
           ],
@@ -283,15 +274,11 @@ class ScheduleBody extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         CircleAvatar(
-          backgroundColor: Colors.grey[300],
-          radius: KSize.screenWidth > 400
-              ? 25
-              : KSize.screenWidth > 350
-                  ? 23
-                  : 17,
+            backgroundColor: Colors.grey[300],
+          radius: 25.r,
           backgroundImage:
           item.provider.image == null ? null : NetworkImage(item.provider.image!)),
-        SizedBox(width: KSize.screenWidth * .77 * .07),
+        SizedBox(width: 15.w),
         providerData(context,item),
         const Spacer(),
         turnWidget(context,item),
@@ -305,7 +292,7 @@ class ScheduleBody extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         providerName(context,item),
-        SizedBox(height: KSize.getProportionateScreenHeight(5)),
+        SizedBox(height: 5.h),
         providerMajor(context,item),
       ],
     );
@@ -313,15 +300,13 @@ class ScheduleBody extends StatelessWidget {
 
   SizedBox providerName(BuildContext context,Schedule item) {
     return SizedBox(
-      width: KSize.screenWidth * .77 * .4,
+      width: 140.w,
       child: Text(
         item.provider.name,
         maxLines: 1,
         overflow: TextOverflow.ellipsis,
         style: Theme.of(context).textTheme.headlineLarge!.copyWith(
-              fontSize: KSize.screenWidth > 400
-                  ? 18
-                  : KSize.getProportionateScreenWidth(18),
+              fontSize: 18.sp,
               color: KColors.blackColorWithNotOpacity,
             ),
       ),
@@ -336,29 +321,25 @@ class ScheduleBody extends StatelessWidget {
           item.provider.specialist,
           maxLines: 1,
           style: Theme.of(context).textTheme.headlineMedium!.copyWith(
-              fontSize: KSize.screenWidth > 400
-                  ? 14
-                  : KSize.getProportionateScreenWidth(14),
+              fontSize:14.sp,
               color: KColors.greyColorWithNotOpacityThink),
         ),
         SizedBox(
-          width: KSize.screenWidth * .77 * .05,
+          width: 10.w
         ),
         Text(
           item.provider.rate == null
               ? "0"
               : item.provider.rate!.toStringAsFixed(1),
           style: Theme.of(context).textTheme.displayMedium!.copyWith(
-                fontSize: KSize.screenWidth > 400
-                    ? 12
-                    : KSize.getProportionateScreenWidth(12),
-                color: KColors.greenColor,
+                fontSize:12.sp,
+            color: KColors.greenColor,
               ),
         ),
         Icon(
           Icons.star,
           color: KColors.greenColor,
-          size: KSize.screenWidth > 400 ? 15 : 10,
+          size: 12.r,
         ),
       ],
     );
@@ -367,23 +348,21 @@ class ScheduleBody extends StatelessWidget {
   Container turnWidget(BuildContext context,Schedule item) {
     return Container(
       alignment: Alignment.center,
-      padding: const EdgeInsets.all(5),
+      padding:  EdgeInsets.all(8.w),
       decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(8),
+          borderRadius: BorderRadius.circular(8.r),
           border: Border.all(
             color: KColors.greenColor,
           )),
       child: SizedBox(
-        width: item.appointment.rank.toString().length > 2 ? KSize.screenWidth * .77 * .12 : null,
+        width: item.appointment.rank.toString().length > 2 ? 35.w : null,
         child: Text(
           item.appointment.rank.toString(),
           maxLines: 1,
           overflow: TextOverflow.ellipsis,
           textAlign: TextAlign.center,
           style: Theme.of(context).textTheme.headlineLarge!.copyWith(
-                fontSize: KSize.screenWidth > 400
-                    ? 16
-                    : KSize.getProportionateScreenWidth(16),
+                fontSize: 16.sp,
                 color: KColors.blackColorWithNotOpacity,
               ),
         ),
@@ -395,9 +374,7 @@ class ScheduleBody extends StatelessWidget {
     return Text(
       KString.providersDateAndTimeText,
       style: Theme.of(context).textTheme.displayMedium!.copyWith(
-            fontSize: KSize.screenWidth > 400
-                ? 16
-                : KSize.getProportionateScreenWidth(16),
+            fontSize: 16.sp,
             color: KColors.blackColorWithNotOpacity,
           ),
     );
@@ -409,7 +386,7 @@ class ScheduleBody extends StatelessWidget {
       children: [
         dateAndTimeWidget(context,item.appointment.date.toString(), true),
         SizedBox(
-          width: KSize.getProportionateScreenWidth(20),
+          width: 20.w,
         ),
         dateAndTimeWidget(context, item.appointment.time, false),
       ],
@@ -418,10 +395,10 @@ class ScheduleBody extends StatelessWidget {
 
   Widget dateAndTimeWidget(context, String text, bool isDate) {
     return Container(
-      padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 5),
+      padding:  EdgeInsets.symmetric(vertical: 8.h, horizontal: 10.w),
       decoration: BoxDecoration(
         color: KColors.popularTimeColor,
-        borderRadius: BorderRadius.circular(6),
+        borderRadius: BorderRadius.circular(6.r),
       ),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.center,
@@ -430,23 +407,16 @@ class ScheduleBody extends StatelessWidget {
             isDate
                 ? Icons.calendar_month_rounded
                 : Icons.access_time_filled_outlined,
-            size: KSize.screenWidth > 400 ? 20 : KSize.screenWidth * .77 * .055,
+            size: 12.w,
             color: KColors.greyColorWithNotOpacityThink,
           ),
-          SizedBox(width: KSize.screenWidth * .77 * .025),
-          SizedBox(
-            width: KSize.screenWidth * .77 * .47 * .5,
-            child: FittedBox(
-              child: Text(
-                text,
-                style: Theme.of(context).textTheme.headlineMedium!.copyWith(
-                      color: KColors.greyColorWithNotOpacityThink,
-                      fontSize: KSize.screenWidth > 400
-                          ? 10
-                          : KSize.getProportionateScreenWidth(10),
-                    ),
-              ),
-            ),
+          SizedBox(width: 10.w),
+          Text(
+            text,
+            style: Theme.of(context).textTheme.headlineMedium!.copyWith(
+                  color: KColors.greyColorWithNotOpacityThink,
+                  fontSize: 10.sp,
+                ),
           ),
         ],
       ),
@@ -454,10 +424,6 @@ class ScheduleBody extends StatelessWidget {
   }
 
   Widget rowOfCanceledAndRescheduleWidget(context,Schedule  item) {
-    ///
-    ///upcoming
-    ///canceled
-    ///completed
     return BlocConsumer<ScheduleCubit, ScheduleState>(
       buildWhen: (previous, current){
         return current is OnChangedStateAppointmentState;
@@ -466,12 +432,12 @@ class ScheduleBody extends StatelessWidget {
       builder: (context, state) {
         return ScheduleCubit.get(context).numberOfState == 0
             ? Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   Flexible(
                     flex: 1,
                     child: canceledOrRescheduleButtonWidget(context, true,0,item),
                   ),
+                  SizedBox(width: 20.w,),
                   Flexible(
                       flex: 1,
                       child: canceledOrRescheduleButtonWidget(context, false,0,item)),
@@ -480,12 +446,12 @@ class ScheduleBody extends StatelessWidget {
             : ScheduleCubit.get(context).numberOfState == 1
                 ? canceledOrRescheduleButtonWidget(context, null,1,item)
                 : Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       Flexible(
                         flex: 1,
                         child: canceledOrRescheduleButtonWidget(context, true,2,item),
                       ),
+                      SizedBox(width: 20.w,),
                       Flexible(
                           flex: 1,
                           child:
@@ -498,7 +464,8 @@ class ScheduleBody extends StatelessWidget {
 
   Widget canceledOrRescheduleButtonWidget(context, bool? isCanceled,int numOfState,Schedule item) {
     return SizedBox(
-      width: KSize.screenWidth*.38,
+      width: 135.w,
+      height: 40.h,
       child: ElevatedButton(
         onPressed: () async{
           if(isCanceled == null || (numOfState == 2 && isCanceled)){
@@ -532,7 +499,7 @@ class ScheduleBody extends StatelessWidget {
           ),
           shape: MaterialStateProperty.all<RoundedRectangleBorder>(
             RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(12.0),
+              borderRadius: BorderRadius.circular(12.0.r),
             ),
           ),
         ),
@@ -547,10 +514,7 @@ class ScheduleBody extends StatelessWidget {
                             : KString.scheduleButtonRebook,
 
             style: Theme.of(context).textTheme.displayMedium!.copyWith(
-                  fontSize: KSize.screenWidth > 400
-                      ? 14
-                      : KSize.getProportionateScreenWidth(14),
-
+                  fontSize: 14.sp,
                   color: KColors.blackColorWithNotOpacity,
                 ),
           ),
