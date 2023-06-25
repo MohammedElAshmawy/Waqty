@@ -132,6 +132,14 @@ class KString{
   static const  scheduleButtonReschedule= "Reschedule";
   static const  scheduleButtonWriteReview= "Write a Review";
   static const  scheduleButtonRebook= "Re-book";
+  static const  noScheduleReady= "Ready\t";
+  static const  noScheduleToBook= "to book?\n\tNo\t";
+  static const  noScheduleAppointment= "\tappointments yet.\n";
+  static const  noScheduleStart = "Start\t";
+  static const  noScheduleMakeNew = "scheduling and make the most of your time!";
+  static const  noScheduleImage = "assets/images/no_item.png";
+
+
   static const  scheduleDetailsDate= "Date";
   static const  scheduleDetailsSlots= "Slots";
   static const  scheduleDetailsTime= "Time";

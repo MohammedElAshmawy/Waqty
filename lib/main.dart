@@ -1,6 +1,7 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:wqty/Authentication/presentation/Screens/gender_screen.dart';
 import 'package:wqty/authentication/presentation/Screens/forget_password_screen.dart';
@@ -94,18 +95,25 @@ class MyApp extends StatelessWidget {
           create: (BuildContext context) => getIt(),
         ),
       ],
-      child: MaterialApp(
-        debugShowCheckedModeBanner: false,
-        // useInheritedMediaQuery: true,
-        // locale: DevicePreview.locale(context),
-        // builder: DevicePreview.appBuilder,
-        title: KString.appName,
-        theme: themeData(),
+      child: ScreenUtilInit(
+          designSize: const Size(360, 690),
+          minTextAdapt: true,
+          splitScreenMode: true,
+        builder: (context, snapshot) {
+          return MaterialApp(
+            debugShowCheckedModeBanner: false,
+            // useInheritedMediaQuery: true,
+            // locale: DevicePreview.locale(context),
+            // builder: DevicePreview.appBuilder,
+            title: KString.appName,
+            theme: themeData(),
 
-        // home:   RegisterScreen()
-        // home:   ss(),
-        // home: BoardingScreen(),
-        home: const SplashScreen(),
+            // home:   RegisterScreen()
+            // home:   ss(),
+            // home: BoardingScreen(),
+            home: const SplashScreen(),
+          );
+        }
       ),
     );
   }
@@ -114,5 +122,5 @@ class MyApp extends StatelessWidget {
 * last and fist name between them space in register
 *button
 *time in last appointment should be edited
-*
+*  270 min height
 * */

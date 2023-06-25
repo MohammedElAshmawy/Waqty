@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:wqty/core/theme/app_colors/app_colors_white_theme.dart';
 import 'package:wqty/core/utils/app_constant.dart';
-import 'package:wqty/core/utils/app_size.dart';
 import 'package:wqty/core/utils/app_strings.dart';
 import 'package:wqty/schedule/presentation/controller/cuibit/schedule_cubit.dart';
 import 'package:wqty/schedule/presentation/controller/state/schedule_state.dart';
@@ -12,7 +12,6 @@ class ScheduleDetailsScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    KSize().init(context);
     return Scaffold(
       backgroundColor: KColors.backgroundColor,
       body: BlocConsumer<ScheduleCubit, ScheduleState>(
@@ -36,16 +35,16 @@ class ScheduleDetailsScreen extends StatelessWidget {
               elevation: 0,
               pinned: true,
               leading: IconButton(
-                icon: const Icon(
+                icon: Icon(
                   Icons.arrow_back_ios_new_rounded,
                   color: Colors.black,
-                  size: 24,
+                  size:15.w,
                 ),
                 onPressed: () {
                   Navigator.of(context).pop();
                 },
               ),
-              expandedHeight: 340,
+              expandedHeight: 300,
               flexibleSpace: FlexibleSpaceBar(
                 background: Image.network(
                   ScheduleCubit.get(context).scheduleDetails.provider.image!,
@@ -69,24 +68,17 @@ class ScheduleDetailsScreen extends StatelessWidget {
 
   Padding scheduleDetailsWidget(BuildContext context) {
     return Padding(
-      padding: EdgeInsets.symmetric(
-          horizontal: KSize.getProportionateScreenWidth(24)),
-      child: Column(crossAxisAlignment: CrossAxisAlignment.center, children: [
-        SizedBox(height: KSize.getProportionateScreenHeight(20)),
+      padding: EdgeInsets.symmetric(horizontal: 24.w,vertical: 30.h),
+      child: Column(
+          crossAxisAlignment: CrossAxisAlignment.center,
+          children: [
         providerNameWidget(context),
-        SizedBox(height: KSize.getProportionateScreenHeight(10)),
+        SizedBox(height: 5.h),
         providerMajorWidget(context),
-        SizedBox(height: KSize.getProportionateScreenHeight(30)),
+        SizedBox(height: 30.h),
         rowOfDataWidget(context, KString.scheduleDetailsDate, ScheduleCubit.get(context).scheduleDetails.appointment.date),
         dividerWidget(),
-        rowOfDataWidget(
-            context,
-            KString.scheduleDetailsSlots,
-            KConstant.getTimeOfDay(int.parse(ScheduleCubit.get(context)
-                .scheduleDetails
-                .appointment
-                .time
-                .split(":")[0]))),
+        rowOfDataWidget(context, KString.scheduleDetailsSlots, KConstant.getTimeOfDay(int.parse(ScheduleCubit.get(context).scheduleDetails.appointment.time.split(":")[0]))),
         dividerWidget(),
         rowOfDataWidget(context, KString.scheduleDetailsTime, ScheduleCubit.get(context).scheduleDetails.appointment.time),
         dividerWidget(),
@@ -94,13 +86,10 @@ class ScheduleDetailsScreen extends StatelessWidget {
         dividerWidget(),
         rowOfDataWidget(context, KString.scheduleDetailsCurrentAppointment, ScheduleCubit.get(context).scheduleDetails.appointment.current.toString()),
         dividerWidget(),
-        SizedBox(height: KSize.getProportionateScreenHeight(30)),
+        SizedBox(height: 30.h),
         waitingTimeTextWidget(context),
-        SizedBox(height: KSize.getProportionateScreenHeight(10)),
+        SizedBox(height:15.h),
         waitingTimeWidget(context),
-        SizedBox(height: KSize.getProportionateScreenHeight(10)),
-        callingProviderButtonWidget(),
-        SizedBox(height: KSize.getProportionateScreenHeight(20)),
       ]),
     );
   }
@@ -109,9 +98,7 @@ class ScheduleDetailsScreen extends StatelessWidget {
     return Text(
       ScheduleCubit.get(context).scheduleDetails.provider.name,
       style: Theme.of(context).textTheme.headlineLarge!.copyWith(
-            fontSize: KSize.screenWidth > 400
-                ? 20
-                : KSize.getProportionateScreenWidth(20),
+            fontSize: 20.sp,
             color: KColors.blackColorWithNotOpacity,
           ),
     );
@@ -121,9 +108,7 @@ class ScheduleDetailsScreen extends StatelessWidget {
     return Text(
         ScheduleCubit.get(context).scheduleDetails.provider.specialist,
       style: Theme.of(context).textTheme.headlineMedium!.copyWith(
-            fontSize: KSize.screenWidth > 400
-                ? 16
-                : KSize.getProportionateScreenWidth(16),
+            fontSize: 16.sp,
             color: KColors.greyColorWithNotOpacityThink,
           ),
     );
@@ -138,9 +123,7 @@ class ScheduleDetailsScreen extends StatelessWidget {
           child: Text(
               title,
             style: Theme.of(context).textTheme.displayMedium!.copyWith(
-                  fontSize: KSize.screenWidth > 400
-                      ? 18
-                      : KSize.getProportionateScreenWidth(18),
+                  fontSize: 18.sp,
                   color: KColors.blackColorWithNotOpacity,
             ),
           ),
@@ -150,9 +133,7 @@ class ScheduleDetailsScreen extends StatelessWidget {
             data,
             textAlign: TextAlign.end,
             style: Theme.of(context).textTheme.headlineMedium!.copyWith(
-              fontSize: KSize.screenWidth > 400
-                  ? 16
-                  : KSize.getProportionateScreenWidth(16),
+              fontSize: 16.sp,
               color: KColors.greyColorWithNotOpacityThink,
             ),
           ),
@@ -163,16 +144,14 @@ class ScheduleDetailsScreen extends StatelessWidget {
 
   Divider dividerWidget() {
     return Divider(
-      color: Colors.grey.withOpacity(.4),
+      color: Colors.grey.withOpacity(.4.r),
     );
   }
 
   Text waitingTimeTextWidget(BuildContext context) => Text(
         KString.scheduleDetailsWaitingTime,
         style: Theme.of(context).textTheme.headlineMedium!.copyWith(
-              fontSize: KSize.screenWidth > 400
-                  ? 16
-                  : KSize.getProportionateScreenWidth(16),
+              fontSize: 16.sp,
               color: KColors.greyColorWithNotOpacityThink,
             ),
       );
@@ -180,13 +159,11 @@ class ScheduleDetailsScreen extends StatelessWidget {
   Text waitingTimeWidget(BuildContext context,) => Text(
      KConstant.convertSecondsToTime(ScheduleCubit.get(context).scheduleDetails.appointment.waitingTime!),
     style: Theme.of(context).textTheme.displayMedium!.copyWith(
-              fontSize: KSize.screenWidth > 400
-                  ? 20
-                  : KSize.getProportionateScreenWidth(20),
+              fontSize: 20.sp,
               color: KColors.blackColorWithNotOpacity,
     ),
   );
-
+///
   FloatingActionButton callingProviderButtonWidget() {
     return FloatingActionButton(
       backgroundColor: KColors.whiteColor,
