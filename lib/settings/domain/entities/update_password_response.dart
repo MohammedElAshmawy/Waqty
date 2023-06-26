@@ -2,7 +2,7 @@ import 'package:equatable/equatable.dart';
 
 class UpdatePasswordResponse extends Equatable{
   final bool status;
-  final String message;
+  final dynamic message;
 
   const UpdatePasswordResponse({
     required this.status,

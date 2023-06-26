@@ -69,7 +69,6 @@ class settingCubit extends Cubit<settingStates>{
 
   updatePassword() {
     emit(updatePasswordLoadingState());
-    print(oldPasswordTextEditingController.text);
     updatePasswordUseCase(
       UpdatePasswordParameter(
           oldPassword: oldPasswordTextEditingController.text,
@@ -80,10 +79,10 @@ class settingCubit extends Cubit<settingStates>{
         emit(updatePasswordErrorState(l.message));
         KConstant.toast(l.message.toString());
       }, (r) {
-        KConstant.toast(KString.passwordUpdatedSuccessfully);
         oldPasswordTextEditingController.clear();
         newPasswordTextEditingController.clear();
         confirmPasswordTextEditingController.clear();
+        KConstant.toast(KString.passwordUpdatedSuccessfully);
         emit(updatePasswordSuccessState());
       });
     }).catchError((e) {
@@ -93,7 +92,6 @@ class settingCubit extends Cubit<settingStates>{
   }
 
   updateProfile(){
-     print(nameTextEditingController.text.toString());
      emit(updateProfileLoadingState());
      updateProfileUseCase(
        UpdateProfileParameter(
@@ -113,7 +111,7 @@ class settingCubit extends Cubit<settingStates>{
      ).then((value) {
        value.fold((l) {
          emit(updateProfileErrorState(l.message));
-         print(l.message);
+         KConstant.toast(l.message.toString());
        },
          (r) {
          nameTextEditingController.clear();
@@ -121,15 +119,13 @@ class settingCubit extends Cubit<settingStates>{
          phoneTextEditingController.clear();
          locationTextEditingController.clear();
          genderTextEditingController.clear();
-         KConstant.toast("updated successfully");
+         KConstant.toast(KString.updateSuccessfully);
          emit(updateProfileSuccessState());
-
          });
      }).catchError((error){
        print(error.toString());
      });
   }
-
 
   static settingCubit get(context)=>BlocProvider.of(context);
 }
