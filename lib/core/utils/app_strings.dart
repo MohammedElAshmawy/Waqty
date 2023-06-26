@@ -158,10 +158,6 @@ class KString{
 
 
   static const  providerDetailsButtonText="Make Appointment" ;
-///
-  ///
-  ///
-  /// settings
   static const  oldPassword="Old Password" ;
   static const  newPassword="New Password" ;
 
@@ -171,7 +167,6 @@ class KString{
   static const  allReviewsDaysAgoText="Days Ago" ;
   static const  allReviewsButtonAgoText="Write a Review" ;
   static const  passwordUpdatedSuccessfully="Password updated Successfully" ;
-  static const  updateSuccessfully="Updated successfully";
 
   static const  writeReviewsHintControllerText="Write review...." ;
   static const  writeReviewsRecommendText="Would you recommend Dr. Peter Wells to your friends?" ;
@@ -205,6 +200,17 @@ class KString{
 
 
   static const  errorToast="check your internet connection" ;
+
+
+
+
+
+
+
+
+
+
+
 
 
 
