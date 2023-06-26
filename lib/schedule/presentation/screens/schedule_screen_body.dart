@@ -23,9 +23,6 @@ class ScheduleBody extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           slotsContainers(context),
-          SizedBox(
-            height: 30.h,
-          ),
           Expanded(child: scheduleDataWidget(context)),
         ],
       ),
@@ -170,14 +167,23 @@ class ScheduleBody extends StatelessWidget {
                               shrinkWrap: true,
                               physics: const BouncingScrollPhysics(),
                               separatorBuilder: (context, index) {
+                              if(index != 0){
                                 return SizedBox(
                                   height:30.h,
                                 );
+                              }
+                              return const SizedBox();
                               },
                               itemBuilder: (context, index) {
-                                return buildProvider(context, items[index]);
+                                if(index==0){
+                                  return SizedBox(
+                                    height: 30.h,
+                                  );
+                                }else{
+                                  return buildProvider(context, items[index-1]);
+                                }
                               },
-                              itemCount: items.length),
+                              itemCount: items.length+1),
                         );
         },
       ),
