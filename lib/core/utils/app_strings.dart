@@ -4,7 +4,7 @@ class KString{
   static const appName="Waqty";
   static const textSkipOnBoarding="Skip";
 
-///*****
+
   static const onBoarding1Title = "Find nearby Places";
   static const onBoarding2Title = "Book Appointment";
   static const onBoarding3Title = "Get notified about your visit";
@@ -155,17 +155,9 @@ class KString{
   static const  approvedConfirmAppointmentImage= "assets/images/approved.png";
 
 
+
+
   static const  providerDetailsButtonText="Make Appointment" ;
-
-
-
-  ///nearby
-  static const  nearByImage="assets/images/location.png" ;
-
-
-
-
-
   static const  oldPassword="Old Password" ;
   static const  newPassword="New Password" ;
 

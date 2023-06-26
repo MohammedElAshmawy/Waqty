@@ -5,47 +5,61 @@ import 'package:wqty/Settings/presentation/screens/feedback_screen.dart';
 import 'package:wqty/core/theme/app_colors/app_colors_white_theme.dart';
 import 'package:wqty/core/utils/app_constant.dart';
 import 'package:wqty/core/utils/app_strings.dart';
+import 'package:wqty/settings/presentation/screens/change_password.dart';
+import '../../../core/utils/app_size.dart';
 
 class settingsScreen extends StatelessWidget {
   const settingsScreen({Key? key}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
+    KSize().init(context);
+    MediaQueryData queryData=MediaQuery.of(context);
+    print(KSize.screenHeight);
+    print(KSize.screenWidth);
     return Scaffold(
       appBar: settingAppbar(context),
       body: Padding(
-        padding: const EdgeInsets.only(left: 24.0),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            appRelatedText(context),
-            KConstant.expandedSizedBox(1),
-            messageUsRow(context),
-            separator(context),
-            KConstant.expandedSizedBox(1),
-            allReviewsRow(context),
-            separator(context),
-            KConstant.expandedSizedBox(1),
-            giveUsFeedbackRow(context),
-            separator(context),
-            KConstant.expandedSizedBox(1),
-            inviteFriendsRow(context),
-            separator(context),
-            KConstant.expandedSizedBox(1),
-            writeReviewRow(context),
-            separator(context),
-            KConstant.expandedSizedBox(1),
-            otherSettingsText(context),
-            KConstant.expandedSizedBox(1),
-            accountInfoRow(context),
-            separator(context),
-            KConstant.expandedSizedBox(1),
-            changePasswordRow(context),
-            separator(context),
-            KConstant.expandedSizedBox(1),
-            logOutText(context),
-            KConstant.expandedSizedBox(40),
-          ],
+        padding: EdgeInsets.only(left: KSize.getProportionateScreenWidth(24)),
+        child: SizedBox(
+          height: queryData.size.height-settingAppbar(context).preferredSize.height-queryData.padding.top,
+          child: SingleChildScrollView(
+            child: SizedBox(
+              height: queryData.size.height>650?
+              queryData.size.height- settingAppbar(context).preferredSize.height-queryData.padding.top:
+              queryData.size.height>400? KSize.getProportionateScreenHeight(1100):
+              KSize.getProportionateScreenHeight(1500),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  SizedBox(height: KSize.getProportionateScreenHeight(25),),
+                  appRelatedText(context),
+                  SizedBox(height: KSize.getProportionateScreenHeight(4),),
+                  messageUsRow(context),
+                  separator(context),
+                  SizedBox(height: KSize.getProportionateScreenHeight(4),),
+                  allReviewsRow(context),
+                  separator(context),
+                  SizedBox(height: KSize.getProportionateScreenHeight(4),),
+                  giveUsFeedbackRow(context),
+                  separator(context),
+                  SizedBox(height: KSize.getProportionateScreenHeight(4),),
+                  inviteFriendsRow(context),
+                  separator(context),
+                  SizedBox(height: KSize.getProportionateScreenHeight(4),),
+                  writeReviewRow(context),
+                  separator(context),
+                  SizedBox(height: KSize.getProportionateScreenHeight(15),),
+                  otherSettingsText(context),
+                  accountInfoRow(context),
+                  separator(context),
+                  changePasswordRow(context),
+                  separator(context),
+                  logOutText(context),
+                ],
+              ),
+            ),
+          ),
         ),
       ),
     );
@@ -70,11 +84,13 @@ AppBar settingAppbar(BuildContext context) {
 
 Text appRelatedText (BuildContext context){
   return Text(KString.appRelated,
-  style: GoogleFonts.ibmPlexSansKr().copyWith(
-    fontSize: 14,
-    fontWeight: FontWeight.w400,
-    color: KColors.greyColorWithNotOpacityThink
-   ),
+    style: GoogleFonts.ibmPlexSansKr().copyWith(
+        fontSize: KSize.screenWidth < 400
+            ? 14
+            : KSize.getProportionateScreenWidth(10),
+        fontWeight: FontWeight.w400,
+        color: KColors.greyColorWithNotOpacityThink
+    ),
   );
 }
 
@@ -84,18 +100,22 @@ Row messageUsRow (BuildContext context){
       Text(
         KString.messageUs,
         style: GoogleFonts.ibmPlexSansKr().copyWith(
-            fontSize: 16,
+            fontSize: KSize.screenWidth < 400
+                ? 16
+                : KSize.getProportionateScreenWidth(10),
             fontWeight: FontWeight.w500,
             color: KColors.babyDarkColor),
       ),
-      Spacer(),
+      const Spacer(),
       IconButton(
         onPressed: (){
           /// navigate to message us page
         },
         icon:  Icon(
           Icons.arrow_forward_ios_outlined,
-          size: 15,
+          size: KSize.screenWidth < 400
+              ? 14
+              : KSize.getProportionateScreenWidth(5),
           color: KColors.arrowColor,
         ),
       ),
@@ -109,18 +129,22 @@ Row allReviewsRow (BuildContext context){
       Text(
         KString.allReviews,
         style: GoogleFonts.ibmPlexSansKr().copyWith(
-            fontSize: 16,
+            fontSize: KSize.screenWidth < 400
+                ? 16
+                : KSize.getProportionateScreenWidth(10),
             fontWeight: FontWeight.w500,
             color: KColors.babyDarkColor),
       ),
-       Spacer(),
-       IconButton(
+      const Spacer(),
+      IconButton(
         onPressed: (){
           /// navigate to all reviews page
         },
         icon:  Icon(
           Icons.arrow_forward_ios_outlined,
-          size: 15,
+          size: KSize.screenWidth < 400
+              ? 14
+              : KSize.getProportionateScreenWidth(5),
           color: KColors.arrowColor,
         ),
       ),
@@ -134,18 +158,22 @@ Row giveUsFeedbackRow (BuildContext context){
       Text(
         KString.giveUsFeedback,
         style: GoogleFonts.ibmPlexSansKr().copyWith(
-            fontSize: 16,
+            fontSize: KSize.screenWidth < 400
+                ? 16
+                : KSize.getProportionateScreenWidth(10),
             fontWeight: FontWeight.w500,
             color: KColors.babyDarkColor),
       ),
-      Spacer(),
+      const Spacer(),
       IconButton(
         onPressed: (){
-          KConstant.navigateToNextScreen(context, feedbackScreen());
+          KConstant.navigateToNextScreen(context, const feedbackScreen());
         },
         icon:  Icon(
           Icons.arrow_forward_ios_outlined,
-          size: 15,
+          size: KSize.screenWidth < 400
+              ? 14
+              : KSize.getProportionateScreenWidth(5),
           color: KColors.arrowColor,
         ),
       ),
@@ -159,18 +187,22 @@ Row inviteFriendsRow (BuildContext context){
       Text(
         KString.inviteFriends,
         style: GoogleFonts.ibmPlexSansKr().copyWith(
-            fontSize: 16,
+            fontSize: KSize.screenWidth < 400
+                ? 16
+                : KSize.getProportionateScreenWidth(10),
             fontWeight: FontWeight.w500,
             color: KColors.babyDarkColor),
       ),
-      Spacer(),
-       IconButton(
+      const Spacer(),
+      IconButton(
         onPressed: (){
           /// navigate to invite page
         },
         icon:  Icon(
           Icons.arrow_forward_ios_outlined,
-          size: 15,
+          size: KSize.screenWidth < 400
+              ? 14
+              : KSize.getProportionateScreenWidth(5),
           color: KColors.arrowColor,
         ),
       ),
@@ -184,18 +216,22 @@ Row writeReviewRow (BuildContext context){
       Text(
         KString.writeReview,
         style: GoogleFonts.ibmPlexSansKr().copyWith(
-            fontSize: 16,
+            fontSize: KSize.screenWidth < 400
+                ? 16
+                : KSize.getProportionateScreenWidth(10),
             fontWeight: FontWeight.w500,
             color: KColors.babyDarkColor),
       ),
-      Spacer(),
-       IconButton(
+      const Spacer(),
+      IconButton(
         onPressed: (){
           /// navigate to write review page
         },
         icon:  Icon(
           Icons.arrow_forward_ios_outlined,
-          size: 15,
+          size: KSize.screenWidth < 400
+              ? 14
+              : KSize.getProportionateScreenWidth(5),
           color: KColors.arrowColor,
         ),
       ),
@@ -207,7 +243,9 @@ Text otherSettingsText (BuildContext context){
   return Text(
     KString.otherSettings,
     style: GoogleFonts.ibmPlexSansKr().copyWith(
-        fontSize: 14,
+        fontSize: KSize.screenWidth < 400
+            ? 14
+            : KSize.getProportionateScreenWidth(10),
         fontWeight: FontWeight.w400,
         color: KColors.greyColorWithNotOpacityThink
     ),
@@ -220,18 +258,22 @@ Row accountInfoRow (BuildContext context){
       Text(
         KString.accountInfo,
         style: GoogleFonts.ibmPlexSansKr().copyWith(
-            fontSize: 16,
+            fontSize: KSize.screenWidth < 400
+                ? 16
+                : KSize.getProportionateScreenWidth(10),
             fontWeight: FontWeight.w500,
             color: KColors.babyDarkColor),
       ),
-      Spacer(),
-       IconButton(
+      const Spacer(),
+      IconButton(
         onPressed: (){
-          KConstant.navigateToNextScreen(context, accountInfoScreen());
+          KConstant.navigateToNextScreen(context, const accountInfoScreen());
         },
         icon:  Icon(
           Icons.arrow_forward_ios_outlined,
-          size: 15,
+          size: KSize.screenWidth < 400
+              ? 14
+              : KSize.getProportionateScreenWidth(5),
           color: KColors.arrowColor,
         ),
       ),
@@ -245,18 +287,22 @@ Row changePasswordRow (BuildContext context){
       Text(
         KString.changePassword,
         style: GoogleFonts.ibmPlexSansKr().copyWith(
-            fontSize: 16,
+            fontSize: KSize.screenWidth < 400
+                ? 16
+                : KSize.getProportionateScreenWidth(10),
             fontWeight: FontWeight.w500,
             color: KColors.babyDarkColor),
       ),
-      Spacer(),
-        IconButton(
+      const Spacer(),
+      IconButton(
         onPressed: (){
-          /// navigate to change password screen
+          KConstant.navigateToNextScreen(context,const  changePasswordScreen());
         },
         icon:  Icon(
           Icons.arrow_forward_ios_outlined,
-          size: 15,
+          size: KSize.screenWidth < 400
+              ? 14
+              : KSize.getProportionateScreenWidth(5),
           color: KColors.arrowColor,
         ),
       ),
@@ -266,15 +312,17 @@ Row changePasswordRow (BuildContext context){
 
 TextButton logOutText (BuildContext context){
   return TextButton(
-      onPressed: (){},
-      child: Text(
-        KString.logout,
-        style: GoogleFonts.ibmPlexSansKr().copyWith(
-            fontSize: 16,
-            fontWeight: FontWeight.w500,
-            color: KColors.redColor
-        ),
+    onPressed: (){},
+    child: Text(
+      KString.logout,
+      style: GoogleFonts.ibmPlexSansKr().copyWith(
+          fontSize: KSize.screenWidth < 400
+              ? 16
+              : KSize.getProportionateScreenWidth(10),
+          fontWeight: FontWeight.w500,
+          color: KColors.redColor
       ),
+    ),
   );
 }
 
@@ -285,8 +333,8 @@ Widget separator (BuildContext context){
       height: 1,
       width: double.infinity,
       decoration: BoxDecoration(
-        color: KColors.greyOfWhite,
-        borderRadius: BorderRadius.circular(10)
+          color: KColors.greyOfWhite,
+          borderRadius: BorderRadius.circular(10)
       ),
     ),
   );

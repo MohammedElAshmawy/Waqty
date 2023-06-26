@@ -13,6 +13,7 @@ import 'package:wqty/schedule/presentation/screens/schedule_screen_body.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../Authentication/presentation/Widgets/custom_on_boarding.dart';
+import '../../settings/presentation/screens/setting_body_screen.dart';
 import 'app_strings.dart';
 
 
@@ -138,7 +139,7 @@ class KConstant {
     HomeBodyScreen(),
     ScheduleBody(),
     NearbyScreen(),
-    HomeBodyScreen(),
+    SettingBodyScreen(),
   ];
 
   static bool isFirstOnBoardScreen = true;
