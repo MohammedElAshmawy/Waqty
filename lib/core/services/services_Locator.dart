@@ -37,6 +37,14 @@ import 'package:wqty/schedule/domain/use_cases/get_all_schedules_use_case.dart';
 import 'package:wqty/schedule/domain/use_cases/get_schedule_by_id_use_case.dart';
 import 'package:wqty/schedule/presentation/controller/cuibit/schedule_cubit.dart';
 
+import '../../Settings/data/data_source/setting_remote_data_sourece.dart';
+import '../../Settings/domain/repository/base_setting_repository.dart';
+import '../../Settings/domain/use_cases/get_user_data_usecase.dart';
+import '../../Settings/domain/use_cases/update_password_usecase.dart';
+import '../../Settings/domain/use_cases/update_profile_usecase.dart';
+import '../../Settings/presentation/controller/setting_Cubit.dart';
+import '../../settings/data/repository/setting_repository.dart';
+
 final getIt = GetIt.instance;
 
 class ServicesLocator {
@@ -52,6 +60,7 @@ class ServicesLocator {
             () => ScheduleCubit(getIt(),getIt(),getIt()));
     getIt.registerFactory<NearbyCubit>(
             () => NearbyCubit(getIt()));
+    getIt.registerFactory<settingCubit>(() => settingCubit(getIt(),getIt(),getIt()));
 
 ///
     getIt.registerLazySingleton<BaseAuthenticationDataSource>(
@@ -62,7 +71,7 @@ class ServicesLocator {
             () => ScheduleDataSource());
     getIt.registerLazySingleton<BaseNearbyDataSource>(
             () => NearbyDataSource());
-
+    getIt.registerLazySingleton<BaseSettingRemoteDataSource>(() =>SettingRemoteDataSource());
 ///
     getIt.registerLazySingleton<BaseAuthenticationRepository>(
         () => AuthenticationRepository(getIt()));
@@ -73,6 +82,8 @@ class ServicesLocator {
 
     getIt.registerLazySingleton<BaseNearbyRepository>(
             () => NearbyRepository(getIt()));
+    getIt.registerLazySingleton<BaseSettingRepository>(() => SettingRepository(getIt()));
+
     ///
 
     getIt.registerLazySingleton<LoginWithEmailAndPasswordUseCase>(
@@ -119,7 +130,21 @@ class ServicesLocator {
     getIt.registerLazySingleton<SearchLocationUseCase>(
             () => SearchLocationUseCase(getIt()));
 
-    /// shared
+    /// settings
+    ///UseCases
+    getIt.registerLazySingleton<GetUserDtaUseCase>(() => GetUserDtaUseCase(getIt()));
+    getIt.registerLazySingleton<UpdatePasswordUseCase>(() => UpdatePasswordUseCase(getIt()));
+    getIt.registerLazySingleton<UpdateProfileUseCase>(() => UpdateProfileUseCase(getIt()));
+
+
+
+
+
+
+  /// shared
+
+
+
 
     getIt.registerSingletonAsync<SharedPreferences>(()async =>await SharedPreferences.getInstance());
 

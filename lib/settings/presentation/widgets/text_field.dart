@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:google_fonts/google_fonts.dart';
 import 'package:wqty/core/theme/app_colors/app_colors_white_theme.dart';
+import 'package:wqty/core/utils/app_size.dart';
 import 'package:wqty/core/utils/app_strings.dart';
 
 class customTextField extends StatelessWidget {
@@ -11,7 +13,7 @@ class customTextField extends StatelessWidget {
   final bool confirmPassword;
 
 
-  customTextField({
+  const customTextField({
     required this.formKey,
     required this.controller,
     required this.writeReview,
@@ -26,6 +28,11 @@ class customTextField extends StatelessWidget {
     return Form(
       key:formKey,
       child: TextFormField(
+
+        onFieldSubmitted: (s){
+          FocusScope.of(context).unfocus();
+        },
+        obscureText: oldPassword||newPassword||confirmPassword?true:false,
         controller: controller,
         maxLines:writeReview? 5 : 1,
         keyboardType: keyboardType(writeReview: writeReview),
@@ -80,7 +87,7 @@ class customTextField extends StatelessWidget {
       return null;
     }
     else if(confirmPassword){
-      if(value!.isEmpty){
+      if(value!.isEmpty||confirmPassword!=newPassword){
         return "please type your password again";
       }
       if(value.length<8){
@@ -100,7 +107,18 @@ class customTextField extends StatelessWidget {
       ),
       focusedErrorBorder: textFormFieldBorder(KColors.errorColor, 14),
       errorBorder:textFormFieldBorder(KColors.errorColor, 14),
-      hintStyle: Theme.of(context).textTheme.headline4,
+      hintStyle:writeReview?
+      GoogleFonts.ibmPlexSansKr(
+        fontSize: (KSize.screenWidth > 900 && KSize.screenHeight > 550)
+            ? 15
+            : KSize.screenWidth > 900
+            ? KSize.getProportionateScreenHeight(15)
+            : KSize.screenHeight > 900
+            ? KSize.getProportionateScreenWidth(15)
+            : ((KSize.screenWidth + KSize.screenHeight) / 2) * .02,
+        color: KColors.greyColorWithNotOpacityThink,
+      ):
+      Theme.of(context).textTheme.bodyMedium,
       filled: true,
       fillColor: KColors.whiteColor,
       enabledBorder: textFormFieldBorder(KColors.greyOfWhite, 14),
@@ -124,7 +142,12 @@ class customTextField extends StatelessWidget {
     );
   }
 
-  String? hintTextForTextFormField({required bool writeReview,required bool changePassword,required bool newPassword,required bool confirmPassword}) {
+  String? hintTextForTextFormField({
+    required bool writeReview,
+    required bool changePassword,
+    required bool newPassword,
+    required bool confirmPassword}) {
+
     if (writeReview) {
       return KString.writeReview;
     }

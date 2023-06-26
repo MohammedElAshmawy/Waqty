@@ -29,6 +29,8 @@ import 'package:wqty/nearby/presentation/screens/nearby_screen.dart';
 import 'package:wqty/schedule/presentation/controller/cuibit/schedule_cubit.dart';
 import 'package:wqty/ss.dart';
 
+import 'Settings/presentation/controller/setting_Cubit.dart';
+
 Future<void> main() async {
    WidgetsFlutterBinding.ensureInitialized();
   Bloc.observer = MyBlocObserver();
@@ -94,6 +96,9 @@ class MyApp extends StatelessWidget {
         BlocProvider<NearbyCubit>(
           create: (BuildContext context) => getIt(),
         ),
+        BlocProvider<settingCubit>(
+          create: (BuildContext context) => getIt(),
+        ),
       ],
       child: ScreenUtilInit(
           designSize: const Size(360, 690),
@@ -118,6 +123,7 @@ class MyApp extends StatelessWidget {
     );
   }
 }
+
 /*
 * last and fist name between them space in register
 *button
