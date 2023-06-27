@@ -102,7 +102,7 @@ class ProviderSearched extends StatelessWidget {
         ),
         Text(
         item.rate ==null?"0":
-          item.rate!.toInt().toStringAsFixed(1),
+          item.rate!.toStringAsFixed(1),
           style: Theme.of(context).textTheme.displayMedium!.copyWith(
                 fontSize: 12.sp,
                 color: KColors.greenColor,
