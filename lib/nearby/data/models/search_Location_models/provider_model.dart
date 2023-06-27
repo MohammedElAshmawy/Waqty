@@ -14,13 +14,9 @@ class ProviderModel extends Provider {
   factory ProviderModel.fromJson(Map<String, dynamic> json) => ProviderModel(
         id: json["id"],
         name: json["name"],
-
-        /// base image
-        photo: json["avtar"] == null
-            ? ""
-            : KApiConstant.searchLocationImageUrl(json["avtar"]),
+        photo: KApiConstant.searchLocationImageUrl(json["avtar"]),
         description: json["description"],
         specialist: json["specialist"],
-        rate: json["avg_rating"] ?? 0,
+        rate: json["avg_rating"],
       );
 }

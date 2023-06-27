@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:wqty/core/theme/app_colors/app_colors_white_theme.dart';
+import 'package:wqty/core/utils/app_size.dart';
 import 'package:wqty/core/utils/app_strings.dart';
 import 'package:wqty/nearby/presentation/controller/cubit/nearby_cubit.dart';
 import 'package:wqty/nearby/presentation/controller/state/nearby_state.dart';
@@ -14,38 +16,36 @@ class NearbyScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return SingleChildScrollView(
-        physics: const NeverScrollableScrollPhysics(),
+    print(KSize.screenWidth);
+    print(KSize.screenHeight);
+    return Container(
+      height: MediaQuery.of(context).size.height -
+          MediaQuery.of(context).padding.top -
+          kToolbarHeight -
+          AppBar().preferredSize.height -
+          MediaQuery.of(context).padding.bottom,
+      padding: EdgeInsets.symmetric(
+        horizontal: 24.w,
+        vertical: 8.h,
+      ),
+      decoration: const BoxDecoration(
+        image: DecorationImage(
+          image: AssetImage(KString.nearByImage),
+          fit: BoxFit.cover,
+        ),
+      ),
+      child: SingleChildScrollView(
         child: Column(
           children: [
-            Container(
-              height: MediaQuery.of(context).size.height -
-                  MediaQuery.of(context).padding.top -
-                  kToolbarHeight -
-                  AppBar().preferredSize.height -
-                  MediaQuery.of(context).padding.bottom,
-              decoration: const BoxDecoration(
-                image: DecorationImage(
-                  image: AssetImage(KString.nearByImage),
-                  fit: BoxFit.cover,
-                ),
-              ),
-              child: Padding(
-                padding: const EdgeInsets.symmetric(
-                  vertical: 16.0,
-                  horizontal: 16,
-                ),
-                child: Column(
-                  children: [
-                    searchLocation(context),
-                    const Spacer(),
-                    providersSearched(context),
-                  ],
-                ),
-              ),
-            ),
+            searchLocation(context),
+            SizedBox(height: MediaQuery.of(context).size.height*.42,),
+            providersSearched(context),
+            SizedBox(height: 30.h,),
+
           ],
-        ));
+        ),
+      ),
+    );
   }
 
   Widget providersSearched(context) {
@@ -81,14 +81,14 @@ class NearbyScreen extends StatelessWidget {
 
   SizedBox providers(BuildContext context) {
     return SizedBox(
-      height: 300,
+      height: 170.h,
       child: ListView.separated(
         scrollDirection: Axis.horizontal,
         physics: const BouncingScrollPhysics(),
         shrinkWrap: true,
         separatorBuilder: (context, index) {
-          return const SizedBox(
-            width: 10,
+          return  SizedBox(
+            width: 12.w,
           );
         },
         itemBuilder: (context, index) {
