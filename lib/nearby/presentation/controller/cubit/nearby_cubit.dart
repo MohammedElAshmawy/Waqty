@@ -23,10 +23,11 @@ class NearbyCubit extends Cubit<NearbyState> {
           emit(OnSearchLocationErrorState());
         }, (r) {
           searchLocationProviders=r.data.providersSearch;
+          print(searchLocationProviders);
           emit(OnSearchLocationSuccessState());
         });
       } ).catchError((error){
-
+        print("error error");
       });
   }
 
