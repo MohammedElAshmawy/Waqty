@@ -31,6 +31,7 @@ class KApiConstant {
 
  ///home
  static String homeCategoriesUrl()=> "${baseUrl}api/category";
+ static String homePopularProviderUrl()=> "${baseUrl}api/provider/popular";
  static String homeSubCategoriesUrl(int id)=> "${baseUrl}api/category/sub/$id";
  static String homeProvidersUrl(int id)=> "${baseUrl}api/providers/$id";
  static String homeProviderDetailsUrl(int id)=> "${baseUrl}api/provider/details/$id";

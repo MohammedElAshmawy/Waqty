@@ -104,12 +104,14 @@ class KConstant {
 
   static Future<String> getLocationFromCoordinates(double latitude, double longitude) async {
     try {
-      List<Placemark> placeMarks = await placemarkFromCoordinates(latitude, longitude);
-      if (placeMarks != null && placeMarks.isNotEmpty) {
-        Placemark placeMark = placeMarks[0];
-        String address = '${placeMark.administrativeArea!.replaceAll("Governorate", "")},${placeMark.country!}';
-        KString.address= address;
-        return  address;
+      if(latitude !=0 && longitude !=0){
+        List<Placemark> placeMarks = await placemarkFromCoordinates(latitude, longitude);
+        if (placeMarks != null && placeMarks.isNotEmpty) {
+          Placemark placeMark = placeMarks[0];
+          String address = '${placeMark.administrativeArea!.replaceAll("Governorate","")},${placeMark.country!}';
+          KString.address= address;
+          return  address;
+        }
       }
     } catch (e) {
       print('Error retrieving location: $e');
