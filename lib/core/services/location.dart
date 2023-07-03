@@ -21,8 +21,8 @@ class YourLocation{
 
       Position position = await Geolocator.getCurrentPosition(
           desiredAccuracy: LocationAccuracy.high);
-      KConstant.setDataInShared(key: 'latitude',value: position.latitude);
-      KConstant.setDataInShared(key: 'longitude',value: position.longitude);
+      await KConstant.setDataInShared(key: 'latitude',value: position.latitude);
+      await KConstant.setDataInShared(key: 'longitude',value: position.longitude);
     }else{
       return ;
     }

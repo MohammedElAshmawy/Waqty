@@ -18,6 +18,7 @@ import 'package:wqty/core/network/errors_screen/error_screen.dart';
 import 'package:wqty/core/services/location.dart';
 import 'package:wqty/core/services/services_Locator.dart';
 import 'package:wqty/core/theme/theme_data/theme_data_white_theme.dart';
+import 'package:wqty/core/utils/app_constant.dart';
 import 'package:wqty/core/utils/app_size.dart';
 import 'package:wqty/core/utils/app_strings.dart';
 
@@ -37,6 +38,10 @@ Future<void> main() async {
    await ServicesLocator().init();
    await getIt.isReady<SharedPreferences>();
    await YourLocation.getLocation();
+   await KConstant.getLocationFromCoordinates(
+       await KConstant.getDataFromShared(key:"latitude")??0,
+       await KConstant.getDataFromShared(key:"longitude")??0);
+
 
 
   // runApp(MyApp());
@@ -87,7 +92,7 @@ class MyApp extends StatelessWidget {
           create: (BuildContext context) => getIt(),
         ),
         BlocProvider<HomeCubit>(
-          create: (BuildContext context) => getIt()..getCategories()..lastAppointment(),
+          create: (BuildContext context) => getIt()..getCategories()..getPopularProviders()..lastAppointment(),
         ),
         BlocProvider<ScheduleCubit>(
           create: (BuildContext context) => getIt()..getAllSchedules(),

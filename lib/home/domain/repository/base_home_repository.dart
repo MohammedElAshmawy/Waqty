@@ -15,12 +15,13 @@ import 'package:wqty/core/network/success/success_response.dart';
 import 'package:wqty/home/domain/use_cases/add_appointment_use_case.dart';
 import 'package:wqty/home/domain/use_cases/add_review_use_case.dart';
 import 'package:wqty/home/domain/use_cases/get_provider_times_use_case.dart';
+import 'package:wqty/home/domain/use_cases/popular_provider_use_case.dart';
 import 'package:wqty/home/domain/use_cases/search_use_case.dart';
 
 abstract class BaseHomeRepository{
  ///
   Future<Either<Failure,CategoriesResponse>> getCategories();
-  Future<Either<Failure,PopularResponse>> getPopularProviders();
+  Future<Either<Failure,PopularResponse>> getPopularProviders(PopularProviderParameter parameter);
 
   Future<Either<Failure,SubCategoriesResponse>> getSubCategories(IdParameter idParameter);
   Future<Either<Failure,ProviderResponse>> getProviders(IdParameter idParameter);

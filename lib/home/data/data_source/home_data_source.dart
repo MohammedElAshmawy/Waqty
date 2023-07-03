@@ -13,6 +13,8 @@ import 'package:wqty/home/data/models/appointment_models/appointment_request_mod
 import 'package:wqty/home/data/models/appointment_models/appointment_response_model.dart';
 import 'package:wqty/home/data/models/categories_models/categories_response_model.dart';
 import 'package:wqty/home/data/models/errors_response_models/error_response_unauthenticated_model.dart';
+import 'package:wqty/home/data/models/popular_provider_model/popular_request_model.dart';
+import 'package:wqty/home/data/models/popular_provider_model/popular_response_model.dart';
 import 'package:wqty/home/data/models/provider_times_model/provider_times_request_model.dart';
 import 'package:wqty/home/data/models/provider_times_model/provider_times_response_model.dart';
 import 'package:wqty/home/data/models/providers_details_models/provider_details_response_model.dart';
@@ -23,10 +25,12 @@ import 'package:wqty/home/data/models/sub_categories_models/sub_categories_respo
 import 'package:wqty/home/domain/use_cases/add_appointment_use_case.dart';
 import 'package:wqty/home/domain/use_cases/add_review_use_case.dart';
 import 'package:wqty/home/domain/use_cases/get_provider_times_use_case.dart';
+import 'package:wqty/home/domain/use_cases/popular_provider_use_case.dart';
 import 'package:wqty/home/domain/use_cases/search_use_case.dart';
 
 abstract class BaseHomeDataSource {
   Future<Either<Failure, CategoriesResponseModel>> getCategories();
+  Future<Either<Failure, PopularResponseModel>> getPopularProvider(PopularProviderParameter parameter);
   Future<Either<Failure, SubCategoriesResponseModel>> getSubCategories(IdParameter idParameter);
   Future<Either<Failure, ProviderResponseModel>> getProviders(IdParameter idParameter);
   Future<Either<Failure, ProviderDetailsResponseModel>>
@@ -59,6 +63,30 @@ class HomeDataSource implements BaseHomeDataSource {
           CategoriesResponseModel.fromJson(json.decode(response.body)));
     } else if (response.statusCode == 401) {
       return Left(MessageError.fromJson(json.decode(response.body)));
+    } else {
+      throw ServerException(
+          serverFailure: ServerFailure.fromJson(json.decode(response.body)));
+    }
+  }
+  @override
+  Future<Either<Failure, PopularResponseModel>> getPopularProvider(PopularProviderParameter parameter) async {
+    final url = KApiConstant.homePopularProviderUrl();
+    final response = await http.post(
+      Uri.parse(url),
+      headers: {
+        "Content-Type": "application/json",
+        "Authorization": "Bearer ${KApiConstant.userToken}",
+      },
+      body: json.encode(
+        PopularRequestModel(
+          latitude: parameter.latitude,
+          longitude: parameter.longitude,
+        ).toJson(),
+      ),
+    );
+    if (response.statusCode == 200) {
+      return Right(
+          PopularResponseModel.fromJson(json.decode(response.body)));
     } else {
       throw ServerException(
           serverFailure: ServerFailure.fromJson(json.decode(response.body)));

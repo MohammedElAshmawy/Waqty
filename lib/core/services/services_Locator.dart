@@ -18,6 +18,7 @@ import 'package:wqty/home/domain/use_cases/add_review_use_case.dart';
 import 'package:wqty/home/domain/use_cases/categories_use_case.dart';
 import 'package:wqty/home/domain/use_cases/get_provider_times_use_case.dart';
 import 'package:wqty/home/domain/use_cases/last_appointment_use_case.dart';
+import 'package:wqty/home/domain/use_cases/popular_provider_use_case.dart';
 import 'package:wqty/home/domain/use_cases/provider_details_use_case.dart';
 import 'package:wqty/home/domain/use_cases/providers_use_case.dart';
 import 'package:wqty/home/domain/use_cases/search_use_case.dart';
@@ -53,7 +54,7 @@ class ServicesLocator {
     getIt.registerFactory<AuthenticationCubit>(
             () => AuthenticationCubit(getIt(),getIt(),getIt(),getIt(),getIt(),getIt()));
     getIt.registerFactory<HomeCubit>(
-            () => HomeCubit(getIt(),getIt(),getIt(),getIt(),getIt(),getIt(),getIt(),getIt(),getIt()));
+            () => HomeCubit(getIt(),getIt(),getIt(),getIt(),getIt(),getIt(),getIt(),getIt(),getIt(),getIt()));
     getIt.registerFactory<BottomNavBarCubit>(
             () => BottomNavBarCubit());
     getIt.registerFactory<ScheduleCubit>(
@@ -101,6 +102,8 @@ class ServicesLocator {
 
     getIt.registerLazySingleton<CategoriesUseCase>(
             () => CategoriesUseCase(getIt()));
+    getIt.registerLazySingleton<PopularProviderUseCase>(
+            () => PopularProviderUseCase(getIt()));
     getIt.registerLazySingleton<ProviderDetailsUseCase>(
             () => ProviderDetailsUseCase(getIt()));
     getIt.registerLazySingleton<AddReviewsForProviderUseCase>(

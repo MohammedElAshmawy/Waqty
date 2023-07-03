@@ -7,6 +7,11 @@ class OnGetCategoriesLoadingState extends HomeState{}
 class OnGetCategoriesErrorState extends HomeState{}
 class OnGetCategoriesSuccessState extends HomeState{}
 
+class OnGetPopularProvidersLoadingState extends HomeState{}
+class OnGetPopularProvidersErrorState extends HomeState{}
+class OnGetPopularProvidersSuccessState extends HomeState{}
+
+
 class OnGetSubCategoriesLoadingState extends HomeState{}
 class OnGetSubCategoriesErrorState extends HomeState{}
 class OnGetSubCategoriesSuccessState extends HomeState{}

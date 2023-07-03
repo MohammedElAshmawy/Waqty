@@ -22,6 +22,7 @@ import 'package:wqty/home/domain/use_cases/add_review_use_case.dart';
 import 'package:wqty/home/domain/use_cases/categories_use_case.dart';
 import 'package:wqty/home/domain/use_cases/get_provider_times_use_case.dart';
 import 'package:wqty/home/domain/use_cases/last_appointment_use_case.dart';
+import 'package:wqty/home/domain/use_cases/popular_provider_use_case.dart';
 import 'package:wqty/home/domain/use_cases/provider_details_use_case.dart';
 import 'package:wqty/home/domain/use_cases/providers_use_case.dart';
 import 'package:wqty/home/domain/use_cases/search_use_case.dart';
@@ -30,6 +31,7 @@ import '../state/home_state.dart';
 
 class HomeCubit extends Cubit<HomeState> {
   final CategoriesUseCase categoriesUseCase;
+  final PopularProviderUseCase popularProviderUseCase ;
   final SubCategoriesUseCase subCategoriesUseCase;
   final ProviderDetailsUseCase providerDetailsUseCase;
   final ProvidersUseCase providersUseCase;
@@ -41,6 +43,7 @@ class HomeCubit extends Cubit<HomeState> {
 
   HomeCubit(
       this.categoriesUseCase,
+      this.popularProviderUseCase,
       this.subCategoriesUseCase,
       this.providerDetailsUseCase,
       this.providersUseCase,
@@ -69,6 +72,30 @@ class HomeCubit extends Cubit<HomeState> {
       emit(OnCatchErrorHomeState());
     }));
   }
+
+  ///
+  ///
+  ///
+  ///
+  getPopularProviders(){
+    emit(OnGetPopularProvidersLoadingState());
+    print("popular done");
+    popularProviderUseCase(PopularProviderParameter(
+            latitude: KConstant.getDataFromShared(key: "latitude") ?? 0,
+            longitude: KConstant.getDataFromShared(key: "longitude") ?? 0))
+        .then((value) {
+      value.fold((l) {
+        emit(OnGetPopularProvidersErrorState());
+      }, (r) {
+        print(r.data);
+        emit(OnGetPopularProvidersSuccessState());
+
+      });
+    }).catchError(((error) {
+      emit(OnCatchErrorHomeState());
+    }));
+  }
+
   List<category.Category> allSubCategories =[];
 
   getSubCategories(int id) {

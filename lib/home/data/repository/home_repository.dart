@@ -19,6 +19,7 @@ import 'package:wqty/home/domain/repository/base_home_repository.dart';
 import 'package:wqty/home/domain/use_cases/add_appointment_use_case.dart';
 import 'package:wqty/home/domain/use_cases/add_review_use_case.dart';
 import 'package:wqty/home/domain/use_cases/get_provider_times_use_case.dart';
+import 'package:wqty/home/domain/use_cases/popular_provider_use_case.dart';
 import 'package:wqty/home/domain/use_cases/search_use_case.dart';
 
 class HomeRepository extends BaseHomeRepository {
@@ -35,9 +36,12 @@ class HomeRepository extends BaseHomeRepository {
     }
   }
   @override
-  Future<Either<Failure, PopularResponseModel>> getPopularProviders() {
-    // TODO: implement getPopularProviders
-    throw UnimplementedError();
+  Future<Either<Failure, PopularResponseModel>> getPopularProviders(PopularProviderParameter parameter)async {
+    try {
+      return await baseHomeDataSource.getPopularProvider(parameter);
+    } on ServerException catch (failure) {
+      return Left(ServerFailure(message: failure.serverFailure.message));
+    }
   }
 
   @override
