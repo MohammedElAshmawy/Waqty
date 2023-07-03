@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:wqty/core/theme/app_colors/app_colors_white_theme.dart';
 import 'package:wqty/core/utils/app_constant.dart';
 import 'package:wqty/core/utils/app_size.dart';
@@ -20,35 +21,33 @@ class ProviderDesign extends StatelessWidget {
         KConstant.navigateToNextScreen(context, const ProviderDetailsScreen());
       },
       child: Container(
-        padding: EdgeInsets.symmetric(
-          horizontal: KSize.getProportionateScreenWidth(18),
-          vertical: KSize.getProportionateScreenWidth(18),
+        padding: EdgeInsets.only(
+          right: 20.w,
+          left: 16.w,
+          top: 20.h,
+          bottom: 25.h,
         ),
         decoration: BoxDecoration(
           color: KColors.whiteColor,
-          borderRadius: BorderRadius.circular(20),
+          borderRadius: BorderRadius.circular(12.r),
           border: Border.all(
             color: KColors.greyOfWhite,
           ),
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
-          mainAxisAlignment: MainAxisAlignment.spaceAround,
           children: [
             providerDataAndMoneyWidget(context),
-            SizedBox(
-              height: KSize.getProportionateScreenWidth(35),
-            ),
+            SizedBox(height: 30.h),
             Row(
               mainAxisAlignment: MainAxisAlignment.start,
               children: [
-                dateAndTimeWidget(context, "20 Dec 2022", true),
-                SizedBox(width: KSize.getProportionateScreenWidth(20),),
-                dateAndTimeWidget(context, "12pm-5pm", false),
+                dateAndTimeWidget(context, true),
+                SizedBox(
+                  width: KSize.getProportionateScreenWidth(20),
+                ),
+                dateAndTimeWidget(context, false),
               ],
-            ),
-            SizedBox(
-              height: KSize.getProportionateScreenWidth(15),
             ),
           ],
         ),
@@ -62,45 +61,40 @@ class ProviderDesign extends StatelessWidget {
       children: [
         CircleAvatar(
             backgroundColor: Colors.grey[300],
-            radius: KSize.screenWidth > 400
-                ? 25
-                : KSize.screenWidth > 350
-                    ? 23
-                    : 17,
+            radius: 25.r,
             backgroundImage:
                 provider.photo == null ? null : NetworkImage(provider.photo!)),
-        SizedBox(width: KSize.screenWidth*.77 * .07),
+        SizedBox(width: 15.w),
         providerData(context),
         const Spacer(),
-        moneyText(context, "${provider.budget!.split(".")[0]}EGP"),
+        moneyText(context,
+            "${provider.budget!.split(".")[0]} ${KString.confirmAppointmentPriceEGP}"),
       ],
     );
   }
 
-  Column providerData( BuildContext context) {
+  Column providerData(BuildContext context) {
     return Column(
-      mainAxisAlignment: MainAxisAlignment.spaceBetween,
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         providerName(context),
-        SizedBox(height: KSize.getProportionateScreenHeight(5)),
+        SizedBox(height: 5.h),
         providerMajor(context),
-        SizedBox(height: KSize.getProportionateScreenHeight(5)),
-        waitingTime( context),
+        SizedBox(height: 5.h),
+        waitingTime(context),
       ],
     );
   }
 
-  SizedBox providerName( BuildContext context) {
+  SizedBox providerName(BuildContext context) {
     return SizedBox(
-      width: KSize.screenWidth*.77 * .47,
+      width: 130.w,
       child: Text(
         provider.name,
         maxLines: 1,
         overflow: TextOverflow.ellipsis,
         style: Theme.of(context).textTheme.headlineLarge!.copyWith(
-              fontSize:
-                  KSize.screenWidth > 400 ? 17 : KSize.getProportionateScreenWidth(17),
+              fontSize: 18.sp,
               color: KColors.blackColorWithNotOpacity,
             ),
       ),
@@ -113,53 +107,44 @@ class ProviderDesign extends StatelessWidget {
       children: [
         Text(
           provider.specialist ?? "",
-          maxLines: 1,
           style: Theme.of(context).textTheme.headlineMedium!.copyWith(
-              fontSize:
-                  KSize.screenWidth > 400 ? 14 : KSize.getProportionateScreenWidth(14),
-              color: KColors.greyColorWithNotOpacityThink,),
+                fontSize: 14.sp,
+                color: KColors.greyColorWithNotOpacityThink,
+              ),
         ),
-        SizedBox(
-          width: KSize.screenWidth*.77 * .05,
-        ),
+        SizedBox(width: 10.w),
         Text(
           provider.averageRating == null
               ? "0"
               : provider.averageRating.toStringAsFixed(1),
           style: Theme.of(context).textTheme.displayMedium!.copyWith(
-                fontSize:
-                    KSize.screenWidth > 400 ? 15 :KSize.getProportionateScreenWidth(15),
+                fontSize: 12.sp,
                 color: KColors.greenColor,
               ),
         ),
         Icon(
           Icons.star,
           color: KColors.greenColor,
-          size: KSize.screenWidth > 400 ? 15 : 10,
+          size: 12.r,
         ),
       ],
     );
   }
 
   Row waitingTime(BuildContext context) {
+    ///
     return Row(
-      mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
         Icon(
           Icons.access_time_filled_outlined,
-
-          ///
           color: KConstant.getColorOfWaitingTime(25),
-          size: KSize.screenWidth > 400 ? 25 : 20,
+          size: 14.r,
         ),
-        SizedBox(width: KSize.screenWidth*.77 * .018),
+        SizedBox(width: KSize.screenWidth * .77 * .018),
         Text(
           " 25 min",
           style: Theme.of(context).textTheme.headlineMedium!.copyWith(
-                fontSize:
-                    KSize.screenWidth > 400 ? 17 : KSize.screenWidth*.77 * .036,
-
-                ///
+                fontSize: 10.sp,
                 color: KConstant.getColorOfWaitingTime(25),
               ),
         ),
@@ -167,12 +152,49 @@ class ProviderDesign extends StatelessWidget {
     );
   }
 
-  Widget dateAndTimeWidget(context, String text, bool isDate) {
+  SizedBox moneyText(BuildContext context, String text) {
+    return SizedBox(
+      width: 56.w,
+      child: MediaQuery.of(context).size.width > 435
+          ? moneyPoundTextWidget(text, context)
+          : FittedBox(
+              child: moneyPoundTextWidget(text, context),
+            ),
+    );
+  }
+
+  RichText moneyPoundTextWidget(String text, BuildContext context) {
+    return RichText(
+      text: TextSpan(
+        children: [
+          TextSpan(
+            text: text,
+            style: Theme.of(context).textTheme.headlineLarge!.copyWith(
+                  color: KColors.blackColorWithNotOpacity,
+                  fontSize: 16.sp,
+                ),
+          ),
+          TextSpan(
+            text: KString.providersTextFee,
+            style: Theme.of(context).textTheme.headlineMedium!.copyWith(
+                  color: KColors.greyColorWithNotOpacityThink,
+                  fontSize: 14.sp,
+                ),
+          ),
+        ],
+      ),
+      textAlign: TextAlign.end,
+      overflow: TextOverflow.ellipsis,
+      maxLines: 2,
+    );
+  }
+
+  Widget dateAndTimeWidget(context, bool isDate) {
     return Container(
-      padding: const EdgeInsets.symmetric(vertical: 10,horizontal: 5),
+      padding: EdgeInsets.symmetric(vertical: 8.h, horizontal: 10.w),
       decoration: BoxDecoration(
         color: KColors.popularTimeColor,
-        borderRadius: BorderRadius.circular(6),
+        borderRadius: BorderRadius.circular(12.r),
       ),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.center,
@@ -181,58 +203,19 @@ class ProviderDesign extends StatelessWidget {
             isDate
                 ? Icons.calendar_month_rounded
                 : Icons.access_time_filled_outlined,
-            size: KSize.screenWidth > 400 ? 20 : KSize.screenWidth*.77 * .055,
+            size: 12.r,
             color: KColors.greyColorWithNotOpacityThink,
           ),
-          SizedBox(width: KSize.screenWidth*.77 * .025),
-          SizedBox(
-            width: KSize.screenWidth*.77 * .47 * .5,
-            child: FittedBox(
-              child: Text(
-                text,
-                style: Theme.of(context).textTheme.headlineMedium!.copyWith(
+          SizedBox(width: 10.w),
+          Text(
+            ///
+            isDate ? "20 Dec 2022" : "12pm-5pm",
+            style: Theme.of(context).textTheme.headlineMedium!.copyWith(
                   color: KColors.greyColorWithNotOpacityThink,
-                  fontSize: KSize.screenWidth > 400
-                      ? 10
-                      : KSize.getProportionateScreenWidth(10),
+                  fontSize: 10.sp,
                 ),
-              ),
-            ),
           ),
         ],
-      ),
-    );
-  }
-
-  SizedBox moneyText(BuildContext context, String text) {
-    return SizedBox(
-      width: KSize.screenWidth*.77 * .2,
-      child: RichText(
-        text: TextSpan(
-          children: [
-            TextSpan(
-              text: text,
-              style: Theme.of(context).textTheme.headlineLarge!.copyWith(
-                    color: KColors.greyColorWithNotOpacityThink,
-                    fontSize: KSize.screenWidth > 400
-                        ? 15
-                        : KSize.screenWidth*.77 * .05,
-                  ),
-            ),
-            TextSpan(
-              text: KString.providersTextFee,
-              style: Theme.of(context).textTheme.headlineMedium!.copyWith(
-                    color: KColors.greyColorWithNotOpacityThink,
-                    fontSize: KSize.screenWidth > 400
-                        ? 13
-                        : KSize.screenWidth*.77 * .043,
-                  ),
-            ),
-          ],
-        ),
-        textAlign: TextAlign.end,
-        overflow: TextOverflow.ellipsis,
-        maxLines: 2,
       ),
     );
   }

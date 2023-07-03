@@ -1,6 +1,6 @@
 import 'package:wqty/core/utils/app_constant.dart';
 
-class KString{
+class KString {
   static const appName="Waqty";
   static const textSkipOnBoarding="Skip";
 
@@ -74,8 +74,18 @@ class KString{
 
   static const  confirmPassword="Confirm Password";
 
-  static String homeNameLocation =
-      "${KConstant.getDataFromShared(key: 'latitude') ?? "empty1"},,,,,,${KConstant.getDataFromShared(key: 'longitude') ?? "empty2"}";
+
+  static const  homeAppBarLocationText="LOCATION" ;
+  ///
+
+  static String address = "";
+
+
+  // static String homeNameLocation = "${KConstant.getLocationFromCoordinates(30.7264994, 30.6502992)}";
+      // "${KConstant.getLocationFromCoordinates(
+      // KConstant.getDataFromShared(key: 'latitude'), KConstant.getDataFromShared(key: 'longitude'))}";
+      // "${KConstant.getDataFromShared(key: 'latitude') ?? "empty1"},,,,,,${KConstant.getDataFromShared(key: 'longitude') ?? "empty2"}";
+
   static String homeNameText="Good ${KConstant.getTimeOfDay(DateTime.now().hour)} ! ${KConstant.userName}";
   static const  homeText1="How are you today?" ;
   static const  homeCategoriesText="Categories" ;
@@ -83,6 +93,7 @@ class KString{
   static const  homePopularText="Popular " ;
   static const  homeSeeAllText="See all" ;
   static const  homeSearch="Search" ;
+  static const  homePopularImage="assets/images/popular_image.png" ;
 
 
 
@@ -90,9 +101,13 @@ class KString{
   static const  subCategoryMajorText="Most Chosen Majors" ;
   static const  subCategoryOtherMajorText="Other Majors" ;
   static const  subCategoryComingSoonText="Coming Soon" ;
+  static const  subCategoryComingSoonImage="assets/images/coming_soon.png" ;
 
-  static const  providersTextFee="\n/fee" ;
+  static const  providersTextFee="\n/fee";
   static const  providersDateAndTimeText="Date & Time" ;
+
+  static const  providerDetailsRatingText="Rating" ;
+  static const  providerDetailsClientsText="Clients" ;
   static const  providerDetailsRating="out of 5.0" ;
   static const  providerDetailsAbout="About" ;
   static const  providerDetailsServices="Services" ;
@@ -101,6 +116,7 @@ class KString{
 
   static const  providerDetailsReadMore="Read more" ;
   static const  providerDetailsReadLess="Read less" ;
+  static const  providerDetailsLocationImage="assets/images/map_img.png" ;
 
   static const  appointmentScheduleText="Schedule" ;
   static const  appointmentSlotsText="Slots" ;
@@ -112,6 +128,7 @@ class KString{
   static const  appointmentTypeExaminationText="Examination" ;
   static const  appointmentTypeReExaminationText="Re-Examination" ;
   static const  makeAppointmentButtonText="Confirm Appointment" ;
+  static const  confirmAppointmentConfirmation="Confirmation" ;
   static const  confirmAppointmentAnotherOne="I book for another one" ;
   static const  confirmAppointmentName="Name *" ;
   static const  confirmAppointmentPhoneNumber="Phone Number *" ;

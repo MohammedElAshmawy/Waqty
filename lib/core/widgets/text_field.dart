@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:wqty/core/utils/app_size.dart';
 import '../../../core/theme/app_colors/app_colors_white_theme.dart';
 import '../../../core/utils/app_strings.dart';
@@ -61,14 +62,7 @@ class TextFieldWidget extends StatelessWidget {
         keyboardType: keyboardType(enumTextField),
         style: Theme.of(context).textTheme.displayMedium!.copyWith(
               color: KColors.blackColor,
-              fontSize: (KSize.screenWidth > 400 && KSize.screenHeight > 550)
-                  ? 15
-                  : KSize.screenWidth > 400
-                      ? KSize.getProportionateScreenHeight(15)
-                      : KSize.screenHeight > 400
-                          ? KSize.getProportionateScreenWidth(15)
-                          : ((KSize.screenWidth + KSize.screenHeight) / 2) *
-                              .02,
+              fontSize: 16.sp,
             ),
         obscureText: enumTextField == EnumTextField.password ||
                 enumTextField == EnumTextField.confirmPassword
@@ -154,41 +148,29 @@ class TextFieldWidget extends StatelessWidget {
       labelText:
           isCircularBoarder ? null : hintTextForTextFormField(enumTextField),
       labelStyle: Theme.of(context).textTheme.headlineMedium!.copyWith(
-            fontSize: (KSize.screenWidth > 400 && KSize.screenHeight > 550)
-                ? 15
-                : KSize.screenWidth > 400
-                    ? KSize.getProportionateScreenHeight(15)
-                    : KSize.screenHeight > 400
-                        ? KSize.getProportionateScreenWidth(15)
-                        : ((KSize.screenWidth + KSize.screenHeight) / 2) * .02,
+            fontSize: 16.sp,
             color: KColors.greyColorWithNotOpacityThink,
           ),
       hintStyle: Theme.of(context).textTheme.headlineMedium!.copyWith(
-            fontSize: (KSize.screenWidth > 400 && KSize.screenHeight > 550)
-                ? 15
-                : KSize.screenWidth > 400
-                    ? KSize.getProportionateScreenHeight(15)
-                    : KSize.screenHeight > 400
-                        ? KSize.getProportionateScreenWidth(15)
-                        : ((KSize.screenWidth + KSize.screenHeight) / 2) * .02,
+            fontSize: 16.sp,
             color: KColors.greyColorWithNotOpacityThink,
           ),
       contentPadding: EdgeInsets.symmetric(
-          horizontal: 10,
-          vertical: enumTextField == EnumTextField.writeReview ? 20 : 5),
+          horizontal: 10.w,
+          vertical: enumTextField == EnumTextField.writeReview ? 20.h : 5.h),
       filled: true,
       fillColor: isCircularBoarder?KColors.whiteColor:KColors.backgroundColor,
       enabledBorder: isCircularBoarder
-          ? textFormFieldCircularBorder(KColors.greyOfWhite, 14)
+          ? textFormFieldCircularBorder(KColors.greyOfWhite, 14.r)
           : textFormFieldBorder(KColors.blackColor),
       focusedBorder: isCircularBoarder
-          ? textFormFieldCircularBorder(KColors.greyOfWhite, 14)
+          ? textFormFieldCircularBorder(KColors.greyOfWhite, 14.r)
           : textFormFieldBorder(KColors.blackColor),
       focusedErrorBorder: isCircularBoarder
-          ? textFormFieldCircularBorder(KColors.errorColor, 14)
+          ? textFormFieldCircularBorder(KColors.errorColor, 14.r)
           : textFormFieldBorder(KColors.errorColor),
       errorBorder: isCircularBoarder
-          ? textFormFieldCircularBorder(KColors.errorColor, 14)
+          ? textFormFieldCircularBorder(KColors.errorColor, 14.r)
           : textFormFieldBorder(KColors.errorColor),
       suffixIcon: suffixIcon(),
       prefix: !isCircularBoarder && enumTextField == EnumTextField.phone ?prefixIcon(context):null,
@@ -206,16 +188,12 @@ class TextFieldWidget extends StatelessWidget {
               .textTheme
               .headlineMedium!
               .copyWith(
-            fontSize: (KSize.screenWidth > 400 && KSize.screenHeight > 550)
-                ? 15
-                : KSize.screenWidth > 400
-                ? KSize.getProportionateScreenHeight(15)
-                : KSize.screenHeight > 400
-                ? KSize.getProportionateScreenWidth(15)
-                : ((KSize.screenWidth + KSize.screenHeight) / 2) * .02,
+            fontSize: 16.sp,
             color: KColors.blackThinkColor,
           ),
         ),
+        ///
+        ///
         Icon(
           Icons.arrow_drop_down,
           size: KSize.screenWidth > 400?15:12,
@@ -234,7 +212,7 @@ class TextFieldWidget extends StatelessWidget {
             icon: Icon(
               obscureText ? Icons.visibility : Icons.visibility_off,
               color: KColors.blackColor,
-              size: KSize.getProportionateScreenHeight(30),
+              size: 20.r,
             ),
           )
         : null;

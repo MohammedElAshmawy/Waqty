@@ -1,0 +1,133 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:wqty/core/theme/app_colors/app_colors_white_theme.dart';
+import 'package:wqty/core/utils/app_strings.dart';
+
+class AppBarHome extends StatelessWidget implements PreferredSizeWidget {
+  final double height;
+  const AppBarHome({
+    Key? key,
+    this.height = kToolbarHeight,
+  }) : super(key: key);
+
+  @override
+  Widget build(BuildContext context) {
+    return AppBar(
+      backgroundColor: KColors.backgroundColor,
+      surfaceTintColor: KColors.backgroundColor,
+      shadowColor: KColors.backgroundColor,
+      elevation: 0,
+      leading: IconButton(
+        icon: Icon(
+          Icons.notifications,
+          size: 25.r,
+          color: KColors.blackColorWithNotOpacity,
+        ),
+        onPressed: () {
+          ///
+          ///
+          ///
+        },
+      ),
+      title: Column(
+        crossAxisAlignment: CrossAxisAlignment.center,
+        children: [
+          SizedBox(height: 5.h,),
+          chooseLocationWidget(context),
+          showLocationWidget(context),
+        ],
+      ),
+      actions: [
+        providerImageWidget(),
+        SizedBox(width: 18.w),
+      ],
+      centerTitle: true,
+    );
+  }
+
+  Widget chooseLocationWidget(BuildContext context) {
+    return MediaQuery.of(context).size.width < 160
+        ? SizedBox(
+            width: 60.w,
+            child: FittedBox(
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Text(
+                    KString.homeAppBarLocationText,
+                    style: Theme.of(context).textTheme.headlineMedium!.copyWith(
+                          fontSize: 12.sp,
+                          color: KColors.greyColorWithNotOpacityThink,
+                        ),
+                  ),
+                  SizedBox(
+                    width: 5.w,
+                  ),
+                  Icon(
+                    Icons.keyboard_arrow_down_rounded,
+                    color: KColors.blackColorWithOpacity,
+                    size: 20.r,
+                  ),
+                ],
+              ),
+            ),
+          )
+        : Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Text(
+                KString.homeAppBarLocationText,
+                style: Theme.of(context).textTheme.headlineMedium!.copyWith(
+                      fontSize: 12.sp,
+                      color: KColors.greyColorWithNotOpacityThink,
+                    ),
+              ),
+              SizedBox(
+                width: 5.w,
+              ),
+              Icon(
+                Icons.keyboard_arrow_down_rounded,
+                color: KColors.blackColorWithOpacity,
+                size: 20.r,
+              ),
+            ],
+          );
+  }
+
+  Widget showLocationWidget(BuildContext context) {
+    return MediaQuery.of(context).size.width < 160
+        ? SizedBox(
+            width: 112.w,
+            child: FittedBox(
+              child: Text(
+               KString.address,
+                style: Theme.of(context).textTheme.displayMedium!.copyWith(
+                      fontSize: 20.sp,
+                      color: KColors.blackColorWithNotOpacity,
+                    ),
+              ),
+            ),
+          )
+        : Text(
+       KString.address,
+            style: Theme.of(context).textTheme.displayMedium!.copyWith(
+                  fontSize: 20.sp,
+                  color: KColors.blackColorWithNotOpacity,
+                ),
+          );
+  }
+
+  InkWell providerImageWidget() {
+    return InkWell(
+      child: CircleAvatar(
+        radius: 20.r,
+        backgroundColor: Colors.black,
+      ),
+      onTap: () {},
+    );
+  }
+
+  @override
+  Size get preferredSize => Size.fromHeight(height);
+}
+

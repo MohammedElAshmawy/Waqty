@@ -31,7 +31,9 @@ class ScheduleDetailsScreen extends StatelessWidget {
           CustomScrollView(
               slivers: [
             SliverAppBar(
-              backgroundColor: KColors.whiteColor,
+              backgroundColor: KColors.backgroundColor,
+              surfaceTintColor: KColors.backgroundColor,
+              shadowColor: KColors.backgroundColor,
               elevation: 0,
               pinned: true,
               leading: IconButton(
@@ -44,7 +46,7 @@ class ScheduleDetailsScreen extends StatelessWidget {
                   Navigator.of(context).pop();
                 },
               ),
-              expandedHeight: 300,
+              expandedHeight: 300.h,
               flexibleSpace: FlexibleSpaceBar(
                 background: Image.network(
                   ScheduleCubit.get(context).scheduleDetails.provider.image!,

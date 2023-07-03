@@ -17,90 +17,42 @@ class BottomNavigationScreen extends StatelessWidget {
     KSize().init(context);
     // print("fff");
     // print(KSize.screenWidth);
-    return Scaffold(
-      backgroundColor: KColors.backgroundColor,
-      appBar: AppBar(
-        backgroundColor: Colors.white,
-        elevation: 0,
-        leading: IconButton(
-          icon: Icon(
-            Icons.notifications,
-            size: 24,
-            color: Colors.black,
-          ),
-          onPressed: () {},
-        ),
-        title: Column(
-          crossAxisAlignment: CrossAxisAlignment.center,
-          children: [
-            Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                Text("LOCATION",
-                    style: TextStyle(fontSize: 12, color: HexColor("62627B"))),
-                Icon(
-                  Icons.keyboard_arrow_down_rounded,
-                  color: HexColor("111719"),
-                  size: 20,
-                ),
-              ],
+    return BlocConsumer<BottomNavBarCubit, BottomNavBarState>(
+      listener: (context, state) {},
+      builder: (context, state) {
+        return Scaffold(
+          backgroundColor: KColors.backgroundColor,
+          appBar: KConstant.bottomNavBarAppBarList[BottomNavBarCubit.get(context).currentIndex],
+          body: KConstant.bottomNavBarBodyList[
+              BottomNavBarCubit.get(context).currentIndex],
+          bottomNavigationBar: MotionTabBar(
+            initialSelectedTab: "Home",
+            labels: const ["Home", "Schedule", "Nearby Places", "Settings"],
+            icons: const [
+              Icons.home,
+              Icons.calendar_month,
+              Icons.location_on,
+              Icons.settings
+            ],
+            tabSize: 50,
+            tabBarColor: Colors.white,
+            textStyle: const TextStyle(
+              fontSize: 12,
+              color: Colors.black,
+              fontWeight: FontWeight.w600,
             ),
-            Text(
-              "Cairo,Egypt",
-              style: TextStyle(
-                fontSize: 20,
-                fontWeight: FontWeight.w400,
-                color: HexColor("0A2640"),
-              ),
-            ),
-          ],
-        ),
-        actions: [
-          InkWell(
-            child: CircleAvatar(
-              backgroundColor: Colors.black,
-            ),
-            onTap: () {},
+            tabIconColor: HexColor("A19FB4"),
+            tabSelectedColor: HexColor("0A2640"),
+            tabIconSelectedColor: Colors.white,
+            tabIconSize: 26.0,
+            tabIconSelectedSize: 28.0,
+            onTabItemSelected: (int value) {
+              BottomNavBarCubit.get(context).changeIndex(value);
+              print(value);
+            },
           ),
-          SizedBox(
-            width: 24,
-          ),
-        ],
-        centerTitle: true,
-      ),
-
-      body:BlocConsumer<BottomNavBarCubit,BottomNavBarState>(
-        builder: ( context,state){
-          return  KConstant.bottomNavBarBodyList[BottomNavBarCubit.get(context).currentIndex];
-        },
-        listener:  ( context,state){},
-      ),
-      bottomNavigationBar: MotionTabBar(
-        initialSelectedTab: "Home",
-        labels: const ["Home", "Schedule", "Nearby Places", "Settings"],
-        icons: const [
-          Icons.home,
-          Icons.calendar_month,
-          Icons.location_on,
-          Icons.settings
-        ],
-        tabSize: 50,
-        tabBarColor: Colors.white,
-        textStyle: const TextStyle(
-          fontSize: 12,
-          color: Colors.black,
-          fontWeight: FontWeight.w600,
-        ),
-        tabIconColor: HexColor("A19FB4"),
-        tabSelectedColor: HexColor("0A2640"),
-        tabIconSelectedColor: Colors.white,
-        tabIconSize: 26.0,
-        tabIconSelectedSize: 28.0,
-        onTabItemSelected: (int value) {
-          BottomNavBarCubit.get(context).changeIndex(value);
-         print(value);
-        },
-      ),
+        );
+      },
     );
   }
 

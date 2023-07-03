@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:wqty/core/theme/app_colors/app_colors_white_theme.dart';
 import 'package:wqty/core/utils/app_constant.dart';
-import 'package:wqty/core/utils/app_size.dart';
 import 'package:wqty/home/domain/entities/providers_details/review.dart';
 
 class ReviewDesign extends StatelessWidget {
@@ -12,23 +12,23 @@ class ReviewDesign extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
+      width: !details? MediaQuery.of(context).size.width * .8:null,
       padding: EdgeInsets.symmetric(
-        horizontal: KSize.getProportionateScreenWidth(18),
-        vertical: KSize.getProportionateScreenWidth(18),
+        horizontal: 14.w,
+        vertical: 14.h,
       ),
       decoration: BoxDecoration(
         color: KColors.whiteColor,
-        borderRadius: BorderRadius.circular(20),
+        borderRadius: BorderRadius.circular(14.r),
         border: Border.all(
           color: KColors.greyOfWhite,
         ),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
-        mainAxisAlignment: MainAxisAlignment.spaceAround,
         children: [
           providerDataAndReviewRate(context),
-          SizedBox(height: KSize.getProportionateScreenHeight(20)),
+          SizedBox(height: 10.h),
           reviewText(context),
         ],
       ),
@@ -40,19 +40,15 @@ class ReviewDesign extends StatelessWidget {
       children: [
         CircleAvatar(
           backgroundColor: Colors.grey[300],
-          radius: KSize.screenWidth > 400
-              ? 25
-              : KSize.screenWidth > 350
-              ? 23
-              : 17,
+          radius: 25.r,
           backgroundImage: review.user.photo ==null ?null :NetworkImage(review.user.photo),
         ),
-        SizedBox(width: KSize.getProportionateScreenWidth(20)),
+        SizedBox(width: 10.w),
         Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             providerName(context),
-            SizedBox(height: KSize.getProportionateScreenHeight(5)),
+            SizedBox(height: 5.h),
             reviewDaysLeftWidget(context),
           ],
         ),
@@ -62,31 +58,27 @@ class ReviewDesign extends StatelessWidget {
     );
   }
 
-  Text reviewDaysLeftWidget(BuildContext context) {
-    return Text(
-      KConstant.getDaysOrMonthsLeft(review.createdAt.substring(0,review.createdAt.indexOf("T"))),
-      style: Theme.of(context).textTheme.headlineMedium!.copyWith(
-        fontSize: KSize.screenWidth > 400
-            ? 10
-            : KSize.getProportionateScreenWidth(10),
-        color: KColors.writeReviewColor,
-      ),
-    );
-  }
-
   SizedBox providerName(BuildContext context) {
     return SizedBox(
-      width: KSize.screenWidth * .77 * .47,
+      width: 140.w,
       child: Text(
         review.user.name,
         maxLines: 1,
         overflow: TextOverflow.ellipsis,
         style: Theme.of(context).textTheme.headlineLarge!.copyWith(
-          fontSize: KSize.screenWidth > 400
-              ? 17
-              : KSize.getProportionateScreenWidth(17),
+          fontSize: 14.sp,
           color: KColors.babyDarkColor,
         ),
+      ),
+    );
+  }
+
+  Text reviewDaysLeftWidget(BuildContext context) {
+    return Text(
+      KConstant.getDaysOrMonthsLeft(review.createdAt.substring(0,review.createdAt.indexOf("T"))),
+      style: Theme.of(context).textTheme.headlineMedium!.copyWith(
+        fontSize: 10.sp,
+        color: KColors.writeReviewColor,
       ),
     );
   }
@@ -94,10 +86,10 @@ class ReviewDesign extends StatelessWidget {
   Container rateWidget(BuildContext context) {
     return Container(
       alignment: Alignment.center,
-      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 5),
+      padding:  EdgeInsets.symmetric(horizontal: 10.w, vertical: 5.h),
       decoration: BoxDecoration(
         color: KColors.rateColor,
-        borderRadius: BorderRadius.circular(6),
+        borderRadius: BorderRadius.circular(6.r),
       ),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceEvenly,
@@ -105,18 +97,14 @@ class ReviewDesign extends StatelessWidget {
           Text(
             review.rate.toDouble().toStringAsFixed(1),
             style: Theme.of(context).textTheme.displayMedium!.copyWith(
-              fontSize: KSize.screenWidth > 400
-                  ? 10
-                  : KSize.getProportionateScreenWidth(10),
+              fontSize: 10.sp,
               color: KColors.greenColor,
             ),
           ),
           Icon(
             Icons.star,
             color: KColors.greenColor,
-            size: KSize.screenWidth > 400
-                ? 15
-                : KSize.getProportionateScreenWidth(15),
+            size: 10.r,
           ),
         ],
       ),
@@ -126,13 +114,11 @@ class ReviewDesign extends StatelessWidget {
   Text reviewText(BuildContext context) {
     return Text(
       review.description,
-      maxLines: details?1:1000,
+      maxLines: !details?1:1000,
       overflow: TextOverflow.ellipsis,
       style: Theme.of(context).textTheme.headlineMedium!.copyWith(
         height: 1.5,
-        fontSize: KSize.screenWidth > 400
-            ? 12
-            : KSize.getProportionateScreenWidth(12),
+        fontSize: 12.sp,
         color: KColors.greyColorWithNotOpacityThink,
       ),
     );

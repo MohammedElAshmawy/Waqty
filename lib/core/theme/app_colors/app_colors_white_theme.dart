@@ -23,6 +23,7 @@ class KColors{
   static Color arrowColor=HexColor("818385");
   static Color blackThinkColor=HexColor("323542");
   static Color whiteThinkColor=HexColor("E4E2EA");
+  static Color blackColorWithOpacity=HexColor("111719");
 
   static Color greenColorWithOpacity = HexColor("#6600EBAB");
 

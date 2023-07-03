@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:wqty/core/utils/app_styles_white.dart';
 
 import '../app_colors/app_colors_white_theme.dart';
@@ -58,21 +59,21 @@ ThemeData themeData() =>
       //     fontWeight: FontWeight.w400,
       //   ),
       ),
-      ///
-      ///
-      ///
-      ///
+
       elevatedButtonTheme: ElevatedButtonThemeData(
         style: ButtonStyle(
           backgroundColor: MaterialStateProperty.all(KColors.greenColor),
           foregroundColor: MaterialStateProperty.all(KColors.blackColorWithNotOpacity),
-          side: MaterialStateProperty.all(
-            const BorderSide(color: Colors.white, width: 0)),
-          shape: MaterialStateProperty.all(
-            RoundedRectangleBorder(borderRadius: BorderRadius.circular(16.0)),
-          ),
           textStyle: MaterialStateProperty.all(
-            KStyles.medium,
+            TextStyle(
+              fontSize: 14.sp,
+            ),
+          ),
+          elevation: MaterialStateProperty.all(0),
+          shape: MaterialStateProperty.all<RoundedRectangleBorder>(
+            RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(12.0.r)
+            ),
           ),
         ),
       ),
