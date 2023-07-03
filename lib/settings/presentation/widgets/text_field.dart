@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:wqty/core/theme/app_colors/app_colors_white_theme.dart';
 import 'package:wqty/core/utils/app_size.dart';
@@ -28,7 +29,6 @@ class customTextField extends StatelessWidget {
     return Form(
       key:formKey,
       child: TextFormField(
-
         onFieldSubmitted: (s){
           FocusScope.of(context).unfocus();
         },
@@ -38,7 +38,7 @@ class customTextField extends StatelessWidget {
         keyboardType: keyboardType(writeReview: writeReview),
         style: Theme.of(context).textTheme.headline4!.copyWith(
             fontWeight: FontWeight.w500,
-            fontSize: 18,
+            fontSize: 18.sp,
             color: KColors.blackColor),
         cursorColor: KColors.greyColorWithNotOpacityThink,
         decoration: TextFormFieldInputDecoration(context),
@@ -109,20 +109,21 @@ class customTextField extends StatelessWidget {
       errorBorder:textFormFieldBorder(KColors.errorColor, 14),
       hintStyle:writeReview?
       GoogleFonts.ibmPlexSansKr(
-        fontSize: (KSize.screenWidth > 900 && KSize.screenHeight > 550)
-            ? 15
-            : KSize.screenWidth > 900
-            ? KSize.getProportionateScreenHeight(15)
-            : KSize.screenHeight > 900
-            ? KSize.getProportionateScreenWidth(15)
-            : ((KSize.screenWidth + KSize.screenHeight) / 2) * .02,
+        fontSize: 12.sp,
+        // (KSize.screenWidth > 900 && KSize.screenHeight > 550)
+        //     ? 15
+        //     : KSize.screenWidth > 900
+        //     ? KSize.getProportionateScreenHeight(15)
+        //     : KSize.screenHeight > 900
+        //     ? KSize.getProportionateScreenWidth(15)
+        //     : ((KSize.screenWidth + KSize.screenHeight) / 2) * .02,
         color: KColors.greyColorWithNotOpacityThink,
       ):
       Theme.of(context).textTheme.bodyMedium,
       filled: true,
       fillColor: KColors.whiteColor,
-      enabledBorder: textFormFieldBorder(KColors.greyOfWhite, 14),
-      focusedBorder: textFormFieldBorder(KColors.greyOfWhite, 14),
+      enabledBorder: textFormFieldBorder(KColors.greyOfWhite, 14.r),
+      focusedBorder: textFormFieldBorder(KColors.greyOfWhite, 14.r),
     );
   }
 

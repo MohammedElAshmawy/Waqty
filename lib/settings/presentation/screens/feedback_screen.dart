@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_rating_bar/flutter_rating_bar.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:wqty/Settings/presentation/controller/setting_Cubit.dart';
 import 'package:wqty/Settings/presentation/controller/setting_States.dart';
@@ -18,8 +19,7 @@ class feedbackScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     MediaQueryData queryData=MediaQuery.of(context);
     KSize().init(context);
-    print(KSize.screenHeight);
-    print(KSize.screenWidth);
+    print(((KSize.screenWidth + KSize.screenHeight) / 2) * .07);
     return BlocProvider(
       create: (BuildContext context) =>settingCubit(getIt(), getIt(), getIt()),
       child: BlocConsumer<settingCubit,settingStates>(
@@ -28,26 +28,23 @@ class feedbackScreen extends StatelessWidget {
           return Scaffold(
             appBar: feedbackAppBar(context),
             body: Padding(
-              padding: EdgeInsets.symmetric(horizontal: KSize.getProportionateScreenWidth(24)),
-              child: SizedBox(
-                height: queryData.size.height-feedbackAppBar(context).preferredSize.height-queryData.padding.top,
-                child: SingleChildScrollView(
+              padding: EdgeInsets.symmetric(horizontal: 24.w),
+              child: SingleChildScrollView(
+                child: SizedBox(
+                  height: queryData.size.height-feedbackAppBar(context).preferredSize.height-queryData.padding.top,
                   child: SizedBox(
-                    height:queryData.size.height>400?
-                    queryData.size.height- feedbackAppBar(context).preferredSize.height-queryData.padding.top:
-                    queryData.size.height>300? KSize.getProportionateScreenHeight(850):
-                    KSize.getProportionateScreenHeight(1100),
+                    height: 700.h,
                     child: Column(
                       children: [
-                        SizedBox(height: KSize.getProportionateScreenHeight(70),),
+                        SizedBox(height: 70.h,),
                         writeReviewTextField(context),
-                        SizedBox(height: KSize.getProportionateScreenHeight(30),),
+                        SizedBox(height: 30.h,),
                         RatingBarFeedback(context),
                         const Spacer(),
                         submitButton(context),
-                        SizedBox(height: KSize.getProportionateScreenHeight(20),),
+                        SizedBox(height: 20.h,),
                         feedbackText(context),
-                        SizedBox(height: KSize.getProportionateScreenHeight(20),),
+                        SizedBox(height: 20.h,),
                       ],
                     ),
                   ),
@@ -71,7 +68,7 @@ class feedbackScreen extends StatelessWidget {
         },
         icon: Icon(
           Icons.arrow_back_ios_outlined,
-          size: 22,
+          size: 22.sp,
           color: KColors.blackColor,
         ),
       ),
@@ -79,7 +76,7 @@ class feedbackScreen extends StatelessWidget {
         padding: const EdgeInsets.only(left: 22.0),
         child: Text(KString.giveUsFeedback,
           style: Theme.of(context).textTheme.bodyMedium!.copyWith(
-              fontSize: 16,
+              fontSize: 16.sp,
               fontWeight: FontWeight.w500
           ),
         ),
@@ -105,8 +102,9 @@ class feedbackScreen extends StatelessWidget {
         return Icon(Icons.star,color: KColors.greenColor);
       },
       onRatingUpdate: (rating){},
-      itemPadding: EdgeInsets.symmetric(horizontal: 4),
-      itemSize: ((KSize.screenWidth + KSize.screenHeight) / 2) * .07,
+      itemPadding: const EdgeInsets.symmetric(horizontal: 4),
+      itemSize: 45.w,
+      // ((KSize.screenWidth + KSize.screenHeight) / 2) * .07,
       unratedColor: KColors.unratedStarColor,
       glowColor: KColors.greenColor,
     );
@@ -119,12 +117,8 @@ class feedbackScreen extends StatelessWidget {
       listener: (context,state){},
       builder: (context,state){
         return Container(
-          width: KSize.screenWidth > 400
-              ? KSize.getProportionateScreenWidth(200)
-              : double.infinity,
-          height: (KSize.screenWidth > 400 && KSize.screenHeight > 550)
-              ? 50
-              : KSize.getProportionateScreenHeight(55),
+          width:double.infinity,
+          height:50.h,
           child: ElevatedButton(
             onPressed: (){
               if(settingCubit.get(context).
@@ -135,9 +129,7 @@ class feedbackScreen extends StatelessWidget {
             },
             child: Text(KString.submit,
               style: GoogleFonts.ibmPlexSansKr().copyWith(
-                  fontSize: KSize.screenWidth < 400
-                      ? 14
-                      : KSize.getProportionateScreenWidth(10),
+                  fontSize: 14.sp,
                   fontWeight: FontWeight.w500,
                   color: KColors.blackColorWithNotOpacity
               ),
@@ -156,9 +148,7 @@ class feedbackScreen extends StatelessWidget {
           .headlineMedium!
           .copyWith(
         color: KColors.greyColorWithNotOpacityThink,
-        fontSize: KSize.screenWidth > 400
-            ? 14
-            : KSize.getProportionateScreenWidth(13),
+        fontSize: 12.sp,
       ),
     );
   }

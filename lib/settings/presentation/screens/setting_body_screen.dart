@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:wqty/settings/presentation/screens/settings_screen.dart';
 
 import '../../../core/utils/app_size.dart';
@@ -10,7 +11,7 @@ class SettingBodyScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     MediaQueryData queryData=MediaQuery.of(context);
     return Padding(
-      padding: EdgeInsets.only(left: KSize.getProportionateScreenWidth(24)),
+      padding: EdgeInsets.symmetric(horizontal: 24.w),
       child: SizedBox(
         height: queryData.size.height-settingAppbar(context).preferredSize.height-queryData.padding.top,
         child: SingleChildScrollView(

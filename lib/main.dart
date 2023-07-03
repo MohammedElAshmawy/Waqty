@@ -4,6 +4,8 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:wqty/Authentication/presentation/Screens/gender_screen.dart';
+import 'package:wqty/Settings/presentation/screens/account_info_screen.dart';
+import 'package:wqty/Settings/presentation/screens/feedback_screen.dart';
 import 'package:wqty/authentication/presentation/Screens/forget_password_screen.dart';
 import 'package:wqty/authentication/presentation/Screens/register_screen.dart';
 import 'package:wqty/authentication/presentation/Screens/sign_in_screen.dart';
@@ -24,9 +26,12 @@ import 'package:wqty/core/utils/app_strings.dart';
 import 'package:wqty/home/presentation/controller/cuibit/bottom_nav_bar_cubit.dart';
 import 'package:wqty/home/presentation/controller/cuibit/home_cubit.dart';
 import 'package:wqty/home/presentation/screens/bottomNavigation_screen.dart';
+import 'package:wqty/home/presentation/screens/notification_screen.dart';
 import 'package:wqty/nearby/presentation/controller/cubit/nearby_cubit.dart';
 import 'package:wqty/nearby/presentation/screens/nearby_screen.dart';
 import 'package:wqty/schedule/presentation/controller/cuibit/schedule_cubit.dart';
+import 'package:wqty/settings/presentation/screens/change_password.dart';
+import 'package:wqty/settings/presentation/screens/settings_screen.dart';
 import 'package:wqty/ss.dart';
 
 import 'Settings/presentation/controller/setting_Cubit.dart';
@@ -116,7 +121,7 @@ class MyApp extends StatelessWidget {
             // home:   RegisterScreen()
             // home:   ss(),
             // home: BoardingScreen(),
-            home: const SplashScreen(),
+            home: const changePasswordScreen(),
           );
         }
       ),

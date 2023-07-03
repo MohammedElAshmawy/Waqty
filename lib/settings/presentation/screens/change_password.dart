@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:toast/toast.dart';
 import 'package:wqty/Settings/presentation/controller/setting_Cubit.dart';
@@ -23,33 +24,30 @@ class changePasswordScreen extends StatelessWidget {
       child: Scaffold(
         appBar: changePasswordAppBar(context),
         body:Padding(
-          padding:  EdgeInsets.symmetric(horizontal: KSize.getProportionateScreenWidth(24)),
+          padding:  EdgeInsets.symmetric(horizontal: 24.w),
           child: SizedBox(
             height: queryData.size.height-changePasswordAppBar(context).preferredSize.height-queryData.padding.top,
             child: SingleChildScrollView(
               child: SizedBox(
-                height:queryData.size.height>650?
-                queryData.size.height- changePasswordAppBar(context).preferredSize.height-queryData.padding.top:
-                queryData.size.height>400? KSize.getProportionateScreenHeight(1100):
-                KSize.getProportionateScreenHeight(1500),
+                height: 610.h,
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    SizedBox(height: KSize.getProportionateScreenHeight(44),),
+                    SizedBox(height: 25.h,),
                     oldPasswordText(context),
-                    SizedBox(height: KSize.getProportionateScreenHeight(16),),
+                    SizedBox(height: 16.h),
                     oldPasswordTextField(context),
-                    SizedBox(height: KSize.getProportionateScreenHeight(15),),
+                    SizedBox(height: 15.h),
                     newPasswordText(context),
-                    SizedBox(height: KSize.getProportionateScreenHeight(16),),
+                    SizedBox(height: 16.h),
                     newPasswordTextField(context),
-                    SizedBox(height: KSize.getProportionateScreenHeight(15),),
+                    SizedBox(height: 15.h),
                     confirmPasswordText(context),
-                    SizedBox(height: KSize.getProportionateScreenHeight(16),),
+                    SizedBox(height: 16.h),
                     confirmPasswordTextField(context),
                     const Spacer(),
                     saveButton(context),
-                    SizedBox(height: KSize.getProportionateScreenHeight(15),),
+                    SizedBox(height: 15.h),
                   ],
                 ),
               ),
@@ -89,9 +87,7 @@ class changePasswordScreen extends StatelessWidget {
   Text oldPasswordText (BuildContext context){
     return Text(KString.oldPassword,
       style: GoogleFonts.ibmPlexSansKr().copyWith(
-          fontSize: KSize.screenWidth < 400
-              ? 14
-              : KSize.getProportionateScreenWidth(10),
+          fontSize:14.sp,
           fontWeight: FontWeight.w400,
           color: KColors.greyColorWithNotOpacityThink
       ),
@@ -117,9 +113,7 @@ class changePasswordScreen extends StatelessWidget {
   Text newPasswordText (BuildContext context){
     return Text(KString.newPassword,
       style: GoogleFonts.ibmPlexSansKr().copyWith(
-          fontSize: KSize.screenWidth < 400
-              ? 14
-              : KSize.getProportionateScreenWidth(10),
+          fontSize:14.sp,
           fontWeight: FontWeight.w400,
           color: KColors.greyColorWithNotOpacityThink
       ),
@@ -145,9 +139,7 @@ class changePasswordScreen extends StatelessWidget {
   Text confirmPasswordText (BuildContext context){
     return Text(KString.confirmPassword,
       style: GoogleFonts.ibmPlexSansKr().copyWith(
-          fontSize: KSize.screenWidth < 400
-              ? 14
-              : KSize.getProportionateScreenWidth(10),
+          fontSize:14.sp,
           fontWeight: FontWeight.w400,
           color: KColors.greyColorWithNotOpacityThink
       ),
@@ -176,12 +168,8 @@ class changePasswordScreen extends StatelessWidget {
       builder: (context,state){
         return Center(
           child: Container(
-            width: KSize.screenWidth > 400
-                ? KSize.getProportionateScreenWidth(200)
-                : double.infinity,
-            height: (KSize.screenWidth > 400 && KSize.screenHeight > 550)
-                ? 50
-                : KSize.getProportionateScreenHeight(55),
+            width:double.infinity,
+            height:50.h,
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(16),
               color: KColors.greenColor,
@@ -203,9 +191,7 @@ class changePasswordScreen extends StatelessWidget {
               child: Center(
                 child: Text(KString.submit,
                   style: GoogleFonts.ibmPlexSansKr().copyWith(
-                      fontSize: KSize.screenWidth < 400
-                          ? 14
-                          : KSize.getProportionateScreenWidth(10),
+                      fontSize:14.sp,
                       fontWeight: FontWeight.w500,
                       color: KColors.blackColorWithNotOpacity
                   ),

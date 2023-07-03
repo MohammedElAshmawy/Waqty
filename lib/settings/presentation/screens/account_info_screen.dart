@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:toast/toast.dart';
 import 'package:wqty/Settings/presentation/controller/setting_Cubit.dart';
@@ -28,44 +29,43 @@ class accountInfoScreen extends StatelessWidget {
           return Scaffold(
             appBar: accountInfoAppBar(context),
             body: Padding(
-              padding:  EdgeInsets.symmetric(horizontal: KSize.getProportionateScreenWidth(24)),
+              padding:  EdgeInsets.symmetric(horizontal: 24.w),
               child: SizedBox(
                 height: queryData.size.height-accountInfoAppBar(context).preferredSize.height-queryData.padding.top,
                 child: SingleChildScrollView(
                   child: SizedBox(
-                    height: queryData.size.height>400?
-                    queryData.size.height- accountInfoAppBar(context).preferredSize.height-queryData.padding.top:
-                    queryData.size.height>500? KSize.getProportionateScreenHeight(850):
-                    KSize.getProportionateScreenHeight(1100),
+                    height: 620.h,
+                    // height: queryData.size.height>400?
+                    // queryData.size.height- accountInfoAppBar(context).preferredSize.height-queryData.padding.top:
+                    // queryData.size.height>500? KSize.getProportionateScreenHeight(850):
+                    // KSize.getProportionateScreenHeight(1100),
                     child: Column(
                       children: [
-                        SizedBox(height: KSize.getProportionateScreenHeight(44),),
+                        SizedBox(height: 44.h,),
                         if (settingCubit.get(context).pickedFile == null)
                         defaultImage(context),
                         if (settingCubit.get(context).pickedFile != null)
                         uploadedImage(context),
-                        SizedBox(height: KSize.getProportionateScreenHeight(10),),
+                        SizedBox(height: 10.h,),
                         uploadImageText(context),
-                        SizedBox(height: KSize.getProportionateScreenHeight(10),),
+                        SizedBox(height: 10.h,),
                         nameRow(context),
-                        SizedBox(height: KSize.getProportionateScreenHeight(6),),
+                        SizedBox(height: 6.h,),
                         separator(context),
                         emailRow(context),
-                        SizedBox(height: KSize.getProportionateScreenHeight(6),),
+                        SizedBox(height: 6.h),
                         separator(context),
                         phoneRow(context),
-                        SizedBox(height: KSize.getProportionateScreenHeight(6),),
+                        SizedBox(height: 6.h,),
                         separator(context),
                         locationRow(context),
-                        SizedBox(height: KSize.getProportionateScreenHeight(6),),
+                        SizedBox(height: 6.h,),
                         separator(context),
-                        SizedBox(height: KSize.getProportionateScreenHeight(6),),
+                        SizedBox(height: 6.h,),
                         genderRow(context),
-                        SizedBox(height: KSize.getProportionateScreenHeight(15),),
-                        separator(context),
                         const Spacer(),
                         saveButton(context),
-                        SizedBox(height: KSize.getProportionateScreenHeight(15))
+                        SizedBox(height: 15.h)
                       ],
                     ),
                   ),
@@ -113,16 +113,18 @@ class accountInfoScreen extends StatelessWidget {
       builder: (context,state){
         return Center(
           child: Container(
-              width: KSize.screenWidth > 380
-                  ? KSize.getProportionateScreenWidth(100)
-                  : KSize.getProportionateScreenWidth(150),
-              height: (KSize.screenWidth > 400 && KSize.screenHeight > 550)
-                  ? KSize.getProportionateScreenWidth(50)
-                  : KSize.getProportionateScreenHeight(100),
+              width:100.w,
+              // KSize.screenWidth > 380
+              //     ? KSize.getProportionateScreenWidth(100)
+              //     : KSize.getProportionateScreenWidth(150),
+              height:90.h,
+              // (KSize.screenWidth > 400 && KSize.screenHeight > 550)
+              //     ? KSize.getProportionateScreenWidth(50)
+              //     : KSize.getProportionateScreenHeight(100),
               clipBehavior: Clip.antiAliasWithSaveLayer,
               decoration: BoxDecoration(
                   color: Colors.white,
-                  borderRadius: BorderRadius.circular(69)
+                  borderRadius: BorderRadius.circular(69.r)
               ),
               child: Image.file(settingCubit.get(context).fileToDisplay!,
                 fit: BoxFit.fill,
@@ -130,7 +132,6 @@ class accountInfoScreen extends StatelessWidget {
           ),
         );
       },
-
     );
   }
 
@@ -138,15 +139,17 @@ class accountInfoScreen extends StatelessWidget {
   Center defaultImage(BuildContext context) {
     return Center(
       child: Container(
-          width: KSize.screenWidth > 380
-              ? KSize.getProportionateScreenWidth(100)
-              : KSize.getProportionateScreenWidth(150),
-          height: (KSize.screenWidth > 400 && KSize.screenHeight > 550)
-              ? KSize.getProportionateScreenWidth(50)
-              : KSize.getProportionateScreenHeight(100),
+          width:100.w,
+          // KSize.screenWidth > 380
+          //     ? KSize.getProportionateScreenWidth(100)
+          //     : KSize.getProportionateScreenWidth(150),
+          height:90.h,
+          // (KSize.screenWidth > 400 && KSize.screenHeight > 550)
+          //     ? KSize.getProportionateScreenWidth(50)
+          //     : KSize.getProportionateScreenHeight(100),
         decoration: BoxDecoration(
           color: Colors.white,
-          borderRadius: BorderRadius.circular(69),
+          borderRadius: BorderRadius.circular(69.r),
         ),
         child: const Image(image:AssetImage(KString.defaultImageAccountInfo),
           fit: BoxFit.fill,
@@ -166,9 +169,7 @@ class accountInfoScreen extends StatelessWidget {
             },
             child: Text(KString.uploadImage,
               style: GoogleFonts.ibmPlexSansKr().copyWith(
-                  fontSize: KSize.screenWidth < 400
-                      ? 14
-                      : KSize.getProportionateScreenWidth(10),
+                  fontSize:14.sp,
                 color: KColors.greenColorWithOpacity,
                 fontWeight: FontWeight.w500)));
       },
@@ -182,26 +183,24 @@ class accountInfoScreen extends StatelessWidget {
        return Row(
          children: [
            SizedBox(
-             width: KSize.getProportionateScreenHeight(60),
+             width: 60.w,
              child: Text(
                KString.name,
                style: GoogleFonts.ibmPlexSansKr().copyWith(
-                   fontSize: 16,
+                   fontSize: 14.sp,
                    fontWeight: FontWeight.w400,
                    color: KColors.greyColorWithNotOpacityThink
                ),
              ),
            ),
-           SizedBox(width: KSize.getProportionateScreenWidth(30),),
+           SizedBox(width: 30.w),
            Expanded(
              child: SizedBox(
-               width: 200,
+               width: 200.w,
                child: TextFormField(
                  controller: settingCubit.get(context).nameTextEditingController,
-                 style:  GoogleFonts.ibmPlexSansKr().copyWith(
-                     fontSize: KSize.screenWidth < 400
-                         ? 16
-                         : KSize.getProportionateScreenWidth(5),
+                 style: GoogleFonts.ibmPlexSansKr().copyWith(
+                     fontSize: 15.sp,
                      fontWeight: FontWeight.w400,
                      color: KColors.greyColorWithNotOpacityThink
                  ),
@@ -209,9 +208,7 @@ class accountInfoScreen extends StatelessWidget {
                      border: InputBorder.none,
                      hintText: state is getAccountInfoSuccessState ?settingCubit.get(context).userData!.name : KString.name,
                      hintStyle:GoogleFonts.ibmPlexSansKr().copyWith(
-                         fontSize: KSize.screenWidth < 400
-                             ? 16
-                             : KSize.getProportionateScreenWidth(5),
+                         fontSize: 15.sp,
                          fontWeight: FontWeight.w400,
                          color: KColors.greyColorWithNotOpacityThink
                      )
@@ -232,26 +229,24 @@ class accountInfoScreen extends StatelessWidget {
        return Row(
          children: [
            SizedBox(
-             width: KSize.getProportionateScreenHeight(60),
+             width: 60.w,
              child: Text(
                KString.email,
                style: GoogleFonts.ibmPlexSansKr().copyWith(
-                   fontSize: 16,
+                   fontSize: 14.sp,
                    fontWeight: FontWeight.w400,
                    color: KColors.greyColorWithNotOpacityThink
                ),
              ),
            ),
-           SizedBox(width: KSize.getProportionateScreenWidth(30),),
+           SizedBox(width: 30.w),
            Expanded(
              child: SizedBox(
-               width: 200,
+               width: 200.w,
                child: TextFormField(
                  controller: settingCubit.get(context).emailTextEditingController,
                  style:  GoogleFonts.ibmPlexSansKr().copyWith(
-                     fontSize: KSize.screenWidth < 400
-                         ? 16
-                         : KSize.getProportionateScreenWidth(5),
+                     fontSize: 15.sp,
                      fontWeight: FontWeight.w400,
                      color: KColors.greyColorWithNotOpacityThink
                  ),
@@ -259,9 +254,7 @@ class accountInfoScreen extends StatelessWidget {
                      border: InputBorder.none,
                      hintText: state is getAccountInfoSuccessState ?settingCubit.get(context).userData!.email : KString.email,
                      hintStyle: GoogleFonts.ibmPlexSansKr().copyWith(
-                         fontSize: KSize.screenWidth < 400
-                             ? 16
-                             : KSize.getProportionateScreenWidth(5),
+                         fontSize: 15.sp,
                          fontWeight: FontWeight.w400,
                          color: KColors.greyColorWithNotOpacityThink
                      )
@@ -282,26 +275,24 @@ class accountInfoScreen extends StatelessWidget {
         return Row(
           children: [
             SizedBox(
-              width: KSize.getProportionateScreenHeight(60),
+              width: 60.w,
               child: Text(
                 KString.phone,
                 style: GoogleFonts.ibmPlexSansKr().copyWith(
-                    fontSize: 16,
+                    fontSize: 14.sp,
                     fontWeight: FontWeight.w400,
                     color: KColors.greyColorWithNotOpacityThink
                 ),
               ),
             ),
-            SizedBox(width: KSize.getProportionateScreenWidth(30),),
+            SizedBox(width: 30.w),
             Expanded(
               child: SizedBox(
-                width: 200,
+                width: 200.w,
                 child: TextFormField(
                   controller: settingCubit.get(context).phoneTextEditingController,
                   style:  GoogleFonts.ibmPlexSansKr().copyWith(
-                      fontSize: KSize.screenWidth < 400
-                          ? 16
-                          : KSize.getProportionateScreenWidth(5),
+                      fontSize: 15.sp,
                       fontWeight: FontWeight.w400,
                       color: KColors.greyColorWithNotOpacityThink
                   ),
@@ -309,9 +300,7 @@ class accountInfoScreen extends StatelessWidget {
                       border: InputBorder.none,
                       hintText: state is getAccountInfoSuccessState ?settingCubit.get(context).userData!.phone : KString.phone,
                       hintStyle: GoogleFonts.ibmPlexSansKr().copyWith(
-                          fontSize: KSize.screenWidth < 400
-                              ? 16
-                              : KSize.getProportionateScreenWidth(5),
+                          fontSize:15.sp,
                           fontWeight: FontWeight.w400,
                           color: KColors.greyColorWithNotOpacityThink
                       )
@@ -332,26 +321,24 @@ class accountInfoScreen extends StatelessWidget {
         return Row(
           children: [
             SizedBox(
-              width: KSize.getProportionateScreenHeight(60),
+              width: 60.w,
               child: Text(
                 KString.location,
                 style: GoogleFonts.ibmPlexSansKr().copyWith(
-                    fontSize: 13,
+                    fontSize: 12.sp,
                     fontWeight: FontWeight.w400,
                     color: KColors.greyColorWithNotOpacityThink
                 ),
               ),
             ),
-            SizedBox(width: KSize.getProportionateScreenWidth(30),),
+            SizedBox(width: 30.w),
             Expanded(
               child: SizedBox(
-                width: 200,
+                width: 200.w,
                 child: TextFormField(
                   controller: settingCubit.get(context).locationTextEditingController,
                   style: GoogleFonts.ibmPlexSansKr().copyWith(
-                      fontSize: KSize.screenWidth < 400
-                          ? 16
-                          : KSize.getProportionateScreenWidth(5),
+                      fontSize: 15.sp,
                       fontWeight: FontWeight.w400,
                       color: KColors.greyColorWithNotOpacityThink
                   ),
@@ -359,9 +346,7 @@ class accountInfoScreen extends StatelessWidget {
                       border: InputBorder.none,
                       hintText: state is getAccountInfoSuccessState ?settingCubit.get(context).userData!.address : KString.location,
                       hintStyle: GoogleFonts.ibmPlexSansKr().copyWith(
-                          fontSize: KSize.screenWidth < 400
-                              ? 16
-                              : KSize.getProportionateScreenWidth(5),
+                          fontSize:15.sp,
                           fontWeight: FontWeight.w400,
                           color: KColors.greyColorWithNotOpacityThink
                       )
@@ -382,26 +367,24 @@ class accountInfoScreen extends StatelessWidget {
         return Row(
           children: [
             SizedBox(
-              width: KSize.getProportionateScreenHeight(60),
+              width: 60.w,
               child: Text(
                 KString.gender,
                 style: GoogleFonts.ibmPlexSansKr().copyWith(
-                    fontSize: 15,
+                    fontSize: 14.sp,
                     fontWeight: FontWeight.w400,
                     color: KColors.greyColorWithNotOpacityThink
                 ),
               ),
             ),
-            SizedBox(width: KSize.getProportionateScreenWidth(30),),
+            SizedBox(width: 30.w),
             if(state is getAccountInfoErrorState||state is getAccountInfoOnCatchErrorState)
               Expanded(
                 child: SizedBox(
-                width: 200,
+                width: 200.w,
                     child:  Text(KString.gender,
                     style:  GoogleFonts.ibmPlexSansKr().copyWith(
-                        fontSize: KSize.screenWidth < 400
-                            ? 16
-                            : KSize.getProportionateScreenWidth(5),
+                        fontSize: 15.sp,
                         fontWeight: FontWeight.w400,
                         color: KColors.greyColorWithNotOpacityThink
                     ),
@@ -411,12 +394,10 @@ class accountInfoScreen extends StatelessWidget {
             if(state is getAccountInfoSuccessState)
             Expanded(
               child: SizedBox(
-                  width: 200,
+                  width: 200.w,
                   child: Text(
                       style: GoogleFonts.ibmPlexSansKr().copyWith(
-                      fontSize: KSize.screenWidth < 400
-                          ? 16
-                          : KSize.getProportionateScreenWidth(5),
+                      fontSize: 15.sp,
                       fontWeight: FontWeight.w400,
                       color: KColors.greyColorWithNotOpacityThink
                   ),
@@ -435,15 +416,11 @@ class accountInfoScreen extends StatelessWidget {
       listener: (context,state){},
       builder: (context,state){
         return Container(
-          width: KSize.screenWidth > 400
-              ? KSize.getProportionateScreenWidth(200)
-              : double.infinity,
-          height: (KSize.screenWidth > 400 && KSize.screenHeight > 550)
-              ? 50
-              : KSize.getProportionateScreenHeight(55),
+          width: double.infinity,
+          height: 50.h,
           decoration: BoxDecoration(
               color: KColors.greenColor,
-            borderRadius: BorderRadius.circular(16)
+            borderRadius: BorderRadius.circular(16.r)
           ),
           child: MaterialButton(
             onPressed:
@@ -455,7 +432,7 @@ class accountInfoScreen extends StatelessWidget {
             },
             child: Text(KString.save,
               style: GoogleFonts.ibmPlexSansKr().copyWith(
-                  fontSize: 14,
+                  fontSize: 14.sp,
                   fontWeight: FontWeight.w500,
                   color: KColors.blackColorWithNotOpacity
               ),
@@ -468,13 +445,13 @@ class accountInfoScreen extends StatelessWidget {
 
   Padding separator (BuildContext context){
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 24.0),
+      padding:  EdgeInsets.symmetric(horizontal: 24.w),
       child: Container(
-        height: 1,
+        height: 1.h,
         width: double.infinity,
         decoration: BoxDecoration(
             color: KColors.greyOfWhite,
-            borderRadius: BorderRadius.circular(10)
+            borderRadius: BorderRadius.circular(10.r)
         ),
       ),
     );
