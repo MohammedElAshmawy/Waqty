@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:wqty/core/theme/app_colors/app_colors_white_theme.dart';
 import 'package:wqty/core/utils/app_constant.dart';
-import 'package:wqty/core/utils/app_size.dart';
 import 'package:wqty/core/utils/app_strings.dart';
 import 'package:wqty/home/presentation/controller/cuibit/home_cubit.dart';
 import 'package:wqty/home/presentation/controller/state/home_state.dart';
@@ -15,70 +15,55 @@ class AllReviewsScreen extends StatelessWidget {
 ///To Do blocConsumer
   @override
   Widget build(BuildContext context) {
-
     return Scaffold(
       appBar: AppBar(
         backgroundColor: KColors.backgroundColor,
+        surfaceTintColor: KColors.backgroundColor,
+        shadowColor: KColors.backgroundColor,
         elevation: 0,
         leading: IconButton(
-          icon: const Icon(
+          icon: Icon(
             Icons.arrow_back_ios_new_rounded,
-            size: 24,
-            color: Colors.black,
+            size: 18.r,
+            color: KColors.blackColor,
           ),
           onPressed: () {
-            Navigator.of(context).pop();
+            Navigator.of(context).pop(context);
           },
         ),
       ),
       body: Padding(
-        padding: const EdgeInsets.only(bottom: 24.0),
+        padding: EdgeInsets.symmetric(horizontal: 24.w),
         child: Stack(
+          alignment: Alignment.topCenter,
           children: [
             SingleChildScrollView(
-              padding: EdgeInsets.symmetric(
-                  horizontal: KSize.getProportionateScreenWidth(24),
-                  vertical: KSize.getProportionateScreenHeight(20)),
               physics: const BouncingScrollPhysics(),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
+                  SizedBox(height: 30.h),
                   allReviewMethod(context),
-                  SizedBox(
-                    height: KSize.getProportionateScreenHeight(20),
-                  ),
+                  SizedBox(height: 20.h),
                   reviewsWidget(context),
-                  SizedBox(
-                    height: KSize.getProportionateScreenHeight(30),
-                  ),
-                  // reviewButton(context),
+                  SizedBox(height: 50.h),
                 ],
               ),
             ),
             reviewButtonWidget(context),
-
           ],
         ),
       ),
 
     );
   }
-
-  Align reviewButtonWidget(BuildContext context) {
-    return Align(
-            alignment: Alignment.bottomCenter,
-            child: Padding(
-              padding:  EdgeInsets.symmetric(horizontal: KSize.getProportionateScreenWidth(24)),
-              child: ButtonHome(
-                state: "",
-                child: const Text(KString.allReviewsButtonAgoText),
-                onPressed: () {
-                  HomeCubit.get(context).clearReview();
-                  KConstant.navigateToNextScreen(context, const WriteReviewScreen());
-
-                },
-              ),
-            ),
+  Text allReviewMethod(BuildContext context) {
+    return Text(
+      KString.allReviewsText,
+      style: Theme.of(context).textTheme.headlineLarge!.copyWith(
+        fontSize: 24.sp,
+        color: KColors.blackColorWithNotOpacity,
+      ),
     );
   }
 
@@ -95,15 +80,15 @@ class AllReviewsScreen extends StatelessWidget {
       builder: (context, state) {
         return ListView.separated(
           shrinkWrap: true,
-          physics: const BouncingScrollPhysics(),
+          physics: const NeverScrollableScrollPhysics(),
           separatorBuilder: (context, index) {
             return SizedBox(
-              height: KSize.getProportionateScreenHeight(20),
+              height: 20.h,
             );
           },
           itemBuilder: (context, index) {
             return ReviewDesign(
-                details: false,
+                details: true,
                 review: HomeCubit.get(context).providerDetails.reviews![index]);
           },
           itemCount: HomeCubit.get(context).providerDetails.reviews!.length,
@@ -112,16 +97,25 @@ class AllReviewsScreen extends StatelessWidget {
     );
   }
 
-  Text allReviewMethod(BuildContext context) {
-    return Text(
-      KString.allReviewsText,
-      style: Theme.of(context).textTheme.headlineLarge!.copyWith(
-            fontSize: KSize.screenWidth > 400
-                ? 24
-                : KSize.getProportionateScreenWidth(24),
-            color: KColors.blackColorWithNotOpacity,
-          ),
+  Align reviewButtonWidget(BuildContext context) {
+    return Align(
+            alignment: Alignment.bottomCenter,
+            child: Padding(
+              padding: EdgeInsets.only(bottom: 30.h),
+              child: ButtonHome(
+                state: "",
+                child: const Text(KString.allReviewsButtonAgoText),
+                onPressed: () {
+                  HomeCubit.get(context).clearReview();
+                  KConstant.navigateToNextScreen(context, const WriteReviewScreen());
+                },
+              ),
+            ),
     );
   }
+
+
+
+
 
 }

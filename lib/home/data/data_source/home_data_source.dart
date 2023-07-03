@@ -99,6 +99,7 @@ class HomeDataSource implements BaseHomeDataSource {
       },
     );
     if (response.statusCode == 200) {
+
       return Right(ProviderResponseModel.fromJson(json.decode(response.body)));
     } else if (response.statusCode == 401) {
       return Left(MessageError.fromJson(json.decode(response.body)));

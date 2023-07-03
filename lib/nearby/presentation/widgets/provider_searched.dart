@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:readmore/readmore.dart';
 import 'package:wqty/core/theme/app_colors/app_colors_white_theme.dart';
 import 'package:wqty/core/utils/app_constant.dart';
+import 'package:wqty/core/utils/app_strings.dart';
 import 'package:wqty/home/presentation/controller/cuibit/home_cubit.dart';
 import 'package:wqty/home/presentation/screens/provider_details_screen.dart';
 import 'package:wqty/nearby/domain/entities/search_Location/provider.dart';
@@ -19,44 +21,43 @@ class ProviderSearched extends StatelessWidget {
         HomeCubit.get(context).getProviderDetails(item.id);
         KConstant.navigateToNextScreen(
             context,
-            ProviderDetailsScreen());
+            const ProviderDetailsScreen());
       },
       child:SingleChildScrollView(
         child: Container(
-          width: 300,
+          width: 280.w,
+          padding:EdgeInsets.symmetric(horizontal: 20.w, vertical: 20.h),
           decoration: BoxDecoration(
             color: KColors.whiteColor,
-            borderRadius: BorderRadius.circular(20),
+            borderRadius: BorderRadius.circular(20.r),
             border: Border.all(
               color: KColors.greyOfWhite,
             ),
           ),
-          child: Padding(
-            padding:const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              mainAxisAlignment: MainAxisAlignment.spaceAround,
-              children: [
-                providerData(context),
-                aboutText(context),
-                buildReadMoreText(context),
-              ],
-            ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              providerData(context),
+              SizedBox(height: 10.h,),
+              aboutText(context),
+              buildReadMoreText(context),
+            ],
           ),
         ),
       ),
     );
   }
 
-  Row providerData(BuildContext context) {
+  Row providerData(BuildContext context,) {
     return Row(
       children: [
-        const CircleAvatar(
-          backgroundColor: Colors.greenAccent,
-          radius: 25,
-        ),
-        const SizedBox(
-          width: 20,
+        CircleAvatar(
+            backgroundColor: Colors.grey[300],
+            radius: 25.r,
+            backgroundImage:
+            item.photo== null ? null : NetworkImage(item.photo!)),
+         SizedBox(
+          width: 15.w,
         ),
         providerInformation(context),
       ],
@@ -66,19 +67,19 @@ class ProviderSearched extends StatelessWidget {
   Column providerInformation(BuildContext context) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
-      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      mainAxisAlignment: MainAxisAlignment.spaceAround,
       children: [
-        Text(
-          item.name,
-          maxLines: 1,
-          overflow: TextOverflow.ellipsis,
-          style: Theme.of(context).textTheme.subtitle1!.copyWith(
-                fontSize: 18,
-                color: KColors.blackColorWithNotOpacity,
-              ),
-        ),
-        const SizedBox(
-          height: 5,
+        SizedBox(
+          width: MediaQuery.of(context).size.width*.4,
+          child: Text(
+            item.name,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: Theme.of(context).textTheme.headlineLarge!.copyWith(
+                  fontSize: 17.sp,
+                  color: KColors.blackColorWithNotOpacity,
+                ),
+          ),
         ),
         providerRateAndType(context),
       ],
@@ -91,23 +92,26 @@ class ProviderSearched extends StatelessWidget {
       children: [
         Text(
           item.specialist,
-          style: Theme.of(context).textTheme.headline1!.copyWith(
-              fontSize: 14, color: KColors.greyColorWithNotOpacityThink),
+          style: Theme.of(context).textTheme.headlineMedium!.copyWith(
+              fontSize: 14.sp,
+              color: KColors.greyColorWithNotOpacityThink,
+          ),
         ),
-        const SizedBox(
-          width: 20,
+         SizedBox(
+          width: 10.w,
         ),
         Text(
-          "${item.rate}",
-          style: Theme.of(context).textTheme.subtitle2!.copyWith(
-                fontSize: 12,
+        item.rate ==null?"0":
+          item.rate!.toStringAsFixed(1),
+          style: Theme.of(context).textTheme.displayMedium!.copyWith(
+                fontSize: 12.sp,
                 color: KColors.greenColor,
               ),
         ),
         Icon(
           Icons.star,
           color: KColors.greenColor,
-          size: 10,
+          size: 12.r,
         ),
       ],
     );
@@ -115,10 +119,10 @@ class ProviderSearched extends StatelessWidget {
 
   Text aboutText(BuildContext context) {
     return Text(
-      item.description !=null?"About":"",
-      style: Theme.of(context).textTheme.subtitle2!.copyWith(
+      item.description != null ? KString.providerDetailsAbout : "",
+      style: Theme.of(context).textTheme.displayMedium!.copyWith(
+            fontSize: 15.sp,
             color: KColors.blackColorWithNotOpacity,
-            fontSize: 15,
           ),
     );
   }
@@ -128,18 +132,18 @@ class ProviderSearched extends StatelessWidget {
       item.description??"",
       trimLines: 2,
       trimMode: TrimMode.Line,
-      trimCollapsedText: 'Read more',
-      trimExpandedText: 'Read less',
-      style: Theme.of(context).textTheme.headline1!.copyWith(
-            fontSize: 12,
+      trimCollapsedText: KString.providerDetailsReadMore,
+      trimExpandedText: KString.providerDetailsReadLess,
+      style: Theme.of(context).textTheme.headlineMedium!.copyWith(
+            fontSize: 12.sp,
             color: KColors.greyColorWithNotOpacityThink,
           ),
-      moreStyle: Theme.of(context).textTheme.subtitle2!.copyWith(
-            fontSize: 12,
+      moreStyle: Theme.of(context).textTheme.headlineMedium!.copyWith(
+            fontSize: 12.sp,
             color: KColors.blackColorWithNotOpacity,
           ),
-      lessStyle: Theme.of(context).textTheme.subtitle2!.copyWith(
-            fontSize: 12,
+      lessStyle: Theme.of(context).textTheme.headlineMedium!.copyWith(
+            fontSize: 12.sp,
             color: KColors.blackColorWithNotOpacity,
           ),
     );

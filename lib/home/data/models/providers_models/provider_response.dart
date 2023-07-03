@@ -4,14 +4,13 @@ import 'package:wqty/home/domain/entities/providers/provider_response.dart';
 class ProviderResponseModel extends ProviderResponse {
   const ProviderResponseModel({
     required super.status,
-    required super.message,
     required super.data,
   });
 
   factory ProviderResponseModel.fromJson(Map<String, dynamic> json) =>
       ProviderResponseModel(
         status: json["status"],
-        message: json["message"],
+
         data: DataModel.fromJson(json["data"]),
       );
 }

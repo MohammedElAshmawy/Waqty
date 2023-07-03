@@ -7,12 +7,14 @@ import 'package:wqty/home/data/data_source/home_data_source.dart';
 import 'package:wqty/home/data/models/appointment_models/appointment_response_model.dart';
 import 'package:wqty/home/data/models/categories_models/categories_response_model.dart';
 import 'package:wqty/home/data/models/errors_response_models/error_response_unauthenticated_model.dart';
+import 'package:wqty/home/data/models/popular_provider_model/popular_response_model.dart';
 import 'package:wqty/home/data/models/provider_times_model/provider_times_response_model.dart';
 import 'package:wqty/home/data/models/providers_details_models/provider_details_response_model.dart';
 import 'package:wqty/home/data/models/providers_models/provider_response.dart';
 import 'package:wqty/home/data/models/search_models/search_response_model.dart';
 import 'package:wqty/home/data/models/sub_categories_models/sub_categories_response_model.dart';
 import 'package:wqty/home/domain/entities/Last_appointment/Last_appointment.dart';
+import 'package:wqty/home/domain/entities/categories/categories_response.dart';
 import 'package:wqty/home/domain/repository/base_home_repository.dart';
 import 'package:wqty/home/domain/use_cases/add_appointment_use_case.dart';
 import 'package:wqty/home/domain/use_cases/add_review_use_case.dart';
@@ -31,6 +33,11 @@ class HomeRepository extends BaseHomeRepository {
     } on ServerException catch (failure) {
       return Left(ServerFailure(message: failure.serverFailure.message));
     }
+  }
+  @override
+  Future<Either<Failure, PopularResponseModel>> getPopularProviders() {
+    // TODO: implement getPopularProviders
+    throw UnimplementedError();
   }
 
   @override
@@ -107,4 +114,6 @@ class HomeRepository extends BaseHomeRepository {
       return Left(ServerFailure(message: failure.serverFailure.message));
     }
   }
+
+
 }

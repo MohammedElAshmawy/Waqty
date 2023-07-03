@@ -1,12 +1,13 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:wqty/core/utils/app_strings.dart';
 
 import '../../../core/theme/app_colors/app_colors_white_theme.dart';
 
-class AppBarAuthentication extends StatelessWidget
-    implements PreferredSizeWidget {
+class AppBarNearby extends StatelessWidget implements PreferredSizeWidget {
   final double height;
 
-  const AppBarAuthentication({
+  const AppBarNearby({
     Key? key,
      this.height =kToolbarHeight,
   }) : super(key: key);
@@ -14,18 +15,39 @@ class AppBarAuthentication extends StatelessWidget
   @override
   Widget build(BuildContext context) {
     return AppBar(
-      elevation: 0.0,
       backgroundColor: KColors.backgroundColor,
-      leading: IconButton(
-        onPressed: () {
-          Navigator.of(context).pop();
-        },
-        icon: Icon(
-          Icons.arrow_back_ios_outlined,
-          size: 22,
-          color: KColors.blackColor,
+      surfaceTintColor: KColors.backgroundColor,
+      shadowColor: KColors.backgroundColor,
+      elevation: 0.0,
+      leading: Padding(
+        padding:  EdgeInsets.only(left: 20.0.w),
+        child: Icon(
+          Icons.location_on,
+          size: 30.r,
+          color: KColors.blackColorWithNotOpacity,
         ),
       ),
+      title: Text(
+        KString.address,
+        style: Theme.of(context).textTheme.displayMedium!.copyWith(
+          fontSize: 15.sp,
+          color: KColors.greyColorWithNotOpacityThink,
+        ),
+      ),
+      actions: [
+        IconButton(
+          icon: Icon(
+            Icons.notifications,
+            size: 25.r,
+            color: KColors.blackColorWithNotOpacity,
+          ),
+          onPressed: () {
+            ///
+          },
+        ),
+        SizedBox(width: 10.w,),
+      ],
+      centerTitle: false,
     );
   }
 

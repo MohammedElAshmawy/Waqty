@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:hexcolor/hexcolor.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:wqty/core/theme/app_colors/app_colors_white_theme.dart';
-import 'package:wqty/core/utils/app_size.dart';
 
 class ButtonHome extends StatelessWidget {
   final String state;
@@ -17,37 +16,17 @@ class ButtonHome extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return SizedBox(
-      height: (KSize.screenWidth > 500 && KSize.screenHeight > 550)
-          ? 50
-          : KSize.getProportionateScreenHeight(55),
-      width: KSize.screenWidth > 500
-          ? KSize.getProportionateScreenWidth(200)
-          : double.infinity,
+    return Container(
+      height: 50.h,
+      width: double.infinity,
+      padding: EdgeInsets.symmetric(horizontal: 8.w),
       child: ElevatedButton(
         style: state == "OnLoadingState"
-            ? ButtonStyle(
-                textStyle: MaterialStateProperty.all(
-                  TextStyle(
-                    fontSize: (KSize.screenWidth > 400 &&
-                            KSize.screenHeight > 550)
-                        ? 16
-                        : ((KSize.screenWidth + KSize.screenHeight) / 2) * .02,
-                  ),
-                ),
-                elevation: MaterialStateProperty.all(0),
-                backgroundColor: MaterialStateProperty.all(KColors.greenWithOpacityColor),
-              )
-            : ButtonStyle(
-                textStyle: MaterialStateProperty.all(
-                  TextStyle(
-                    fontSize: (KSize.screenWidth > 400 &&
-                            KSize.screenHeight > 550)
-                        ? 16
-                        : ((KSize.screenWidth + KSize.screenHeight) / 2) * .033,
-                  ),
-                ),
-              ),
+            ? Theme.of(context).elevatedButtonTheme.style!.copyWith(
+                  backgroundColor:
+                      MaterialStateProperty.all(KColors.greenWithOpacityColor),
+                )
+            : Theme.of(context).elevatedButtonTheme.style,
         onPressed: () => onPressed(),
         child: child,
       ),

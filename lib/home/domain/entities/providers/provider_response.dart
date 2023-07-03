@@ -3,17 +3,15 @@ import 'package:wqty/home/domain/entities/provider.dart';
 
 class ProviderResponse extends Equatable {
   final bool status;
-  final String message;
   final Data data;
 
   const ProviderResponse({
     required this.status,
-    required this.message,
     required this.data,
   });
 
   @override
-  List<Object> get props => [status, message, data];
+  List<Object> get props => [status, data];
 }
 
 class Data extends Equatable {

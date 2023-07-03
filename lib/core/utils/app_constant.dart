@@ -1,16 +1,18 @@
 
 import 'package:flutter/material.dart';
 import 'package:geocoding/geocoding.dart';
-import 'package:geolocator/geolocator.dart';
 import 'package:intl/intl.dart';
 import 'package:toast/toast.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:wqty/core/services/services_Locator.dart';
 import 'package:wqty/core/theme/app_colors/app_colors_white_theme.dart';
-import 'package:wqty/home/presentation/screens/home_screen.dart';
-import 'package:wqty/nearby/presentation/screens/nearby_screen.dart';
+import 'package:wqty/home/presentation/screens/home_screen_body.dart';
+import 'package:wqty/home/presentation/widgets/home_app_bar.dart';
+import 'package:wqty/nearby/presentation/screens/nearby_screen_body.dart';
+import 'package:wqty/nearby/presentation/widgets/appBar_nearby.dart';
 import 'package:wqty/schedule/presentation/screens/schedule_screen_body.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:wqty/schedule/presentation/widgets/schedule_app_bar.dart';
 
 import '../../Authentication/presentation/Widgets/custom_on_boarding.dart';
 import '../../settings/presentation/screens/setting_body_screen.dart';
@@ -103,12 +105,11 @@ class KConstant {
   static Future<String> getLocationFromCoordinates(double latitude, double longitude) async {
     try {
       List<Placemark> placeMarks = await placemarkFromCoordinates(latitude, longitude);
-
       if (placeMarks != null && placeMarks.isNotEmpty) {
         Placemark placeMark = placeMarks[0];
-        String address = '${placeMark.name!}, ${placeMark.subLocality!}, ${placeMark.locality!}, ${placeMark.administrativeArea!}, ${placeMark.country!}';
-        print(address);
-        return address;
+        String address = '${placeMark.administrativeArea!.replaceAll("Governorate", "")},${placeMark.country!}';
+        KString.address= address;
+        return  address;
       }
     } catch (e) {
       print('Error retrieving location: $e');
@@ -122,7 +123,7 @@ class KConstant {
     if (daysLeft == 0) {
       return KString.allReviewsTodayText;
     } else if (daysLeft <= 30) {
-      return "$daysLeft${KString.allReviewsDaysAgoText}";
+      return "$daysLeft ${KString.allReviewsDaysAgoText}";
     } else {
       return '${daysLeft ~/ 30} months left';
     }
@@ -134,7 +135,11 @@ class KConstant {
     int remainingSeconds = seconds % 60;
     return "${hours.toString().padLeft(2, '0')} hr. ${minutes.toString().padLeft(2, '0')} min. ${remainingSeconds.toString().padLeft(2, '0')} sec";
   }
-
+  static List bottomNavBarAppBarList = const [
+    AppBarHome(),
+    ScheduleAppBar(),
+    AppBarNearby(),
+  ];
   static List bottomNavBarBodyList = const [
     HomeBodyScreen(),
     ScheduleBody(),
@@ -154,17 +159,17 @@ class KConstant {
       MaterialPageRoute(builder: (context) => nextScreen),
     );
   }
-  static SizedBox sizedBox(double height){
-    return  SizedBox(height: height,);
-  }
-  static Expanded expandedSizedBox(int flex ,{double height=0}){
-   return Expanded(
-     flex: flex,
-     child:  SizedBox(
-       height: height,
-     ),
-   );
-  }
+  // static SizedBox sizedBox(double height){
+  //   return  SizedBox(height: height,);
+  // }
+  // static Expanded expandedSizedBox(int flex ,{double height=0}){
+  //  return Expanded(
+  //    flex: flex,
+  //    child:  SizedBox(
+  //      height: height,
+  //    ),
+  //  );
+  // }
   /// To-Do
   /// toast Position
   static void toast(String message){
