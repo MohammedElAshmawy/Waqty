@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:wqty/core/theme/app_colors/app_colors_white_theme.dart';
 import 'package:wqty/core/utils/app_size.dart';
 import 'package:wqty/core/utils/app_strings.dart';
@@ -18,10 +19,13 @@ class SearchScreen extends StatelessWidget {
     return Scaffold(
       backgroundColor: KColors.backgroundColor,
       appBar: AppBar(
+        backgroundColor: KColors.backgroundColor,
+        surfaceTintColor: KColors.backgroundColor,
+        shadowColor: KColors.backgroundColor,
         leading: IconButton(
-          icon: const Icon(
+          icon:  Icon(
             Icons.arrow_back_ios_new_rounded,
-            size: 24,
+            size: 18.r,
             color: Colors.black,
           ),
           onPressed: () {
@@ -30,38 +34,30 @@ class SearchScreen extends StatelessWidget {
         ),
         title: Text(
           KString.homeSearch,
-          style: Theme.of(context).textTheme.subtitle1!.copyWith(
-                fontSize: 15,
+          style: Theme.of(context).textTheme.displayMedium!.copyWith(
+                fontSize: 16.sp,
                 color: KColors.blackColorWithNotOpacity,
               ),
         ),
         centerTitle: true,
       ),
       body: Padding(
-        padding: EdgeInsets.symmetric(
-            horizontal: KSize.getProportionateScreenWidth(24)),
-        child: SingleChildScrollView(
-          physics: const NeverScrollableScrollPhysics(),
-          child: Column(
-            children: [
-              SizedBox(
-                height: KSize.getProportionateScreenHeight(20),
-              ),
-              SearchByNameOrCategory(
-                  ///
-                  nameForName: true,
-                  textController: HomeCubit.get(context).searchTextController,
-                  globalKey: HomeCubit.get(context).searchGlobalKey,
-                  isSearch: true,
-                  onSubmitted: (String? value) {
-                    HomeCubit.get(context).search();
-                  }),
-              SizedBox(
-                height: KSize.getProportionateScreenHeight(20),
-              ),
-              providerSearchedWidget()
-            ],
-          ),
+          padding: EdgeInsets.symmetric(horizontal: 24.w),
+        child: Column(
+          children: [
+            SizedBox(height: 40.h),
+            SearchByNameOrCategory(
+                ///
+                nameForName: true,
+                textController: HomeCubit.get(context).searchTextController,
+                globalKey: HomeCubit.get(context).searchGlobalKey,
+                isSearch: true,
+                onSubmitted: (String? value) {
+                  HomeCubit.get(context).search();
+                }),
+            SizedBox(height: 30.h),
+            Expanded(child: providerSearchedWidget())
+          ],
         ),
       ),
     );
@@ -79,32 +75,26 @@ class SearchScreen extends StatelessWidget {
           List<Provider> providers = HomeCubit.get(context).searchProviders;
           return (HomeCubit.get(context).searchTextController.text.isEmpty ||
                   HomeCubit.get(context).searchProviders.isEmpty)
-              ? noItemWidget()
+              ? Center(child: noItemWidget())
               : state is OnSearchLoadingState
-                  ? onLoadingWidget()
+                  ? Center(child: onLoadingWidget())
                   : searchDataWidget(providers, context);
         });
   }
 
-  SizedBox searchDataWidget(List<Provider> providers, BuildContext context) {
-    return SizedBox(
-      height: KSize.screenHeight - KSize.getProportionateScreenHeight(210),
-      child: Scrollbar(
-        thickness: 7,
-        child: ListView.separated(
-          shrinkWrap: true,
-          physics: const BouncingScrollPhysics(),
-          itemBuilder: (context, index) {
-            return ProviderDesign(provider: providers[index]);
-          },
-          separatorBuilder: (context, index) {
-            return SizedBox(
-              height: KSize.getProportionateScreenHeight(15),
-            );
-          },
-          itemCount: HomeCubit.get(context).searchProviders.length,
-        ),
-      ),
+  Widget searchDataWidget(List<Provider> providers, BuildContext context) {
+    return ListView.separated(
+      shrinkWrap: true,
+      physics: const BouncingScrollPhysics(),
+      itemBuilder: (context, index) {
+        return ProviderDesign(provider: providers[index]);
+      },
+      separatorBuilder: (context, index) {
+        return SizedBox(
+          height: 20.h,
+        );
+      },
+      itemCount: HomeCubit.get(context).searchProviders.length,
     );
   }
 

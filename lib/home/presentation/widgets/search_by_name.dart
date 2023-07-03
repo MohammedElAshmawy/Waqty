@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:wqty/core/theme/app_colors/app_colors_white_theme.dart';
-import 'package:wqty/core/utils/app_size.dart';
 import 'package:wqty/core/utils/app_strings.dart';
 
 class SearchByNameOrCategory extends StatelessWidget {
@@ -33,14 +33,7 @@ class SearchByNameOrCategory extends StatelessWidget {
         enableSuggestions: true,
         keyboardType: TextInputType.text,
         style: Theme.of(context).textTheme.headlineMedium!.copyWith(
-              fontSize: (KSize.screenWidth > 400 && KSize.screenHeight > 550)
-                  ? 16
-                  : KSize.screenWidth > 400
-                      ? KSize.getProportionateScreenHeight(16)
-                      : KSize.screenHeight > 400
-                          ? KSize.getProportionateScreenWidth(16)
-                          : ((KSize.screenWidth + KSize.screenHeight) / 2) *
-                              .020001,
+              fontSize: 16.sp,
               color: KColors.greyColorWithNotOpacityThink,
             ),
         onFieldSubmitted: (String? value) {
@@ -62,25 +55,19 @@ class SearchByNameOrCategory extends StatelessWidget {
   InputDecoration searchInputDecoration(BuildContext context) {
     return InputDecoration(
       prefixIcon: const Icon(Icons.search),
+      ///
       suffixIcon: Image.asset("assets/images/search_filter.png"),
       hintText: KString.homeSearch,
       hintStyle: Theme.of(context).textTheme.headlineMedium!.copyWith(
-            fontSize: (KSize.screenWidth > 400 && KSize.screenHeight > 550)
-                ? 16
-                : KSize.screenWidth > 400
-                    ? KSize.getProportionateScreenHeight(16)
-                    : KSize.screenHeight > 400
-                        ? KSize.getProportionateScreenWidth(16)
-                        : ((KSize.screenWidth + KSize.screenHeight) / 2) *
-                            .020001,
+            fontSize: 16.sp,
             color: KColors.greyColorWithNotOpacityThink,
           ),
-      contentPadding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+      contentPadding:  EdgeInsets.symmetric(horizontal: 10.w, vertical: 5.h),
       filled: true,
       fillColor: KColors.whiteColor,
-      enabledBorder: textFormFieldBorder(KColors.greyOfWhite, 50),
-      disabledBorder: textFormFieldBorder(KColors.greyOfWhite, 50),
-      focusedBorder: textFormFieldBorder(KColors.greyOfWhite, 50),
+      enabledBorder: textFormFieldBorder(KColors.greyOfWhite, 12.r),
+      disabledBorder: textFormFieldBorder(KColors.greyOfWhite, 12.r),
+      focusedBorder: textFormFieldBorder(KColors.greyOfWhite, 12.r),
     );
   }
 
