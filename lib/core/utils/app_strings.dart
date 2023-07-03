@@ -12,6 +12,8 @@ class KString {
   static const onBoarding2Image = "assets/images/OnBoard2.png";
   static const onBoarding3Image = "assets/images/OnBoard3.png";
   static const errorImage=  "assets/images/error_image.png";
+  static const reminderImage=  "assets/images/reminder_icon.png";
+
   ///
   static const popularImage=  "assets/images/popular_image.png";
   static const defaultImageAccountInfo=  "assets/images/male.png";
@@ -27,6 +29,18 @@ class KString {
   static const textRegister = "Register";
   static const textStartSearch="Or Start to ";
   static const textSearchNow="Search Now";
+
+  static const notification="Notifications";
+  static const reminderForAppointment="Reminder for appointment";
+  static const appointmentSet="Appointment set";
+  static const appointmentCancel="Appointment cancel";
+  static const today="Today";
+  static const deleteAll="Delete all";
+  static const yesterday="Yesterday";
+  static const youSetReminder="You set reminder for your appointment today!";
+  static const appointmentSetIcon="assets/images/appointment_set.png";
+  static const appointmentCancelIcon="assets/images/appoinement_cancel.png";
+
 
   static const error404="Error 404";
   static const backToHome="Back to Home";

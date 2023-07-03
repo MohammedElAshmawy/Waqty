@@ -87,7 +87,6 @@ class settingCubit extends Cubit<settingStates>{
       });
     }).catchError((e) {
       emit(updatePasswordCatchErrorState());
-      print(e.toString());
     });
   }
 

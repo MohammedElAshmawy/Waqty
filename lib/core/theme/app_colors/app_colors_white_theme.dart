@@ -51,6 +51,7 @@ class KColors{
   static Color appointmentConfirmationColor=HexColor("49505B");
   static Color writeReviewColor=HexColor("818385");
   static Color scheduleCancelColor=HexColor("FFF7F7");
+  static Color deleteAllRedColor=HexColor("F44B4B");
 
 
 

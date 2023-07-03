@@ -20,8 +20,7 @@ abstract class BaseSettingRemoteDataSource{
 class SettingRemoteDataSource implements BaseSettingRemoteDataSource{
   @override
   Future<Either<ErrorResponseModel,GetUserDataModel>> getUserData() async{
-    final url=KApiConstant.baseUrl + KApiConstant.getUserDataUrl;
-    print("hi");
+    const url=KApiConstant.baseUrl + KApiConstant.getUserDataUrl;
     final response =await http.get(
        Uri.parse(url),
      headers: {
@@ -41,7 +40,7 @@ class SettingRemoteDataSource implements BaseSettingRemoteDataSource{
 
   @override
   Future<Either<ErrorUpdatePasswordResponseModel, UpdatePasswordResponseModel>> updatePassword(oldPassword,newPassword,confirmationPassword) async{
-    final url= KApiConstant.baseUrl + KApiConstant.updatePassword;
+    const url= KApiConstant.baseUrl + KApiConstant.updatePassword;
     final response= await http.post(Uri.parse(url),
     headers: {
       "Content-Type": "application/json",
@@ -56,14 +55,17 @@ class SettingRemoteDataSource implements BaseSettingRemoteDataSource{
     );
     if(response.statusCode==200){
       return Right(UpdatePasswordResponseModel.fromJson(json.decode(response.body)));
-    }else {
+    }
+    else if(response.statusCode==400) {
+      return Left(ErrorUpdatePasswordResponseModel.fromJson(json.decode(response.body)));
+    }else{
       return Left(ErrorUpdatePasswordResponseModel.fromJson(json.decode(response.body)));
     }
   }
 
   @override
   Future<Either<ErrorUpdateProfileResponseModel, UpdateProfileResponseModel>> updateProfile(name, email, phone, location) async{
-    final url=KApiConstant.baseUrl + KApiConstant.updateProfile;
+    const url=KApiConstant.baseUrl + KApiConstant.updateProfile;
     final response=await http.post(Uri.parse(url),
       headers: {
         "Content-Type": "application/json",

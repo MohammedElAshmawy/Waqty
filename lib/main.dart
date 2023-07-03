@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:wqty/Authentication/presentation/Screens/gender_screen.dart';
 import 'package:wqty/authentication/presentation/Screens/forget_password_screen.dart';
 import 'package:wqty/authentication/presentation/Screens/register_screen.dart';
 import 'package:wqty/authentication/presentation/Screens/sign_in_screen.dart';
@@ -17,7 +18,6 @@ import 'package:wqty/core/network/errors_screen/error_screen.dart';
 import 'package:wqty/core/services/location.dart';
 import 'package:wqty/core/services/services_Locator.dart';
 import 'package:wqty/core/theme/theme_data/theme_data_white_theme.dart';
-import 'package:wqty/core/utils/app_constant.dart';
 import 'package:wqty/core/utils/app_size.dart';
 import 'package:wqty/core/utils/app_strings.dart';
 
@@ -25,7 +25,7 @@ import 'package:wqty/home/presentation/controller/cuibit/bottom_nav_bar_cubit.da
 import 'package:wqty/home/presentation/controller/cuibit/home_cubit.dart';
 import 'package:wqty/home/presentation/screens/bottomNavigation_screen.dart';
 import 'package:wqty/nearby/presentation/controller/cubit/nearby_cubit.dart';
-import 'package:wqty/nearby/presentation/screens/nearby_screen_body.dart';
+import 'package:wqty/nearby/presentation/screens/nearby_screen.dart';
 import 'package:wqty/schedule/presentation/controller/cuibit/schedule_cubit.dart';
 import 'package:wqty/ss.dart';
 
@@ -38,7 +38,6 @@ Future<void> main() async {
    await ServicesLocator().init();
    await getIt.isReady<SharedPreferences>();
    await YourLocation.getLocation();
-   await KConstant.getLocationFromCoordinates(KConstant.getDataFromShared(key: 'latitude')??0,KConstant.getDataFromShared(key: 'longitude')??0);
 
 
   // runApp(MyApp());
@@ -130,5 +129,4 @@ class MyApp extends StatelessWidget {
 *button
 *time in last appointment should be edited
 *  270 min height
-* any image from network
 * */
