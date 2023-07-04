@@ -37,14 +37,14 @@ import 'package:wqty/schedule/domain/use_cases/cancel_schedule_use_case.dart';
 import 'package:wqty/schedule/domain/use_cases/get_all_schedules_use_case.dart';
 import 'package:wqty/schedule/domain/use_cases/get_schedule_by_id_use_case.dart';
 import 'package:wqty/schedule/presentation/controller/cuibit/schedule_cubit.dart';
+import 'package:wqty/setting/presentation/controller/setting_cubit.dart';
 
-import '../../Settings/data/data_source/setting_remote_data_sourece.dart';
-import '../../Settings/domain/repository/base_setting_repository.dart';
-import '../../Settings/domain/use_cases/get_user_data_usecase.dart';
-import '../../Settings/domain/use_cases/update_password_usecase.dart';
-import '../../Settings/domain/use_cases/update_profile_usecase.dart';
-import '../../Settings/presentation/controller/setting_Cubit.dart';
-import '../../settings/data/repository/setting_repository.dart';
+import '../../setting/data/data_source/setting_remote_data_sourece.dart';
+import '../../setting/domain/repository/base_setting_repository.dart';
+import '../../setting/domain/use_cases/get_user_data_usecase.dart';
+import '../../setting/domain/use_cases/update_password_usecase.dart';
+import '../../setting/domain/use_cases/update_profile_usecase.dart';
+import '../../setting/data/repository/setting_repository.dart';
 
 final getIt = GetIt.instance;
 
@@ -61,7 +61,7 @@ class ServicesLocator {
             () => ScheduleCubit(getIt(),getIt(),getIt()));
     getIt.registerFactory<NearbyCubit>(
             () => NearbyCubit(getIt()));
-    getIt.registerFactory<settingCubit>(() => settingCubit(getIt(),getIt(),getIt()));
+    getIt.registerFactory<SettingCubit>(() => SettingCubit(getIt(),getIt(),getIt()));
 
 ///
     getIt.registerLazySingleton<BaseAuthenticationDataSource>(

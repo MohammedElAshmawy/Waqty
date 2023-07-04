@@ -450,9 +450,11 @@ class HomeBodyScreen extends StatelessWidget {
       listener: (context, state) {},
       builder: (context, state) {
         return state is OnGetPopularProvidersLoadingState
-            ? CircularProgressIndicator(
+            ? Center(
+              child: CircularProgressIndicator(
           color: KColors.blackColor,
-        )
+        ),
+            )
             : Column(
             children: HomeCubit.get(context).popularCategories.map(
                   (e) {

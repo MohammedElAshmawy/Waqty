@@ -14,9 +14,10 @@ import 'package:wqty/nearby/presentation/widgets/appBar_nearby.dart';
 import 'package:wqty/schedule/presentation/screens/schedule_screen_body.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:wqty/schedule/presentation/widgets/schedule_app_bar.dart';
+import 'package:wqty/setting/presentation/widgets/setting_app_bar.dart';
 
 import '../../Authentication/presentation/Widgets/custom_on_boarding.dart';
-import '../../settings/presentation/screens/setting_body_screen.dart';
+import '../../setting/presentation/screens/setting_body_screen.dart';
 import 'app_strings.dart';
 
 
@@ -142,7 +143,7 @@ class KConstant {
     AppBarHome(),
     ScheduleAppBar(),
     AppBarNearby(),
-    AppBarNearby()
+    SettingAppBar()
   ];
   static List bottomNavBarBodyList = const [
     HomeBodyScreen(),
