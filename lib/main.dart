@@ -24,7 +24,7 @@ import 'package:wqty/core/utils/app_strings.dart';
 
 import 'package:wqty/home/presentation/controller/cuibit/bottom_nav_bar_cubit.dart';
 import 'package:wqty/home/presentation/controller/cuibit/home_cubit.dart';
-import 'package:wqty/home/presentation/screens/bottomNavigation_screen.dart';
+import 'package:wqty/home/presentation/screens/bottom_navigation_screen.dart';
 import 'package:wqty/nearby/presentation/controller/cubit/nearby_cubit.dart';
 import 'package:wqty/schedule/presentation/controller/cuibit/schedule_cubit.dart';
 import 'package:wqty/ss.dart';
@@ -92,7 +92,7 @@ class MyApp extends StatelessWidget {
           create: (BuildContext context) => getIt(),
         ),
         BlocProvider<HomeCubit>(
-          create: (BuildContext context) => getIt()..getCategories()..getPopularProviders()..lastAppointment(),
+          create: (BuildContext context) => getIt()..getCategories()..lastAppointment()..getPopularProviders(),
         ),
         BlocProvider<ScheduleCubit>(
           create: (BuildContext context) => getIt()..getAllSchedules(),

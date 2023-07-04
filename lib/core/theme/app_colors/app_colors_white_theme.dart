@@ -29,6 +29,7 @@ class KColors{
 
   static Color greyColorWithOpacity = HexColor("E0E0E0");
   static Color greyColorWithNoOpacity = HexColor("828282");
+  static Color greyColorAndOpacity = HexColor("A19FB4");
 
   static Color blackColorWithNotOpacity = HexColor("0A2640");
   static Color blackColorMediumSize = HexColor("0A400A");

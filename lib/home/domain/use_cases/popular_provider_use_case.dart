@@ -19,8 +19,8 @@ class PopularProviderUseCase
 }
 
 class PopularProviderParameter extends Equatable {
-  final double latitude;
-  final double longitude;
+  final double? latitude;
+  final double? longitude;
 
   const PopularProviderParameter({
     required this.latitude,
@@ -28,5 +28,5 @@ class PopularProviderParameter extends Equatable {
   });
 
   @override
-  List<Object> get props => [latitude, longitude];
+  List<Object?> get props => [latitude, longitude];
 }

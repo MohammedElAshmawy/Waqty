@@ -2,17 +2,20 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:hexcolor/hexcolor.dart';
 import 'package:wqty/core/theme/app_colors/app_colors_white_theme.dart';
 import 'package:wqty/core/utils/app_constant.dart';
 import 'package:wqty/core/utils/app_strings.dart';
 import 'package:wqty/home/domain/entities/category.dart';
+import 'package:wqty/home/presentation/controller/cuibit/bottom_nav_bar_cubit.dart';
 import 'package:wqty/home/presentation/controller/cuibit/home_cubit.dart';
 import 'package:wqty/home/presentation/controller/state/home_state.dart';
 import 'package:wqty/home/presentation/screens/providers_screen.dart';
 import 'package:wqty/home/presentation/screens/search_screen.dart';
 import 'package:wqty/home/presentation/screens/sub_category_screen.dart';
+import 'package:wqty/home/presentation/widgets/provider_design.dart';
 import 'package:wqty/home/presentation/widgets/search_by_name.dart';
+import 'package:wqty/schedule/presentation/controller/cuibit/schedule_cubit.dart';
+import 'package:wqty/schedule/presentation/screens/schedule_details_screen.dart';
 
 class HomeBodyScreen extends StatelessWidget {
   const HomeBodyScreen({Key? key}) : super(key: key);
@@ -39,42 +42,21 @@ class HomeBodyScreen extends StatelessWidget {
           upComingAppointmentTextWidget(context),
           SizedBox(height: 15.h),
           InkWell(
-              onTap:(){},
+              onTap:(){
+                ScheduleCubit.get(context).getScheduleDetailsById(
+                    HomeCubit.get(context).lastAppointmentData.id);
+                KConstant.navigateToNextScreen(context,const ScheduleDetailsScreen());
+              },
               child: buildUpComingAppointment()),
           SizedBox(height: 25.h),
           popularProviderTextWidget(context),
           SizedBox(height: 20.h),
-          /// ///.............................///...............///
-          ...HomeCubit.get(context)
-              .allCategories
-              .map(
-                (e) {
-                  List<int> provList= e.title.toString()=="clinics"?[1,2,3,4]:e.title.toString()=="salon"?[5,6,7]:[9,0];
-                  return Text(provList.toString());
-                },
-              ).toList(),
-         SizedBox(height: 50.h,),
+          popularProviderWidget(),
+          SizedBox(height: 30.h,),
         ],
       ),
     );
   }
-
-  //Container(
-  //                   height: 170.h,
-  //                   margin: EdgeInsets.symmetric(vertical: 8.h),
-  //                   child: ListView.separated(
-  //                     scrollDirection: Axis.horizontal,
-  //                     separatorBuilder: (context, index) {
-  //                       return SizedBox(
-  //                         width: 20.w,
-  //                       );
-  //                     },
-  //                     itemBuilder: (context, index) {
-  //                       return buildPopular();
-  //                     },
-  //                     itemCount: 5,
-  //                   ),
-  //                 );
 
 
   Text welcomeText(BuildContext context) {
@@ -228,7 +210,10 @@ class HomeBodyScreen extends StatelessWidget {
         ),
         const Spacer(),
         InkWell(
-          onTap: () {},
+          onTap: () {
+            BottomNavBarCubit.get(context).changeIndex(1);
+
+          },
           child: Text(
             KString.homeSeeAllText,
             style: Theme.of(context).textTheme.headlineMedium!.copyWith(
@@ -451,139 +436,53 @@ class HomeBodyScreen extends StatelessWidget {
     );
   }
 
-
-
-
-  ///
-  ///
-  ///
-
-  Widget buildPopular() {
-    return Container(
-      height: 160,
-      width: 300,
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(20),
-        border: Border.all(
-          color: HexColor("F5F1FE"),
-          width: 1,
-        ),
-      ),
-      child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          mainAxisAlignment: MainAxisAlignment.spaceAround,
-          children: [
-            Row(
-              children: [
-                const CircleAvatar(
-                  backgroundColor: Colors.greenAccent,
-                  radius: 25,
-                ),
-                const SizedBox(
-                  width: 20,
-                ),
-                Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    const Text("Dr.Peter",
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: TextStyle(
-                            color: Colors.black,
-                            fontSize: 18,
-                            fontWeight: FontWeight.bold)),
-                    const SizedBox(
-                      height: 5,
-                    ),
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: const [
-                        Text("Physiatrist\t\t\t\t\t\t"),
-                        Text(
-                          " 4.0",
-                          style: TextStyle(color: Colors.greenAccent),
-                        ),
-                        Icon(
-                          Icons.star,
-                          color: Colors.greenAccent,
-                          size: 10,
-                        ),
-                      ],
-                    ),
-                  ],
-                ),
-              ],
-            ),
-            const Text("Date & Time"),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                Container(
-                  height: 45,
-                  width: 130,
-                  decoration: BoxDecoration(
-                    color: HexColor("FAFAFF"),
-                    borderRadius: BorderRadius.circular(6),
+  BlocConsumer<HomeCubit, HomeState> popularProviderWidget() {
+    return BlocConsumer<HomeCubit, HomeState>(
+      buildWhen: (previous, current) {
+        if (current is OnGetPopularProvidersLoadingState ||
+            current is OnGetPopularProvidersSuccessState ||
+            current is OnGetPopularProvidersErrorState) {
+          return true;
+        } else {
+          return false;
+        }
+      },
+      listener: (context, state) {},
+      builder: (context, state) {
+        return state is OnGetPopularProvidersLoadingState
+            ? CircularProgressIndicator(
+          color: KColors.blackColor,
+        )
+            : Column(
+            children: HomeCubit.get(context).popularCategories.map(
+                  (e) {
+                return Container(
+                  height: MediaQuery.of(context).size.width < 120
+                      ? 130.h
+                      : MediaQuery.of(context).size.width < 200
+                      ? 150.h
+                      : 180.h,
+                  margin: EdgeInsets.symmetric(vertical: 8.h),
+                  child: ListView.separated(
+                    scrollDirection: Axis.horizontal,
+                    separatorBuilder: (context, index) {
+                      return SizedBox(
+                        width: 20.w,
+                      );
+                    },
+                    itemBuilder: (context, index) {
+                      // return Text("data");
+                      return SizedBox(
+                          width: MediaQuery.of(context).size.width*.85,
+                          child: ProviderDesign(provider: e.popular[index]));
+                    },
+                    itemCount: e.popular.length,
                   ),
-
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      Icon(
-                        Icons.calendar_month_outlined,
-                        size: 20,
-                        color: HexColor("62627B"),
-                      ),
-                      const SizedBox(
-                        width: 5,
-                      ),
-                      const Text("20 Dec 2022"),
-                    ],
-                  ),
-                ),
-                // SizedBox(width: 10,),
-                Container(
-                  height: 45,
-                  width: 110,
-                  decoration: BoxDecoration(
-                    color: HexColor("FAFAFF"),
-                    borderRadius: BorderRadius.circular(10),
-                  ),
-                  // color: HexColor("FAFAFF"),
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      Icon(
-                        Icons.access_time_filled_outlined,
-                        size: 20,
-                        color: HexColor("62627B"),
-                      ),
-                      const SizedBox(
-                        width: 5,
-                      ),
-                      const Text("12pm-5pm"),
-                    ],
-                  ),
-                ),
-                // Container(
-                //   width: 40,
-                //   color: Colors.grey,
-                //   child: Row(
-                //     children: [
-                //       Icon(Icons.calendar_month_outlined),
-                //       Text("20 Dec 2022"),
-                //     ],
-                //   ),
-                // ),
-              ],
-            ),
-          ],
-        ),
-      ),
+                );
+              },
+            ).toList());
+      },
     );
   }
+
 }

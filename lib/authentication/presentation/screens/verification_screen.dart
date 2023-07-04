@@ -9,7 +9,7 @@ import 'package:wqty/authentication/presentation/screens/reset_password_screen.d
 import 'package:wqty/core/network/errors_screen/error_screen.dart';
 import 'package:wqty/core/theme/app_colors/app_colors_white_theme.dart';
 import 'package:wqty/core/utils/app_size.dart';
-import 'package:wqty/home/presentation/screens/bottomNavigation_screen.dart';
+import 'package:wqty/home/presentation/screens/bottom_navigation_screen.dart';
 import '../../../core/utils/app_strings.dart';
 import '../../../core/utils/app_constant.dart';
 import 'package:wqty/core/widgets/text_field.dart';
