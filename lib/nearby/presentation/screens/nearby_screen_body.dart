@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:wqty/core/theme/app_colors/app_colors_white_theme.dart';
-import 'package:wqty/core/utils/app_size.dart';
+// import 'package:wqty/core/utils/app_size.dart';
 import 'package:wqty/core/utils/app_strings.dart';
 import 'package:wqty/nearby/presentation/controller/cubit/nearby_cubit.dart';
 import 'package:wqty/nearby/presentation/controller/state/nearby_state.dart';
@@ -16,8 +16,6 @@ class NearbyScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    print(KSize.screenWidth);
-    print(KSize.screenHeight);
     return Container(
       height: MediaQuery.of(context).size.height -
           MediaQuery.of(context).padding.top -

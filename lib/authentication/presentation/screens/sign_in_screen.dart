@@ -7,7 +7,7 @@ import 'package:wqty/core/theme/app_colors/app_colors_white_theme.dart';
 import 'package:wqty/core/utils/app_size.dart';
 import 'package:wqty/core/utils/app_strings.dart';
 import 'package:wqty/core/utils/app_constant.dart';
-import 'package:wqty/home/presentation/screens/bottomNavigation_screen.dart';
+import 'package:wqty/home/presentation/screens/bottom_navigation_screen.dart';
 import 'package:wqty/core/network/errors_screen/error_screen.dart';
 import '../Widgets/app_bar_authentication.dart';
 import '../Widgets/button.dart';

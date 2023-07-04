@@ -108,6 +108,10 @@ class KString {
   static const  homeSeeAllText="See all" ;
   static const  homeSearch="Search" ;
   static const  homePopularImage="assets/images/popular_image.png" ;
+  static const  bottomNavigationHome="Home" ;
+  static const  bottomNavigationSchedule="Schedule" ;
+  static const  bottomNavigationNearby="Nearby Places" ;
+  static const  bottomNavigationSettings="Settings" ;
 
 
 

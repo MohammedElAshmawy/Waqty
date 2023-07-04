@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:wqty/core/theme/app_colors/app_colors_white_theme.dart';
 import 'package:wqty/core/utils/app_constant.dart';
-import 'package:wqty/core/utils/app_size.dart';
 import 'package:wqty/core/utils/app_strings.dart';
 import 'package:wqty/home/domain/entities/provider.dart';
 import 'package:wqty/home/presentation/controller/cuibit/home_cubit.dart';
@@ -43,9 +42,7 @@ class ProviderDesign extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.start,
               children: [
                 dateAndTimeWidget(context, true),
-                SizedBox(
-                  width: KSize.getProportionateScreenWidth(20),
-                ),
+                SizedBox(width: 20.w),
                 dateAndTimeWidget(context, false),
               ],
             ),
@@ -140,7 +137,7 @@ class ProviderDesign extends StatelessWidget {
           color: KConstant.getColorOfWaitingTime(25),
           size: 14.r,
         ),
-        SizedBox(width: KSize.screenWidth * .77 * .018),
+        SizedBox(width: 8.w),
         Text(
           " 25 min",
           style: Theme.of(context).textTheme.headlineMedium!.copyWith(

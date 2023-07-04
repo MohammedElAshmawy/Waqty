@@ -8,6 +8,7 @@ import 'package:wqty/core/utils/app_constant.dart';
 import 'package:wqty/core/utils/app_strings.dart';
 import 'package:wqty/home/domain/entities/Last_appointment/appointment.dart';
 import 'package:wqty/home/domain/entities/category.dart' as category;
+import 'package:wqty/home/domain/entities/popular_provider/popular_response.dart';
 import 'package:wqty/home/domain/entities/provider_times/provider_times_response.dart';
 import 'package:wqty/home/domain/entities/providers_details/service.dart';
 import 'package:wqty/home/domain/entities/search/search_caregory.dart';
@@ -77,17 +78,24 @@ class HomeCubit extends Cubit<HomeState> {
   ///
   ///
   ///
+  ///
+
+  List<PopularCategory> popularCategories =[];
   getPopularProviders(){
     emit(OnGetPopularProvidersLoadingState());
     print("popular done");
     popularProviderUseCase(PopularProviderParameter(
-            latitude: KConstant.getDataFromShared(key: "latitude") ?? 0,
-            longitude: KConstant.getDataFromShared(key: "longitude") ?? 0))
+            latitude: KConstant.getDataFromShared(key: "latitude"),
+            longitude: KConstant.getDataFromShared(key: "longitude")))
         .then((value) {
       value.fold((l) {
         emit(OnGetPopularProvidersErrorState());
       }, (r) {
-        print(r.data);
+        popularCategories=r.data.categories;
+        // print(popularCategories.length);
+        // print(popularCategories[0].popular.length);
+        // print(popularCategories[2].popular.length);
+        // print(popularCategories[3].popular.length);
         emit(OnGetPopularProvidersSuccessState());
 
       });

@@ -12,6 +12,7 @@ class AppBarHome extends StatelessWidget implements PreferredSizeWidget {
 
   @override
   Widget build(BuildContext context) {
+    print(MediaQuery.of(context).size.width);
     return AppBar(
       backgroundColor: KColors.backgroundColor,
       surfaceTintColor: KColors.backgroundColor,
@@ -46,9 +47,10 @@ class AppBarHome extends StatelessWidget implements PreferredSizeWidget {
   }
 
   Widget chooseLocationWidget(BuildContext context) {
+
     return MediaQuery.of(context).size.width < 160
         ? SizedBox(
-            width: 60.w,
+            width: 50.w,
             child: FittedBox(
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.center,
@@ -95,21 +97,21 @@ class AppBarHome extends StatelessWidget implements PreferredSizeWidget {
   }
 
   Widget showLocationWidget(BuildContext context) {
-    return MediaQuery.of(context).size.width < 160
+    return MediaQuery.of(context).size.width < 150
         ? SizedBox(
             width: 112.w,
-            child: FittedBox(
-              child: Text(
-               KString.address,
-                style: Theme.of(context).textTheme.displayMedium!.copyWith(
-                      fontSize: 20.sp,
-                      color: KColors.blackColorWithNotOpacity,
-                    ),
-              ),
+            child: Text(
+                KString.address,
+                overflow:TextOverflow.ellipsis,
+              maxLines: 1,
+              style: Theme.of(context).textTheme.displayMedium!.copyWith(
+                    fontSize: 20.sp,
+                    color: KColors.blackColorWithNotOpacity,
+                  ),
             ),
           )
         : Text(
-       KString.address,
+      KString.address,
             style: Theme.of(context).textTheme.displayMedium!.copyWith(
                   fontSize: 20.sp,
                   color: KColors.blackColorWithNotOpacity,

@@ -1,4 +1,5 @@
 
+import 'package:awesome_bottom_bar/awesome_bottom_bar.dart';
 import 'package:flutter/material.dart';
 import 'package:geocoding/geocoding.dart';
 import 'package:intl/intl.dart';
@@ -141,12 +142,43 @@ class KConstant {
     AppBarHome(),
     ScheduleAppBar(),
     AppBarNearby(),
+    AppBarNearby()
   ];
   static List bottomNavBarBodyList = const [
     HomeBodyScreen(),
     ScheduleBody(),
     NearbyScreen(),
     SettingBodyScreen(),
+  ];
+  static List<String> bottomNavBarLabelsList = const [
+    KString.bottomNavigationHome,
+    KString.bottomNavigationSchedule,
+    KString.bottomNavigationNearby,
+    KString.bottomNavigationSettings
+  ];
+  static List<IconData> bottomNavBarIconsList = const [
+    Icons.home,
+    Icons.calendar_month,
+    Icons.location_on,
+    Icons.settings
+  ];
+  static List<TabItem> bottomNavBarItemsList = const[
+    TabItem(
+      icon: Icons.home,
+      title:KString.bottomNavigationHome,
+    ),
+    TabItem(
+      icon: Icons.calendar_month,
+      title: KString.bottomNavigationSchedule,
+    ),
+    TabItem(
+      icon: Icons.location_on,
+      title: KString.bottomNavigationNearby,
+    ),
+    TabItem(
+      icon: Icons.settings,
+      title: KString.bottomNavigationSettings,
+    ),
   ];
 
   static bool isFirstOnBoardScreen = true;
