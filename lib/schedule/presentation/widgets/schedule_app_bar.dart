@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:wqty/core/theme/app_colors/app_colors_white_theme.dart';
+import 'package:wqty/core/utils/app_strings.dart';
 
 class ScheduleAppBar extends StatelessWidget implements PreferredSizeWidget {
   final double height;
@@ -17,7 +18,7 @@ class ScheduleAppBar extends StatelessWidget implements PreferredSizeWidget {
       shadowColor: KColors.backgroundColor,
       elevation: 0,
       title: Text(
-        "Schedule",
+        KString.bottomNavigationSchedule,
         style: Theme.of(context).textTheme.displayMedium!.copyWith(
           fontSize: 16.sp,
           color: KColors.blackColorWithNotOpacity,

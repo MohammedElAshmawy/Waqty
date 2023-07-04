@@ -1,0 +1,140 @@
+import 'dart:io';
+import 'package:flutter/cupertino.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:wqty/setting/domain/entities/user_data_entities.dart';
+import 'package:wqty/setting/domain/use_cases/get_user_data_usecase.dart';
+import 'package:wqty/setting/domain/use_cases/update_password_usecase.dart';
+import 'package:wqty/setting/domain/use_cases/update_profile_usecase.dart';
+import 'package:wqty/core/use_case/base_use_case.dart';
+import 'package:wqty/core/utils/app_constant.dart';
+import 'package:wqty/core/utils/app_strings.dart';
+import 'package:file_picker/file_picker.dart';
+import 'package:wqty/setting/presentation/controller/setting_states.dart';
+
+class SettingCubit extends Cubit<SettingStates>{
+  SettingCubit(this.getUserDtaUseCase,this.updatePasswordUseCase,this.updateProfileUseCase): super(SettingInitialState());
+
+  final GetUserDtaUseCase getUserDtaUseCase;
+  final UpdatePasswordUseCase updatePasswordUseCase;
+  final UpdateProfileUseCase updateProfileUseCase;
+
+
+  TextEditingController writeReviewTextEditingController=TextEditingController();
+  int rate =0;
+  changeRate(int value) {
+    rate = value;
+    emit(OnChangeRateSettingState());
+  }
+
+
+
+
+
+  TextEditingController oldPasswordTextEditingController=TextEditingController();
+  TextEditingController newPasswordTextEditingController=TextEditingController();
+  TextEditingController confirmPasswordTextEditingController=TextEditingController();
+  TextEditingController nameTextEditingController=TextEditingController();
+  TextEditingController emailTextEditingController=TextEditingController();
+  TextEditingController phoneTextEditingController=TextEditingController();
+  TextEditingController locationTextEditingController=TextEditingController();
+  TextEditingController genderTextEditingController=TextEditingController();
+
+  final GlobalKey<FormState> writeReviewFromKey=GlobalKey();
+  final GlobalKey<FormState> oldPasswordFromKey=GlobalKey();
+  final GlobalKey<FormState> newPasswordFromKey=GlobalKey();
+  final GlobalKey<FormState> confirmPasswordFromKey=GlobalKey();
+
+  PlatformFile? pickedFile;
+  File? fileToDisplay;
+
+  void pickFile() async{
+    emit(PickFileLoadingState());
+     dynamic result=await FilePicker.platform.pickFiles(
+      allowMultiple: false,
+    );
+    pickedFile=result!.files.first;
+    fileToDisplay=File(pickedFile!.path.toString());
+    emit(PickFileSuccessState());
+  }
+
+  GetUserDataEntities? userData;
+   getAccountInfo() {
+    emit(GetAccountInfoLoadingState());
+    getUserDtaUseCase.call(NoParameter()).
+    then((value) {
+      value.fold((l) {
+        emit(GetAccountInfoErrorState(l.message));
+      }, (r) {
+        emit(GetAccountInfoSuccessState());
+        userData=r;
+        print(userData!.name);
+      });
+    }).catchError((error){
+      emit(GetAccountInfoOnCatchErrorState());
+      print(error.toString());
+    });
+    return userData;
+  }
+
+  updatePassword() {
+    emit(UpdatePasswordLoadingState());
+    updatePasswordUseCase(
+      UpdatePasswordParameter(
+          oldPassword: oldPasswordTextEditingController.text,
+          newPassword: newPasswordTextEditingController.text,
+          confirmationPassword: confirmPasswordTextEditingController.text),
+    ).then((value) {
+      value.fold((l) {
+        emit(UpdatePasswordErrorState(l.message));
+        KConstant.toast(l.message.toString());
+      }, (r) {
+        oldPasswordTextEditingController.clear();
+        newPasswordTextEditingController.clear();
+        confirmPasswordTextEditingController.clear();
+        KConstant.toast(KString.passwordUpdatedSuccessfully);
+        emit(UpdatePasswordSuccessState());
+      });
+    }).catchError((e) {
+      emit(UpdatePasswordCatchErrorState());
+    });
+  }
+
+  updateProfile(){
+     emit(UpdateProfileLoadingState());
+     updateProfileUseCase(
+       UpdateProfileParameter(
+            name: nameTextEditingController.text == ''
+                ? userData!.name
+                : nameTextEditingController.text,
+            email: emailTextEditingController.text == ''
+                ? userData!.email
+                : emailTextEditingController.text,
+            phone: phoneTextEditingController.text == ''
+                ? userData!.phone
+                : phoneTextEditingController.text,
+            location: locationTextEditingController.text == ''
+                ? userData!.address
+                : locationTextEditingController.text,
+            )
+     ).then((value) {
+       value.fold((l) {
+         emit(UpdateProfileErrorState(l.message));
+         KConstant.toast(l.message.toString());
+       },
+         (r) {
+         nameTextEditingController.clear();
+         emailTextEditingController.clear();
+         phoneTextEditingController.clear();
+         locationTextEditingController.clear();
+         genderTextEditingController.clear();
+         KConstant.toast(KString.updateSuccessfully);
+         emit(UpdateProfileSuccessState());
+         });
+     }).catchError((error){
+       print(error.toString());
+     });
+  }
+
+  static SettingCubit get(context)=>BlocProvider.of(context);
+}
