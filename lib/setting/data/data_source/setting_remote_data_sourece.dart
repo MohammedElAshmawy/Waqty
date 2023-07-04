@@ -25,7 +25,7 @@ class SettingRemoteDataSource implements BaseSettingRemoteDataSource{
        Uri.parse(url),
      headers: {
        "Content-Type": "application/json",
-       "Authorization": "Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJodHRwczovL2JhY2tlbmQud2FxdHkubWwvYXBpL2F1dGgvcmVnaXN0ZXIiLCJpYXQiOjE2ODY4MjU1NjYsImV4cCI6MTY4OTQxNzU2NiwibmJmIjoxNjg2ODI1NTY2LCJqdGkiOiIwdUJaYjRTQ0plOG04WkIzIiwic3ViIjoiODgiLCJwcnYiOiIyM2JkNWM4OTQ5ZjYwMGFkYjM5ZTcwMWM0MDA4NzJkYjdhNTk3NmY3In0.OUdGe_sSwuKOkLxeyMlabWm3bZufPJL5Zd7e_L60M0U"
+       "Authorization": "Bearer ${KApiConstant.userToken}",
 
      },
    );
@@ -44,7 +44,7 @@ class SettingRemoteDataSource implements BaseSettingRemoteDataSource{
     final response= await http.post(Uri.parse(url),
     headers: {
       "Content-Type": "application/json",
-      "Authorization":"Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJodHRwczovL2JhY2tlbmQud2FxdHkubWwvYXBpL2F1dGgvcmVnaXN0ZXIiLCJpYXQiOjE2ODY4MjU1NjYsImV4cCI6MTY4OTQxNzU2NiwibmJmIjoxNjg2ODI1NTY2LCJqdGkiOiIwdUJaYjRTQ0plOG04WkIzIiwic3ViIjoiODgiLCJwcnYiOiIyM2JkNWM4OTQ5ZjYwMGFkYjM5ZTcwMWM0MDA4NzJkYjdhNTk3NmY3In0.OUdGe_sSwuKOkLxeyMlabWm3bZufPJL5Zd7e_L60M0U"
+      "Authorization": "Bearer ${KApiConstant.userToken}",
         },
     body: json.encode(
         UpdatePasswordRequestModel(
@@ -69,7 +69,7 @@ class SettingRemoteDataSource implements BaseSettingRemoteDataSource{
     final response=await http.post(Uri.parse(url),
       headers: {
         "Content-Type": "application/json",
-        "Authorization":"Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJodHRwczovL2JhY2tlbmQud2FxdHkubWwvYXBpL2F1dGgvcmVnaXN0ZXIiLCJpYXQiOjE2ODY4MjU1NjYsImV4cCI6MTY4OTQxNzU2NiwibmJmIjoxNjg2ODI1NTY2LCJqdGkiOiIwdUJaYjRTQ0plOG04WkIzIiwic3ViIjoiODgiLCJwcnYiOiIyM2JkNWM4OTQ5ZjYwMGFkYjM5ZTcwMWM0MDA4NzJkYjdhNTk3NmY3In0.OUdGe_sSwuKOkLxeyMlabWm3bZufPJL5Zd7e_L60M0U"
+        "Authorization": "Bearer ${KApiConstant.userToken}",
       },
       body: json.encode(
         UpdateProfileRequestModel(

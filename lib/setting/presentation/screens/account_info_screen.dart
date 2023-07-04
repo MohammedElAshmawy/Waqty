@@ -17,52 +17,70 @@ class AccountInfoScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     ToastContext().init(context);
     MediaQueryData queryData = MediaQuery.of(context);
-    return BlocConsumer<SettingCubit, SettingStates>(
-      listener: (context, state) {},
-      builder: (context, state) {
-        return Scaffold(
-          appBar: accountInfoAppBar(context),
-          body: Padding(
-            padding: EdgeInsets.symmetric(horizontal: 24.w),
-            child: Stack(
-              alignment: Alignment.topCenter,
-              children: [
-                SingleChildScrollView(
-                  child: Column(
+    return Scaffold(
+      appBar: accountInfoAppBar(context),
+      body: Padding(
+        padding: EdgeInsets.symmetric(horizontal: 24.w),
+        child: Stack(
+          alignment: Alignment.topCenter,
+          children: [
+            SingleChildScrollView(
+              child: BlocConsumer<SettingCubit, SettingStates>(
+                listener: (context, state) {},
+                builder: (context, state) {
+                  return state is GetAccountInfoLoadingState?
+                  Center(child: CircularProgressIndicator(
+                    color: KColors.blackColor,
+                  ),)
+                  :
+                    Column(
                     children: [
-                      SizedBox(height: 40.h,),
+                      SizedBox(
+                        height: 40.h,
+                      ),
                       if (SettingCubit.get(context).pickedFile == null)
                         defaultImage(context),
                       if (SettingCubit.get(context).pickedFile != null)
                         uploadedImage(context),
-                      SizedBox(height: 10.h,),
+                      SizedBox(
+                        height: 10.h,
+                      ),
                       uploadImageText(context),
-                      SizedBox(height: 10.h,),
+                      SizedBox(
+                        height: 10.h,
+                      ),
                       nameRow(context),
-                      SizedBox(height: 6.h,),
+                      SizedBox(
+                        height: 6.h,
+                      ),
                       separator(context),
                       emailRow(context),
                       SizedBox(height: 6.h),
                       separator(context),
                       phoneRow(context),
-                      SizedBox(height: 6.h,),
+                      SizedBox(
+                        height: 6.h,
+                      ),
                       separator(context),
                       locationRow(context),
-                      SizedBox(height: 6.h,),
+                      SizedBox(
+                        height: 6.h,
+                      ),
                       separator(context),
-                      SizedBox(height: 6.h,),
+                      SizedBox(
+                        height: 6.h,
+                      ),
                       genderRow(context),
-
                       SizedBox(height: 15.h)
                     ],
-                  ),
-                ),
-                saveButton(context),
-              ],
+                  );
+                },
+              ),
             ),
-          ),
-        );
-      },
+            saveButton(context),
+          ],
+        ),
+      ),
     );
   }
 
@@ -471,7 +489,7 @@ class AccountInfoScreen extends StatelessWidget {
 
   Widget separator(BuildContext context) {
     return Divider(
-      color: Colors.grey.withOpacity(.4.r),
+      color: KColors.greyOfWhite,
     );
   }
 }

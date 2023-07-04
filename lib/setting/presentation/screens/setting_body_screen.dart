@@ -3,6 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:wqty/core/theme/app_colors/app_colors_white_theme.dart';
 import 'package:wqty/core/utils/app_constant.dart';
 import 'package:wqty/core/utils/app_strings.dart';
+import 'package:wqty/setting/presentation/controller/setting_cubit.dart';
 import 'package:wqty/setting/presentation/screens/account_info_screen.dart';
 import 'package:wqty/setting/presentation/screens/change_password.dart';
 import 'package:wqty/setting/presentation/screens/feedback_screen.dart';
@@ -57,6 +58,7 @@ class SettingBodyScreen extends StatelessWidget {
               settingHeaderText(context,KString.otherSettings),
               SizedBox(height: 20.h,),
               settingPropertiesRow(context,KString.accountInfo,(){
+                SettingCubit.get(context).getAccountInfo();
                 KConstant.navigateToNextScreen(context,const AccountInfoScreen());
               }),
               SizedBox(height: 10.h,),
@@ -65,7 +67,6 @@ class SettingBodyScreen extends StatelessWidget {
               settingPropertiesRow(context,
                   KString.changePassword,(){
                     KConstant.navigateToNextScreen(context,const ChangePasswordScreen());
-
                   }),
               SizedBox(height: 10.h,),
               separator(context),
@@ -82,7 +83,8 @@ class SettingBodyScreen extends StatelessWidget {
     return Text(
       text,
       style: Theme.of(context).textTheme.headlineMedium!.copyWith(
-          fontSize: 14.sp, color: KColors.greyColorWithNotOpacityThink),
+          fontSize: 14.sp, color: KColors.greyColorWithNotOpacityThink,
+      ),
     );
   }
 
@@ -132,7 +134,7 @@ class SettingBodyScreen extends StatelessWidget {
 
   Widget separator (BuildContext context){
     return Divider(
-      color: Colors.grey.withOpacity(.4.r),
+      color: KColors.greyOfWhite,
     );
   }
 }
