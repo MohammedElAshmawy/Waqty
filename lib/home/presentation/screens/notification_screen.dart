@@ -14,26 +14,28 @@ class NotificationScreen extends StatelessWidget {
       appBar: notificationAppBar(context),
       body: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 24.0),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            SizedBox(height: 20.h,),
-            todayRow(context),
-            SizedBox(height: 10.h,),
-            reminderNotificationContainer(context),
-            SizedBox(height: 10.h,),
-            setAppointmentContainer(context),
-            SizedBox(height: 10.h,),
-            cancelAppointmentContainer(context),
-            SizedBox(height: 10.h,),
-            yesterdayRow(context),
-            SizedBox(height: 10.h),
-            reminderNotificationContainer(context),
-            SizedBox(height: 10.h,),
-            setAppointmentContainer(context),
-            SizedBox(height: 10.h,),
-            cancelAppointmentContainer(context),
-          ],
+        child: SingleChildScrollView(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              SizedBox(height: 40.h,),
+              todayRow(context),
+              SizedBox(height: 10.h,),
+              reminderNotificationContainer(context),
+              SizedBox(height: 10.h,),
+              setAppointmentContainer(context),
+              SizedBox(height: 10.h,),
+              cancelAppointmentContainer(context),
+              SizedBox(height: 10.h,),
+              yesterdayRow(context),
+              SizedBox(height: 10.h),
+              reminderNotificationContainer(context),
+              SizedBox(height: 10.h,),
+              setAppointmentContainer(context),
+              SizedBox(height: 10.h,),
+              cancelAppointmentContainer(context),
+            ],
+          ),
         ),
       ),
     );
@@ -43,46 +45,45 @@ class NotificationScreen extends StatelessWidget {
     return AppBar(
       elevation: 0.0,
       backgroundColor: KColors.backgroundColor,
+      surfaceTintColor: KColors.backgroundColor,
+      shadowColor: KColors.backgroundColor,
       leading: IconButton(
         onPressed: () {
           Navigator.of(context).pop();
         },
         icon: Icon(
           Icons.arrow_back_ios_outlined,
-          size: 22.sp,
+          size: 18.r,
           color: KColors.blackColor,
         ),
       ),
-      title: Padding(
-        padding: const EdgeInsets.only(left: 22.0),
-        child: Text(KString.notification,
-          style: Theme.of(context).textTheme.bodyMedium!.copyWith(
-              fontSize: 16.sp,
-              fontWeight: FontWeight.w500
-          ),
+      title: Text(KString.notification,
+        style: Theme.of(context).textTheme.displayMedium!.copyWith(
+            fontSize: 16.sp,
+           color: KColors.babyDarkColor,
         ),
       ),
+      centerTitle: true,
     );
   }
   
   Widget todayRow(BuildContext context){
     return Row(
       children: [
-        Text(KString.today,
-        style: GoogleFonts.ibmPlexSansKr().copyWith(
-          fontSize: 18.sp,
+        Text(
+        KString.today,
+        style: Theme.of(context).textTheme.displayMedium!.copyWith(
+          fontSize: 20.sp,
           color: KColors.babyDarkColor,
-          fontWeight: FontWeight.w700
-        ),
+        )
         ),
         const Spacer(),
         TextButton(
             onPressed: (){},
             child: Text(KString.deleteAll,
-              style: GoogleFonts.ibmPlexSansKr().copyWith(
+              style: Theme.of(context).textTheme.headlineMedium!.copyWith(
                   fontSize: 12.sp,
                   color: KColors.deleteAllRedColor,
-                  fontWeight: FontWeight.w400
               ),
             )
         )
