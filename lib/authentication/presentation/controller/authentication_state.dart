@@ -8,6 +8,7 @@ class OnPageChangedState extends AuthenticationState {
   final int currentPage;
   OnPageChangedState(this.currentPage);
 }
+
 class OnObscureTextChangedSignInState extends AuthenticationState {
   final bool obscureTextSignIn;
 

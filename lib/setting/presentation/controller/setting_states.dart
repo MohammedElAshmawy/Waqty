@@ -41,3 +41,34 @@ class UpdateProfileErrorState extends SettingStates{
 class UpdateProfileCatchErrorState extends SettingStates{}
 
 class EditingData extends SettingStates{}
+
+
+
+
+class OnObscureTextChangedOldPasswordState extends SettingStates {
+  final bool oldPassword;
+
+  OnObscureTextChangedOldPasswordState(this.oldPassword);
+}
+class OnObscureTextChangedNewPasswordState extends SettingStates {
+  final bool newPassword;
+
+  OnObscureTextChangedNewPasswordState(this.newPassword);
+}
+class OnObscureTextChangedConfirmPasswordState extends SettingStates {
+  final bool confirmPassword;
+
+  OnObscureTextChangedConfirmPasswordState(this.confirmPassword);
+}
+
+
+
+
+
+
+
+
+
+
+
+
