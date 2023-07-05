@@ -48,6 +48,29 @@ class SettingCubit extends Cubit<SettingStates>{
   PlatformFile? pickedFile;
   File? fileToDisplay;
 
+
+
+
+  List<bool> obscureText = [true, true, true];
+
+  changeObscureText(
+      {bool oldPassword = false,
+        bool newPassword = false,
+        bool confirmPassword = false,
+        }) {
+    if (oldPassword) {
+      obscureText[0] = !obscureText[0];
+      emit(OnObscureTextChangedOldPasswordState(obscureText[0]));
+    } else if (newPassword) {
+      obscureText[1] = !obscureText[1];
+      emit(OnObscureTextChangedNewPasswordState(obscureText[1]));
+    } else if (confirmPassword) {
+      obscureText[2] = !obscureText[2];
+      emit(OnObscureTextChangedConfirmPasswordState(obscureText[2]));
+    }
+  }
+
+
   void pickFile() async{
     emit(PickFileLoadingState());
      dynamic result=await FilePicker.platform.pickFiles(
@@ -55,6 +78,7 @@ class SettingCubit extends Cubit<SettingStates>{
     );
     pickedFile=result!.files.first;
     fileToDisplay=File(pickedFile!.path.toString());
+    getAccountInfo();
     emit(PickFileSuccessState());
   }
 

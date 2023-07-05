@@ -28,6 +28,8 @@ import 'package:wqty/home/presentation/screens/bottom_navigation_screen.dart';
 import 'package:wqty/nearby/presentation/controller/cubit/nearby_cubit.dart';
 import 'package:wqty/schedule/presentation/controller/cuibit/schedule_cubit.dart';
 import 'package:wqty/setting/presentation/controller/setting_cubit.dart';
+import 'package:wqty/setting/presentation/screens/account_info_screen.dart';
+import 'package:wqty/setting/presentation/screens/change_password.dart';
 import 'package:wqty/ss.dart';
 
 

@@ -3,6 +3,8 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:toast/toast.dart';
+import 'package:wqty/core/utils/app_constant.dart';
+import 'package:wqty/home/presentation/screens/home_screen_body.dart';
 import 'package:wqty/setting/presentation/controller/setting_cubit.dart';
 import 'package:wqty/setting/presentation/controller/setting_states.dart';
 import 'package:wqty/core/theme/app_colors/app_colors_white_theme.dart';
@@ -111,8 +113,7 @@ class AccountInfoScreen extends StatelessWidget {
     );
   }
 
-  BlocConsumer<SettingCubit, SettingStates> uploadedImage(
-      BuildContext context) {
+  BlocConsumer<SettingCubit, SettingStates> uploadedImage(BuildContext context) {
     return BlocConsumer<SettingCubit, SettingStates>(
       listener: (context, state) {},
       builder: (context, state) {
@@ -135,7 +136,6 @@ class AccountInfoScreen extends StatelessWidget {
       },
     );
   }
-
 
   Widget defaultImage(BuildContext context) {
     return
@@ -167,7 +167,6 @@ class AccountInfoScreen extends StatelessWidget {
     //     ));
   }
 
-
   BlocConsumer uploadImageText(BuildContext context) {
     return BlocConsumer<SettingCubit, SettingStates>(
       listener: (context, state) {},
@@ -191,29 +190,25 @@ class AccountInfoScreen extends StatelessWidget {
       builder: (context, state) {
         return Row(
           children: [
-            SizedBox(
-              width: 60.w,
-              child: Text(
-                KString.name,
-                style: GoogleFonts.ibmPlexSansKr().copyWith(
-                    fontSize: 14.sp,
-                    fontWeight: FontWeight.w400,
-                    color: KColors.greyColorWithNotOpacityThink
-                ),
-              ),
+            Text(
+              KString.name,
+              style:Theme.of(context).textTheme.headlineMedium!.copyWith(
+                fontSize: 16.sp,
+                color: KColors.greyColorWithNotOpacityThink
+              )
             ),
             SizedBox(width: 30.w),
             Expanded(
               child: SizedBox(
                 width: 200.w,
                 child: TextFormField(
+                  textAlign: TextAlign.right,
                   controller: SettingCubit
                       .get(context)
                       .nameTextEditingController,
-                  style: GoogleFonts.ibmPlexSansKr().copyWith(
-                      fontSize: 15.sp,
-                      fontWeight: FontWeight.w400,
-                      color: KColors.greyColorWithNotOpacityThink
+                  style:Theme.of(context).textTheme.displayMedium!.copyWith(
+                      fontSize: 16.sp,
+                      color: KColors.blackColorWithNotOpacity
                   ),
                   decoration: InputDecoration(
                       border: InputBorder.none,
@@ -223,11 +218,10 @@ class AccountInfoScreen extends StatelessWidget {
                           .userData!
                           .name
                           : KString.name,
-                      hintStyle: GoogleFonts.ibmPlexSansKr().copyWith(
-                          fontSize: 15.sp,
-                          fontWeight: FontWeight.w400,
-                          color: KColors.greyColorWithNotOpacityThink
-                      )
+                      hintStyle:Theme.of(context).textTheme.displayMedium!.copyWith(
+                        fontSize: 16.sp,
+                        color: KColors.blackColorWithNotOpacity
+                      ),
                   ),
                 ),
               ),
@@ -248,11 +242,10 @@ class AccountInfoScreen extends StatelessWidget {
               width: 60.w,
               child: Text(
                 KString.email,
-                style: GoogleFonts.ibmPlexSansKr().copyWith(
-                    fontSize: 14.sp,
-                    fontWeight: FontWeight.w400,
+                style: Theme.of(context).textTheme.headlineMedium!.copyWith(
+                    fontSize: 16.sp,
                     color: KColors.greyColorWithNotOpacityThink
-                ),
+                )
               ),
             ),
             SizedBox(width: 30.w),
@@ -260,13 +253,13 @@ class AccountInfoScreen extends StatelessWidget {
               child: SizedBox(
                 width: 200.w,
                 child: TextFormField(
+                  textAlign: TextAlign.right,
                   controller: SettingCubit
                       .get(context)
                       .emailTextEditingController,
-                  style: GoogleFonts.ibmPlexSansKr().copyWith(
-                      fontSize: 15.sp,
-                      fontWeight: FontWeight.w400,
-                      color: KColors.greyColorWithNotOpacityThink
+                  style:Theme.of(context).textTheme.displayMedium!.copyWith(
+                      fontSize: 16.sp,
+                      color: KColors.blackColorWithNotOpacity
                   ),
                   decoration: InputDecoration(
                       border: InputBorder.none,
@@ -276,11 +269,10 @@ class AccountInfoScreen extends StatelessWidget {
                           .userData!
                           .email
                           : KString.email,
-                      hintStyle: GoogleFonts.ibmPlexSansKr().copyWith(
-                          fontSize: 15.sp,
-                          fontWeight: FontWeight.w400,
-                          color: KColors.greyColorWithNotOpacityThink
-                      )
+                      hintStyle:Theme.of(context).textTheme.displayMedium!.copyWith(
+                          fontSize: 16.sp,
+                          color: KColors.blackColorWithNotOpacity
+                      ),
                   ),
                 ),
               ),
@@ -301,11 +293,10 @@ class AccountInfoScreen extends StatelessWidget {
               width: 60.w,
               child: Text(
                 KString.phone,
-                style: GoogleFonts.ibmPlexSansKr().copyWith(
-                    fontSize: 14.sp,
-                    fontWeight: FontWeight.w400,
+                style:Theme.of(context).textTheme.headlineMedium!.copyWith(
+                    fontSize: 16.sp,
                     color: KColors.greyColorWithNotOpacityThink
-                ),
+                )
               ),
             ),
             SizedBox(width: 30.w),
@@ -313,13 +304,13 @@ class AccountInfoScreen extends StatelessWidget {
               child: SizedBox(
                 width: 200.w,
                 child: TextFormField(
+                  textAlign: TextAlign.right,
                   controller: SettingCubit
                       .get(context)
                       .phoneTextEditingController,
-                  style: GoogleFonts.ibmPlexSansKr().copyWith(
-                      fontSize: 15.sp,
-                      fontWeight: FontWeight.w400,
-                      color: KColors.greyColorWithNotOpacityThink
+                  style:Theme.of(context).textTheme.displayMedium!.copyWith(
+                      fontSize: 16.sp,
+                      color: KColors.blackColorWithNotOpacity
                   ),
                   decoration: InputDecoration(
                       border: InputBorder.none,
@@ -329,11 +320,10 @@ class AccountInfoScreen extends StatelessWidget {
                           .userData!
                           .phone
                           : KString.phone,
-                      hintStyle: GoogleFonts.ibmPlexSansKr().copyWith(
-                          fontSize: 15.sp,
-                          fontWeight: FontWeight.w400,
-                          color: KColors.greyColorWithNotOpacityThink
-                      )
+                      hintStyle:Theme.of(context).textTheme.displayMedium!.copyWith(
+                          fontSize: 16.sp,
+                          color: KColors.blackColorWithNotOpacity
+                      ),
                   ),
                 ),
               ),
@@ -350,15 +340,11 @@ class AccountInfoScreen extends StatelessWidget {
       builder: (context, state) {
         return Row(
           children: [
-            SizedBox(
-              width: 60.w,
-              child: Text(
-                KString.location,
-                style: GoogleFonts.ibmPlexSansKr().copyWith(
-                    fontSize: 12.sp,
-                    fontWeight: FontWeight.w400,
-                    color: KColors.greyColorWithNotOpacityThink
-                ),
+            Text(
+              KString.location,
+              style:Theme.of(context).textTheme.headlineMedium!.copyWith(
+                  fontSize: 16.sp,
+                  color: KColors.greyColorWithNotOpacityThink
               ),
             ),
             SizedBox(width: 30.w),
@@ -366,13 +352,13 @@ class AccountInfoScreen extends StatelessWidget {
               child: SizedBox(
                 width: 200.w,
                 child: TextFormField(
+                  textAlign: TextAlign.right,
                   controller: SettingCubit
                       .get(context)
                       .locationTextEditingController,
-                  style: GoogleFonts.ibmPlexSansKr().copyWith(
-                      fontSize: 15.sp,
-                      fontWeight: FontWeight.w400,
-                      color: KColors.greyColorWithNotOpacityThink
+                  style:Theme.of(context).textTheme.displayMedium!.copyWith(
+                      fontSize: 16.sp,
+                      color: KColors.blackColorWithNotOpacity
                   ),
                   decoration: InputDecoration(
                       border: InputBorder.none,
@@ -382,11 +368,10 @@ class AccountInfoScreen extends StatelessWidget {
                           .userData!
                           .address
                           : KString.location,
-                      hintStyle: GoogleFonts.ibmPlexSansKr().copyWith(
-                          fontSize: 15.sp,
-                          fontWeight: FontWeight.w400,
-                          color: KColors.greyColorWithNotOpacityThink
-                      )
+                      hintStyle:Theme.of(context).textTheme.displayMedium!.copyWith(
+                          fontSize: 16.sp,
+                          color: KColors.blackColorWithNotOpacity
+                      ),
                   ),
                 ),
               ),
@@ -403,16 +388,12 @@ class AccountInfoScreen extends StatelessWidget {
       builder: (context, state) {
         return Row(
           children: [
-            SizedBox(
-              width: 60.w,
-              child: Text(
-                KString.gender,
-                style: GoogleFonts.ibmPlexSansKr().copyWith(
-                    fontSize: 14.sp,
-                    fontWeight: FontWeight.w400,
-                    color: KColors.greyColorWithNotOpacityThink
-                ),
-              ),
+            Text(
+              KString.gender,
+              style:Theme.of(context).textTheme.headlineMedium!.copyWith(
+                  fontSize: 16.sp,
+                  color: KColors.greyColorWithNotOpacityThink
+              )
             ),
             SizedBox(width: 30.w),
             if(state is GetAccountInfoErrorState ||
@@ -421,10 +402,9 @@ class AccountInfoScreen extends StatelessWidget {
                 child: SizedBox(
                     width: 200.w,
                     child: Text(KString.gender,
-                      style: GoogleFonts.ibmPlexSansKr().copyWith(
-                          fontSize: 15.sp,
-                          fontWeight: FontWeight.w400,
-                          color: KColors.greyColorWithNotOpacityThink
+                      style: Theme.of(context).textTheme.displayMedium!.copyWith(
+                          fontSize: 16.sp,
+                          color: KColors.blackColorWithNotOpacity
                       ),
                     )
                 ),
@@ -434,10 +414,10 @@ class AccountInfoScreen extends StatelessWidget {
                 child: SizedBox(
                   width: 200.w,
                   child: Text(
-                      style: GoogleFonts.ibmPlexSansKr().copyWith(
-                          fontSize: 15.sp,
-                          fontWeight: FontWeight.w400,
-                          color: KColors.greyColorWithNotOpacityThink
+                      textAlign: TextAlign.right,
+                      style:Theme.of(context).textTheme.displayMedium!.copyWith(
+                          fontSize: 16.sp,
+                          color: KColors.blackColorWithNotOpacity
                       ),
                       SettingCubit
                           .get(context)
@@ -461,25 +441,14 @@ class AccountInfoScreen extends StatelessWidget {
           child: Padding(
             padding: EdgeInsets.only(bottom: 30.h),
             child: ButtonSetting(
-                state: "",
-                // state: state is OnAddReviewLoadingState
-                //     ? "OnLoadingState"
-                //     : "notOnLoadingState",
+                state:state is UpdateProfileLoadingState
+                    ? "OnLoadingState"
+                    : "notOnLoadingState",
                 child: const Text(KString.save),
                 onPressed: () async {
-                  //   if (!HomeCubit.get(context)
-                  //       .writeReviewGlobalKey
-                  //       .currentState!
-                  //       .validate()) {
-                  //     return;
-                  //   }
-                  //   FocusScope.of(context).unfocus();
-                  //   HomeCubit.get(context)
-                  //       .writeReviewGlobalKey
-                  //       .currentState!
-                  //       .save;
-                  //   HomeCubit.get(context)
-                  //       .addReview(HomeCubit.get(context).providerDetails.id);
+                  SettingCubit.get(context).updateProfile();
+                  Navigator.of(context).pop();
+
                 }),
           ),
         );

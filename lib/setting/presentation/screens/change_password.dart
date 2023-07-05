@@ -4,12 +4,14 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:toast/toast.dart';
 import 'package:wqty/setting/presentation/controller/setting_states.dart';
-
 import 'package:wqty/setting/presentation/widgets/text_field.dart';
 import 'package:wqty/core/theme/app_colors/app_colors_white_theme.dart';
 import 'package:wqty/core/utils/app_strings.dart';
+import '../../../core/utils/app_constant.dart';
+import '../../../core/widgets/text_field.dart';
 import '../../../setting/presentation/controller/setting_cubit.dart';
 import '../../../core/utils/app_size.dart';
+import '../widgets/button.dart';
 
 class ChangePasswordScreen extends StatelessWidget {
   const ChangePasswordScreen({Key? key}) : super(key: key);
@@ -28,19 +30,20 @@ class ChangePasswordScreen extends StatelessWidget {
           child: SingleChildScrollView(
             child: SizedBox(
               height: 610.h,
-              child: Column(
+              child:
+              Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   SizedBox(height: 25.h,),
-                  oldPasswordText(context),
+                  changePasswordTexts(context,KString.oldPassword),
                   SizedBox(height: 16.h),
                   oldPasswordTextField(context),
                   SizedBox(height: 15.h),
-                  newPasswordText(context),
+                  changePasswordTexts(context,KString.newPassword),
                   SizedBox(height: 16.h),
                   newPasswordTextField(context),
                   SizedBox(height: 15.h),
-                  confirmPasswordText(context),
+                  changePasswordTexts(context,KString.confirmPassword),
                   SizedBox(height: 16.h),
                   confirmPasswordTextField(context),
                   const Spacer(),
@@ -81,13 +84,13 @@ class ChangePasswordScreen extends StatelessWidget {
     );
   }
 
-  Text oldPasswordText (BuildContext context){
-    return Text(KString.oldPassword,
-      style: GoogleFonts.ibmPlexSansKr().copyWith(
-          fontSize:14.sp,
-          fontWeight: FontWeight.w400,
-          color: KColors.greyColorWithNotOpacityThink
-      ),
+  Text changePasswordTexts (BuildContext context,String text){
+    return Text(text,
+      style: Theme.of(context).textTheme.headlineMedium!.copyWith(
+        fontSize: 14.sp,
+        color: KColors.greyColorWithNotOpacityThink,
+
+      )
     );
   }
 
@@ -95,25 +98,17 @@ class ChangePasswordScreen extends StatelessWidget {
     return BlocConsumer<SettingCubit, SettingStates>(
       listener: (context, state) {},
       builder: (context, state) {
-        return customTextField(
+        return TextFieldWidget(
           formKey: SettingCubit.get(context).oldPasswordFromKey,
-          controller: SettingCubit.get(context).oldPasswordTextEditingController,
-          writeReview: false,
-          oldPassword: true,
-          confirmPassword: false,
-          newPassword: false,
+          enumTextField: EnumTextField.oldPassword,
+          controller: SettingCubit.get(context)
+              .oldPasswordTextEditingController,
+          obscureText: SettingCubit.get(context).obscureText[0],
+          functionVisibility: () => SettingCubit.get(context)
+              .changeObscureText(oldPassword: true),
+          isCircularBoarder: true,
         );
       },
-    );
-  }
-
-  Text newPasswordText (BuildContext context){
-    return Text(KString.newPassword,
-      style: GoogleFonts.ibmPlexSansKr().copyWith(
-          fontSize:14.sp,
-          fontWeight: FontWeight.w400,
-          color: KColors.greyColorWithNotOpacityThink
-      ),
     );
   }
 
@@ -121,39 +116,34 @@ class ChangePasswordScreen extends StatelessWidget {
     return BlocConsumer<SettingCubit, SettingStates>(
       listener: (context, state) {},
       builder: (context, state) {
-        return customTextField(
+        return TextFieldWidget(
           formKey: SettingCubit.get(context).newPasswordFromKey,
-          controller: SettingCubit.get(context).newPasswordTextEditingController,
-          writeReview: false,
-          oldPassword: false,
-          confirmPassword: false,
-          newPassword: true,
+          enumTextField: EnumTextField.oldPassword,
+          controller: SettingCubit.get(context)
+              .newPasswordTextEditingController,
+          obscureText: SettingCubit.get(context).obscureText[1],
+          functionVisibility: () => SettingCubit.get(context)
+              .changeObscureText(newPassword: true),
+          isCircularBoarder: true,
         );
       },
     );
   }
 
-  Text confirmPasswordText (BuildContext context){
-    return Text(KString.confirmPassword,
-      style: GoogleFonts.ibmPlexSansKr().copyWith(
-          fontSize:14.sp,
-          fontWeight: FontWeight.w400,
-          color: KColors.greyColorWithNotOpacityThink
-      ),
-    );
-  }
 
   Widget confirmPasswordTextField(BuildContext context) {
     return BlocConsumer<SettingCubit, SettingStates>(
       listener: (context, state) {},
       builder: (context, state) {
-        return customTextField(
+        return TextFieldWidget(
           formKey: SettingCubit.get(context).confirmPasswordFromKey,
-          controller: SettingCubit.get(context).confirmPasswordTextEditingController,
-          writeReview: false,
-          oldPassword: false,
-          confirmPassword: true,
-          newPassword: false,
+          enumTextField: EnumTextField.oldPassword,
+          controller: SettingCubit.get(context)
+              .confirmPasswordTextEditingController,
+          obscureText: SettingCubit.get(context).obscureText[2],
+          functionVisibility: () => SettingCubit.get(context)
+              .changeObscureText(confirmPassword: true),
+          isCircularBoarder: true,
         );
       },
     );
@@ -163,38 +153,31 @@ class ChangePasswordScreen extends StatelessWidget {
     return BlocConsumer<SettingCubit,SettingStates>(
       listener: (context,state){},
       builder: (context,state){
-        return Center(
-          child: Container(
-            width:double.infinity,
-            height:50.h,
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(16),
-              color: KColors.greenColor,
-            ),
-            child: MaterialButton(
-              onPressed: (){
-                if(
-                    SettingCubit.get(context).oldPasswordFromKey.currentState!.validate() ||
-                    SettingCubit.get(context).newPasswordFromKey.currentState!.validate() ||
-                    SettingCubit.get(context).confirmPasswordFromKey.currentState!.validate()) {
-                  SettingCubit.get(context).updatePassword();
-                }
-                FocusScope.of(context).unfocus();
-                SettingCubit.get(context).oldPasswordFromKey.currentState!.save();
-                SettingCubit.get(context).newPasswordFromKey.currentState!.save();
-                SettingCubit.get(context).confirmPasswordFromKey.currentState!.save();
+        return Align(
+          alignment: Alignment.bottomCenter,
+          child: Padding(
+            padding: EdgeInsets.only(bottom: 30.h),
+            child: ButtonSetting(
+                state:state is UpdatePasswordLoadingState
+                    ? "OnLoadingState"
+                    : "notOnLoadingState",
+                child: const Text(KString.submit),
+                onPressed: () async {
+                  if(
+                  SettingCubit.get(context).oldPasswordFromKey.currentState!.validate() ||
+                      SettingCubit.get(context).newPasswordFromKey.currentState!.validate() ||
+                      SettingCubit.get(context).confirmPasswordFromKey.currentState!.validate()) {
+                    SettingCubit.get(context).updatePassword();
+                    if(state is UpdatePasswordSuccessState){
+                      Navigator.of(context).pop();
+                    }
+                  }
+                  FocusScope.of(context).unfocus();
+                  SettingCubit.get(context).oldPasswordFromKey.currentState!.save();
+                  SettingCubit.get(context).newPasswordFromKey.currentState!.save();
+                  SettingCubit.get(context).confirmPasswordFromKey.currentState!.save();
 
-              },
-              child: Center(
-                child: Text(KString.submit,
-                  style: GoogleFonts.ibmPlexSansKr().copyWith(
-                      fontSize:14.sp,
-                      fontWeight: FontWeight.w500,
-                      color: KColors.blackColorWithNotOpacity
-                  ),
-                ),
-              ),
-            ),
+                }),
           ),
         );
       },

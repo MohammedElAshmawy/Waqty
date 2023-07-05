@@ -33,6 +33,9 @@ enum EnumTextField {
   confirmPassword,
   writeReview,
   age,
+  oldPassword,
+
+
 }
 // enum monthsOfYear {
 //   January,
