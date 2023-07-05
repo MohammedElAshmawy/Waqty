@@ -65,7 +65,8 @@ class TextFieldWidget extends StatelessWidget {
               fontSize: 16.sp,
             ),
         obscureText: enumTextField == EnumTextField.password ||
-                enumTextField == EnumTextField.confirmPassword
+                enumTextField == EnumTextField.confirmPassword||
+        enumTextField==EnumTextField.oldPassword
             ? obscureText
             : false,
         cursorColor: KColors.greyColorWithNotOpacityThink,
@@ -137,6 +138,11 @@ class TextFieldWidget extends StatelessWidget {
         return "Enter The age";
       }
       return null;
+    } else if (enumTextField == EnumTextField.oldPassword) {
+      if (value!.isEmpty||value.length<8) {
+        return "please enter identical password";
+      }
+      return null;
     } else {}
   }
 
@@ -205,7 +211,8 @@ class TextFieldWidget extends StatelessWidget {
 
   IconButton? suffixIcon() {
     return enumTextField == EnumTextField.password ||
-            enumTextField == EnumTextField.confirmPassword
+            enumTextField == EnumTextField.confirmPassword||
+        enumTextField == EnumTextField.oldPassword
         ? IconButton(
             splashColor: KColors.whiteColor,
             onPressed: () => functionVisibility!(),
@@ -241,7 +248,11 @@ class TextFieldWidget extends StatelessWidget {
       return TextInputType.name;
     } else if (enumTextField == EnumTextField.age) {
       return TextInputType.number;
-    } else {
+    }
+    else if (enumTextField==EnumTextField.oldPassword){
+      return TextInputType.visiblePassword;
+    }
+    else {
       return TextInputType.name;
     }
   }
@@ -289,7 +300,12 @@ class TextFieldWidget extends StatelessWidget {
       return KString.confirmAppointmentName;
     } else if (enumTextField == EnumTextField.age) {
       return KString.confirmAppointmentAge;
-    } else {
+    }
+    else if (enumTextField==EnumTextField.oldPassword){
+      return KString.typeHere;
+    }
+
+    else {
       return "";
     }
   }
