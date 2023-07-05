@@ -5,6 +5,7 @@ class KString {
   static const textSkipOnBoarding="Skip";
 
 
+  static const splashImage = 'assets/Logo/splash.png';
   static const onBoarding1Title = "Find nearby Places";
   static const onBoarding2Title = "Book Appointment";
   static const onBoarding3Title = "Get notified about your visit";
