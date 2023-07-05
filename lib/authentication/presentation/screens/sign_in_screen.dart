@@ -3,6 +3,8 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:toast/toast.dart';
 import 'package:wqty/authentication/presentation/controller/authentication_cubit.dart';
+import 'package:wqty/core/network/errors_screen/error_screen.dart';
+import 'package:wqty/core/services/check_network.dart';
 import 'package:wqty/core/theme/app_colors/app_colors_white_theme.dart';
 import 'package:wqty/core/utils/app_strings.dart';
 import 'package:wqty/core/utils/app_constant.dart';
@@ -26,12 +28,12 @@ class SignInScreen extends StatelessWidget {
       appBar: const AppBarAuthentication(),
       body: Padding(
         padding: EdgeInsets.symmetric(horizontal: 32.w,),
-        child: Stack(
-          alignment: Alignment.topCenter,
-          children: [
-            SingleChildScrollView(
-              physics: const BouncingScrollPhysics(),
-              child: Column(
+        child: SingleChildScrollView(
+          physics: const BouncingScrollPhysics(),
+          child: Stack(
+            alignment: Alignment.bottomCenter,
+            children: [
+              Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   SizedBox(height: queryData.size.height*.03),
@@ -52,12 +54,12 @@ class SignInScreen extends StatelessWidget {
                     height: MediaQuery.of(context).size.height*.026,
                   ),
                   buttonSignIn(context),
-                  SizedBox(height: queryData.size.height*.3),
+                  SizedBox(height: queryData.size.height*.35),
                 ],
               ),
-            ),
-            textSpanHaveAccountOrRegister(context),
-          ],
+              textSpanHaveAccountOrRegister(context),
+            ],
+          ),
         ),
       ),
     );
@@ -77,7 +79,7 @@ class SignInScreen extends StatelessWidget {
     return Text(
       KString.signInScreenText,
       style: Theme.of(context).textTheme.headlineMedium!.copyWith(
-            fontSize: MediaQuery.of(context).size.height>500?20.sp:15.sp,
+            fontSize: MediaQuery.of(context).size.height>500?26.sp:20.sp,
            color: KColors.blackColorWithNotOpacity
           ),
     );
@@ -93,8 +95,7 @@ class SignInScreen extends StatelessWidget {
     );
   }
 
-  BlocConsumer<AuthenticationCubit, AuthenticationState>
-      passwordBlocConsumer() {
+  BlocConsumer passwordBlocConsumer() {
     return BlocConsumer<AuthenticationCubit, AuthenticationState>(
       buildWhen: (previous, current) {
         if (current is OnObscureTextChangedSignInState) {
@@ -132,7 +133,7 @@ class SignInScreen extends StatelessWidget {
             AuthenticationCubit.get(context).clearTextController();
             KConstant.navigateToNextScreen(
               context,
-               ForgetPasswordScreen(),
+              const ForgetPasswordScreen(),
             );
           },
           child: Text(
@@ -148,14 +149,13 @@ class SignInScreen extends StatelessWidget {
     );
   }
 
-  BlocConsumer<AuthenticationCubit, AuthenticationState> buttonSignIn(
-      BuildContext context) {
+  BlocConsumer buttonSignIn(BuildContext context) {
     return BlocConsumer<AuthenticationCubit, AuthenticationState>(
         buildWhen: (previous, current) {
       if ((current is OnLoadingLoginState ||
           current is OnLoginErrorState ||
           current is OnLoginSuccessState ||
-          current is OnCatchErrorState)) {
+          current is OnLoginCatchErrorState)) {
         return true;
       } else {
         return false;
@@ -168,9 +168,8 @@ class SignInScreen extends StatelessWidget {
         KConstant.setDataInShared(key: 'name', value: state.data.name.split(" ")[0]);
         KConstant.navigateReplacementToNextScreen(
             context,const BottomNavigationScreen());
-      } else if (state is OnCatchErrorState) {
-
-        // KConstant.navigateToNextScreen(context, const ErrorScreen());
+      } else if (state is OnLoginCatchErrorState) {
+        KConstant.navigateToNextScreen(context, const ErrorScreen());
       }
     }, builder: (context, state) {
       return Button(
@@ -181,7 +180,7 @@ class SignInScreen extends StatelessWidget {
           KString.textSignIn,
         ),
         onPressed: () {
-          // if (connected!) {
+          if (MyConnectivity.isOnline()) {
             if (!AuthenticationCubit.get(context)
                     .emailFormKeySignIn
                     .currentState!
@@ -203,30 +202,27 @@ class SignInScreen extends StatelessWidget {
                 .save;
             AuthenticationCubit.get(context)
                 .loginWithEmailAndPassword(context);
-          // } else {
-          //   KConstant.toast(KString.errorToast);
-          // }
+          } else {
+            KConstant.toast(KString.errorToast);
+          }
         },
       );
     });
   }
 
   Widget textSpanHaveAccountOrRegister(BuildContext context) {
-    return Align(
-      alignment: Alignment.bottomCenter,
-      child: Padding(
-        padding: EdgeInsets.only(bottom:MediaQuery.of(context).size.height*.03),
-        child: TextSpanHaveAccount(
-            baseText: KString.signInHaveAccount,
-            otherText: KString.textRegister,
-            onPressed: () {
-              KConstant.navigateReplacementToNextScreen(
-                context,
-                 const RegisterScreen(),
-              );
-              AuthenticationCubit.get(context).clearTextController();
-            }),
-      ),
+    return Padding(
+      padding: EdgeInsets.only(bottom:MediaQuery.of(context).size.height*.03),
+      child: TextSpanHaveAccount(
+          baseText: KString.signInHaveAccount,
+          otherText: KString.textRegister,
+          onPressed: () {
+            KConstant.navigateReplacementToNextScreen(
+              context,
+               const RegisterScreen(),
+            );
+            AuthenticationCubit.get(context).clearTextController();
+          }),
     );
   }
 }

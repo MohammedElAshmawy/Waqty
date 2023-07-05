@@ -1,5 +1,5 @@
 import 'package:wqty/authentication/data/models/person_data_model.dart';
-import 'package:wqty/authentication/domain/entities/Register/rata_register.dart';
+import 'package:wqty/authentication/domain/entities/Register/data_register.dart';
 
 class DataRegisterModel extends DataRegister {
   const DataRegisterModel({

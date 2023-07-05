@@ -1,5 +1,5 @@
 import 'package:dartz/dartz.dart';
-import 'package:wqty/authentication/domain/entities/Register/rata_register.dart';
+import 'package:wqty/authentication/domain/entities/Register/data_register.dart';
 import 'package:wqty/authentication/domain/entities/verify_code/verify_code_response.dart';
 import 'package:wqty/authentication/domain/entities/gender/gender_response.dart';
 import 'package:wqty/authentication/domain/entities/login/login.dart';

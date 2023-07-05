@@ -2,7 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:wqty/authentication/domain/entities/Register/rata_register.dart';
+import 'package:wqty/authentication/domain/entities/Register/data_register.dart';
 import 'package:wqty/authentication/domain/entities/forget_password/forget_password_or_recent_code_response.dart';
 import 'package:wqty/authentication/domain/entities/person_data.dart';
 import 'package:wqty/authentication/domain/use_cases/login_use_case.dart';
@@ -38,9 +38,6 @@ class AuthenticationCubit extends Cubit<AuthenticationState> {
   int currentPage = 0;
   PageController pageController = PageController(initialPage: 0);
 
-  changeStateInScreen() {
-    emit(ChangeState());
-  }
 
   void onPageChanged(int i) {
     currentPage = i;
@@ -110,16 +107,13 @@ class AuthenticationCubit extends Cubit<AuthenticationState> {
       ),
     ).then((value) {
       value.fold((l) {
-        print(l);
         emit(OnLoginErrorState(l.message));
       }, (r) {
-        print(r);
         emit(OnLoginSuccessState(r.data));
-        clearTextController();
+        // clearTextController();
       });
     }).catchError((error) {
-      print("error");
-      emit(OnCatchErrorState());
+      emit(OnLoginCatchErrorState());
     });
   }
 
@@ -164,7 +158,7 @@ class AuthenticationCubit extends Cubit<AuthenticationState> {
         emit(OnRegisterSuccessState(r));
       });
     }).catchError((onError) {
-      emit(OnCatchErrorState());
+      emit(OnRegisterCatchErrorState());
     });
   }
 
@@ -187,7 +181,7 @@ class AuthenticationCubit extends Cubit<AuthenticationState> {
         emit(OnGenderSuccessState());
       });
     }).catchError((error) {
-      emit(OnCatchErrorState());
+      emit(OnGenderCatchErrorState());
     });
   }
 
@@ -249,12 +243,12 @@ class AuthenticationCubit extends Cubit<AuthenticationState> {
         emit(OnVerifyCodeErrorState(l.message));
       }, (r) {
         emit(OnVerifyCodeSuccessState());
-        clearTextController();
+        // clearTextController();
       });
     }).catchError((error) {
-      emit(OnCatchErrorState());
+      emit(OnVerifyCodeCatchErrorState());
     });
-    clearTextController();
+    // clearTextController();
   }
 
   TextEditingController emailEditingControllerForgetPassword =
@@ -275,7 +269,7 @@ int? verifyCodeOrResetCode;
         emit(OnForgetPasswordSuccessState(r.data));
       });
     }).catchError((error) {
-      emit(OnCatchErrorState());
+      emit(OnForgetPasswordCatchErrorState());
     });
   }
   resendPassword() {
@@ -294,7 +288,7 @@ int? verifyCodeOrResetCode;
         emit(OnResendPasswordSuccessState(r.data));
       });
     }).catchError((error) {
-      emit(OnCatchErrorState());
+      emit(OnResentPasswordCatchErrorState());
     });
   }
 
@@ -331,7 +325,7 @@ int? verifyCodeOrResetCode;
         emit(OnVerifyCodeErrorState("verification code is not valid."));
       }
     } catch (error) {
-      emit(OnCatchErrorState());
+      emit(OnVerifyCodeCatchErrorState());
     }
   }
 
@@ -359,10 +353,10 @@ int? verifyCodeOrResetCode;
         emit(OnResetPasswordErrorState(l.message));
       }, (r) {
         emit(OnResetPasswordSuccessState());
-        clearTextController();
+        // clearTextController();
       });
     }).catchError((error) {
-      emit(OnCatchErrorState());
+      emit(OnResetPasswordCatchErrorState());
     });
   }
 
@@ -371,6 +365,7 @@ int? verifyCodeOrResetCode;
     lastNameEditingControllerRegister.clear();
     emailEditingControllerRegister.clear();
     passwordEditingControllerRegister.clear();
+    phoneEditingControllerRegister.clear();
     gender=null;
     editingControllerValidationRegister1.clear();
     editingControllerValidationRegister2.clear();
@@ -379,7 +374,7 @@ int? verifyCodeOrResetCode;
     emailEditingControllerSignIn.clear();
     passwordEditingControllerSignIn.clear();
     emailEditingControllerForgetPassword.clear();
-    verifyCodeOrResetCode=null;
+
     editingControllerCodeValidationResetPassword1.clear();
     editingControllerCodeValidationResetPassword2.clear();
     editingControllerCodeValidationResetPassword3.clear();
@@ -392,3 +387,4 @@ int? verifyCodeOrResetCode;
 
   static AuthenticationCubit get(context) => BlocProvider.of(context);
 }
+///clear

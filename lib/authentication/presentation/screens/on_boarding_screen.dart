@@ -78,7 +78,6 @@ class OnBoardingScreen extends StatelessWidget {
           position: AuthenticationCubit.get(context).currentPage.toDouble(),
           decorator: DotsDecorator(
             color: KColors.greyColorWithOpacity,
-            // Inactive color
             activeColor: KColors.greenColor,
             size: Size.square(8.r),
             activeSize: Size.square(10.r),

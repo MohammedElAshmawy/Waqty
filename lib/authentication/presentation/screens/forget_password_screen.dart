@@ -1,66 +1,51 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_offline/flutter_offline.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:toast/toast.dart';
 import 'package:wqty/Authentication/presentation/Widgets/button.dart';
+import 'package:wqty/core/services/check_network.dart';
 import 'package:wqty/core/widgets/text_field.dart';
 import 'package:wqty/authentication/presentation/controller/authentication_cubit.dart';
 import 'package:wqty/authentication/presentation/screens/verification_screen.dart';
 import 'package:wqty/core/network/errors_screen/error_screen.dart';
 import 'package:wqty/core/theme/app_colors/app_colors_white_theme.dart';
-import 'package:wqty/core/utils/app_size.dart';
 import 'package:wqty/core/utils/app_strings.dart';
 import 'package:wqty/core/utils/app_constant.dart';
 
 import '../Widgets/app_bar_authentication.dart';
 
 class ForgetPasswordScreen extends StatelessWidget {
-   ForgetPasswordScreen({Key? key}) : super(key: key);
-  bool? connected;
-
+   const ForgetPasswordScreen({Key? key}) : super(key: key);
   @override
   Widget build(BuildContext context) {
-    KSize().init(context);
     MediaQueryData queryData = MediaQuery.of(context);
     ToastContext().init(context);
     return Scaffold(
       backgroundColor: KColors.backgroundColor,
       appBar: const AppBarAuthentication(),
-        body: OfflineBuilder(
-            connectivityBuilder: (BuildContext context,
-                ConnectivityResult connectivity, Widget child) {
-              connected = connectivity != ConnectivityResult.none;
-            return SingleChildScrollView(
-              child: SizedBox(
-                height: queryData.size.height -
-                    const AppBarAuthentication().preferredSize.height -
-                    queryData.padding.top,
-                child: SingleChildScrollView(
-                  padding: EdgeInsets.symmetric(horizontal: KSize.screenWidth > 400 ? 24 : KSize.getProportionateScreenWidth(24)),
-                  child: SizedBox(
-                    height: queryData.size.height -
-                        const AppBarAuthentication().preferredSize.height -
-                        queryData.padding.top,
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        SizedBox(height: KSize.getProportionateScreenHeight(30)),
-                        title(context),
-                        SizedBox(height: KSize.getProportionateScreenHeight(20)),
-                        text(context),
-                        SizedBox(height: KSize.getProportionateScreenHeight(50)),
-                        textFieldEmail(context),
-                        const Spacer(),
-                        buttonConfirm(context),
-                        SizedBox(height: KSize.getProportionateScreenHeight(20)),
-                      ],
-                    ),
-                  ),
+        body:Padding(
+          padding:  EdgeInsets.symmetric(horizontal: 24.0.w),
+          child: SingleChildScrollView(
+            physics: const BouncingScrollPhysics(),
+            child: Stack(
+              alignment: Alignment.bottomCenter,
+              children: [
+                Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    SizedBox(height: queryData.size.height*.03),
+                    title(context),
+                    SizedBox(height: queryData.size.height*.025),
+                    text(context),
+                    SizedBox(height:queryData.size.height*.07),
+                    textFieldEmail(context),
+                    SizedBox(height:queryData.size.height*.54),
+                  ],
                 ),
-              ),
-            );
-            },
-          child: const CircularProgressIndicator(),
+                buttonConfirm(context),
+              ],
+            ),
+          ),
         ),
 
     );
@@ -70,11 +55,8 @@ class ForgetPasswordScreen extends StatelessWidget {
     return Text(
       KString.forgetPasswordTitle,
       style: Theme.of(context).textTheme.headlineLarge!.copyWith(
-            fontSize: (KSize.screenWidth > 400 && KSize.screenHeight > 550)
-                ? 26
-                : KSize.screenWidth > 400
-                    ? KSize.getProportionateScreenHeight(26)
-                    : ((KSize.screenWidth + KSize.screenHeight) / 2) * .05,
+            fontSize: MediaQuery.of(context).size.height>500?26.sp:20.sp,
+        color: KColors.blackColorWithNotOpacity,
           ),
     );
   }
@@ -83,27 +65,19 @@ class ForgetPasswordScreen extends StatelessWidget {
     return Text(
       KString.forgetPasswordText,
       style: Theme.of(context).textTheme.headlineMedium!.copyWith(
-            fontSize: (KSize.screenWidth > 400 && KSize.screenHeight > 550)
-                ? 26
-                : KSize.screenWidth > 400
-                    ? KSize.getProportionateScreenHeight(26)
-                    : KSize.screenHeight > 400
-                        ? KSize.getProportionateScreenWidth(24)
-                        : ((KSize.screenWidth + KSize.screenHeight) / 2) * .036,
+            fontSize:MediaQuery.of(context).size.height>500?24.sp:20.sp,
+        color: KColors.blackColorWithNotOpacity,
           ),
     );
   }
 
   Widget textFieldEmail(BuildContext context) {
-    return SizedBox(
-      height: KSize.getProportionateScreenHeight(70),
-      child: TextFieldWidget(
-        formKey: AuthenticationCubit.get(context).emailFormKeyForgetPassword,
-        enumTextField: EnumTextField.email,
-        controller:
-            AuthenticationCubit.get(context).emailEditingControllerForgetPassword,
-        isCircularBoarder: true,
-      ),
+    return TextFieldWidget(
+      formKey: AuthenticationCubit.get(context).emailFormKeyForgetPassword,
+      enumTextField: EnumTextField.email,
+      controller:
+          AuthenticationCubit.get(context).emailEditingControllerForgetPassword,
+      isCircularBoarder: true,
     );
   }
 
@@ -114,7 +88,7 @@ class ForgetPasswordScreen extends StatelessWidget {
         if ((current is OnLoadingForgetPasswordState ||
             current is OnForgetPasswordErrorState ||
             current is OnForgetPasswordSuccessState||
-            current is OnCatchErrorState
+            current is OnForgetPasswordCatchErrorState
         )) {
           return true;
         } else {
@@ -133,13 +107,13 @@ class ForgetPasswordScreen extends StatelessWidget {
                 email: state.forgetPasswordData.email,
                 register: false,
               ));
-        } else if (state is OnCatchErrorState) {
+        } else if (state is OnForgetPasswordCatchErrorState) {
           KConstant.navigateToNextScreen(context, const ErrorScreen());
-          ///TO-DO
         }
       },
       builder: (context, state) {
-        return Center(
+        return Padding(
+          padding: EdgeInsets.only(bottom: MediaQuery.of(context).size.height*.03),
           child: Button(
               state: state is OnLoadingForgetPasswordState
                   ? "OnLoadingState"
@@ -148,7 +122,7 @@ class ForgetPasswordScreen extends StatelessWidget {
                 KString.textConfirm,
               ),
               onPressed: () {
-                if (connected!) {
+                if (MyConnectivity.isOnline()){
                   if (!AuthenticationCubit.get(context)
                       .emailFormKeyForgetPassword
                       .currentState!

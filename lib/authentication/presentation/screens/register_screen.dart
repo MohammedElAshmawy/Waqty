@@ -5,6 +5,7 @@ import 'package:toast/toast.dart';
 import 'package:wqty/Authentication/presentation/Screens/sign_in_screen.dart';
 import 'package:wqty/authentication/presentation/controller/authentication_cubit.dart';
 import 'package:wqty/core/network/errors_screen/error_screen.dart';
+import 'package:wqty/core/services/check_network.dart';
 import 'package:wqty/core/utils/app_constant.dart';
 
 import 'package:wqty/core/widgets/text_field.dart';
@@ -27,12 +28,12 @@ class RegisterScreen extends StatelessWidget {
         appBar: const AppBarAuthentication(),
       body:Padding(
         padding: EdgeInsets.symmetric(horizontal: 24.w),
-        child: Stack(
-          alignment: Alignment.topCenter,
-          children: [
-            SingleChildScrollView(
-              physics: const BouncingScrollPhysics(),
-              child: Column(
+        child: SingleChildScrollView(
+          physics: const BouncingScrollPhysics(),
+          child: Stack(
+            alignment: Alignment.bottomCenter,
+            children: [
+              Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   SizedBox(height: queryData.size.height*.05),
@@ -49,14 +50,12 @@ class RegisterScreen extends StatelessWidget {
                   passwordField(),
                   SizedBox(height: queryData.size.height*.04),
                   nextButton(context),
-                  SizedBox(height: queryData.size.height*.3),
-
-
+                  SizedBox(height: queryData.size.height*.28),
                 ],
               ),
-            ),
-            methodTextSpanHaveAccountOrSignIn(context),
-          ],
+              methodTextSpanHaveAccountOrSignIn(context),
+            ],
+          ),
         ),
       ),
     );
@@ -146,7 +145,7 @@ class RegisterScreen extends StatelessWidget {
     );
   }
 
-  BlocConsumer<AuthenticationCubit, AuthenticationState> passwordField() {
+  BlocConsumer passwordField() {
     return BlocConsumer<AuthenticationCubit, AuthenticationState>(
       buildWhen: (previous,current){
         if(current is OnObscureTextChangedRegisterState){
@@ -171,12 +170,15 @@ class RegisterScreen extends StatelessWidget {
     );
   }
 
-  BlocConsumer<AuthenticationCubit, AuthenticationState> nextButton(BuildContext context) {
+  BlocConsumer nextButton(BuildContext context) {
     return BlocConsumer<AuthenticationCubit, AuthenticationState>(
-      buildWhen: (previous,current){
-        if((current is OnLoadingRegisterState || current is  OnRegisterErrorState ||current is OnRegisterSuccessState)){
+      buildWhen: (previous, current) {
+        if (current is OnLoadingRegisterState ||
+            current is OnRegisterErrorState ||
+            current is OnRegisterSuccessState ||
+            current is OnRegisterCatchErrorState) {
           return true;
-        }else{
+        } else {
           return false;
         }
       },
@@ -184,27 +186,30 @@ class RegisterScreen extends StatelessWidget {
         if (state is OnRegisterErrorState) {
           KConstant.toast(state.errorMessage);
         } else if (state is OnRegisterSuccessState) {
-          KConstant.setDataInShared(key: 'token',value: state.data.user.token.accessToken);
-          KConstant.setDataInShared(key: 'name', value: state.data.user.name.split(" ")[0]);
-          KConstant.navigateReplacementToNextScreen(context, GenderScreen());
-        } else if (state is OnCatchErrorState) {
-          KConstant.navigateToNextScreen(context,const ErrorScreen());
+          KConstant.setDataInShared(
+              key: 'token', value: state.data.user.token.accessToken);
+          KConstant.setDataInShared(
+              key: 'name', value: state.data.user.name.split(" ")[0]);
+          KConstant.navigateReplacementToNextScreen(context, const GenderScreen());
+        } else if (state is OnRegisterCatchErrorState) {
+          KConstant.navigateToNextScreen(context, const ErrorScreen());
         }
-
       },
       builder: (context, state) {
         return Center(
           child: Button(
-              state: state is OnLoadingRegisterState ? "OnLoadingState":"notOnLoadingState",
+              state: state is OnLoadingRegisterState
+                  ? "OnLoadingState"
+                  : "notOnLoadingState",
               child: const Text(
                 KString.textNext,
               ),
               onPressed: () {
-                // if(connected!){
+                if (MyConnectivity.isOnline()) {
                   if (!AuthenticationCubit.get(context)
-                      .firstNameRegisterGlobalKey
-                      .currentState!
-                      .validate() ||
+                          .firstNameRegisterGlobalKey
+                          .currentState!
+                          .validate() ||
                       !AuthenticationCubit.get(context)
                           .lastNameRegisterGlobalKey
                           .currentState!
@@ -245,32 +250,27 @@ class RegisterScreen extends StatelessWidget {
                       .currentState!
                       .save;
                   AuthenticationCubit.get(context).register();
-                // }else {
-                // KConstant.toast(KString.errorToast);
-                // }
-
+                } else {
+                  KConstant.toast(KString.errorToast);
+                }
               }),
         );
       },
     );
   }
 
-   Align methodTextSpanHaveAccountOrSignIn(BuildContext context) {
-     return Align(
-       alignment: Alignment.bottomCenter,
-       child: Padding(
-         padding: EdgeInsets.only(bottom:MediaQuery.of(context).size.height*.03),
-         child: TextSpanHaveAccount(
-           baseText: KString.registerHaveAccount,
-           otherText: KString.textSignIn,
-           onPressed: () => KConstant.navigateReplacementToNextScreen(
-             context,
-             SignInScreen(),
-           ),
+   Padding methodTextSpanHaveAccountOrSignIn(BuildContext context) {
+     return Padding(
+       padding: EdgeInsets.only(bottom:MediaQuery.of(context).size.height*.03),
+       child: TextSpanHaveAccount(
+         baseText: KString.registerHaveAccount,
+         otherText: KString.textSignIn,
+         onPressed: () => KConstant.navigateReplacementToNextScreen(
+           context,
+           const SignInScreen(),
          ),
        ),
      );
    }
-
 
 }
