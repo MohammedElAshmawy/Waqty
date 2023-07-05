@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_offline/flutter_offline.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:toast/toast.dart';
 import 'package:wqty/Authentication/presentation/Screens/register_screen.dart';
 import 'package:wqty/Authentication/presentation/Widgets/button.dart';
@@ -15,10 +15,8 @@ import '../../../core/utils/app_strings.dart';
 import '../Widgets/app_bar_authentication.dart';
 
 class GenderScreen extends StatelessWidget {
-   GenderScreen({Key? key}) : super(key: key);
-
-   bool? connected;
-  @override
+   const GenderScreen({Key? key}) : super(key: key);
+   @override
   Widget build(BuildContext context) {
     ToastContext().init(context);
     MediaQueryData queryData = MediaQuery.of(context);
@@ -27,41 +25,33 @@ class GenderScreen extends StatelessWidget {
     return Scaffold(
       backgroundColor: KColors.backgroundColor,
       appBar: const AppBarAuthentication(),
-      body: OfflineBuilder(
-          connectivityBuilder: (BuildContext context,
-          ConnectivityResult connectivity, Widget child) {
-        connected = connectivity != ConnectivityResult.none;
-        return SingleChildScrollView(
-          padding: EdgeInsets.symmetric(
-              horizontal: KSize.getProportionateScreenWidth(16)),
-          child: SizedBox(
-            height: queryData.size.height -
-                const AppBarAuthentication().preferredSize.height -
-                queryData.padding.top,
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.center,
-              children: [
-                SizedBox(
-                  height: KSize.getProportionateScreenHeight(60),
-                ),
-                title(context),
-                SizedBox(
-                  height: KSize.getProportionateScreenHeight(80),
-                ),
-                genderType(context),
-                const Spacer(),
-                buttonRegister(context),
-                SizedBox(
-                  height: KSize.getProportionateScreenHeight(20),
-                ),
-              ],
+      body: Padding(
+        padding: EdgeInsets.symmetric(horizontal:24.w ),
+        child: Stack(
+          alignment: Alignment.topCenter,
+          children: [
+            SingleChildScrollView(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.center,
+                children: [
+                  SizedBox(
+                    height: queryData.size.height*.07,
+                  ),
+                  title(context),
+                  SizedBox(
+                    height:  queryData.size.height*.11,
+                  ),
+                  genderType(context),
+                  SizedBox(
+                    height: queryData.size.height*.1,
+                  ),
+                ],
+              ),
+
             ),
-          ),
-
-        );
-      },
-        child: const CircularProgressIndicator(),
-
+            buttonRegister(context),
+          ],
+        ),
       ),
     );
   }
@@ -70,25 +60,8 @@ class GenderScreen extends StatelessWidget {
     return Text(
       KString.genderTitle,
       style: Theme.of(context).textTheme.headlineLarge!.copyWith(
-            fontSize: (KSize.screenWidth > 400 && KSize.screenHeight > 550)
-                ? 26
-                : KSize.screenWidth > 400
-                    ? KSize.getProportionateScreenHeight(26)
-                    : ((KSize.screenWidth + KSize.screenHeight) / 2) * .05,
-          ),
-    );
-  }
-
-  Text text(BuildContext context, String txt) {
-    return Text(
-      txt,
-      style: Theme.of(context).textTheme.displayMedium!.copyWith(
+            fontSize: MediaQuery.of(context).size.height > 500 ? 26.sp : 20.sp,
             color: KColors.blackColorWithNotOpacity,
-            fontSize: (KSize.screenWidth > 400 && KSize.screenHeight > 550)
-                ? 20
-                : KSize.screenWidth > 400
-                    ? KSize.getProportionateScreenHeight(20)
-                    : ((KSize.screenWidth + KSize.screenHeight) / 2) * .03,
           ),
     );
   }
@@ -237,6 +210,16 @@ class GenderScreen extends StatelessWidget {
     );
   }
 
+   Text text(BuildContext context, String txt) {
+     return Text(
+       txt,
+       style: Theme.of(context).textTheme.displayMedium!.copyWith(
+         color: KColors.blackColorWithNotOpacity,
+         fontSize: MediaQuery.of(context).size.height > 500 ? 20.sp : 15.sp,
+       ),
+     );
+   }
+
   BlocConsumer<AuthenticationCubit, AuthenticationState> buttonRegister(
       BuildContext context) {
     return BlocConsumer<AuthenticationCubit, AuthenticationState>(
@@ -274,25 +257,29 @@ class GenderScreen extends StatelessWidget {
         }
       },
       builder: (context, state) {
-        return Center(
-          child: Button(
-            state: state is OnLoadingGenderState
-                ? "OnLoadingState"
-                : "notOnLoadingState",
-            child: const Text(
-              KString.textRegister,
+        return Align(
+          alignment: Alignment.bottomCenter,
+          child: Padding(
+            padding: EdgeInsets.only(bottom:MediaQuery.of(context).size.height*.03),
+            child: Button(
+              state: state is OnLoadingGenderState
+                  ? "OnLoadingState"
+                  : "notOnLoadingState",
+              child: const Text(
+                KString.textRegister,
+              ),
+              onPressed: () {
+                // if (connected!) {
+                  if (AuthenticationCubit.get(context).gender == null) {
+                    KConstant.toast(KString.genderChoose);
+                    return;
+                  }
+                  AuthenticationCubit.get(context).setGenderMaleOrFemale();
+                // } else {
+                //   KConstant.toast(KString.errorToast);
+                // }
+              },
             ),
-            onPressed: () {
-              if (connected!) {
-                if (AuthenticationCubit.get(context).gender == null) {
-                  KConstant.toast(KString.genderChoose);
-                  return;
-                }
-                AuthenticationCubit.get(context).setGenderMaleOrFemale();
-              } else {
-                KConstant.toast(KString.errorToast);
-              }
-            },
           ),
         );
       },

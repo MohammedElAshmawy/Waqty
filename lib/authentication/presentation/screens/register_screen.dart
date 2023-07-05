@@ -1,12 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_offline/flutter_offline.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:toast/toast.dart';
 import 'package:wqty/Authentication/presentation/Screens/sign_in_screen.dart';
 import 'package:wqty/authentication/presentation/controller/authentication_cubit.dart';
 import 'package:wqty/core/network/errors_screen/error_screen.dart';
 import 'package:wqty/core/utils/app_constant.dart';
-import 'package:wqty/core/utils/app_size.dart';
 
 import 'package:wqty/core/widgets/text_field.dart';
 import '../../../core/theme/app_colors/app_colors_white_theme.dart';
@@ -17,78 +16,58 @@ import '../widgets/text_span_have_account.dart';
 import 'gender_screen.dart';
 
 class RegisterScreen extends StatelessWidget {
-   RegisterScreen({Key? key}) : super(key: key);
-  bool? connected;
+   const RegisterScreen({Key? key}) : super(key: key);
   @override
   Widget build(BuildContext context) {
     MediaQueryData queryData=MediaQuery.of(context);
     ToastContext().init(context);
-    KSize().init(context);
 
     return Scaffold(
         backgroundColor: KColors.backgroundColor,
         appBar: const AppBarAuthentication(),
-      body: OfflineBuilder(connectivityBuilder: (BuildContext context,
-          ConnectivityResult connectivity, Widget child) {
-        connected = connectivity != ConnectivityResult.none;
-        return SizedBox(
-          height: queryData.size.height -
-              const AppBarAuthentication().preferredSize.height -
-              queryData.padding.top,
-          child: SingleChildScrollView(
-            padding: EdgeInsets.symmetric(
-                horizontal: KSize.screenWidth > 400
-                    ? 32
-                    : KSize.getProportionateScreenWidth(24)),
-            physics: const BouncingScrollPhysics(),
-            child: SizedBox(
-              height: queryData.size.height > 500
-                  ? queryData.size.height -
-                      const AppBarAuthentication().preferredSize.height -
-                      queryData.padding.top
-                  : queryData.size.height > 350
-                      ? KSize.getProportionateScreenHeight(850)
-                      : KSize.getProportionateScreenHeight(900),
+      body:Padding(
+        padding: EdgeInsets.symmetric(horizontal: 24.w),
+        child: Stack(
+          alignment: Alignment.topCenter,
+          children: [
+            SingleChildScrollView(
+              physics: const BouncingScrollPhysics(),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  SizedBox(height: KSize.getProportionateScreenHeight(40)),
+                  SizedBox(height: queryData.size.height*.05),
                   title(context),
-                  SizedBox(height: KSize.getProportionateScreenHeight(5)),
+                  SizedBox(height: queryData.size.height*.005),
                   text(context),
-                  SizedBox(height: KSize.getProportionateScreenHeight(40)),
+                  SizedBox(height: queryData.size.height*.04),
                   firstNameAndLastName(context),
-                  SizedBox(height: KSize.getProportionateScreenHeight(15)),
+                  SizedBox(height: 10.h),
                   emailTextField(context),
-                  SizedBox(height: KSize.getProportionateScreenHeight(10)),
+                  SizedBox(height: 10.h),
                   codeAndPhone(context),
-                  SizedBox(height: KSize.getProportionateScreenHeight(10)),
+                  SizedBox(height: 10.h),
                   passwordField(),
-                  SizedBox(height: KSize.getProportionateScreenHeight(35)),
+                  SizedBox(height: queryData.size.height*.04),
                   nextButton(context),
-                  const Spacer(),
-                  methodTextSpanHaveAccountOrSignIn(context),
-                  SizedBox(height: KSize.getProportionateScreenHeight(30)),
+                  SizedBox(height: queryData.size.height*.3),
+
+
                 ],
               ),
             ),
-          ),
-        );
-      },
-        child: const CircularProgressIndicator(),
+            methodTextSpanHaveAccountOrSignIn(context),
+          ],
+        ),
       ),
     );
   }
 
-  Text title(BuildContext context) {
+   Text title(BuildContext context) {
     return Text(
       KString.registerScreenTitle,
       style: Theme.of(context).textTheme.headlineLarge!.copyWith(
-            fontSize: (KSize.screenWidth > 400 && KSize.screenHeight > 550)
-                ? 26
-                : KSize.screenWidth > 400
-                    ? KSize.getProportionateScreenHeight(26)
-                    : ((KSize.screenWidth + KSize.screenHeight) / 2) * .044,
+            fontSize: MediaQuery.of(context).size.height > 500 ? 26.sp : 20.sp,
+            color: KColors.blackColorWithNotOpacity,
           ),
     );
   }
@@ -97,11 +76,7 @@ class RegisterScreen extends StatelessWidget {
     return Text(
       KString.registerScreenText,
       style: Theme.of(context).textTheme.headlineMedium!.copyWith(
-        fontSize: (KSize.screenWidth > 400 && KSize.screenHeight > 550)
-            ? 24
-            : KSize.screenWidth > 400
-            ? KSize.getProportionateScreenHeight(24)
-            : ((KSize.screenWidth + KSize.screenHeight) / 2) * .0333,
+        fontSize: MediaQuery.of(context).size.height>500?26.sp:20.sp,
       ),
     );
   }
@@ -111,46 +86,37 @@ class RegisterScreen extends StatelessWidget {
       children: [
         Expanded(
           flex: 7,
-          child: SizedBox(
-            height: KSize.getProportionateScreenHeight(70),
-            child: TextFieldWidget(
-              formKey:
-              AuthenticationCubit.get(context).firstNameRegisterGlobalKey,
-              enumTextField: EnumTextField.firstName,
-              controller: AuthenticationCubit.get(context)
-                  .firstNameEditingControllerRegister,
-              isCircularBoarder: true,
-            ),
+          child: TextFieldWidget(
+            formKey:
+            AuthenticationCubit.get(context).firstNameRegisterGlobalKey,
+            enumTextField: EnumTextField.firstName,
+            controller: AuthenticationCubit.get(context)
+                .firstNameEditingControllerRegister,
+            isCircularBoarder: true,
           ),
         ),
-         SizedBox(width: KSize.getProportionateScreenWidth(10),),
+         SizedBox(width: 10.w),
         Expanded(
           flex: 7,
-          child: SizedBox(
-            height: KSize.getProportionateScreenHeight(70),
-            child: TextFieldWidget(
-              formKey: AuthenticationCubit.get(context).lastNameRegisterGlobalKey,
-              enumTextField: EnumTextField.lastName,
-              controller: AuthenticationCubit.get(context)
-                  .lastNameEditingControllerRegister,
-              isCircularBoarder: true,
-            ),
+          child: TextFieldWidget(
+            formKey: AuthenticationCubit.get(context).lastNameRegisterGlobalKey,
+            enumTextField: EnumTextField.lastName,
+            controller: AuthenticationCubit.get(context)
+                .lastNameEditingControllerRegister,
+            isCircularBoarder: true,
           ),
         ),
       ],
     );
   }
 
-  SizedBox emailTextField(context) {
-    return SizedBox(
-      height: KSize.getProportionateScreenHeight(70),
-      child: TextFieldWidget(
-        formKey: AuthenticationCubit.get(context).emailRegisterGlobalKey,
-        enumTextField: EnumTextField.email,
-        controller:
-        AuthenticationCubit.get(context).emailEditingControllerRegister,
-        isCircularBoarder: true,
-      ),
+  Widget emailTextField(context) {
+    return TextFieldWidget(
+      formKey: AuthenticationCubit.get(context).emailRegisterGlobalKey,
+      enumTextField: EnumTextField.email,
+      controller:
+      AuthenticationCubit.get(context).emailEditingControllerRegister,
+      isCircularBoarder: true,
     );
   }
 
@@ -159,41 +125,24 @@ class RegisterScreen extends StatelessWidget {
       children: [
         Expanded(
           flex: 7,
-          child: SizedBox(
-            height: KSize.getProportionateScreenHeight(70),
-            child: TextFieldWidget(
-                formKey: AuthenticationCubit.get(context).codeRegisterGlobalKey,
-              enumTextField:  EnumTextField.stateCode,
-              isCircularBoarder: true,
-            ),
+          child: TextFieldWidget(
+              formKey: AuthenticationCubit.get(context).codeRegisterGlobalKey,
+            enumTextField:  EnumTextField.stateCode,
+            isCircularBoarder: true,
           ),
         ),
-        SizedBox(width: KSize.getProportionateScreenWidth(10),),
+        SizedBox(width: 10.w),
         Expanded(
           flex: 25,
-          child: SizedBox(
-            height: KSize.getProportionateScreenHeight(70),
-            child: TextFieldWidget(
-              formKey: AuthenticationCubit.get(context).phoneRegisterGlobalKey,
-              enumTextField: EnumTextField.phone,
-              controller:
-              AuthenticationCubit.get(context).phoneEditingControllerRegister,
-              isCircularBoarder: true,
-            ),
+          child: TextFieldWidget(
+            formKey: AuthenticationCubit.get(context).phoneRegisterGlobalKey,
+            enumTextField: EnumTextField.phone,
+            controller:
+            AuthenticationCubit.get(context).phoneEditingControllerRegister,
+            isCircularBoarder: true,
           ),
         ),
       ],
-    );
-  }
-
-  TextSpanHaveAccount methodTextSpanHaveAccountOrSignIn(BuildContext context) {
-    return TextSpanHaveAccount(
-      baseText: KString.registerHaveAccount,
-      otherText: KString.textSignIn,
-      onPressed: () => KConstant.navigateReplacementToNextScreen(
-        context,
-        SignInScreen(),
-      ),
     );
   }
 
@@ -208,18 +157,15 @@ class RegisterScreen extends StatelessWidget {
       },
       listener: (context, state) {},
       builder: (context, state) {
-        return SizedBox(
-          height: KSize.getProportionateScreenHeight(70),
-          child: TextFieldWidget(
-            formKey: AuthenticationCubit.get(context).passwordRegisterGlobalKey,
-            enumTextField: EnumTextField.password,
-            controller: AuthenticationCubit.get(context)
-                .passwordEditingControllerRegister,
-            obscureText: AuthenticationCubit.get(context).obscureText[1],
-            functionVisibility: () => AuthenticationCubit.get(context)
-                .changeObscureText(register: true),
-            isCircularBoarder: true,
-          ),
+        return TextFieldWidget(
+          formKey: AuthenticationCubit.get(context).passwordRegisterGlobalKey,
+          enumTextField: EnumTextField.password,
+          controller: AuthenticationCubit.get(context)
+              .passwordEditingControllerRegister,
+          obscureText: AuthenticationCubit.get(context).obscureText[1],
+          functionVisibility: () => AuthenticationCubit.get(context)
+              .changeObscureText(register: true),
+          isCircularBoarder: true,
         );
       },
     );
@@ -254,7 +200,7 @@ class RegisterScreen extends StatelessWidget {
                 KString.textNext,
               ),
               onPressed: () {
-                if(connected!){
+                // if(connected!){
                   if (!AuthenticationCubit.get(context)
                       .firstNameRegisterGlobalKey
                       .currentState!
@@ -299,9 +245,9 @@ class RegisterScreen extends StatelessWidget {
                       .currentState!
                       .save;
                   AuthenticationCubit.get(context).register();
-                }else {
-                KConstant.toast(KString.errorToast);
-                }
+                // }else {
+                // KConstant.toast(KString.errorToast);
+                // }
 
               }),
         );
@@ -309,13 +255,22 @@ class RegisterScreen extends StatelessWidget {
     );
   }
 
-
-
-
-
-
-
-
+   Align methodTextSpanHaveAccountOrSignIn(BuildContext context) {
+     return Align(
+       alignment: Alignment.bottomCenter,
+       child: Padding(
+         padding: EdgeInsets.only(bottom:MediaQuery.of(context).size.height*.03),
+         child: TextSpanHaveAccount(
+           baseText: KString.registerHaveAccount,
+           otherText: KString.textSignIn,
+           onPressed: () => KConstant.navigateReplacementToNextScreen(
+             context,
+             SignInScreen(),
+           ),
+         ),
+       ),
+     );
+   }
 
 
 }

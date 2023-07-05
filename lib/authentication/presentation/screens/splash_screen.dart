@@ -19,11 +19,12 @@ class SplashScreen extends StatelessWidget {
         child: AnimatedSplashScreen(
           duration: 900,
           splash: Image.asset('assets/Logo/splash.png'),
-          nextScreen: KConstant.getDataFromShared(key: "boarding") == null
-              ? const OnBoardingScreen()
-              : KConstant.getDataFromShared(key: "token") == null
-                  ? const BoardingScreen()
-                  : BottomNavigationScreen(),
+          nextScreen: OnBoardingScreen(),
+          // KConstant.getDataFromShared(key: "boarding") == null
+          //     ? const OnBoardingScreen()
+          //     : KConstant.getDataFromShared(key: "token") == null
+          //         ? const BoardingScreen()
+          //         : const BottomNavigationScreen(),
 
           splashTransition: SplashTransition.fadeTransition,
           pageTransitionType: PageTransitionType.fade,
