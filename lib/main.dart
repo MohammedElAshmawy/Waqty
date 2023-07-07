@@ -15,6 +15,7 @@ import 'package:wqty/authentication/presentation/screens/reset_password_screen.d
 import 'package:wqty/authentication/presentation/screens/splash_screen.dart';
 import 'package:wqty/authentication/presentation/screens/verification_screen.dart';
 import 'package:wqty/core/network/errors_screen/error_screen.dart';
+import 'package:wqty/core/services/check_network.dart';
 import 'package:wqty/core/services/location.dart';
 import 'package:wqty/core/services/services_Locator.dart';
 import 'package:wqty/core/theme/theme_data/theme_data_white_theme.dart';
@@ -43,7 +44,7 @@ Future<void> main() async {
    await KConstant.getLocationFromCoordinates(
        await KConstant.getDataFromShared(key:"latitude")??0,
        await KConstant.getDataFromShared(key:"longitude")??0);
-
+   connectivity.initialise();
 
 
   // runApp(MyApp());

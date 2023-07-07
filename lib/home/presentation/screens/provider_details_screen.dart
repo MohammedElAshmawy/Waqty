@@ -47,6 +47,7 @@ class ProviderDetailsScreen extends StatelessWidget {
           } else {
             var providerDetails = HomeCubit.get(context).providerDetails;
             return Stack(
+              alignment: Alignment.topCenter,
               children: [
                 CustomScrollView(
                   slivers: [

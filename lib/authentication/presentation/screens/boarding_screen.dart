@@ -1,41 +1,47 @@
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:wqty/authentication/presentation/controller/authentication_cubit.dart';
 import 'package:wqty/core/theme/app_colors/app_colors_white_theme.dart';
 import 'package:wqty/core/utils/app_constant.dart';
-import 'package:wqty/core/utils/app_size.dart';
 import '../../../core/utils/app_strings.dart';
 import 'register_screen.dart';
 import 'sign_in_screen.dart';
 
 class BoardingScreen extends StatelessWidget {
   const BoardingScreen({Key? key}) : super(key: key);
-///
+
   @override
   Widget build(BuildContext context) {
-    KSize().init(context);
     return Scaffold(
       backgroundColor: KColors.backgroundColor,
       body: Center(
         child: Column(
           children: [
-            const Expanded(child: SizedBox()),
+            const Expanded(
+                flex: 5,
+                child: SizedBox()),
             image(),
-            const Expanded(child: SizedBox()),
+            const Expanded(
+                flex: 3,
+                child: SizedBox()),
             title(context),
-            SizedBox(
-              height: KSize.getProportionateScreenHeight(20),
-            ),
+            const Expanded(
+                flex: 1,
+                child: SizedBox()),
             text(context),
-            const Expanded(child: SizedBox()),
+            const Expanded(
+                flex: 3,
+                child: SizedBox()),
             registerOrSignIn(context),
-            SizedBox(
-              height: KSize.getProportionateScreenHeight(25),
-            ),
+            const Expanded(
+                flex: 1,
+                child: SizedBox()),
             searchNow(context),
-            SizedBox(
-              height: KSize.getProportionateScreenHeight(35),
-            ),
+            const Expanded(
+                flex: 2,
+                child: SizedBox()),
+
           ],
         ),
       ),
@@ -44,7 +50,7 @@ class BoardingScreen extends StatelessWidget {
 
   Widget image() {
     return Expanded(
-      flex: 4,
+      flex: 14,
       child: Image.asset(
         KString.boardingImage,
         fit: BoxFit.fitWidth,
@@ -57,11 +63,8 @@ class BoardingScreen extends StatelessWidget {
       KString.textTitleBoarding,
       textAlign: TextAlign.center,
       style: Theme.of(context).textTheme.displayLarge!.copyWith(
-            fontSize: (KSize.screenWidth > 400 && KSize.screenHeight > 550)
-                ? 40
-                : KSize.screenWidth > 400
-                    ? KSize.getProportionateScreenHeight(40)
-                    : ((KSize.screenWidth + KSize.screenHeight) / 2) * .06,
+            fontSize: MediaQuery.of(context).size.height>500?36.sp:25.sp,
+            color: KColors.blackColorWithNotOpacity,
           ),
     );
   }
@@ -71,11 +74,7 @@ class BoardingScreen extends StatelessWidget {
       KString.textForBoarding,
       textAlign: TextAlign.center,
       style: Theme.of(context).textTheme.headlineMedium!.copyWith(
-            fontSize: (KSize.screenWidth > 400 && KSize.screenHeight > 550)
-                ? 20
-                : KSize.screenWidth > 400
-                    ? KSize.getProportionateScreenHeight(17)
-                    : ((KSize.screenWidth + KSize.screenHeight) / 2) * .03,
+            fontSize: MediaQuery.of(context).size.height>500?14.sp:10.sp,
             color: KColors.greyColorWithNotOpacityThink,
           ),
     );
@@ -93,14 +92,19 @@ class BoardingScreen extends StatelessWidget {
 
   Container signInButton(BuildContext context) {
     return Container(
-      width: KSize.screenWidth > 400
-          ? 266
-          : KSize.getProportionateScreenWidth(240),
-      height: KSize.screenHeight > 550
-          ? 50
-          : KSize.getProportionateScreenHeight(50),
+      padding: EdgeInsets.only(
+          left: MediaQuery.of(context).size.width > 400
+              ? 120.w
+              : 240.w / 2.2
+      ),
+      width: MediaQuery.of(context).size.width  > 400
+          ? 266.w
+          : 240.w,
+      height: MediaQuery.of(context).size.height > 600
+          ? 50.h
+          : MediaQuery.of(context).size.height * .08,
       decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(15),
+        borderRadius: BorderRadius.circular(15.r),
         color: KColors.greenColorWithOpacity,
       ),
       child: signInTextOnButton(context),
@@ -111,39 +115,27 @@ class BoardingScreen extends StatelessWidget {
     return TextButton(
       onPressed: () {
         AuthenticationCubit.get(context).clearTextController();
-        KConstant.navigateToNextScreen(context, SignInScreen());
+        KConstant.navigateToNextScreen(context, const SignInScreen());
       },
-      child: Padding(
-        padding: EdgeInsets.only(
-            left: KSize.screenWidth > 400
-                ? 120
-                : KSize.getProportionateScreenWidth(240) / 2.2),
-        child: Text(
-          KString.textSignIn,
-          textAlign: TextAlign.right,
-          style: Theme.of(context).textTheme.displayMedium!.copyWith(
-                fontSize: (KSize.screenWidth > 400 && KSize.screenHeight > 550)
-                    ? 14
-                    : KSize.screenWidth > 400
-                        ? KSize.getProportionateScreenHeight(25)
-                        : ((KSize.screenWidth + KSize.screenHeight) / 2) * .02,
-                color: KColors.blackColorWithNotOpacity,
-              ),
-        ),
+      child: Text(
+        KString.textSignIn,
+        textAlign: TextAlign.right,
+        style: Theme.of(context).textTheme.displayMedium!.copyWith(
+              fontSize: MediaQuery.of(context).size.height>500?14.sp:8.sp,
+              color: KColors.blackColorWithNotOpacity,
+            ),
       ),
     );
   }
 
   Container registerButton(BuildContext context) {
     return Container(
-      width: KSize.screenWidth > 400
-          ? 133
-          : KSize.getProportionateScreenWidth(120),
-      height: KSize.screenHeight > 550
-          ? 50
-          : KSize.getProportionateScreenHeight(50),
+      width: MediaQuery.of(context).size.width > 400 ? 133.w : 120.w,
+      height: MediaQuery.of(context).size.height > 600
+          ? 50.h
+          : MediaQuery.of(context).size.height * .08,
       decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(15),
+        borderRadius: BorderRadius.circular(15.r),
         color: KColors.greenColor,
       ),
       child: registerTextOnButton(context),
@@ -154,16 +146,12 @@ class BoardingScreen extends StatelessWidget {
     return TextButton(
       onPressed: () {
         AuthenticationCubit.get(context).clearTextController();
-        KConstant.navigateToNextScreen(context, RegisterScreen());
+        KConstant.navigateToNextScreen(context, const RegisterScreen());
       },
       child: Text(
         KString.textRegister,
         style: Theme.of(context).textTheme.displayMedium!.copyWith(
-              fontSize: (KSize.screenWidth > 400 && KSize.screenHeight > 550)
-                  ? 14
-                  : KSize.screenWidth > 400
-                      ? KSize.getProportionateScreenHeight(25)
-                      : ((KSize.screenWidth + KSize.screenHeight) / 2) * .02,
+              fontSize: MediaQuery.of(context).size.height>500?14.sp:8.sp,
               color: KColors.blackColorWithNotOpacity,
             ),
       ),
@@ -182,16 +170,13 @@ class BoardingScreen extends StatelessWidget {
   TextSpan textSpan(BuildContext context) {
     return TextSpan(
       text: KString.textSearchNow,
-      style: Theme.of(context).textTheme.displaySmall!.copyWith(
-            fontSize: (KSize.screenWidth > 400 && KSize.screenHeight > 550)
-                ? 14
-                : KSize.screenWidth > 400
-                    ? KSize.getProportionateScreenHeight(25)
-                    : ((KSize.screenWidth + KSize.screenHeight) / 2) * .03,
+      style: Theme.of(context).textTheme.headlineMedium!.copyWith(
+            fontSize: 14.sp,
             color: KColors.greenColor,
           ),
       recognizer: TapGestureRecognizer()
         ..onTap = () {
+        ///
           // KConstant.navigateToNextScreen(context, BottomNavigationScreen());
         },
     );
@@ -200,13 +185,9 @@ class BoardingScreen extends StatelessWidget {
   TextSpan baseTextSpan(BuildContext context) {
     return TextSpan(
       text: KString.textStartSearch,
-      style: Theme.of(context).textTheme.displaySmall!.copyWith(
+      style: Theme.of(context).textTheme.headlineMedium!.copyWith(
             color: KColors.startColorBlack,
-            fontSize: (KSize.screenWidth > 400 && KSize.screenHeight > 550)
-                ? 14
-                : KSize.screenWidth > 400
-                    ? KSize.getProportionateScreenHeight(25)
-                    : ((KSize.screenWidth + KSize.screenHeight) / 2) * .03,
+            fontSize: 14.sp,
           ),
     );
   }

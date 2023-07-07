@@ -1,6 +1,6 @@
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
-import 'package:wqty/core/utils/app_size.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../../../core/theme/app_colors/app_colors_white_theme.dart';
 
 class TextSpanHaveAccount extends StatelessWidget {
@@ -17,13 +17,11 @@ class TextSpanHaveAccount extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Center(
-      child: RichText(
-        text: TextSpan(children: [
-          textSpanHaveAccount(context),
-          textSpanSignIn(context),
-        ]),
-      ),
+    return RichText(
+      text: TextSpan(children: [
+        textSpanHaveAccount(context),
+        textSpanSignIn(context),
+      ]),
     );
   }
 
@@ -31,9 +29,7 @@ class TextSpanHaveAccount extends StatelessWidget {
     return TextSpan(
       text: otherText,
       style: Theme.of(context).textTheme.displayMedium!.copyWith(
-            fontSize: KSize.screenWidth > 400
-                ? 16
-                : KSize.getProportionateScreenWidth(15),
+            fontSize:16.sp,
             color: KColors.blackColorWithNotOpacity,
           ),
       recognizer: TapGestureRecognizer()..onTap = () => onPressed(),
@@ -45,9 +41,7 @@ class TextSpanHaveAccount extends StatelessWidget {
       text: baseText,
       style: Theme.of(context).textTheme.headlineMedium!.copyWith(
             color: KColors.greyColorWithNotOpacityThink,
-            fontSize: KSize.screenWidth > 400
-                ? 16
-                : KSize.getProportionateScreenWidth(15),
+            fontSize: 16.sp,
           ),
     );
   }

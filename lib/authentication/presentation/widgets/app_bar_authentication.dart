@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../../../core/theme/app_colors/app_colors_white_theme.dart';
 
@@ -16,13 +17,15 @@ class AppBarAuthentication extends StatelessWidget
     return AppBar(
       elevation: 0.0,
       backgroundColor: KColors.backgroundColor,
+      surfaceTintColor: KColors.backgroundColor,
+      shadowColor: KColors.backgroundColor,
       leading: IconButton(
         onPressed: () {
           Navigator.of(context).pop();
         },
         icon: Icon(
           Icons.arrow_back_ios_outlined,
-          size: 22,
+          size: 18.r,
           color: KColors.blackColor,
         ),
       ),
