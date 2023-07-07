@@ -34,6 +34,8 @@ enum EnumTextField {
   writeReview,
   age,
   oldPassword,
+  newPassword,
+  confirmPass,
 
 
 }

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_rating_bar/flutter_rating_bar.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:toast/toast.dart';
 import 'package:wqty/core/theme/app_colors/app_colors_white_theme.dart';
 import 'package:wqty/core/utils/app_constant.dart';
 import 'package:wqty/core/utils/app_strings.dart';
@@ -18,6 +19,7 @@ class FeedbackScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     KSize().init(context);
+    ToastContext().init(context);
     return Scaffold(
       appBar: feedbackAppBar(context),
       body: Padding(
@@ -32,12 +34,13 @@ class FeedbackScreen extends StatelessWidget {
                   writeReviewTextField(context),
                   SizedBox(height: 30.h,),
                   ratingBarFeedback(context),
+                  SizedBox(height: 180.h,),
+                  submitButton(context),
+                  SizedBox(height: 15.h,),
+                  feedbackText(context),
                 ],
               ),
             ),
-            submitButton(context),
-            feedbackText(context),
-
           ],
         ),
       ),
@@ -103,30 +106,19 @@ class FeedbackScreen extends StatelessWidget {
       builder: (context, state) {
         return Align(
           alignment: Alignment.bottomCenter,
-          child: Padding(
-            padding: EdgeInsets.only(bottom: 90.h),
-            child: ButtonSetting(
-                state: "",
-                // state: state is OnAddReviewLoadingState
-                //     ? "OnLoadingState"
-                //     : "notOnLoadingState",
-                child: const Text(KString.submit),
-                onPressed: () async {
-                  //   if (!HomeCubit.get(context)
-                  //       .writeReviewGlobalKey
-                  //       .currentState!
-                  //       .validate()) {
-                  //     return;
-                  //   }
-                  //   FocusScope.of(context).unfocus();
-                  //   HomeCubit.get(context)
-                  //       .writeReviewGlobalKey
-                  //       .currentState!
-                  //       .save;
-                  //   HomeCubit.get(context)
-                  //       .addReview(HomeCubit.get(context).providerDetails.id);
-                }),
-          ),
+          child: ButtonSetting(
+              state: "",
+              // state: state is OnAddReviewLoadingState
+              //     ? "OnLoadingState"
+              //     : "notOnLoadingState",
+              child: const Text(KString.submit),
+              onPressed: () async {
+                if(SettingCubit.get(context).writeReviewFromKey.currentState!.validate()){
+                  SettingCubit.get(context).sendFeedback();
+                }
+
+                Navigator.of(context).pop();
+              }),
         );
       },
     );
@@ -135,15 +127,12 @@ class FeedbackScreen extends StatelessWidget {
   Widget feedbackText (BuildContext context){
     return Align(
       alignment: Alignment.bottomCenter,
-      child: Padding(
-        padding: EdgeInsets.only(bottom: 30.h),
-        child: Text(
-          KString.feedbackText,
-          textAlign: TextAlign.center,
-          style: Theme.of(context).textTheme.headlineMedium!.copyWith(
-            color: KColors.blackColorWithNotOpacity,
-            fontSize: 14.sp,
-          ),
+      child: Text(
+        KString.feedbackText,
+        textAlign: TextAlign.center,
+        style: Theme.of(context).textTheme.headlineMedium!.copyWith(
+          color: KColors.blackColorWithNotOpacity,
+          fontSize: 14.sp,
         ),
       ),
     );

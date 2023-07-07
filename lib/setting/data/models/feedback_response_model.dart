@@ -1,0 +1,12 @@
+import 'package:wqty/setting/domain/entities/feedback_response_model.dart';
+
+class FeedbackResponseModel extends FeedbackResponse{
+  FeedbackResponseModel({required super.status, required super.message});
+
+  factory FeedbackResponseModel.fromJson (Map<String,dynamic> json){
+    return FeedbackResponseModel(
+        status: json['status'],
+        message: json['message']
+    );
+  }
+}

@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:wqty/setting/domain/entities/user_data_entities.dart';
 import 'package:wqty/setting/domain/use_cases/get_user_data_usecase.dart';
+import 'package:wqty/setting/domain/use_cases/send_feedback_usecase.dart';
 import 'package:wqty/setting/domain/use_cases/update_password_usecase.dart';
 import 'package:wqty/setting/domain/use_cases/update_profile_usecase.dart';
 import 'package:wqty/core/use_case/base_use_case.dart';
@@ -13,12 +14,17 @@ import 'package:file_picker/file_picker.dart';
 import 'package:wqty/setting/presentation/controller/setting_states.dart';
 
 class SettingCubit extends Cubit<SettingStates>{
-  SettingCubit(this.getUserDtaUseCase,this.updatePasswordUseCase,this.updateProfileUseCase): super(SettingInitialState());
+  SettingCubit(
+      this.getUserDtaUseCase,
+      this.updatePasswordUseCase,
+      this.updateProfileUseCase,
+      this.sendFeedBackUseCase
+      ): super(SettingInitialState());
 
   final GetUserDtaUseCase getUserDtaUseCase;
   final UpdatePasswordUseCase updatePasswordUseCase;
   final UpdateProfileUseCase updateProfileUseCase;
-
+  final SendFeedBackUseCase sendFeedBackUseCase;
 
   TextEditingController writeReviewTextEditingController=TextEditingController();
   int rate =0;
@@ -26,9 +32,6 @@ class SettingCubit extends Cubit<SettingStates>{
     rate = value;
     emit(OnChangeRateSettingState());
   }
-
-
-
 
 
   TextEditingController oldPasswordTextEditingController=TextEditingController();
@@ -44,10 +47,11 @@ class SettingCubit extends Cubit<SettingStates>{
   final GlobalKey<FormState> oldPasswordFromKey=GlobalKey();
   final GlobalKey<FormState> newPasswordFromKey=GlobalKey();
   final GlobalKey<FormState> confirmPasswordFromKey=GlobalKey();
+  final GlobalKey<FormState> emailFromKey=GlobalKey();
+  final GlobalKey<FormState> phoneFromKey=GlobalKey();
 
   PlatformFile? pickedFile;
   File? fileToDisplay;
-
 
 
 
@@ -144,7 +148,6 @@ class SettingCubit extends Cubit<SettingStates>{
      ).then((value) {
        value.fold((l) {
          emit(UpdateProfileErrorState(l.message));
-         KConstant.toast(l.message.toString());
        },
          (r) {
          nameTextEditingController.clear();
@@ -152,11 +155,30 @@ class SettingCubit extends Cubit<SettingStates>{
          phoneTextEditingController.clear();
          locationTextEditingController.clear();
          genderTextEditingController.clear();
-         KConstant.toast(KString.updateSuccessfully);
          emit(UpdateProfileSuccessState());
          });
      }).catchError((error){
-       print(error.toString());
+        print(error.toString());
+     });
+  }
+
+  sendFeedback(){
+     emit(SendFeedbackLoadingState());
+     sendFeedBackUseCase(
+       SendFeedbackParameter(
+           rate: rate,
+           feedback: writeReviewTextEditingController.text)
+     ).then((value) {
+       value.fold(
+               (l) {
+                 emit(SendFeedbackErrorState(l.message));
+                 print(l.message.toString());
+                 KConstant.toast(l.message.toString());
+               },
+               (r) {
+                 writeReviewTextEditingController.clear();
+                 emit(SendFeedbackSuccessState());
+               });
      });
   }
 

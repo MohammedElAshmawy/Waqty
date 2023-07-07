@@ -3,8 +3,6 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:toast/toast.dart';
-import 'package:wqty/core/utils/app_constant.dart';
-import 'package:wqty/home/presentation/screens/home_screen_body.dart';
 import 'package:wqty/setting/presentation/controller/setting_cubit.dart';
 import 'package:wqty/setting/presentation/controller/setting_states.dart';
 import 'package:wqty/core/theme/app_colors/app_colors_white_theme.dart';
@@ -18,7 +16,6 @@ class AccountInfoScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     ToastContext().init(context);
-    MediaQueryData queryData = MediaQuery.of(context);
     return Scaffold(
       appBar: accountInfoAppBar(context),
       body: Padding(
@@ -252,27 +249,30 @@ class AccountInfoScreen extends StatelessWidget {
             Expanded(
               child: SizedBox(
                 width: 200.w,
-                child: TextFormField(
-                  textAlign: TextAlign.right,
-                  controller: SettingCubit
-                      .get(context)
-                      .emailTextEditingController,
-                  style:Theme.of(context).textTheme.displayMedium!.copyWith(
-                      fontSize: 16.sp,
-                      color: KColors.blackColorWithNotOpacity
-                  ),
-                  decoration: InputDecoration(
-                      border: InputBorder.none,
-                      hintText: state is GetAccountInfoSuccessState
-                          ? SettingCubit
-                          .get(context)
-                          .userData!
-                          .email
-                          : KString.email,
-                      hintStyle:Theme.of(context).textTheme.displayMedium!.copyWith(
-                          fontSize: 16.sp,
-                          color: KColors.blackColorWithNotOpacity
-                      ),
+                child: Form(
+                  key: SettingCubit.get(context).emailFromKey,
+                  child: TextFormField(
+                    textAlign: TextAlign.right,
+                    controller: SettingCubit
+                        .get(context)
+                        .emailTextEditingController,
+                    style:Theme.of(context).textTheme.displayMedium!.copyWith(
+                        fontSize: 16.sp,
+                        color: KColors.blackColorWithNotOpacity
+                    ),
+                    decoration: InputDecoration(
+                        border: InputBorder.none,
+                        hintText: state is GetAccountInfoSuccessState
+                            ? SettingCubit
+                            .get(context)
+                            .userData!
+                            .email
+                            : KString.email,
+                        hintStyle:Theme.of(context).textTheme.displayMedium!.copyWith(
+                            fontSize: 16.sp,
+                            color: KColors.blackColorWithNotOpacity
+                        ),
+                    ),
                   ),
                 ),
               ),
@@ -303,27 +303,30 @@ class AccountInfoScreen extends StatelessWidget {
             Expanded(
               child: SizedBox(
                 width: 200.w,
-                child: TextFormField(
-                  textAlign: TextAlign.right,
-                  controller: SettingCubit
-                      .get(context)
-                      .phoneTextEditingController,
-                  style:Theme.of(context).textTheme.displayMedium!.copyWith(
-                      fontSize: 16.sp,
-                      color: KColors.blackColorWithNotOpacity
-                  ),
-                  decoration: InputDecoration(
-                      border: InputBorder.none,
-                      hintText: state is GetAccountInfoSuccessState
-                          ? SettingCubit
-                          .get(context)
-                          .userData!
-                          .phone
-                          : KString.phone,
-                      hintStyle:Theme.of(context).textTheme.displayMedium!.copyWith(
-                          fontSize: 16.sp,
-                          color: KColors.blackColorWithNotOpacity
-                      ),
+                child: Form(
+                  key: SettingCubit.get(context).phoneFromKey,
+                  child: TextFormField(
+                    textAlign: TextAlign.right,
+                    controller: SettingCubit
+                        .get(context)
+                        .phoneTextEditingController,
+                    style:Theme.of(context).textTheme.displayMedium!.copyWith(
+                        fontSize: 16.sp,
+                        color: KColors.blackColorWithNotOpacity
+                    ),
+                    decoration: InputDecoration(
+                        border: InputBorder.none,
+                        hintText: state is GetAccountInfoSuccessState
+                            ? SettingCubit
+                            .get(context)
+                            .userData!
+                            .phone
+                            : KString.phone,
+                        hintStyle:Theme.of(context).textTheme.displayMedium!.copyWith(
+                            fontSize: 16.sp,
+                            color: KColors.blackColorWithNotOpacity
+                        ),
+                    ),
                   ),
                 ),
               ),
@@ -348,6 +351,7 @@ class AccountInfoScreen extends StatelessWidget {
               ),
             ),
             SizedBox(width: 30.w),
+            const Spacer(),
             Expanded(
               child: SizedBox(
                 width: 200.w,
@@ -446,9 +450,10 @@ class AccountInfoScreen extends StatelessWidget {
                     : "notOnLoadingState",
                 child: const Text(KString.save),
                 onPressed: () async {
-                  SettingCubit.get(context).updateProfile();
-                  Navigator.of(context).pop();
-
+                  if(SettingCubit.get(context).emailFromKey.currentState!.validate()){
+                    SettingCubit.get(context).updateProfile();
+                    Navigator.of(context).pop();
+                  }
                 }),
           ),
         );
