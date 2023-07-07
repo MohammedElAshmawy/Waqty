@@ -43,8 +43,6 @@ class UpdateProfileCatchErrorState extends SettingStates{}
 class EditingData extends SettingStates{}
 
 
-
-
 class OnObscureTextChangedOldPasswordState extends SettingStates {
   final bool oldPassword;
 
@@ -61,6 +59,12 @@ class OnObscureTextChangedConfirmPasswordState extends SettingStates {
   OnObscureTextChangedConfirmPasswordState(this.confirmPassword);
 }
 
+class SendFeedbackLoadingState extends SettingStates{}
+class SendFeedbackSuccessState extends SettingStates{}
+class SendFeedbackErrorState extends SettingStates{
+  SendFeedbackErrorState(dynamic message);
+}
+class SendFeedbackCatchErrorState extends SettingStates{}
 
 
 

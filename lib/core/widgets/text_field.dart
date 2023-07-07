@@ -142,6 +142,18 @@ class TextFieldWidget extends StatelessWidget {
       if (value!.isEmpty||value.length<8) {
         return "please enter identical password";
       }
+      else if (enumTextField==EnumTextField.newPassword){
+        if (value!.isEmpty||value.length<8) {
+          return "please enter identical password";
+        }
+      }
+      else if (enumTextField==EnumTextField.confirmPass){
+        if (value!.isEmpty||value.length<8) {
+          return "please enter identical password";
+        }else if (value!=EnumTextField.newPassword){
+          return "new password and confirm password must be  matched";
+        }
+      }
       return null;
     } else {}
   }

@@ -1,0 +1,13 @@
+import 'package:wqty/setting/domain/entities/feedback_request_model.dart';
+
+class FeedbackRequestModel extends FeedbackRequest{
+  FeedbackRequestModel({
+    required super.rate,
+    required super.feedback});
+
+  Map<String,dynamic> toJson()=>{
+    "rate": rate,
+    "feedback": feedback,
+  };
+
+}

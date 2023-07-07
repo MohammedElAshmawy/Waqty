@@ -3,6 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:wqty/core/theme/app_colors/app_colors_white_theme.dart';
 import 'package:wqty/core/utils/app_constant.dart';
 import 'package:wqty/core/utils/app_strings.dart';
+import 'package:wqty/home/presentation/screens/reviews_screen.dart';
 import 'package:wqty/setting/presentation/controller/setting_cubit.dart';
 import 'package:wqty/setting/presentation/screens/account_info_screen.dart';
 import 'package:wqty/setting/presentation/screens/change_password.dart';
@@ -18,21 +19,15 @@ class SettingBodyScreen extends StatelessWidget {
       padding: EdgeInsets.symmetric(horizontal: 24.w),
       child: SingleChildScrollView(
         child: SizedBox(
-          height: 600,
+          height: 650,
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               SizedBox(height: 30.h,),
               settingHeaderText(context,KString.appRelated),
               SizedBox(height: 20.h,),
-              settingPropertiesRow(context,KString.messageUs,(){
-                print("Message us");
-              }),
-              SizedBox(height: 10.h,),
-              separator(context),
-              SizedBox(height:10.h,),
               settingPropertiesRow(context,KString.allReviews,(){
-                print("Message us");
+
               }),
               SizedBox(height: 10.h,),
               separator(context),
@@ -43,14 +38,7 @@ class SettingBodyScreen extends StatelessWidget {
               SizedBox(height: 10.h,),
               separator(context),
               SizedBox(height: 10.h,),
-              settingPropertiesRow(context,KString.inviteFriends,(){
-                print("Message us");
-              }),
-              SizedBox(height: 10.h,),
-              separator(context),
-              SizedBox(height: 10.h,),
               settingPropertiesRow(context,KString.writeReview,(){
-                print("Message us");
               }),
               SizedBox(height: 10.h,),
               separator(context),

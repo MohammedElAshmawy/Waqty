@@ -25,6 +25,4 @@ class GetUserDataEntities extends Equatable{
     phone,
     address,
     gender];
-
-
 }

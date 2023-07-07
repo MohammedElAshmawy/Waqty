@@ -164,8 +164,8 @@ class ChangePasswordScreen extends StatelessWidget {
                 child: const Text(KString.submit),
                 onPressed: () async {
                   if(
-                  SettingCubit.get(context).oldPasswordFromKey.currentState!.validate() ||
-                      SettingCubit.get(context).newPasswordFromKey.currentState!.validate() ||
+                  SettingCubit.get(context).oldPasswordFromKey.currentState!.validate() &&
+                      SettingCubit.get(context).newPasswordFromKey.currentState!.validate() &&
                       SettingCubit.get(context).confirmPasswordFromKey.currentState!.validate()) {
                     SettingCubit.get(context).updatePassword();
                     if(state is UpdatePasswordSuccessState){
