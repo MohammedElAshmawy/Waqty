@@ -1,7 +1,12 @@
 import 'package:dartz/dartz.dart';
+import 'package:wqty/setting/data/models/error_feedback_response_model.dart';
 import 'package:wqty/setting/data/models/error_update_profile_response.dart';
+import 'package:wqty/setting/data/models/feedback_response_model.dart';
 import 'package:wqty/setting/data/models/get_user_data_model.dart';
 import 'package:wqty/setting/data/models/update_profile_response_model.dart';
+import 'package:wqty/setting/domain/entities/errors/error_response_model_feedback.dart';
+import 'package:wqty/setting/domain/entities/feedback_request_model.dart';
+import 'package:wqty/setting/domain/entities/feedback_response_model.dart';
 import 'package:wqty/setting/domain/entities/update_profile_request.dart';
 import 'package:wqty/home/data/models/errors_response_models/error_response_unauthenticated_model.dart';
 import 'package:wqty/setting/data/data_source/setting_remote_data_sourece.dart';
@@ -29,7 +34,8 @@ class SettingRepository extends BaseSettingRepository{
   }
 
   @override
-  Future<Either<ErrorUpdateProfileResponseModel, UpdateProfileResponseModel>> updateProfile(UpdateProfileRequest updateProfileRequest) async{
+  Future<Either<ErrorUpdateProfileResponseModel, UpdateProfileResponseModel>>
+  updateProfile(UpdateProfileRequest updateProfileRequest) async{
     return await baseSettingRemoteDataSource.updateProfile(
         updateProfileRequest.name,
         updateProfileRequest.email,
@@ -38,5 +44,10 @@ class SettingRepository extends BaseSettingRepository{
         );
   }
 
-
+  @override
+  Future<Either<ErrorFeedbackResponseModel, FeedbackResponseModel>> giveFeedback(FeedbackRequest feedbackRequest) async{
+    return await baseSettingRemoteDataSource.giveFeedback(
+        feedbackRequest.rate,
+        feedbackRequest.feedback);
+  }
 }

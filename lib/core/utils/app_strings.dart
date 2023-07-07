@@ -87,7 +87,7 @@ class KString {
   static String resetPasswordText(String name)=>"Hey $name\nRemember this time!";
 
   static const  confirmPassword="Confirm Password";
-
+  static const thankYouForFeedback="Thank you for your feedback";
 
   static const  homeAppBarLocationText="LOCATION" ;
   ///
