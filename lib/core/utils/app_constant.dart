@@ -30,14 +30,12 @@ enum EnumTextField {
   email,
   stateCode,
   verifyCode,
-  confirmPassword,
+  confirmPasswordAuth,
   writeReview,
   age,
   oldPassword,
   newPassword,
-  confirmPass,
-
-
+  confirmPasswordSetting,
 }
 // enum monthsOfYear {
 //   January,

@@ -142,7 +142,7 @@ class ResetPasswordScreen extends StatelessWidget {
     return TextFieldWidget(
       formKey:
           AuthenticationCubit.get(context).confirmPasswordFormKeyResetPassword,
-      enumTextField: EnumTextField.confirmPassword,
+      enumTextField: EnumTextField.confirmPasswordAuth,
       controller: AuthenticationCubit.get(context)
           .confirmPasswordEditingControllerResetPassword,
       obscureText: AuthenticationCubit.get(context).obscureText[3],
@@ -184,14 +184,8 @@ class ResetPasswordScreen extends StatelessWidget {
               ),
               onPressed: () {
                 if (MyConnectivity.isOnline()) {
-                  if (!AuthenticationCubit.get(context)
-                      .passwordFormKeyResetPassword
-                      .currentState!
-                      .validate() ||
-                      !AuthenticationCubit.get(context)
-                          .confirmPasswordFormKeyResetPassword
-                          .currentState!
-                          .validate()) {
+                  if (!AuthenticationCubit.get(context).passwordFormKeyResetPassword.currentState!.validate() ||
+                      !AuthenticationCubit.get(context).confirmPasswordFormKeyResetPassword.currentState!.validate()) {
                     return;
                   }
                   FocusScope.of(context).unfocus();

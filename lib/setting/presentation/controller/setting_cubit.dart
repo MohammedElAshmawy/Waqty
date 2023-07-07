@@ -107,6 +107,8 @@ class SettingCubit extends Cubit<SettingStates>{
 
   updatePassword() {
     emit(UpdatePasswordLoadingState());
+
+    print("updatePassword fun");
     updatePasswordUseCase(
       UpdatePasswordParameter(
           oldPassword: oldPasswordTextEditingController.text,
@@ -114,16 +116,20 @@ class SettingCubit extends Cubit<SettingStates>{
           confirmationPassword: confirmPasswordTextEditingController.text),
     ).then((value) {
       value.fold((l) {
+        print("not done");
         emit(UpdatePasswordErrorState(l.message));
-        KConstant.toast(l.message.toString());
+        // KConstant.toast(l.message.toString());
       }, (r) {
-        oldPasswordTextEditingController.clear();
-        newPasswordTextEditingController.clear();
-        confirmPasswordTextEditingController.clear();
-        KConstant.toast(KString.passwordUpdatedSuccessfully);
+        print("done");
+
+        // oldPasswordTextEditingController.clear();
+        // newPasswordTextEditingController.clear();
+        // confirmPasswordTextEditingController.clear();
+        // KConstant.toast(KString.passwordUpdatedSuccessfully);
         emit(UpdatePasswordSuccessState());
       });
     }).catchError((e) {
+      print("error");
       emit(UpdatePasswordCatchErrorState());
     });
   }

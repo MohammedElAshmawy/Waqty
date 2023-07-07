@@ -118,7 +118,7 @@ class ChangePasswordScreen extends StatelessWidget {
       builder: (context, state) {
         return TextFieldWidget(
           formKey: SettingCubit.get(context).newPasswordFromKey,
-          enumTextField: EnumTextField.oldPassword,
+          enumTextField: EnumTextField.newPassword,
           controller: SettingCubit.get(context)
               .newPasswordTextEditingController,
           obscureText: SettingCubit.get(context).obscureText[1],
@@ -132,17 +132,20 @@ class ChangePasswordScreen extends StatelessWidget {
 
 
   Widget confirmPasswordTextField(BuildContext context) {
+
     return BlocConsumer<SettingCubit, SettingStates>(
       listener: (context, state) {},
       builder: (context, state) {
         return TextFieldWidget(
           formKey: SettingCubit.get(context).confirmPasswordFromKey,
-          enumTextField: EnumTextField.oldPassword,
+          enumTextField: EnumTextField.confirmPasswordSetting,
           controller: SettingCubit.get(context)
               .confirmPasswordTextEditingController,
           obscureText: SettingCubit.get(context).obscureText[2],
           functionVisibility: () => SettingCubit.get(context)
               .changeObscureText(confirmPassword: true),
+          passwordToConfirm: SettingCubit.get(context)
+              .newPasswordTextEditingController.text,
           isCircularBoarder: true,
         );
       },
@@ -151,7 +154,13 @@ class ChangePasswordScreen extends StatelessWidget {
 
   Widget saveButton(BuildContext context){
     return BlocConsumer<SettingCubit,SettingStates>(
-      listener: (context,state){},
+      listener: (context,state){
+        if(state is UpdatePasswordErrorState){
+          KConstant.toast("mmmmm");
+        }if(state is UpdatePasswordSuccessState){
+          Navigator.of(context).pop();
+        }
+      },
       builder: (context,state){
         return Align(
           alignment: Alignment.bottomCenter,
@@ -163,19 +172,16 @@ class ChangePasswordScreen extends StatelessWidget {
                     : "notOnLoadingState",
                 child: const Text(KString.submit),
                 onPressed: () async {
-                  if(
-                  SettingCubit.get(context).oldPasswordFromKey.currentState!.validate() &&
-                      SettingCubit.get(context).newPasswordFromKey.currentState!.validate() &&
-                      SettingCubit.get(context).confirmPasswordFromKey.currentState!.validate()) {
-                    SettingCubit.get(context).updatePassword();
-                    if(state is UpdatePasswordSuccessState){
-                      Navigator.of(context).pop();
-                    }
+                  if(!SettingCubit.get(context).oldPasswordFromKey.currentState!.validate() ||
+                      !SettingCubit.get(context).newPasswordFromKey.currentState!.validate() ||
+                      !SettingCubit.get(context).confirmPasswordFromKey.currentState!.validate()){
+                    return ;
                   }
                   FocusScope.of(context).unfocus();
                   SettingCubit.get(context).oldPasswordFromKey.currentState!.save();
                   SettingCubit.get(context).newPasswordFromKey.currentState!.save();
                   SettingCubit.get(context).confirmPasswordFromKey.currentState!.save();
+                  SettingCubit.get(context).updatePassword();
 
                 }),
           ),

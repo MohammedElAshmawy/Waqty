@@ -3,9 +3,9 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:wqty/core/theme/app_colors/app_colors_white_theme.dart';
 import 'package:wqty/core/utils/app_constant.dart';
 import 'package:wqty/core/utils/app_strings.dart';
-import 'package:wqty/home/presentation/screens/reviews_screen.dart';
 import 'package:wqty/setting/presentation/controller/setting_cubit.dart';
 import 'package:wqty/setting/presentation/screens/account_info_screen.dart';
+import 'package:wqty/setting/presentation/screens/app_reviews.dart';
 import 'package:wqty/setting/presentation/screens/change_password.dart';
 import 'package:wqty/setting/presentation/screens/feedback_screen.dart';
 
@@ -27,7 +27,7 @@ class SettingBodyScreen extends StatelessWidget {
               settingHeaderText(context,KString.appRelated),
               SizedBox(height: 20.h,),
               settingPropertiesRow(context,KString.allReviews,(){
-
+                KConstant.navigateToNextScreen(context, const AppReviewsScreen());
               }),
               SizedBox(height: 10.h,),
               separator(context),

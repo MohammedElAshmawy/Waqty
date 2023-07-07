@@ -65,8 +65,10 @@ class TextFieldWidget extends StatelessWidget {
               fontSize: 16.sp,
             ),
         obscureText: enumTextField == EnumTextField.password ||
-                enumTextField == EnumTextField.confirmPassword||
-        enumTextField==EnumTextField.oldPassword
+                enumTextField == EnumTextField.confirmPasswordAuth||
+        enumTextField==EnumTextField.oldPassword||
+        enumTextField==EnumTextField.newPassword||
+        enumTextField==EnumTextField.confirmPasswordSetting
             ? obscureText
             : false,
         cursorColor: KColors.greyColorWithNotOpacityThink,
@@ -88,12 +90,12 @@ class TextFieldWidget extends StatelessWidget {
         return "Enter right Phone";
       }
       return null;
-    } else if (enumTextField == EnumTextField.password) {
+    } else if (enumTextField == EnumTextField.password ||enumTextField == EnumTextField.oldPassword) {
       if (value!.isEmpty || value.length < 8) {
         return "Password is too short";
       }
       return null;
-    } else if (enumTextField == EnumTextField.confirmPassword) {
+    } else if ((enumTextField == EnumTextField.confirmPasswordAuth)|| (enumTextField == EnumTextField.confirmPasswordSetting)) {
       if (value!.isEmpty || value != passwordToConfirm || value.length < 8) {
         return "Password not identical";
       }
@@ -118,11 +120,6 @@ class TextFieldWidget extends StatelessWidget {
         return "Code is Wrong";
       }
       return null;
-    } else if (enumTextField == EnumTextField.verifyCode) {
-      if (value!.isEmpty) {
-        return "";
-      }
-      return null;
     } else if (enumTextField == EnumTextField.writeReview) {
       if (value!.isEmpty) {
         return "you should write review";
@@ -140,21 +137,13 @@ class TextFieldWidget extends StatelessWidget {
       return null;
     } else if (enumTextField == EnumTextField.oldPassword) {
       if (value!.isEmpty||value.length<8) {
-        return "please enter identical password";
+        return "";
       }
       else if (enumTextField==EnumTextField.newPassword){
         if (value!.isEmpty||value.length<8) {
           return "please enter identical password";
         }
       }
-      else if (enumTextField==EnumTextField.confirmPass){
-        if (value!.isEmpty||value.length<8) {
-          return "please enter identical password";
-        }else if (value!=EnumTextField.newPassword){
-          return "new password and confirm password must be  matched";
-        }
-      }
-      return null;
     } else {}
   }
 
@@ -223,8 +212,10 @@ class TextFieldWidget extends StatelessWidget {
 
   IconButton? suffixIcon() {
     return enumTextField == EnumTextField.password ||
-            enumTextField == EnumTextField.confirmPassword||
-        enumTextField == EnumTextField.oldPassword
+            enumTextField == EnumTextField.confirmPasswordAuth||
+        enumTextField == EnumTextField.oldPassword||
+        enumTextField == EnumTextField.newPassword||
+        enumTextField == EnumTextField.confirmPasswordSetting
         ? IconButton(
             splashColor: KColors.whiteColor,
             onPressed: () => functionVisibility!(),
@@ -242,7 +233,7 @@ class TextFieldWidget extends StatelessWidget {
       return TextInputType.phone;
     } else if (enumTextField == EnumTextField.password) {
       return TextInputType.visiblePassword;
-    } else if (enumTextField == EnumTextField.confirmPassword) {
+    } else if (enumTextField == EnumTextField.confirmPasswordAuth || enumTextField == EnumTextField.confirmPasswordSetting) {
       return TextInputType.visiblePassword;
     } else if (enumTextField == EnumTextField.firstName) {
       return TextInputType.name;
@@ -294,8 +285,12 @@ class TextFieldWidget extends StatelessWidget {
       }
     } else if (enumTextField == EnumTextField.password) {
       return KString.registerFormFieldPassword;
-    } else if (enumTextField == EnumTextField.confirmPassword) {
+    } else if (enumTextField == EnumTextField.confirmPasswordAuth) {
       return KString.confirmPassword;
+    } else if (enumTextField == EnumTextField.oldPassword ||
+        enumTextField == EnumTextField.newPassword ||
+        enumTextField == EnumTextField.confirmPasswordSetting) {
+      return KString.typeHere;
     } else if (enumTextField == EnumTextField.firstName) {
       return KString.registerFormFieldFirstName;
     } else if (enumTextField == EnumTextField.lastName) {
@@ -316,7 +311,6 @@ class TextFieldWidget extends StatelessWidget {
     else if (enumTextField==EnumTextField.oldPassword){
       return KString.typeHere;
     }
-
     else {
       return "";
     }
