@@ -73,9 +73,11 @@ class SearchScreen extends StatelessWidget {
         listener: (context, state) {},
         builder: (context, state) {
           List<Provider> providers = HomeCubit.get(context).searchProviders;
-          return (HomeCubit.get(context).searchTextController.text.isEmpty ||
-                  HomeCubit.get(context).searchProviders.isEmpty)
-              ? Center(child: noItemWidget())
+          return HomeCubit.get(context).searchProviders.isEmpty?
+          Center(child: noProviderSearchedWidget(context))
+              :
+            (HomeCubit.get(context).searchTextController.text.isEmpty )
+              ? Container()
               : state is OnSearchLoadingState
                   ? Center(child: onLoadingWidget())
                   : searchDataWidget(providers, context);
@@ -104,6 +106,45 @@ class SearchScreen extends StatelessWidget {
       alignment: Alignment.bottomCenter,
       child: CircularProgressIndicator(
         color: KColors.blackColor,
+      ),
+    );
+  }
+
+  Widget noProviderSearchedWidget(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        const Spacer(),
+        Flexible(child: Image.asset(KString.noScheduleImage)),
+        SizedBox(height: 20.h),
+        RichText(
+          text: TextSpan(
+            style: Theme.of(context).textTheme.displayMedium!.copyWith(
+              fontSize: MediaQuery.of(context).size.height > 280
+                  ? 12.sp
+                  : MediaQuery.of(context).size.height > 260
+                  ? 5.sp
+                  : 3.sp,
+              height: 1.4.h,
+              color: KColors.blackColorWithNotOpacity,
+            ),
+            children: [
+              textSpanWidget(KString.searchNotFoundText1, KColors.errorColor),
+              textSpanWidget(KString.searchNotFoundText2, null),
+            ],
+          ),
+          textAlign: TextAlign.center,
+        ),
+        const Spacer(),
+      ],
+    );
+  }
+
+  TextSpan textSpanWidget(String text, Color? color) {
+    return TextSpan(
+      text: text,
+      style: TextStyle(
+        color: color,
       ),
     );
   }

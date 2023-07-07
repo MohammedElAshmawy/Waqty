@@ -2,6 +2,8 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:toast/toast.dart';
+import 'package:wqty/core/services/check_network.dart';
 import 'package:wqty/core/theme/app_colors/app_colors_white_theme.dart';
 import 'package:wqty/core/utils/app_constant.dart';
 import 'package:wqty/core/utils/app_strings.dart';
@@ -10,6 +12,7 @@ import 'package:wqty/home/presentation/controller/cuibit/home_cubit.dart';
 import 'package:wqty/home/presentation/controller/state/home_state.dart';
 import 'package:wqty/home/presentation/screens/providers_screen.dart';
 import 'package:wqty/home/presentation/screens/search_screen.dart';
+import 'package:wqty/home/presentation/widgets/error_widget.dart';
 import 'package:wqty/home/presentation/widgets/search_by_name.dart';
 
 class SubCategoriesScreen extends StatelessWidget {
@@ -17,34 +20,10 @@ class SubCategoriesScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    ToastContext().init(context);
     return Scaffold(
       backgroundColor: KColors.backgroundColor,
-      appBar: AppBar(
-        backgroundColor: KColors.backgroundColor,
-        surfaceTintColor: KColors.backgroundColor,
-        shadowColor: KColors.backgroundColor,
-        elevation: 0,
-
-        leading: IconButton(
-          icon: Icon(
-            Icons.arrow_back,
-            size: 24.r,
-            color: KColors.blackColor,
-          ),
-          onPressed: () {
-            Navigator.of(context).pop(context);
-          },
-        ),
-        title: Text(
-          KString.subCategoryTitle,
-          style: Theme.of(context).textTheme.displayMedium!.copyWith(
-                fontSize: 20.sp,
-                color: KColors.blackColorWithNotOpacity,
-              ),
-          // style: TextStyle(color: Colors.black),
-        ),
-        centerTitle: false,
-      ),
+      appBar: subCategoryAppBar(context),
       body: SingleChildScrollView(
         padding: EdgeInsets.symmetric(horizontal: 24.0.w),
         child: Column(
@@ -65,6 +44,34 @@ class SubCategoriesScreen extends StatelessWidget {
           ],
         ),
       ),
+    );
+  }
+
+  AppBar subCategoryAppBar(BuildContext context) {
+    return AppBar(
+      backgroundColor: KColors.backgroundColor,
+      surfaceTintColor: KColors.backgroundColor,
+      shadowColor: KColors.backgroundColor,
+      elevation: 0,
+      leading: IconButton(
+        icon: Icon(
+          Icons.arrow_back,
+          size: 24.r,
+          color: KColors.blackColor,
+        ),
+        onPressed: () {
+          Navigator.of(context).pop(context);
+        },
+      ),
+      title: Text(
+        KString.subCategoryTitle,
+        style: Theme.of(context).textTheme.displayMedium!.copyWith(
+              fontSize: 20.sp,
+              color: KColors.blackColorWithNotOpacity,
+            ),
+        // style: TextStyle(color: Colors.black),
+      ),
+      centerTitle: false,
     );
   }
 
@@ -96,29 +103,23 @@ class SubCategoriesScreen extends StatelessWidget {
         if (current is OnGetSubCategoriesLoadingState ||
             current is OnGetSubCategoriesSuccessState ||
             current is OnGetSubCategoriesErrorState ||
-            current is OnCatchErrorHomeState) {
+            current is OnGetSubCategoriesCatchErrorState) {
           return true;
         } else {
           return false;
         }
       },
-      listener: (context, state) {
-        if (state is OnCatchErrorHomeState) {
-          // KConstant.navigateToNextScreen(context, const ErrorScreen());
-        }
-      },
+      listener: (context, state) {},
       builder: (context, state) {
         if (state is OnGetSubCategoriesLoadingState) {
           return Center(
             child: CircularProgressIndicator(
-              color: KColors.blackColor,
+              color: KColors.blackColorWithNotOpacity,
             ),
           );
-        } else if (state is OnGetSubCategoriesErrorState) {
-          return const Text("No SubCategories Yet! You must be login ");
-        } else if (HomeCubit.get(context).allSubCategories.isEmpty) {
-          return const Text("No SubCategories Yet");
-        } else {
+        } else if (state is OnGetSubCategoriesErrorState || state is OnGetSubCategoriesCatchErrorState) {
+          return  const ErrorShape();
+        }  else {
           return ListView.separated(
             scrollDirection: Axis.vertical,
             physics: const BouncingScrollPhysics(),
@@ -129,15 +130,20 @@ class SubCategoriesScreen extends StatelessWidget {
             itemBuilder: (context, index) {
               return InkWell(
                 onTap: () async {
-                  HomeCubit.get(context).getProviders(
-                      HomeCubit.get(context).allSubCategories[index].id);
-                  KConstant.navigateToNextScreen(
-                      context,
-                      ProvidersScreen(
-                        majorName: HomeCubit.get(context)
-                            .allSubCategories[index]
-                            .title,
-                      ));
+                  if(MyConnectivity.isOnline()){
+                    HomeCubit.get(context).getProviders(
+                        HomeCubit.get(context).allSubCategories[index].id);
+                    KConstant.navigateToNextScreen(
+                        context,
+                        ProvidersScreen(
+                          majorName: HomeCubit.get(context)
+                              .allSubCategories[index]
+                              .title,
+                        ));
+                  }else{
+                    KConstant.toast(KString.errorToast);
+                  }
+
                 },
                 child: majorDesign(context,
                     subCategory:
@@ -153,7 +159,7 @@ class SubCategoriesScreen extends StatelessWidget {
 
   Padding majorDesign(context, {required Category? subCategory}) {
     return Padding(
-      padding:  EdgeInsets.only(bottom: 6.h,top: 6.h,left: 1.5.w,right: 3.5.w),
+      padding:  EdgeInsets.only(bottom: 5.h,top: 5.h,left: 1.5.w,right: 3.5.w),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
@@ -161,13 +167,13 @@ class SubCategoriesScreen extends StatelessWidget {
               ? CachedNetworkImage(
                   imageUrl: subCategory.image,
                   placeholder: (context, url) => CircularProgressIndicator(
-                    color: KColors.blackColor,
+                    color: KColors.blackColorWithNotOpacity,
                   ),
                   errorWidget: (context, url, error) => const Icon(
                     Icons.error,
                   ),
                 )
-              : Image.asset(KString.subCategoryComingSoonImage,color: KColors.blackColor,),
+              : Image.asset(KString.subCategoryComingSoonImage,color: KColors.blackColorWithNotOpacity,),
           SizedBox(width: 8.w),
           Text(
             subCategory != null

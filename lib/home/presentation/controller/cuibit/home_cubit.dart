@@ -1,7 +1,6 @@
 
 import 'package:flutter/cupertino.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:wqty/core/services/location.dart';
 import 'package:wqty/core/use_case/base_use_case.dart';
 import 'package:wqty/core/utils/app_constant.dart';
 
@@ -13,7 +12,6 @@ import 'package:wqty/home/domain/entities/provider_times/provider_times_response
 import 'package:wqty/home/domain/entities/providers_details/service.dart';
 import 'package:wqty/home/domain/entities/search/search_caregory.dart';
 
-import 'package:wqty/home/domain/entities/search/search_response.dart';
 
 import 'package:wqty/home/domain/entities/provider.dart'
     as prov;
@@ -55,35 +53,46 @@ class HomeCubit extends Cubit<HomeState> {
       this.lastAppointmentUseCase,
       ) : super(InitialState());
 
-  List<category.Category> allCategories =[];
 
+  List<category.Category> allCategories =[];
   getCategories() {
-    allCategories =[];
     emit(OnGetCategoriesLoadingState());
-    print("categoris done");
+
     categoriesUseCase(const NoParameter()).then((value) {
       value.fold((l) {
         emit(OnGetCategoriesErrorState());
       }, (r) {
         allCategories = r.data.categories;
         emit(OnGetCategoriesSuccessState());
-
       });
     }).catchError(((error) {
-      emit(OnCatchErrorHomeState());
+      emit(OnGetCategoriesCatchErrorState());
     }));
   }
 
-  ///
-  ///
-  ///
-  ///
-  ///
+
+   AppointmentData? lastAppointmentData;
+
+  lastAppointment() {
+    emit(OnGetLastAppointmentLoadingState());
+    lastAppointmentUseCase(const NoParameter()).then((value) {
+      value.fold((l) {
+        emit(OnGetLastAppointmentErrorState());
+      }, (r) {
+
+          lastAppointmentData=r.appointment;
+          emit(OnGetLastAppointmentSuccessState());
+
+      });
+    }).catchError((error) {
+     emit(OnGetLastAppointmentCatchErrorState());
+    });
+  }
 
   List<PopularCategory> popularCategories =[];
+
   getPopularProviders(){
     emit(OnGetPopularProvidersLoadingState());
-    print("popular done");
     popularProviderUseCase(PopularProviderParameter(
             latitude: KConstant.getDataFromShared(key: "latitude"),
             longitude: KConstant.getDataFromShared(key: "longitude")))
@@ -92,34 +101,27 @@ class HomeCubit extends Cubit<HomeState> {
         emit(OnGetPopularProvidersErrorState());
       }, (r) {
         popularCategories=r.data.categories;
-        // print(popularCategories.length);
-        // print(popularCategories[0].popular.length);
-        // print(popularCategories[2].popular.length);
-        // print(popularCategories[3].popular.length);
         emit(OnGetPopularProvidersSuccessState());
-
       });
     }).catchError(((error) {
-      emit(OnCatchErrorHomeState());
+      emit(OnGetPopularProviderCatchErrorState());
     }));
   }
+
 
   List<category.Category> allSubCategories =[];
 
   getSubCategories(int id) {
-    allSubCategories =[];
     emit(OnGetSubCategoriesLoadingState());
-    print("SubCategoris done");
     subCategoriesUseCase(IdParameter(id: id)).then((value) {
       value.fold((l) {
         emit(OnGetSubCategoriesErrorState());
       }, (r) {
         allSubCategories = r.data.subCategories;
         emit(OnGetSubCategoriesSuccessState());
-
       });
     }).catchError((error){
-      emit(OnCatchErrorHomeState());
+      emit(OnGetSubCategoriesCatchErrorState());
     });
   }
 
@@ -127,9 +129,7 @@ class HomeCubit extends Cubit<HomeState> {
 
   List<prov.Provider> allProviders = [];
   getProviders(int id) {
-    allProviders=[];
     emit(OnGetProvidersLoadingState());
-    print("Providers done");
     providersUseCase(IdParameter(id: id)).then((value) {
       value.fold((l) {
         emit(OnGetProvidersErrorState());
@@ -138,26 +138,26 @@ class HomeCubit extends Cubit<HomeState> {
         emit(OnGetProvidersSuccessState());
       });
     }).catchError((error){
-      emit(OnCatchErrorHomeState());
+      emit(OnGetProviderCatchErrorState());
     });
   }
 
   late  prov.Provider  providerDetails;
   getProviderDetails(int id)async{
     emit(OnGetProviderDetailsLoadingState());
-    print("ProviderDetails done");
    await  providerDetailsUseCase(IdParameter(id: id)).then((value) {
       value.fold((l) {
         emit(OnGetProviderDetailsErrorState());
       }, (r) {
         providerDetails = r.data.provider;
-
         emit(OnGetProviderDetailsSuccessState());
       });
     }).catchError((error){
-      emit(OnCatchErrorHomeState());
+      emit(OnGetProviderDetailsCatchErrorState());
     });
   }
+
+
 
 
   GlobalKey<FormState> writeReviewGlobalKey = GlobalKey();
@@ -177,7 +177,6 @@ class HomeCubit extends Cubit<HomeState> {
 
   addReview(int id) {
     emit(OnAddReviewLoadingState());
-    print("addReview ");
     addReviewsForProviderUseCase(AddReviewParameter(
             providerId: id,
         rate: rate,
@@ -188,11 +187,12 @@ class HomeCubit extends Cubit<HomeState> {
             emit(OnAddReviewErrorState());
           }, (r) {
           emit(OnAddReviewSuccessState());
-          clearReview();
-
+            ///
+            ///
+            ///
           });
     }).catchError((error){
-
+      emit(OnAddReviewCatchErrorState());
     });
   }
 
@@ -204,7 +204,7 @@ class HomeCubit extends Cubit<HomeState> {
 
   String monthValue = DateTime.now().month.toString();
 
-  onSelectedDay(DateTime dateTime) {
+  changeMonthOnSelectedDay(DateTime dateTime) {
     monthValue = dateTime.month.toString();
     emit(OnSelectedDayState());
   }
@@ -231,25 +231,27 @@ class HomeCubit extends Cubit<HomeState> {
         timeAfternoonData.clear();
         timeEveningData.clear();
           if(r.data.morning != null){
+            slotsChosenName=KString.appointmentMorningText;
             slotsData.add(KString.appointmentMorningText);
             timeMorningData.addAll(r.data.morning!.map((time) =>time).toList());
-            print(timeMorningData);
+
           }
           if(r.data.afternoon != null){
+            slotsChosenName=KString.appointmentAfternoonText;
             slotsData.add(KString.appointmentAfternoonText);
             timeAfternoonData.addAll(r.data.afternoon!.map((time) =>time).toList());
-            print(timeAfternoonData);
+
           }
           if(r.data.evening != null){
+            slotsChosenName=KString.appointmentEveningText;
             slotsData.add(KString.appointmentEveningText);
             timeEveningData.addAll(r.data.evening!.map((time) =>time).toList());
-            print(timeEveningData);
           }
 
         emit(OnGetProviderTimesSuccessState());
       });
     }).catchError((error){
-      print("kkkkkk");
+      emit(OnGetProviderTimesCatchErrorState());
     });
   }
 
@@ -273,6 +275,7 @@ class HomeCubit extends Cubit<HomeState> {
     slotId=value;
   }
 
+
   List<ProviderService> appointmentData=[];
   double appointmentPrice=0;
 
@@ -287,6 +290,10 @@ class HomeCubit extends Cubit<HomeState> {
     emit(OnChangeAppointmentState());
   }
 
+
+  ///
+  ///
+  ///
 
   bool bookForAnother=true;
   changeBookForAnother(bool value){
@@ -373,30 +380,7 @@ class HomeCubit extends Cubit<HomeState> {
     searchTextController.clear();
   }
 
-  List? lastAppointmentISEmpty;
-  late AppointmentData lastAppointmentData;
 
-  lastAppointment() {
-    emit(OnGetLastAppointmentLoadingState());
-    lastAppointmentUseCase(const NoParameter()).then((value) {
-      value.fold((l) {
-        print(l.message);
-        emit(OnGetLastAppointmentErrorState());
-      }, (r) {
-        print("last done2");
-        if (r.appointment != null) {
-          lastAppointmentISEmpty = [];
-          lastAppointmentData=r.appointment!;
-          print(lastAppointmentData.date);
-        } else {
-          lastAppointmentISEmpty = null;
-        }
-        emit(OnGetLastAppointmentSuccessState());
-      });
-    }).catchError((error) {
-      print("last done33");
-    });
-  }
 
   static HomeCubit get(context) => BlocProvider.of(context);
 }

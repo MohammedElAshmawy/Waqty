@@ -19,18 +19,19 @@ import 'package:wqty/home/domain/use_cases/popular_provider_use_case.dart';
 import 'package:wqty/home/domain/use_cases/search_use_case.dart';
 
 abstract class BaseHomeRepository{
- ///
-  Future<Either<Failure,CategoriesResponse>> getCategories();
-  Future<Either<Failure,PopularResponse>> getPopularProviders(PopularProviderParameter parameter);
 
+  Future<Either<Failure,CategoriesResponse>> getCategories();
+  Future<Either<Failure,LastAppointment>> lastAppointment();
+  Future<Either<Failure,PopularResponse>> getPopularProviders(PopularProviderParameter parameter);
   Future<Either<Failure,SubCategoriesResponse>> getSubCategories(IdParameter idParameter);
   Future<Either<Failure,ProviderResponse>> getProviders(IdParameter idParameter);
   Future<Either<Failure,ProviderDetailsResponse>> getProviderDetails(IdParameter idParameter);
+
   Future<Either<Failure,SuccessResponseModel>> addReviewForProvider(AddReviewParameter addReviewParameter);
   ///
-  Future<Either<ErrorResponse,ProviderTimesResponse>> getProviderTimes(ProviderTimesParameter providerTimesParameter);
+  Future<Either<Failure,ProviderTimesResponse>> getProviderTimes(ProviderTimesParameter providerTimesParameter);
   Future<Either<Failure,SearchResponse>> searchNameOrCategory(SearchParameter searchParameter);
   Future<Either<Failure,AppointmentResponse>> addAppointment(AddAppointmentParameter addAppointmentParameter);
-  Future<Either<Failure,LastAppointment>> lastAppointment();
+
 
 }

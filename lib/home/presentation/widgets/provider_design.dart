@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:wqty/core/services/check_network.dart';
 import 'package:wqty/core/theme/app_colors/app_colors_white_theme.dart';
 import 'package:wqty/core/utils/app_constant.dart';
 import 'package:wqty/core/utils/app_strings.dart';
@@ -16,8 +17,13 @@ class ProviderDesign extends StatelessWidget {
   Widget build(BuildContext context) {
     return GestureDetector(
       onTap: () async {
-        HomeCubit.get(context).getProviderDetails(provider.id);
-        KConstant.navigateToNextScreen(context, const ProviderDetailsScreen());
+        if(MyConnectivity.isOnline()){
+           HomeCubit.get(context).getProviderDetails(provider.id);
+          KConstant.navigateToNextScreen(context, const ProviderDetailsScreen());
+        }else{
+          KConstant.toast(KString.errorToast);
+        }
+
       },
       child: Container(
         padding: EdgeInsets.only(
@@ -59,8 +65,7 @@ class ProviderDesign extends StatelessWidget {
         CircleAvatar(
             backgroundColor: Colors.grey[300],
             radius: 25.r,
-            backgroundImage:
-                provider.photo == null ? null : NetworkImage(provider.photo!)),
+            backgroundImage: NetworkImage(provider.photo)),
         SizedBox(width: 15.w),
         providerData(context),
         const Spacer(),
@@ -129,20 +134,21 @@ class ProviderDesign extends StatelessWidget {
   }
 
   Row waitingTime(BuildContext context) {
-    ///
     return Row(
       children: [
         Icon(
           Icons.access_time_filled_outlined,
-          color: KConstant.getColorOfWaitingTime(25),
+          color: KConstant.getColorOfWaitingTime(provider.clientTime??0),
           size: 14.r,
         ),
         SizedBox(width: 8.w),
         Text(
-          " 25 min",
+          provider.clientTime == null
+              ? "0 ${KString.providerWaitingMin}"
+              : "${provider.clientTime} ${KString.providerWaitingMin}",
           style: Theme.of(context).textTheme.headlineMedium!.copyWith(
                 fontSize: 10.sp,
-                color: KConstant.getColorOfWaitingTime(25),
+                color: KConstant.getColorOfWaitingTime(provider.clientTime??0),
               ),
         ),
       ],

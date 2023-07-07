@@ -24,8 +24,8 @@ class DayTimesModel extends DayTimes {
             json["Morning"].map((time) => TimeModel.fromJson(time))),
         afternoon: json["Afternoon"] == null ? null : List<TimeModel>.from(
             json["Afternoon"].map((time) => TimeModel.fromJson(time))),
-        evening: json["evening"] == null ? null : List<TimeModel>.from(
-            json["evening"].map((time) => TimeModel.fromJson(time))),
+        evening: json["Evening"] == null ? null : List<TimeModel>.from(
+            json["Evening"].map((time) => TimeModel.fromJson(time))),
       );
 }
 

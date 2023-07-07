@@ -70,7 +70,7 @@ class KConstant {
       description: KString.onBoarding3Description,
     ),
   ];
-  static String userName = getDataFromShared(key: "name");
+  static String userName = getDataFromShared(key: "name")??"";
 
   static String getTimeOfDay(int hour) {
     if (hour >= 3 && hour < 12) {

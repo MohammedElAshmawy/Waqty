@@ -482,7 +482,7 @@ class ScheduleBody extends StatelessWidget {
             ScheduleCubit.get(context).cancelSchedule(item.appointment.id);
           } else if (numOfState == 0 && !isCanceled) {
             await HomeCubit.get(context).getProviderDetails(item.provider.id);
-            HomeCubit.get(context).onSelectedDay(DateTime.now());
+            HomeCubit.get(context).changeMonthOnSelectedDay(DateTime.now());
             HomeCubit.get(context).getSlotsAndTime(
                 "${DateTime.now().year}-${DateTime.now().month}-${DateTime.now().day}");
             Navigator.of(context).push(MaterialPageRoute(
@@ -491,7 +491,7 @@ class ScheduleBody extends StatelessWidget {
                     )));
           } else if (numOfState == 2 && !isCanceled) {
             await HomeCubit.get(context).getProviderDetails(item.provider.id);
-            HomeCubit.get(context).onSelectedDay(DateTime.now());
+            HomeCubit.get(context).changeMonthOnSelectedDay(DateTime.now());
             HomeCubit.get(context).getSlotsAndTime(
                 "${DateTime.now().year}-${DateTime.now().month}-${DateTime.now().day}");
             Navigator.of(context).push(MaterialPageRoute(

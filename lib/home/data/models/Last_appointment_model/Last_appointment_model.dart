@@ -8,10 +8,11 @@ class LastAppointmentModel extends LastAppointment {
   });
 
   factory LastAppointmentModel.fromJson(Map<String, dynamic> json) {
-    // print(json["data"].toString()==[].toString());
     return  LastAppointmentModel(
       status: json["status"],
-      appointment: json["data"].toString()==[].toString()?null:AppointmentModel.fromJson(json["data"]),
+      appointment: json["data"].toString() == [].toString()
+          ? null
+          : AppointmentModel.fromJson(json["data"]),
     );
   }
 

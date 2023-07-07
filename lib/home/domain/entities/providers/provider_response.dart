@@ -24,31 +24,3 @@ class Data extends Equatable {
   @override
   List<Object> get props => [providers];
 }
-//
-// class Provider extends Equatable {
-//   /// النوع بيتاعه اسنان مثلا
-//   ///
-//   final int id;
-//   final String name;
-//   final String photo;
-//   final String createdAt;
-//   ///
-//   final dynamic rate;
-//
-//   const Provider({
-//     required this.id,
-//     required this.name,
-//     required this.photo,
-//     required this.createdAt,
-//     required this.rate,
-//   });
-//
-//   @override
-//   List<Object> get props => [
-//         id,
-//         name,
-//         photo,
-//         createdAt,
-//         rate,
-//       ];
-// }

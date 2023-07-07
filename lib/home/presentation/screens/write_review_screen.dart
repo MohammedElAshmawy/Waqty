@@ -2,6 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_rating_bar/flutter_rating_bar.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:toast/toast.dart';
+import 'package:wqty/core/network/errors_screen/error_screen.dart';
+import 'package:wqty/core/services/check_network.dart';
 import 'package:wqty/core/theme/app_colors/app_colors_white_theme.dart';
 import 'package:wqty/core/utils/app_constant.dart';
 import 'package:wqty/core/utils/app_strings.dart';
@@ -9,30 +12,17 @@ import 'package:wqty/core/widgets/text_field.dart';
 import 'package:wqty/home/presentation/controller/cuibit/home_cubit.dart';
 import 'package:wqty/home/presentation/controller/state/home_state.dart';
 import 'package:wqty/home/presentation/widgets/button.dart';
+import 'package:wqty/home/presentation/widgets/empty_app_bar.dart';
 
 class WriteReviewScreen extends StatelessWidget {
   const WriteReviewScreen({Key? key}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
+    ToastContext().init(context);
     return Scaffold(
       backgroundColor: KColors.backgroundColor,
-      appBar: AppBar(
-        backgroundColor: KColors.backgroundColor,
-        surfaceTintColor: KColors.backgroundColor,
-        shadowColor: KColors.backgroundColor,
-        elevation: 0,
-        leading: IconButton(
-          icon: Icon(
-            Icons.arrow_back_ios_new_rounded,
-            size: 18.r,
-            color: KColors.blackColor,
-          ),
-          onPressed: () {
-            Navigator.of(context).pop(context);
-          },
-        ),
-      ),
+      appBar: const EmptyAppBar(),
       body: Padding(
         padding: EdgeInsets.symmetric(horizontal: 24.w),
         child: Stack(
@@ -75,11 +65,9 @@ class WriteReviewScreen extends StatelessWidget {
       width: 70.r,
       alignment: Alignment.center,
       decoration: BoxDecoration(
-        color: Colors.grey[300],
+        color: KColors.whiteColor,
         shape: BoxShape.circle,
-        image: HomeCubit.get(context).providerDetails.photo == null
-            ? null
-            : DecorationImage(
+        image: DecorationImage(
                 image: NetworkImage(
                     HomeCubit.get(context).providerDetails.photo.toString()),
                 fit: BoxFit.fitHeight,
@@ -232,7 +220,9 @@ class WriteReviewScreen extends StatelessWidget {
       buildWhen: (previous, current) {
         if (current is OnAddReviewLoadingState ||
             current is OnAddReviewErrorState ||
-            current is OnAddReviewSuccessState) {
+            current is OnAddReviewSuccessState||
+            current is OnAddReviewCatchErrorState
+        ) {
           return true;
         } else {
           return false;
@@ -243,6 +233,8 @@ class WriteReviewScreen extends StatelessWidget {
           HomeCubit.get(context)
               .getProviderDetails(HomeCubit.get(context).providerDetails.id);
           Navigator.of(context).pop();
+        }if(state is OnAddReviewCatchErrorState || state is OnAddReviewErrorState){
+          KConstant.navigateToNextScreen(context, const ErrorScreen());
         }
       },
       builder: (context, state) {
@@ -255,20 +247,24 @@ class WriteReviewScreen extends StatelessWidget {
                     ? "OnLoadingState"
                     : "notOnLoadingState",
                 child: const Text(KString.writeReviewsButtonText),
-                onPressed: () async {
-                  if (!HomeCubit.get(context)
-                      .writeReviewGlobalKey
-                      .currentState!
-                      .validate()) {
-                    return;
+                onPressed: (){
+                  if(MyConnectivity.isOnline()){
+                    if (!HomeCubit.get(context)
+                        .writeReviewGlobalKey
+                        .currentState!
+                        .validate()) {
+                      return;
+                    }
+                    FocusScope.of(context).unfocus();
+                    HomeCubit.get(context)
+                        .writeReviewGlobalKey
+                        .currentState!
+                        .save;
+                    HomeCubit.get(context)
+                        .addReview(HomeCubit.get(context).providerDetails.id);
+                  }else{
+                    KConstant.toast(KString.errorToast);
                   }
-                  FocusScope.of(context).unfocus();
-                  HomeCubit.get(context)
-                      .writeReviewGlobalKey
-                      .currentState!
-                      .save;
-                  HomeCubit.get(context)
-                      .addReview(HomeCubit.get(context).providerDetails.id);
                 }),
           ),
         );

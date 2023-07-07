@@ -9,7 +9,6 @@ class BottomNavBarCubit extends Cubit<BottomNavBarState> {
 
   void changeIndex(int i) {
     currentIndex = i;
-    print(currentIndex);
     emit(OnBottomNavBarChangedState());
   }
 

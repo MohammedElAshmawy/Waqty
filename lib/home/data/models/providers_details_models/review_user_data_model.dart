@@ -12,6 +12,6 @@ class ReviewUserDataModel extends ReviewUserData {
       ReviewUserDataModel(
         id: json["id"],
         name: json["name"],
-        photo: json["avtar"] == null? null: KApiConstant.getImageFromApi(json["avtar"]),
+        photo: KApiConstant.getImageFromApi(json["avtar"]),
       );
 }

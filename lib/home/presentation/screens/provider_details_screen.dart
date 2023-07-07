@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:readmore/readmore.dart';
+import 'package:toast/toast.dart';
+import 'package:wqty/core/services/check_network.dart';
 import 'package:wqty/core/theme/app_colors/app_colors_white_theme.dart';
 import 'package:wqty/core/utils/app_constant.dart';
 import 'package:wqty/core/utils/app_strings.dart';
@@ -12,6 +14,7 @@ import 'package:wqty/home/presentation/screens/make_appointment_screen.dart';
 import 'package:wqty/home/presentation/screens/reviews_screen.dart';
 import 'package:wqty/home/presentation/screens/write_review_screen.dart';
 import 'package:wqty/home/presentation/widgets/button.dart';
+import 'package:wqty/home/presentation/widgets/error_widget.dart';
 import 'package:wqty/home/presentation/widgets/location_paint.dart';
 import 'package:wqty/home/presentation/widgets/review_design.dart';
 
@@ -20,6 +23,7 @@ class ProviderDetailsScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    ToastContext().init(context);
     return Scaffold(
       backgroundColor: KColors.backgroundColor,
       body: BlocConsumer<HomeCubit, HomeState>(
@@ -27,24 +31,24 @@ class ProviderDetailsScreen extends StatelessWidget {
           if(current is OnGetProviderDetailsLoadingState ||
               current is OnGetProviderDetailsErrorState ||
               current is OnGetProviderDetailsSuccessState ||
-              current is OnCatchErrorHomeState
+              current is OnGetProviderDetailsCatchErrorState
           ){
             return true;
           }else{
             return false;
           }
         },
-        listener: (context, state) {
-          ///
-        },
+        listener: (context, state) {},
         builder: (context, state) {
           if (state is OnGetProviderDetailsLoadingState) {
             return Center(
               child: CircularProgressIndicator(
-                color: KColors.blackColor,
+                color: KColors.blackColorWithNotOpacity,
               ),
             );
-          } else {
+          }else  if (state is OnGetProviderDetailsErrorState || state is OnGetProviderDetailsCatchErrorState) {
+            return const ErrorShape();
+          }  else {
             var providerDetails = HomeCubit.get(context).providerDetails;
             return Stack(
               alignment: Alignment.topCenter,
@@ -83,8 +87,7 @@ class ProviderDetailsScreen extends StatelessWidget {
       expandedHeight: 340.h,
       flexibleSpace: FlexibleSpaceBar(
         background: Image.network(
-          ///
-          HomeCubit.get(context).providerDetails.photo!,
+          HomeCubit.get(context).providerDetails.photo,
           fit: BoxFit.fill,
         ),
       ),
@@ -113,9 +116,7 @@ class ProviderDetailsScreen extends StatelessWidget {
                 SizedBox(height: 30.h),
                 servicesTextWidget(context),
                 SizedBox(height: 10.h),
-                providerDetails.services!.isEmpty
-                    ? const Text("No Services Yet")
-                    : servicesDataWidget(providerDetails, context),
+                servicesDataWidget(providerDetails, context),
                 SizedBox(height: 30.h),
                 locationTextWidget(context),
                 SizedBox(height: 20.h),
@@ -124,7 +125,7 @@ class ProviderDetailsScreen extends StatelessWidget {
                 reviewAndSeeAllWidget(context, providerDetails),
                 SizedBox(height: 20.h),
                 buildAllReviews(providerDetails, context),
-                SizedBox(height: 100.h),
+                SizedBox(height: 150.h),
               ],
             ),
           );
@@ -138,7 +139,7 @@ class ProviderDetailsScreen extends StatelessWidget {
     return Row(
       children: [
         SizedBox(
-          width: MediaQuery.of(context).size.width * .4,
+          width: MediaQuery.of(context).size.width * .44,
           child: Text(
             providerDetails.name,
             maxLines: 3,
@@ -326,7 +327,7 @@ class ProviderDetailsScreen extends StatelessWidget {
 
   Chip chipService(BuildContext context, String text) {
     return Chip(
-      labelPadding: EdgeInsets.symmetric(horizontal: 15.w, vertical: 10.h),
+      labelPadding: EdgeInsets.symmetric(horizontal:5.w, vertical: 5.h),
       label: Text(
         text,
         style: Theme.of(context).textTheme.headlineLarge!.copyWith(
@@ -356,9 +357,14 @@ class ProviderDetailsScreen extends StatelessWidget {
   GestureDetector locationOfProviderWidget(Provider providerDetails) {
     return GestureDetector(
       onTap: () {
-        if(providerDetails.longitude !=null &&providerDetails.latitude !=null){
-          KConstant.openGoogleMaps(double.parse(providerDetails.latitude!),
-              double.parse(providerDetails.longitude!));
+        if(MyConnectivity.isOnline()){
+          if(providerDetails.longitude !=null &&providerDetails.latitude !=null){
+            KConstant.openGoogleMaps(double.parse(providerDetails.latitude!),
+                double.parse(providerDetails.longitude!));
+        }else{
+            KConstant.toast(KString.errorToast);
+        }
+
         }
       },
       child: Container(
@@ -400,7 +406,7 @@ class ProviderDetailsScreen extends StatelessWidget {
               width: 30,
               decoration: BoxDecoration(
                 image: DecorationImage(
-                    image: NetworkImage(providerDetails.photo!)),
+                    image: NetworkImage(providerDetails.photo)),
                 border: Border.all(
                   color: KColors.greenColor,
                   width: 2,
@@ -464,9 +470,14 @@ class ProviderDetailsScreen extends StatelessWidget {
           KConstant.navigateToNextScreen(
               context, const WriteReviewScreen());
         },
-        child:const Center(
+        child: Center(
             child: Text(
-                "No Reviews Yet ")));
+              KString.providerDetailsNoReviews,
+              style: Theme.of(context).textTheme.displayMedium!.copyWith(
+                fontSize:14.sp,
+                color: KColors.blackColorWithNotOpacity,
+              ),
+            ),));
   }
 
   SizedBox reviewsWidget(Provider providerDetails, context) {
@@ -512,11 +523,15 @@ class ProviderDetailsScreen extends StatelessWidget {
           state: "",
           child: const Text(KString.providerDetailsButtonText),
           onPressed: () {
-            HomeCubit.get(context).onSelectedDay(DateTime.now());
-            HomeCubit.get(context).getSlotsAndTime(
-                "${DateTime.now().year}-${DateTime.now().month}-${DateTime.now().day}");
-            KConstant.navigateToNextScreen(
-                context, const MakeAppointmentScreen(newAppointmentID: null,));
+            if(MyConnectivity.isOnline()){
+              HomeCubit.get(context).changeMonthOnSelectedDay(DateTime.now());
+              HomeCubit.get(context).getSlotsAndTime(
+                  "${DateTime.now().year}-${DateTime.now().month}-${DateTime.now().day}");
+              KConstant.navigateToNextScreen(
+                  context, const MakeAppointmentScreen(newAppointmentID: null,));
+            }else{
+              KConstant.toast(KString.errorToast);
+            }
           },
         ),
       ),

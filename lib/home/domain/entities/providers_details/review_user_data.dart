@@ -3,7 +3,7 @@ import 'package:equatable/equatable.dart';
 class ReviewUserData extends Equatable {
   final int id;
   final String name;
-  final dynamic photo;
+  final String photo;
 
   const ReviewUserData({
     required this.id,
@@ -12,5 +12,5 @@ class ReviewUserData extends Equatable {
   });
 
   @override
-  List<dynamic> get props => [id, name, photo];
+  List<Object> get props => [id, name, photo];
 }

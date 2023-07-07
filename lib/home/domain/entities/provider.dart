@@ -7,15 +7,15 @@ import 'package:wqty/home/domain/entities/providers_details/service.dart';
 class Provider extends Equatable {
   final int id;
   final String name;
-  ///
   final String? specialist;
   final int? appointmentsCount;
   final dynamic averageRating;
-  final String? photo;
+  final String photo;
+  final int? clientTime ;
   final String? latitude;
   final String? longitude;
   final List<ProviderService>? services;
-  //
+
   final String? description;
   final String? budget;
 
@@ -30,6 +30,7 @@ class Provider extends Equatable {
     required this.appointmentsCount,
     required this.averageRating,
     required this.photo,
+    required this.clientTime,
     required this.latitude,
     required this.longitude,
     required this.description,

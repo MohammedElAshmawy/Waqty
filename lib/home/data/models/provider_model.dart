@@ -11,6 +11,7 @@ class ProviderModel extends Provider {
     required super.appointmentsCount,
     required super.averageRating,
     required super.photo,
+    required super.clientTime,
     required super.latitude,
     required super.longitude,
     required super.description,
@@ -25,7 +26,11 @@ class ProviderModel extends Provider {
         specialist: json["specialist"],
         appointmentsCount: json["appointments_count"],
         averageRating: json["avg_rating"],
-        photo:json["avtar"] ==null ? null: KApiConstant.getImageFromApi(json["avtar"]),
+        ///
+    ///
+    ///
+        photo:KApiConstant.getImageFromApi(json["avtar"]),
+        clientTime: json["client_time"],
         latitude: json["latitude"],
         longitude: json["longitude"],
         description: json["description"],

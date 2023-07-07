@@ -105,6 +105,9 @@ class KString {
   static const  homeText1="How are you today?" ;
   static const  homeCategoriesText="Categories" ;
   static const  homeComingAppointmentText="Upcoming appointment" ;
+  static const  homeNoComingAppointmentMakeOne="make one now !" ;
+  static const  homeNoComingAppointment="No Upcoming appointment" ;
+
   static const  homePopularText="Popular " ;
   static const  homeSeeAllText="See all" ;
   static const  homeSearch="Search" ;
@@ -113,6 +116,9 @@ class KString {
   static const  bottomNavigationSchedule="Schedule" ;
   static const  bottomNavigationNearby="Nearby Places" ;
   static const  bottomNavigationSettings="Settings" ;
+
+  static const  searchNotFoundText1="Oops!" ;
+  static const  searchNotFoundText2="It seems we couldn't find any results matching your search. Don't worry, we're here to help! Feel free to try a different search name or explore our other amazing options." ;
 
 
 
@@ -124,6 +130,7 @@ class KString {
 
   static const  providersTextFee="\n/fee";
   static const  providersDateAndTimeText="Date & Time" ;
+  static const  providerWaitingMin="min" ;
 
   static const  providerDetailsRatingText="Rating" ;
   static const  providerDetailsClientsText="Clients" ;
@@ -132,6 +139,7 @@ class KString {
   static const  providerDetailsServices="Services" ;
   static const  providerDetailsLocation="Location" ;
   static const  providerDetailsReviews="Review" ;
+  static const  providerDetailsNoReviews="No Reviews Yet ! Add one " ;
 
   static const  providerDetailsReadMore="Read more" ;
   static const  providerDetailsReadLess="Read less" ;

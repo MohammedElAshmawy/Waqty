@@ -2,6 +2,7 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:wqty/core/services/check_network.dart';
 import 'package:wqty/core/theme/app_colors/app_colors_white_theme.dart';
 import 'package:wqty/core/utils/app_constant.dart';
 import 'package:wqty/core/utils/app_strings.dart';
@@ -19,12 +20,13 @@ import 'package:wqty/schedule/presentation/screens/schedule_details_screen.dart'
 
 class HomeBodyScreen extends StatelessWidget {
   const HomeBodyScreen({Key? key}) : super(key: key);
+
   @override
   Widget build(BuildContext context) {
     return SingleChildScrollView(
       scrollDirection: Axis.vertical,
       physics: const BouncingScrollPhysics(),
-      padding:  EdgeInsets.symmetric(horizontal: 24.w),
+      padding: EdgeInsets.symmetric(horizontal: 24.w),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -41,31 +43,26 @@ class HomeBodyScreen extends StatelessWidget {
           SizedBox(height: 25.h),
           upComingAppointmentTextWidget(context),
           SizedBox(height: 15.h),
-          InkWell(
-              onTap:(){
-                ScheduleCubit.get(context).getScheduleDetailsById(
-                    HomeCubit.get(context).lastAppointmentData.id);
-                KConstant.navigateToNextScreen(context,const ScheduleDetailsScreen());
-              },
-              child: buildUpComingAppointment()),
+          spaceOfUpcomingAppointment(),
           SizedBox(height: 25.h),
           popularProviderTextWidget(context),
           SizedBox(height: 20.h),
           popularProviderWidget(),
-          SizedBox(height: 30.h,),
+          SizedBox(
+            height: 30.h,
+          ),
         ],
       ),
     );
   }
 
-
   Text welcomeText(BuildContext context) {
     return Text(
       KString.homeNameText,
       style: Theme.of(context).textTheme.headlineMedium!.copyWith(
-        fontSize: 15.sp,
-        color: KColors.greyColorWithNotOpacityThink,
-      ),
+            fontSize: 15.sp,
+            color: KColors.greyColorWithNotOpacityThink,
+          ),
     );
   }
 
@@ -73,9 +70,9 @@ class HomeBodyScreen extends StatelessWidget {
     return Text(
       KString.homeText1,
       style: Theme.of(context).textTheme.headlineLarge!.copyWith(
-        fontSize: 26.sp,
-        color: KColors.babyDarkColor,
-      ),
+            fontSize: 26.sp,
+            color: KColors.babyDarkColor,
+          ),
     );
   }
 
@@ -102,35 +99,41 @@ class HomeBodyScreen extends StatelessWidget {
     );
   }
 
-  BlocConsumer<HomeCubit, HomeState> buildCategories(BuildContext context) {
+  BlocConsumer buildCategories(BuildContext context) {
     return BlocConsumer<HomeCubit, HomeState>(
       buildWhen: (previous, current) {
         if (current is OnGetCategoriesLoadingState ||
             current is OnGetCategoriesErrorState ||
             current is OnGetCategoriesSuccessState ||
-            current is OnCatchErrorHomeState) {
+            current is OnGetCategoriesSuccessState) {
           return true;
         } else {
           return false;
         }
       },
-      listener: (context, state) {
-        if (state is OnCatchErrorHomeState) {
-          // KConstant.navigateToNextScreen(context, const ErrorScreen());
-        }
-      },
+      listener: (context, state) {},
       builder: (context, state) {
         if (state is OnGetCategoriesLoadingState) {
           return Center(
               child: CircularProgressIndicator(
-            color: KColors.blackColor,
+            color: KColors.blackColorWithNotOpacity,
           ));
-        } else if (state is OnGetCategoriesErrorState) {
-          return const Text("No Categories Yet! You must be login ");
+        } else if (state is OnGetCategoriesErrorState ||
+            state is OnGetCategoriesCatchErrorState) {
+          return Center(
+            child: Icon(
+              Icons.error,
+              color: KColors.errorColor,
+            ),
+          );
         } else if (HomeCubit.get(context).allCategories.isEmpty) {
-          return const Text("No Categories Yet");
+          return Center(
+            child: Icon(
+              Icons.category,
+              color: KColors.blackColorWithNotOpacity,
+            ),
+          );
         } else {
-
           return SizedBox(
             height: 90.h,
             child: ListView.separated(
@@ -156,16 +159,21 @@ class HomeBodyScreen extends StatelessWidget {
   Widget buildCategory(Category category, context) {
     return InkWell(
       onTap: () async {
-        if (category.categoryCounts == 0) {
-          HomeCubit.get(context).getProviders(category.id);
-          KConstant.navigateToNextScreen(
-              context,
-              ProvidersScreen(
-                majorName: category.title,
-              ));
+        if (MyConnectivity.isOnline()) {
+          if (category.categoryCounts == 0) {
+            HomeCubit.get(context).getProviders(category.id);
+            KConstant.navigateToNextScreen(
+                context,
+                ProvidersScreen(
+                  majorName: category.title,
+                ));
+          } else {
+            HomeCubit.get(context).getSubCategories(category.id);
+            KConstant.navigateToNextScreen(
+                context, const SubCategoriesScreen());
+          }
         } else {
-          HomeCubit.get(context).getSubCategories(category.id);
-          KConstant.navigateToNextScreen(context, const SubCategoriesScreen());
+          KConstant.toast(KString.errorToast);
         }
       },
       child: Container(
@@ -179,18 +187,20 @@ class HomeBodyScreen extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.spaceEvenly,
           children: [
             CachedNetworkImage(
-              imageUrl:category.image,
-              placeholder: (context, url) => CircularProgressIndicator(
-                color: KColors.blackColor,
+              imageUrl: category.image,
+              placeholder: (context, url) => Center(
+                child: CircularProgressIndicator(
+                  color: KColors.blackColorWithNotOpacity,
+                ),
               ),
               errorWidget: (context, url, error) => const Icon(Icons.error),
             ),
             Text(
               category.title,
               style: Theme.of(context).textTheme.displayMedium!.copyWith(
-                fontSize: 15.sp,
-                color: KColors.blackColorWithNotOpacity,
-              ),
+                    fontSize: 15.sp,
+                    color: KColors.blackColorWithNotOpacity,
+                  ),
             ),
           ],
         ),
@@ -204,36 +214,36 @@ class HomeBodyScreen extends StatelessWidget {
         Text(
           KString.homeComingAppointmentText,
           style: Theme.of(context).textTheme.headlineLarge!.copyWith(
-            fontSize: 15.sp,
-            color: KColors.blackColorWithNotOpacity,
-          ),
+                fontSize: 15.sp,
+                color: KColors.blackColorWithNotOpacity,
+              ),
         ),
         const Spacer(),
         InkWell(
           onTap: () {
             BottomNavBarCubit.get(context).changeIndex(1);
-
           },
           child: Text(
             KString.homeSeeAllText,
             style: Theme.of(context).textTheme.headlineMedium!.copyWith(
-              fontSize: 12.sp,
-              color: KColors.blackColorWithNotOpacity,
-            ),
+                  fontSize: 12.sp,
+                  color: KColors.blackColorWithNotOpacity,
+                ),
           ),
         ),
       ],
     );
   }
 
-  Widget buildUpComingAppointment() {
+  Widget spaceOfUpcomingAppointment() {
     return BlocConsumer<HomeCubit, HomeState>(
-      buildWhen: (previous, current){
-        if(current is OnGetLastAppointmentLoadingState ||
+      buildWhen: (previous, current) {
+        if (current is OnGetLastAppointmentLoadingState ||
             current is OnGetLastAppointmentErrorState ||
-            current is OnGetLastAppointmentSuccessState){
+            current is OnGetLastAppointmentSuccessState ||
+            current is OnGetLastAppointmentCatchErrorState) {
           return true;
-        }else{
+        } else {
           return false;
         }
       },
@@ -242,85 +252,122 @@ class HomeBodyScreen extends StatelessWidget {
         return state is OnGetLastAppointmentLoadingState
             ? Center(
                 child: CircularProgressIndicator(
-                  color: KColors.blackColor,
+                  color: KColors.blackColorWithNotOpacity,
                 ),
               )
-            : HomeCubit.get(context).lastAppointmentISEmpty == null
-                ? Container()
-                : Container(
-                    height: 90.h,
-                    padding:  EdgeInsets.symmetric(horizontal: 20.w,vertical: 10.h,),
-                    decoration: BoxDecoration(
-                      color: KColors.blackColorWithNotOpacity,
-                      borderRadius: BorderRadius.circular(20.r),
-                    ),
-                    child: Row(
-                      crossAxisAlignment: CrossAxisAlignment.center,
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        dateWidget(context),
-                        SizedBox(width: 15.w,),
-                        providerDataWidget(context),
-                        const Spacer(),
-                        providerImageWidget(context),
-                      ],
-                    ),
-                  );
+            : HomeCubit.get(context).lastAppointmentData !=null
+                ? buildUpComingAppointmentWidget(context)
+                : buildNoUpComingAppointment(context);
       },
     );
   }
 
-  Container dateWidget(BuildContext context) {
+  Widget buildUpComingAppointmentWidget(BuildContext context) {
+    return InkWell(
+      onTap: () {
+        if (MyConnectivity.isOnline()) {
+          ScheduleCubit.get(context).getScheduleDetailsById(
+              HomeCubit.get(context).lastAppointmentData!.id);
+          KConstant.navigateToNextScreen(
+              context, const ScheduleDetailsScreen());
+        } else {
+          KConstant.toast(KString.errorToast);
+        }
+        ScheduleCubit.get(context).getScheduleDetailsById(
+            HomeCubit.get(context).lastAppointmentData!.id);
+        KConstant.navigateToNextScreen(context, const ScheduleDetailsScreen());
+      },
+      child: Container(
+        height: 90.h,
+        padding: EdgeInsets.symmetric(
+          horizontal: 20.w,
+          vertical: 10.h,
+        ),
+        decoration: BoxDecoration(
+          color: KColors.blackColorWithNotOpacity,
+          borderRadius: BorderRadius.circular(20.r),
+        ),
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.center,
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            dateWidget(context, true),
+            SizedBox(
+              width: 15.w,
+            ),
+            providerDataWidget(context),
+            const Spacer(),
+            providerImageWidget(context),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Container dateWidget(BuildContext context, bool isUpcoming) {
     return Container(
       height: 70.h,
       width: 50.w,
       padding: EdgeInsets.all(5.r),
       decoration: BoxDecoration(
-          color: KColors.greenColor,
-          borderRadius: BorderRadius.circular(8.r),),
+        color: KColors.greenColor,
+        borderRadius: BorderRadius.circular(8.r),
+      ),
       child: Column(
         mainAxisAlignment: MainAxisAlignment.spaceEvenly,
         children: [
-          dayDateWidget(context),
-          numberOfDateWidget(context),
-          monthDateWidget(context),
+          dayDateWidget(context, isUpcoming),
+          numberOfDateWidget(context, isUpcoming),
+          monthDateWidget(context, isUpcoming),
         ],
       ),
     );
   }
 
-  FittedBox dayDateWidget(BuildContext context) {
+  FittedBox dayDateWidget(BuildContext context, bool isUpcoming) {
     return FittedBox(
       child: Text(
-        KConstant.getDayName(HomeCubit.get(context).lastAppointmentData.date),
+        KConstant.getDayName(isUpcoming
+            ? HomeCubit.get(context).lastAppointmentData!.date
+            : DateTime.now().toString()),
         style: Theme.of(context).textTheme.displayMedium!.copyWith(
-          fontSize: 10.sp,
-          color: KColors.blackColorWithNotOpacity,
-        ),
+              fontSize: 10.sp,
+              color: KColors.blackColorWithNotOpacity,
+            ),
       ),
     );
   }
 
-  FittedBox numberOfDateWidget(BuildContext context) {
+  FittedBox numberOfDateWidget(BuildContext context, bool isUpcoming) {
     return FittedBox(
       child: Text(
-        HomeCubit.get(context).lastAppointmentData.date.split("-").last.toString(),
+        isUpcoming
+            ? HomeCubit.get(context)
+                .lastAppointmentData!
+                .date
+                .split("-")
+                .last
+                .toString()
+            : "${DateTime.now().day}",
         style: Theme.of(context).textTheme.headlineLarge!.copyWith(
-          fontSize: 16.sp,
-          color: KColors.blackColorWithNotOpacity,
-        ),
+              fontSize: 16.sp,
+              color: KColors.blackColorWithNotOpacity,
+            ),
       ),
     );
   }
 
-  FittedBox monthDateWidget(BuildContext context) {
+  FittedBox monthDateWidget(BuildContext context, bool isUpcoming) {
     return FittedBox(
       child: Text(
-        KConstant.monthName(int.parse(HomeCubit.get(context).lastAppointmentData.date.split("-")[1])),
+        KConstant.monthName(isUpcoming
+            ? int.parse(
+                HomeCubit.get(context).lastAppointmentData!.date.split("-")[1])
+            : DateTime.now().month),
         style: Theme.of(context).textTheme.headlineLarge!.copyWith(
-          fontSize: 12.sp,
-          color: KColors.blackColorWithNotOpacity,
-        ),
+              fontSize: 12.sp,
+              color: KColors.blackColorWithNotOpacity,
+            ),
       ),
     );
   }
@@ -345,19 +392,20 @@ class HomeBodyScreen extends StatelessWidget {
 
   Text providerNameWidget(BuildContext context) {
     return Text(
-      HomeCubit.get(context).lastAppointmentData.provider.name.toString(),
+      HomeCubit.get(context).lastAppointmentData!.provider.name.toString(),
       maxLines: 1,
       overflow: TextOverflow.ellipsis,
       style: Theme.of(context).textTheme.headlineLarge!.copyWith(
-        fontSize: 15.sp,
-        color: KColors.whiteColor,
-      ),
+            fontSize: 15.sp,
+            color: KColors.whiteColor,
+          ),
     );
   }
 
   Text providerMajorWidget(BuildContext context) {
     return Text(
-      HomeCubit.get(context).lastAppointmentData.provider.specialist??"Dental Specialist",
+      HomeCubit.get(context).lastAppointmentData!.provider.specialist ??
+          "Dental Specialist",
       maxLines: 1,
       overflow: TextOverflow.ellipsis,
       style: Theme.of(context).textTheme.headlineMedium!.copyWith(
@@ -371,7 +419,7 @@ class HomeBodyScreen extends StatelessWidget {
     return Row(
       mainAxisAlignment: MainAxisAlignment.start,
       children: [
-         Icon(
+        Icon(
           Icons.access_time,
           color: Colors.white,
           size: 12.r,
@@ -380,13 +428,13 @@ class HomeBodyScreen extends StatelessWidget {
         SizedBox(
           width: 70.w,
           child: Text(
-            HomeCubit.get(context).lastAppointmentData.time,
+            HomeCubit.get(context).lastAppointmentData!.time,
             maxLines: 2,
             overflow: TextOverflow.ellipsis,
             style: Theme.of(context).textTheme.displayMedium!.copyWith(
-              fontSize: 8.sp,
-              color: KColors.whiteColor,
-            ),
+                  fontSize: 8.sp,
+                  color: KColors.whiteColor,
+                ),
           ),
         ),
       ],
@@ -398,10 +446,66 @@ class HomeBodyScreen extends StatelessWidget {
       radius: 35.r,
       backgroundColor: KColors.greenColor,
       backgroundImage:
-      HomeCubit.get(context).lastAppointmentData.provider.photo == null
-          ? null
-          : NetworkImage(
-          HomeCubit.get(context).lastAppointmentData.provider.photo!),
+          NetworkImage(
+                  HomeCubit.get(context).lastAppointmentData!.provider.photo!),
+    );
+  }
+
+  Widget buildNoUpComingAppointment(BuildContext context) {
+    return Container(
+      height: 90.h,
+      padding: EdgeInsets.symmetric(
+        horizontal: 20.w,
+        vertical: 10.h,
+      ),
+      decoration: BoxDecoration(
+        color: KColors.blackColorWithNotOpacity,
+        borderRadius: BorderRadius.circular(20.r),
+      ),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        mainAxisAlignment: MainAxisAlignment.start,
+        children: [
+          dateWidget(context, false),
+          SizedBox(
+            width: 15.w,
+          ),
+          dataOfAppointmentNotFound(context),
+        ],
+      ),
+    );
+  }
+
+  Column dataOfAppointmentNotFound(BuildContext context) {
+    return Column(
+      mainAxisAlignment: MainAxisAlignment.start,
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        SizedBox(height: 5.h),
+        noUpcomingAppointment(context),
+        SizedBox(height: 5.h),
+        makeAppointmentTextWidget(context),
+      ],
+    );
+  }
+
+  Text noUpcomingAppointment(BuildContext context) {
+    return Text(
+      KString.homeNoComingAppointment,
+      style: Theme.of(context).textTheme.headlineLarge!.copyWith(
+            fontSize: 15.sp,
+            color: KColors.whiteColor,
+          ),
+    );
+  }
+
+  Text makeAppointmentTextWidget(BuildContext context) {
+    return Text(
+      KString.homeNoComingAppointmentMakeOne,
+      style: Theme.of(context).textTheme.headlineMedium!.copyWith(
+            fontSize: 8.sp,
+            color: KColors.whiteThinkColor,
+          ),
     );
   }
 
@@ -417,9 +521,9 @@ class HomeBodyScreen extends StatelessWidget {
         Text(
           KString.homePopularText,
           style: Theme.of(context).textTheme.headlineLarge!.copyWith(
-            fontSize: 15.sp,
-            color: KColors.blackColorWithNotOpacity,
-          ),
+                fontSize: 15.sp,
+                color: KColors.blackColorWithNotOpacity,
+              ),
         ),
         const Spacer(),
         InkWell(
@@ -427,21 +531,22 @@ class HomeBodyScreen extends StatelessWidget {
           child: Text(
             KString.homeSeeAllText,
             style: Theme.of(context).textTheme.headlineMedium!.copyWith(
-              fontSize: 12.sp,
-              color: KColors.blackColorWithNotOpacity,
-            ),
+                  fontSize: 12.sp,
+                  color: KColors.blackColorWithNotOpacity,
+                ),
           ),
         ),
       ],
     );
   }
 
-  BlocConsumer<HomeCubit, HomeState> popularProviderWidget() {
+  BlocConsumer popularProviderWidget() {
     return BlocConsumer<HomeCubit, HomeState>(
       buildWhen: (previous, current) {
         if (current is OnGetPopularProvidersLoadingState ||
             current is OnGetPopularProvidersSuccessState ||
-            current is OnGetPopularProvidersErrorState) {
+            current is OnGetPopularProvidersErrorState ||
+            current is OnGetPopularProviderCatchErrorState) {
           return true;
         } else {
           return false;
@@ -451,40 +556,48 @@ class HomeBodyScreen extends StatelessWidget {
       builder: (context, state) {
         return state is OnGetPopularProvidersLoadingState
             ? Center(
-              child: CircularProgressIndicator(
-          color: KColors.blackColor,
-        ),
-            )
-            : Column(
-            children: HomeCubit.get(context).popularCategories.map(
-                  (e) {
-                return Container(
-                  height: MediaQuery.of(context).size.width < 120
-                      ? 130.h
-                      : MediaQuery.of(context).size.width < 200
-                      ? 150.h
-                      : 180.h,
-                  margin: EdgeInsets.symmetric(vertical: 8.h),
-                  child: ListView.separated(
-                    scrollDirection: Axis.horizontal,
-                    separatorBuilder: (context, index) {
-                      return SizedBox(
-                        width: 20.w,
+                child: CircularProgressIndicator(
+                  color: KColors.blackColorWithNotOpacity,
+                ),
+              )
+            : (state is OnGetPopularProvidersErrorState ||
+                    state is OnGetPopularProviderCatchErrorState)
+                ? Center(
+                    child: Icon(
+                      Icons.error,
+                      color: KColors.errorColor,
+                    ),
+                  )
+                : Column(
+                    children: HomeCubit.get(context).popularCategories.map(
+                    (e) {
+                      return Container(
+                        height: MediaQuery.of(context).size.width < 120
+                            ? 130.h
+                            : MediaQuery.of(context).size.width < 200
+                                ? 150.h
+                                : 180.h,
+                        margin: EdgeInsets.symmetric(vertical: 8.h),
+                        child: ListView.separated(
+                          scrollDirection: Axis.horizontal,
+                          separatorBuilder: (context, index) {
+                            return SizedBox(
+                              width: 20.w,
+                            );
+                          },
+                          itemBuilder: (context, index) {
+                            // return Text("data");
+                            return SizedBox(
+                                width: MediaQuery.of(context).size.width * .85,
+                                child:
+                                    ProviderDesign(provider: e.popular[index]));
+                          },
+                          itemCount: e.popular.length,
+                        ),
                       );
                     },
-                    itemBuilder: (context, index) {
-                      // return Text("data");
-                      return SizedBox(
-                          width: MediaQuery.of(context).size.width*.85,
-                          child: ProviderDesign(provider: e.popular[index]));
-                    },
-                    itemCount: e.popular.length,
-                  ),
-                );
-              },
-            ).toList());
+                  ).toList());
       },
     );
   }
-
 }

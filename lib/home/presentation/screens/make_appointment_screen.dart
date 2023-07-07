@@ -7,10 +7,12 @@ import 'package:wqty/core/theme/app_colors/app_colors_white_theme.dart';
 import 'package:wqty/core/utils/app_constant.dart';
 import 'package:wqty/core/utils/app_strings.dart';
 import 'package:wqty/home/domain/entities/provider_times/provider_times_response.dart';
+import 'package:wqty/home/domain/entities/providers_details/service.dart';
 import 'package:wqty/home/presentation/controller/cuibit/home_cubit.dart';
 import 'package:wqty/home/presentation/controller/state/home_state.dart';
 import 'package:wqty/home/presentation/screens/appointment_confirmation_screen.dart';
 import 'package:wqty/home/presentation/widgets/button.dart';
+import 'package:wqty/home/presentation/widgets/empty_app_bar.dart';
 
 class MakeAppointmentScreen extends StatelessWidget {
   final int? newAppointmentID;
@@ -21,22 +23,7 @@ class MakeAppointmentScreen extends StatelessWidget {
     ToastContext().init(context);
     return Scaffold(
       backgroundColor: KColors.backgroundColor,
-      appBar: AppBar(
-        backgroundColor: KColors.backgroundColor,
-        surfaceTintColor: KColors.backgroundColor,
-        shadowColor: KColors.backgroundColor,
-        elevation: 0,
-        leading: IconButton(
-          icon:  Icon(
-            Icons.arrow_back_ios_new_rounded,
-            size: 18.r,
-            color: KColors.blackColor,
-          ),
-          onPressed: () {
-            Navigator.of(context).pop();
-          },
-        ),
-      ),
+      appBar: const EmptyAppBar(),
       body: Padding(
         padding: EdgeInsets.symmetric(horizontal: 24.w),
         child: Stack(
@@ -122,7 +109,11 @@ class MakeAppointmentScreen extends StatelessWidget {
         color: KColors.blackColorWithNotOpacity,
       ),
       onDateChange: (DateTime dateTime) {
-        HomeCubit.get(context).onSelectedDay(dateTime);
+        ///
+        ///
+        ///
+
+        HomeCubit.get(context).changeMonthOnSelectedDay(dateTime);
         HomeCubit.get(context).getSlotsAndTime(
             "${dateTime.year}-${dateTime.month}-${dateTime.day}");
       },
@@ -150,10 +141,11 @@ class MakeAppointmentScreen extends StatelessWidget {
         if (state is OnGetProviderTimesLoadingState) {
           return Center(
             child: CircularProgressIndicator(
-              color: KColors.blackColor,
+              color: KColors.blackColorWithNotOpacity,
             ),
           );
         } else {
+          /// List slots is empty?
           return SizedBox(
             height: 40.h,
             child: ListView.separated(
@@ -213,7 +205,6 @@ class MakeAppointmentScreen extends StatelessWidget {
                 : InkWell(
                 onTap: () {
                   HomeCubit.get(context).choseTime(item[index].timeFrom,item[index].timeTo);
-
                   HomeCubit.get(context).choseSlotId(item[index].slotId);
                 },
                 child: slotsContainer(context, item[index].timeFrom,
@@ -273,6 +264,7 @@ class MakeAppointmentScreen extends StatelessWidget {
     );
   }
 
+
   Widget appointmentTypeContainers(context) {
     return BlocConsumer<HomeCubit, HomeState>(
       buildWhen: (previous, current) {
@@ -297,36 +289,80 @@ class MakeAppointmentScreen extends StatelessWidget {
                   itemBuilder: (context, index) {
                     return InkWell(
                       onTap: () {
+                        ///
+                        ///
+                        /// لما تختار examinate الل erexaminate تتهمش
+                        ///
+                        ///
                         if (HomeCubit.get(context).appointmentData.contains(
-                            HomeCubit.get(context)
-                                .providerDetails
-                                .services![index])) {
+                            HomeCubit.get(context).providerDetails.services![index])) {
                           HomeCubit.get(context).deleteItemFromAppointmentData(
                               HomeCubit.get(context)
                                   .providerDetails
                                   .services![index]);
-                        } else {
-                          HomeCubit.get(context).addItemToAppointmentData(
-                              HomeCubit.get(context)
-                                  .providerDetails
-                                  .services![index]);
                         }
-                      },
+                        else {
+                          if(HomeCubit.get(context).providerDetails.services![index].title.toUpperCase() =="EXAMINE"){
+                            bool isAdded=true;
+                            for(ProviderService providerService in HomeCubit.get(context).appointmentData){
+                              if(providerService.title.toUpperCase() =="REEXAMINE"){
+                                isAdded=false;
+                                break;
+                              }
+                            }
+                            if (isAdded) {
+                              HomeCubit.get(context).addItemToAppointmentData(
+                                  HomeCubit
+                                      .get(context)
+                                      .providerDetails
+                                      .services![index]);
+                            }
+                          }
+                          else if(HomeCubit.get(context).providerDetails.services![index].title.toUpperCase() =="REEXAMINE"){
+                            bool isAdded=true;
+                            for(ProviderService providerService in HomeCubit.get(context).appointmentData){
+                              if(providerService.title.toUpperCase() =="EXAMINE"){
+                                isAdded=false;
+                                break;
+                              }
+                            }
+                            if (isAdded) {
+                              HomeCubit.get(context).addItemToAppointmentData(
+                                  HomeCubit
+                                      .get(context)
+                                      .providerDetails
+                                      .services![index]);
+                            }
+                          }
+                          else{
+                            HomeCubit.get(context).addItemToAppointmentData(
+                                HomeCubit
+                                    .get(context)
+                                    .providerDetails
+                                    .services![index]);
+                          }
+                        }
+                        },
                       child: appointmentTypeContainer(
                           context,
                           HomeCubit.get(context)
                               .providerDetails
                               .services![index]
                               .title,
+
                           HomeCubit.get(context).appointmentData.contains(
                               HomeCubit.get(context)
                                   .providerDetails
-                                  .services![index])),
+                                  .services![index])
+
+
+
+                      ),
                     );
                   },
                   separatorBuilder: (context, index) {
                     return SizedBox(
-                      width: 10.w,
+                      width: 20.w,
                     );
                   },
                   itemCount:
@@ -347,7 +383,8 @@ class MakeAppointmentScreen extends StatelessWidget {
           borderRadius: BorderRadius.circular(10.r),
         ),
         child: Center(
-          child: Text(text,
+          child: Text(
+              text,
               style: Theme.of(context).textTheme.displayMedium!.copyWith(
                 fontSize: 14.sp,
                 color: isFound ? KColors.whiteColor : KColors.blackColor,
@@ -378,18 +415,5 @@ class MakeAppointmentScreen extends StatelessWidget {
       ),
     );
   }
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 }

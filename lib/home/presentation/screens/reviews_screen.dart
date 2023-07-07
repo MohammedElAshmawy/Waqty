@@ -8,30 +8,15 @@ import 'package:wqty/home/presentation/controller/cuibit/home_cubit.dart';
 import 'package:wqty/home/presentation/controller/state/home_state.dart';
 import 'package:wqty/home/presentation/screens/write_review_screen.dart';
 import 'package:wqty/home/presentation/widgets/button.dart';
+import 'package:wqty/home/presentation/widgets/empty_app_bar.dart';
 import 'package:wqty/home/presentation/widgets/review_design.dart';
 
 class AllReviewsScreen extends StatelessWidget {
   const AllReviewsScreen({Key? key}) : super(key: key);
-///To Do blocConsumer
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        backgroundColor: KColors.backgroundColor,
-        surfaceTintColor: KColors.backgroundColor,
-        shadowColor: KColors.backgroundColor,
-        elevation: 0,
-        leading: IconButton(
-          icon: Icon(
-            Icons.arrow_back_ios_new_rounded,
-            size: 18.r,
-            color: KColors.blackColor,
-          ),
-          onPressed: () {
-            Navigator.of(context).pop(context);
-          },
-        ),
-      ),
+      appBar:const EmptyAppBar(),
       body: Padding(
         padding: EdgeInsets.symmetric(horizontal: 24.w),
         child: Stack(
@@ -46,7 +31,7 @@ class AllReviewsScreen extends StatelessWidget {
                   allReviewMethod(context),
                   SizedBox(height: 20.h),
                   reviewsWidget(context),
-                  SizedBox(height: 50.h),
+                  SizedBox(height: 120.h),
                 ],
               ),
             ),
@@ -113,9 +98,5 @@ class AllReviewsScreen extends StatelessWidget {
             ),
     );
   }
-
-
-
-
 
 }
