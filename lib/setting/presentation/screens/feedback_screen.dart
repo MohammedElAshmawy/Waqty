@@ -102,22 +102,23 @@ class FeedbackScreen extends StatelessWidget {
 
   Widget submitButton(BuildContext context) {
     return BlocConsumer<SettingCubit, SettingStates>(
-      listener: (context, state) {},
+      listener: (context, state) {
+        if(state is SendFeedbackSuccessState){
+          Navigator.of(context).pop();
+        }
+
+      },
       builder: (context, state) {
         return Align(
           alignment: Alignment.bottomCenter,
           child: ButtonSetting(
               state: "",
-              // state: state is OnAddReviewLoadingState
-              //     ? "OnLoadingState"
-              //     : "notOnLoadingState",
               child: const Text(KString.submit),
               onPressed: () async {
                 if(SettingCubit.get(context).writeReviewFromKey.currentState!.validate()){
                   SettingCubit.get(context).sendFeedback();
+                  Navigator.of(context).pop();
                 }
-
-                Navigator.of(context).pop();
               }),
         );
       },
