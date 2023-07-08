@@ -453,6 +453,7 @@ class HomeBodyScreen extends StatelessWidget {
   Widget buildNoUpComingAppointment(BuildContext context) {
     return Container(
       height: 90.h,
+      width: MediaQuery.of(context).size.width,
       padding: EdgeInsets.symmetric(
         horizontal: 20.w,
         vertical: 10.h,
