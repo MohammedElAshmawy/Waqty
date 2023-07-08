@@ -37,6 +37,7 @@ import 'package:wqty/schedule/domain/use_cases/cancel_schedule_use_case.dart';
 import 'package:wqty/schedule/domain/use_cases/get_all_schedules_use_case.dart';
 import 'package:wqty/schedule/domain/use_cases/get_schedule_by_id_use_case.dart';
 import 'package:wqty/schedule/presentation/controller/cuibit/schedule_cubit.dart';
+import 'package:wqty/setting/domain/use_cases/get_review_data_usecase.dart';
 import 'package:wqty/setting/domain/use_cases/send_feedback_usecase.dart';
 import 'package:wqty/setting/presentation/controller/setting_cubit.dart';
 
@@ -62,7 +63,7 @@ class ServicesLocator {
             () => ScheduleCubit(getIt(),getIt(),getIt()));
     getIt.registerFactory<NearbyCubit>(
             () => NearbyCubit(getIt()));
-    getIt.registerFactory<SettingCubit>(() => SettingCubit(getIt(),getIt(),getIt(),getIt()));
+    getIt.registerFactory<SettingCubit>(() => SettingCubit(getIt(),getIt(),getIt(),getIt(),getIt()));
 
 ///
     getIt.registerLazySingleton<BaseAuthenticationDataSource>(
@@ -140,15 +141,7 @@ class ServicesLocator {
     getIt.registerLazySingleton<UpdatePasswordUseCase>(() => UpdatePasswordUseCase(getIt()));
     getIt.registerLazySingleton<UpdateProfileUseCase>(() => UpdateProfileUseCase(getIt()));
     getIt.registerLazySingleton<SendFeedBackUseCase>(() => SendFeedBackUseCase(getIt()));
-
-
-
-
-
-  /// shared
-
-
-
+    getIt.registerLazySingleton<GetReviewDataUseCase>(() => GetReviewDataUseCase(getIt()));
 
     getIt.registerSingletonAsync<SharedPreferences>(()async =>await SharedPreferences.getInstance());
 

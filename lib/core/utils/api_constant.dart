@@ -17,6 +17,7 @@ class KApiConstant {
  static const updatePassword="api/setting/update/password";
  static const updateProfile="api/setting/update/profile";
  static const giveFeedback="api/feedback/our/add";
+ static const getReviewData="api/feedback/our/get/all";
 ///.........
 ///
 

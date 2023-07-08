@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:wqty/core/theme/app_colors/app_colors_white_theme.dart';
 import 'package:wqty/core/utils/app_constant.dart';
 import 'package:wqty/core/utils/app_strings.dart';
 import 'package:wqty/setting/presentation/controller/setting_cubit.dart';
+import 'package:wqty/setting/presentation/controller/setting_states.dart';
 import 'package:wqty/setting/presentation/screens/account_info_screen.dart';
 import 'package:wqty/setting/presentation/screens/app_reviews.dart';
 import 'package:wqty/setting/presentation/screens/change_password.dart';
@@ -102,21 +104,23 @@ class SettingBodyScreen extends StatelessWidget {
     );
   }
 
-  TextButton logOutText (BuildContext context){
-    return TextButton(
-      onPressed: (){
-        ///
-        ///
-        ///
-        ///
+  Widget logOutText (BuildContext context){
+    return BlocConsumer<SettingCubit,SettingStates>(
+      listener: (context,state){},
+      builder: (context,state){
+        return TextButton(
+          onPressed: (){
+             SettingCubit.get(context).getReviewData();
+          },
+          child: Text(
+            KString.logout,
+            style: Theme.of(context).textTheme.displayMedium!.copyWith(
+                fontSize: 16.sp,
+                color: KColors.redColor
+            ),
+          ),
+        );
       },
-      child: Text(
-        KString.logout,
-        style: Theme.of(context).textTheme.displayMedium!.copyWith(
-            fontSize: 16.sp,
-            color: KColors.redColor
-        ),
-      ),
     );
   }
 

@@ -20,6 +20,8 @@ class ChangePasswordScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     ToastContext().init(context);
     KSize().init(context);
+    print(MediaQuery.of(context).size.height);
+    print(MediaQuery.of(context).size.width);
     MediaQueryData queryData=MediaQuery.of(context);
     return Scaffold(
       appBar: changePasswordAppBar(context),

@@ -2,14 +2,15 @@ import 'dart:io';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:wqty/setting/domain/entities/errors/get_review_data.dart';
 import 'package:wqty/setting/domain/entities/user_data_entities.dart';
+import 'package:wqty/setting/domain/use_cases/get_review_data_usecase.dart';
 import 'package:wqty/setting/domain/use_cases/get_user_data_usecase.dart';
 import 'package:wqty/setting/domain/use_cases/send_feedback_usecase.dart';
 import 'package:wqty/setting/domain/use_cases/update_password_usecase.dart';
 import 'package:wqty/setting/domain/use_cases/update_profile_usecase.dart';
 import 'package:wqty/core/use_case/base_use_case.dart';
 import 'package:wqty/core/utils/app_constant.dart';
-import 'package:wqty/core/utils/app_strings.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:wqty/setting/presentation/controller/setting_states.dart';
 
@@ -18,13 +19,15 @@ class SettingCubit extends Cubit<SettingStates>{
       this.getUserDtaUseCase,
       this.updatePasswordUseCase,
       this.updateProfileUseCase,
-      this.sendFeedBackUseCase
+      this.sendFeedBackUseCase,
+      this.getReviewDataUseCase
       ): super(SettingInitialState());
 
   final GetUserDtaUseCase getUserDtaUseCase;
   final UpdatePasswordUseCase updatePasswordUseCase;
   final UpdateProfileUseCase updateProfileUseCase;
   final SendFeedBackUseCase sendFeedBackUseCase;
+  final GetReviewDataUseCase getReviewDataUseCase;
 
   TextEditingController writeReviewTextEditingController=TextEditingController();
   int rate =0;
@@ -89,7 +92,7 @@ class SettingCubit extends Cubit<SettingStates>{
   GetUserDataEntities? userData;
    getAccountInfo() {
     emit(GetAccountInfoLoadingState());
-    getUserDtaUseCase.call(NoParameter()).
+    getUserDtaUseCase.call(const NoParameter()).
     then((value) {
       value.fold((l) {
         emit(GetAccountInfoErrorState(l.message));
@@ -104,6 +107,22 @@ class SettingCubit extends Cubit<SettingStates>{
     });
     return userData;
   }
+
+  GetReviewData? reviewData;
+
+   getReviewData(){
+     emit(GetReviewDataLoadingState());
+     getReviewDataUseCase.call(const NoParameter()).then((value) {
+       value.fold((l) {
+         print(reviewData!.createdAt);
+         emit(GetAccountInfoErrorState(l.message));
+       }, (r)  {
+         emit(GetReviewDataSuccessState());
+         reviewData=r;
+       });
+     });
+   }
+
 
   updatePassword() {
     emit(UpdatePasswordLoadingState());
