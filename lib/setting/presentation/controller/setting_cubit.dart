@@ -8,13 +8,21 @@ import 'package:wqty/setting/domain/use_cases/get_review_data_usecase.dart';
 import 'package:wqty/setting/domain/use_cases/account_information_use_case.dart';
 import 'package:wqty/setting/domain/use_cases/send_feedback_usecase.dart';
 import 'package:wqty/setting/domain/use_cases/update_password_usecase.dart';
-import 'package:wqty/setting/domain/use_cases/update_profile_usecase.dart';
+import 'package:wqty/setting/domain/use_cases/update_profile_use_case.dart';
 import 'package:wqty/core/use_case/base_use_case.dart';
 import 'package:wqty/core/utils/app_constant.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:wqty/setting/presentation/controller/setting_states.dart';
 
 class SettingCubit extends Cubit<SettingStates>{
+
+  final GetUserDtaUseCase getUserDtaUseCase;
+  final UpdatePasswordUseCase updatePasswordUseCase;
+  final UpdateProfileUseCase updateProfileUseCase;
+  final SendFeedBackUseCase sendFeedBackUseCase;
+  final GetReviewDataUseCase getReviewDataUseCase;
+
+
   SettingCubit(
       this.getUserDtaUseCase,
       this.updatePasswordUseCase,
@@ -23,11 +31,6 @@ class SettingCubit extends Cubit<SettingStates>{
       this.getReviewDataUseCase
       ): super(SettingInitialState());
 
-  final GetUserDtaUseCase getUserDtaUseCase;
-  final UpdatePasswordUseCase updatePasswordUseCase;
-  final UpdateProfileUseCase updateProfileUseCase;
-  final SendFeedBackUseCase sendFeedBackUseCase;
-  final GetReviewDataUseCase getReviewDataUseCase;
 
   TextEditingController writeReviewTextEditingController=TextEditingController();
   int rate =0;
@@ -51,7 +54,6 @@ class SettingCubit extends Cubit<SettingStates>{
   final GlobalKey<FormState> confirmPasswordFromKey=GlobalKey();
 
 
-  /// make piked file == null when out or in the page
   PlatformFile? pickedFile;
   File? fileToDisplay;
 
@@ -61,30 +63,17 @@ class SettingCubit extends Cubit<SettingStates>{
       type: FileType.image,
       allowMultiple: false,
     );
-    pickedFile=result!.files.first;
-    fileToDisplay=File(pickedFile!.path.toString());
-    emit(PickFileSuccessState());
-  }
-
-
-  List<bool> obscureText = [true, true, true];
-
-  changeObscureText(
-      {bool oldPassword = false,
-        bool newPassword = false,
-        bool confirmPassword = false,
-        }) {
-    if (oldPassword) {
-      obscureText[0] = !obscureText[0];
-      emit(OnObscureTextChangedOldPasswordState(obscureText[0]));
-    } else if (newPassword) {
-      obscureText[1] = !obscureText[1];
-      emit(OnObscureTextChangedNewPasswordState(obscureText[1]));
-    } else if (confirmPassword) {
-      obscureText[2] = !obscureText[2];
-      emit(OnObscureTextChangedConfirmPasswordState(obscureText[2]));
+    if(result != null && result.files.isNotEmpty){
+      pickedFile=result!.files.first;
+      fileToDisplay=File(pickedFile!.path.toString());
+      emit(PickFileSuccessState());
     }
   }
+
+  changeState(){
+    emit(ChangeSettingState());
+  }
+
 
 
 
@@ -99,6 +88,7 @@ class SettingCubit extends Cubit<SettingStates>{
   AccountInformationResponse? userData;
 
    getAccountInfo() {
+     clearProfileData();
     emit(GetAccountInfoLoadingState());
     getUserDtaUseCase.call(const NoParameter()).
     then((value) {
@@ -113,9 +103,66 @@ class SettingCubit extends Cubit<SettingStates>{
     });
   }
 
+  updateProfile(){
+     // print(nameTextEditingController.text);
+     // print(emailTextEditingController.text);
+     // print(phoneTextEditingController.text);
+    emit(UpdateProfileLoadingState());
+    updateProfileUseCase(UpdateProfileParameter(
+      name: nameTextEditingController.text.isEmpty
+          ? null
+          : nameTextEditingController.text,
+      email: emailTextEditingController.text.isEmpty
+          ? null
+          : emailTextEditingController.text,
+      phone:  phoneTextEditingController.text.isEmpty
+          ? null
+          : phoneTextEditingController.text,
+      photo: fileToDisplay == null ? null : fileToDisplay!.path.toString(),
+      // location: locationTextEditingController.text.isEmpty
+      //     ? null
+      //     : locationTextEditingController.text,
+    )).then((value) {
+      value.fold((l) {
+        emit(UpdateProfileErrorState(l.message));
+      },
+        (r) {
+        emit(UpdateProfileSuccessState());
+        });
+    }).catchError((error){
+       emit(UpdateProfileCatchErrorState());
+    });
+  }
+
+  clearProfileData(){
+    nameTextEditingController.clear();
+    emailTextEditingController.clear();
+    phoneTextEditingController.clear();
+    fileToDisplay=null;
+  }
 
 
-///
+  List<bool> obscureText = [true, true, true];
+
+  changeObscureText(
+      {bool oldPassword = false,
+        bool newPassword = false,
+        bool confirmPassword = false,
+      }) {
+    if (oldPassword) {
+      obscureText[0] = !obscureText[0];
+      emit(OnObscureTextChangedOldPasswordState(obscureText[0]));
+    } else if (newPassword) {
+      obscureText[1] = !obscureText[1];
+      emit(OnObscureTextChangedNewPasswordState(obscureText[1]));
+    } else if (confirmPassword) {
+      obscureText[2] = !obscureText[2];
+      emit(OnObscureTextChangedConfirmPasswordState(obscureText[2]));
+    }
+  }
+
+
+  ///
   ///
   ///
   GetReviewData? reviewData;
@@ -163,40 +210,7 @@ class SettingCubit extends Cubit<SettingStates>{
     });
   }
 
-  updateProfile(){
-     //
-     // emit(UpdateProfileLoadingState());
-     // updateProfileUseCase(
-     //   UpdateProfileParameter(
-     //   //      name: nameTextEditingController.text == ''
-     //   //          ? userData!.name
-     //   //          : nameTextEditingController.text,
-     //   //      email: emailTextEditingController.text == ''
-     //   //          ? userData!.email
-     //   //          : emailTextEditingController.text,
-     //   //      phone: phoneTextEditingController.text == ''
-     //   //          ? userData!.phone
-     //   //          : phoneTextEditingController.text,
-     //   //      location: locationTextEditingController.text == ''
-     //   //          ? userData!.address
-     //   //          : locationTextEditingController.text,
-     //   //      )
-     // ).then((value) {
-     //   value.fold((l) {
-     //     emit(UpdateProfileErrorState(l.message));
-     //   },
-     //     (r) {
-     //     nameTextEditingController.clear();
-     //     emailTextEditingController.clear();
-     //     phoneTextEditingController.clear();
-     //     locationTextEditingController.clear();
-     //     genderTextEditingController.clear();
-     //     emit(UpdateProfileSuccessState());
-     //     });
-     // }).catchError((error){
-     //    print(error.toString());
-     // });
-  }
+
 
   sendFeedback(){
      emit(SendFeedbackLoadingState());

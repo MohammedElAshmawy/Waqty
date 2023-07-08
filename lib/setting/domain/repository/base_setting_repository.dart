@@ -10,7 +10,7 @@ import 'package:wqty/setting/domain/entities/feedback_response_model.dart';
 import 'package:wqty/setting/domain/entities/update_password_response.dart';
 import 'package:wqty/setting/domain/entities/update_password_request.dart';
 import 'package:wqty/setting/domain/entities/update_profile/update_profile_response.dart';
-import 'package:wqty/setting/domain/use_cases/update_profile_usecase.dart';
+import 'package:wqty/setting/domain/use_cases/update_profile_use_case.dart';
 
 
 abstract class BaseSettingRepository{
@@ -18,7 +18,6 @@ abstract class BaseSettingRepository{
  Future<Either<Failure,AccountInformationResponse>> getUserData();
  Future<Either<ErrorGetReviewData,GetReviewData>> getReviewData();
  Future<Either<UpdatePasswordErrorResponse,UpdatePasswordResponse>> updatePassword(UpdatePasswordRequest updatePasswordRequest);
- ///
  Future<Either<Failure,UpdateProfileResponse>> updateProfile(UpdateProfileParameter parameter);
  Future<Either<ErrorFeedbackResponse,FeedbackResponse>> giveFeedback(FeedbackRequest feedbackRequest);
 }

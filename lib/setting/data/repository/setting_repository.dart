@@ -13,7 +13,7 @@ import 'package:wqty/setting/data/models/error_update_password_response_model.da
 import 'package:wqty/setting/data/models/update_password_response_model.dart';
 import 'package:wqty/setting/domain/entities/update_password_request.dart';
 import 'package:wqty/setting/domain/repository/base_setting_repository.dart';
-import 'package:wqty/setting/domain/use_cases/update_profile_usecase.dart';
+import 'package:wqty/setting/domain/use_cases/update_profile_use_case.dart';
 
 
 class SettingRepository extends BaseSettingRepository{
@@ -39,7 +39,11 @@ class SettingRepository extends BaseSettingRepository{
 
   @override
   Future<Either<Failure, UpdateProfileResponseModel>> updateProfile(UpdateProfileParameter parameter) async{
-    return await baseSettingRemoteDataSource.updateProfile(parameter);
+    try {
+      return await baseSettingRemoteDataSource.updateProfile(parameter);
+    } on ServerException catch (failure) {
+      return left(ServerFailure(message: failure.serverFailure.message));
+    }
   }
 
   @override

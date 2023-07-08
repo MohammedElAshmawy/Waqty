@@ -248,7 +248,8 @@ class HomeBodyScreen extends StatelessWidget {
       },
       listener: (context, state) {},
       builder: (context, state) {
-        return buildNoUpComingAppointment(context);
+        // return buildNoUpComingAppointment(context);
+        return
           state is OnGetLastAppointmentLoadingState
             ? Center(
                 child: CircularProgressIndicator(

@@ -3,6 +3,7 @@ import 'package:dartz/dartz.dart';
 import 'package:http/http.dart' as http;
 import 'package:wqty/core/exceptions/exceptions.dart';
 import 'package:wqty/core/exceptions/failure.dart';
+import 'package:wqty/core/network/errors/email_error.dart';
 import 'package:wqty/core/network/errors/message_error.dart';
 import 'package:wqty/core/utils/api_constant.dart';
 import 'package:wqty/setting/data/models/account_information_model/account_information_response_model.dart';
@@ -14,9 +15,8 @@ import 'package:wqty/setting/data/models/feedback_response_model.dart';
 import 'package:wqty/setting/data/models/get_review_data_model.dart';
 import 'package:wqty/setting/data/models/update_password_request_model.dart';
 import 'package:wqty/setting/data/models/update_password_response_model.dart';
-import 'package:wqty/setting/data/models/update_profile_model/update_profile_request_model.dart';
 import 'package:wqty/setting/data/models/update_profile_model/update_profile_response_model.dart';
-import 'package:wqty/setting/domain/use_cases/update_profile_usecase.dart';
+import 'package:wqty/setting/domain/use_cases/update_profile_use_case.dart';
 
 abstract class BaseSettingRemoteDataSource{
   Future<Either<Failure,AccountInformationResponseModel>> getUserData();
@@ -90,35 +90,52 @@ class SettingRemoteDataSource implements BaseSettingRemoteDataSource{
       return Left(ErrorUpdatePasswordResponseModel.fromJson(json.decode(response.body)));
     }
   }
-///
-  ///
-  ///
-  ///
+
   @override
-  Future<Either<Failure, UpdateProfileResponseModel>>updateProfile(UpdateProfileParameter parameter) async{
-    const url=KApiConstant.baseUrl + KApiConstant.updateProfile;
-    final response=await http.post(Uri.parse(url),
-      headers: {
-        "Content-Type": "application/json",
-        "Authorization": "Bearer ${KApiConstant.userToken}",
-      },
-      body: json.encode(
-          UpdateProfileRequestModel(
-            name: parameter.name,
-            email: parameter.email,
-            phone: parameter.phone,
-            location: parameter.location,
-            photo: parameter.photo,
-          ).toJson(),
-        )
-    );
-    if(response.statusCode==200){
-      return Right(UpdateProfileResponseModel.fromJson(json.decode(response.body)));
+  Future<Either<Failure, UpdateProfileResponseModel>> updateProfile(
+      UpdateProfileParameter parameter) async {
+    final url = KApiConstant.settingUpdateDataUrl();
+
+    var request = http.MultipartRequest('POST', Uri.parse(url));
+    request.headers.addAll({
+      "Content-Type": "application/json",
+      "Authorization": "Bearer ${KApiConstant.userToken}",
+    });
+    if (parameter.name != null) {
+      request.fields['name'] = parameter.name!;
     }
-    else{
+    if (parameter.email != null) {
+      request.fields['email'] = parameter.email!;
+    }
+    if (parameter.phone != null) {
+      request.fields['phone'] = parameter.phone!;
+    }
+    if (parameter.location != null) {
+      request.fields['address'] = parameter.location!;
+    }
+    if (parameter.photo != null) {
+      request.files
+          .add(await http.MultipartFile.fromPath('avtar', parameter.photo!));
+    }
+
+    final streamedResponse = await request.send();
+    final response = await http.Response.fromStream(streamedResponse);
+
+    if (response.statusCode == 200) {
+      return Right(
+          UpdateProfileResponseModel.fromJson(json.decode(response.body)));
+    } else if (response.statusCode == 401) {
       return Left(MessageError.fromJson(json.decode(response.body)));
+    } else if (response.statusCode == 400) {
+      return Left(EmailError.fromJson(json.decode(response.body)));
+    } else {
+      throw ServerException(
+          serverFailure: ServerFailure.fromJson(json.decode(response.body)));
     }
   }
+
+
+
 
 
   @override

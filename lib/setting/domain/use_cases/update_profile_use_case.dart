@@ -25,11 +25,11 @@ class UpdateProfileParameter extends Equatable {
 
 
   const UpdateProfileParameter({
-    required this.name,
-    required this.email,
-    required this.phone,
-    required this.location,
-    required this.photo,
+     this.name,
+     this.email,
+     this.phone,
+     this.location,
+     this.photo,
 
   });
 

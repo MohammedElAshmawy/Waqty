@@ -3,8 +3,9 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:toast/toast.dart';
+import 'package:wqty/core/services/check_network.dart';
 import 'package:wqty/core/utils/app_constant.dart';
-import 'package:wqty/home/presentation/controller/cuibit/home_cubit.dart';
+import 'package:wqty/core/widgets/error_widget.dart';
 import 'package:wqty/setting/presentation/controller/setting_cubit.dart';
 import 'package:wqty/setting/presentation/controller/setting_states.dart';
 import 'package:wqty/core/theme/app_colors/app_colors_white_theme.dart';
@@ -24,71 +25,69 @@ class AccountInfoScreen extends StatelessWidget {
       appBar: accountInfoAppBar(context),
       body: Padding(
         padding: EdgeInsets.symmetric(horizontal: 24.w),
-        child: Stack(
-          alignment: Alignment.topCenter,
-          children: [
-            SingleChildScrollView(
-              child: BlocConsumer<SettingCubit, SettingStates>(
-                buildWhen: (previous, current){
-                  if (current is GetAccountInfoLoadingState ||
-                      current is GetAccountInfoErrorState ||
-                      current is GetAccountInfoSuccessState ||
-                      current is GetAccountInfoOnCatchErrorState
-                  ) {
-                    return true;
-                  }else{
-                    return false;
-                  }
-                },
-                listener: (context, state) {},
-                builder: (context, state) {
-                  return state is GetAccountInfoLoadingState
-                      ? Center(
-                          child: CircularProgressIndicator(
-                            color: KColors.blackColorWithNotOpacity,
+        child: BlocConsumer<SettingCubit, SettingStates>(
+          buildWhen: (previous, current) {
+            if (current is GetAccountInfoLoadingState ||
+                current is GetAccountInfoErrorState ||
+                current is GetAccountInfoSuccessState ||
+                current is GetAccountInfoOnCatchErrorState) {
+              return true;
+            } else {
+              return false;
+            }
+          },
+          listener: (context, state) {},
+          builder: (context, state) {
+            return state is GetAccountInfoLoadingState
+                ? Center(
+                    child: CircularProgressIndicator(
+                      color: KColors.blackColorWithNotOpacity,
+                    ),
+                  )
+                : SettingCubit.get(context).userData != null
+                    ? Stack(
+                        alignment: Alignment.topCenter,
+                        children: [
+                          SingleChildScrollView(
+                            child: Column(
+                              children: [
+                                SizedBox(height: 40.h),
+                                providerImage(context),
+                                SizedBox(
+                                  height: 10.h,
+                                ),
+                                uploadImageText(context),
+                                SizedBox(
+                                  height: 40.h,
+                                ),
+                                showUserDate(context, EnumTextField.name),
+                                showUserDate(context, EnumTextField.email),
+                                showUserDate(context, EnumTextField.phone),
+                                SizedBox(
+                                  height: 12.h,
+                                ),
+                                showUserLocation(context),
+                                SizedBox(
+                                  height: 12.h,
+                                ),
+                                separator(context),
+                                SizedBox(
+                                  height: 12.h,
+                                ),
+                                showUserGender(context),
+                                SizedBox(height: 12.h),
+                                separator(context),
+                                SizedBox(
+                                  height: 150.h,
+                                ),
+                              ],
+                            ),
                           ),
-                        )
-                      : Column(
-                          children: [
-                            SizedBox(height: 40.h),
-                            providerImage(context),
-                            SizedBox(
-                              height: 10.h,
-                            ),
-                            uploadImageText(context),
-                            SizedBox(
-                              height: 40.h,
-                            ),
-                            showUserDate(context, EnumTextField.name),
-                            separator(context),
-                            showUserDate(context, EnumTextField.email),
-                            separator(context),
-                            showUserDate(context, EnumTextField.phone),
-                            separator(context),
-                            SizedBox(
-                              height: 15.h,
-                            ),
-                            showUserLocation(context),
-                            SizedBox(
-                              height: 15.h,
-                            ),
-                            separator(context),
-                            SizedBox(
-                              height: 15.h,
-                            ),
-                            showUserGender(context),
-                            SizedBox(height: 15.h),
-                            separator(context),
-                            SizedBox(
-                              height: 150.h,
-                            ),
-                          ],
-                        );
-                },
-              ),
-            ),
-            saveButton(context),
-          ],
+                          saveButton(context),
+                        ],
+                      )
+                    : const ErrorShape();
+          },
         ),
       ),
     );
@@ -135,7 +134,7 @@ class AccountInfoScreen extends StatelessWidget {
           decoration: BoxDecoration(
             color: KColors.whiteColor,
             shape: BoxShape.circle,
-            image: SettingCubit.get(context).pickedFile == null
+            image: SettingCubit.get(context).fileToDisplay == null
                 ? DecorationImage(
                     image: NetworkImage(SettingCubit.get(context)
                         .userData!
@@ -166,37 +165,50 @@ class AccountInfoScreen extends StatelessWidget {
                 fontWeight: FontWeight.w500)));
   }
 
-  Row showUserDate(BuildContext context,EnumTextField enumTextField){
-    return Row(
-      children: [
-        Text(
-            enumTextField.name,
-            style:Theme.of(context).textTheme.headlineMedium!.copyWith(
-                fontSize: 16.sp,
-                color: KColors.greyColorWithNotOpacityThink
-            )
-        ),
-        Expanded(
-          child: AccountInformationTextField(
-            formKey: enumTextField == EnumTextField.name
-                ? SettingCubit.get(context).nameFromKey
-                : enumTextField == EnumTextField.email
-                    ? SettingCubit.get(context).emailFromKey
-                    : SettingCubit.get(context).phoneFromKey,
-            enumTextField: enumTextField,
-            controller: enumTextField == EnumTextField.name
-                ? SettingCubit.get(context).nameTextEditingController
-                : enumTextField == EnumTextField.email
-                    ? SettingCubit.get(context).emailTextEditingController
-                    : SettingCubit.get(context).phoneTextEditingController,
-            hintText: enumTextField == EnumTextField.name
-                ? SettingCubit.get(context).userData!.message.user.name
-                : enumTextField == EnumTextField.email
-                    ? SettingCubit.get(context).userData!.message.user.email
-                    : SettingCubit.get(context).userData!.message.user.phone,
-          ),
-        ),
-      ],
+  BlocConsumer showUserDate(BuildContext context, EnumTextField enumTextField) {
+    return BlocConsumer<SettingCubit, SettingStates>(
+      buildWhen: (previous, current){
+        if (current is ChangeSettingState ) {
+          return true;
+        }else{
+          return false;
+        }
+      },
+      listener: (context, state) {},
+      builder: (context, state) {
+        return Row(
+          children: [
+            Text(enumTextField.name,
+                style: Theme.of(context).textTheme.headlineMedium!.copyWith(
+                    fontSize: 16.sp,
+                    color: KColors.greyColorWithNotOpacityThink)),
+            Expanded(
+              child: AccountInformationTextField(
+                formKey: enumTextField == EnumTextField.name
+                    ? SettingCubit.get(context).nameFromKey
+                    : enumTextField == EnumTextField.email
+                        ? SettingCubit.get(context).emailFromKey
+                        : SettingCubit.get(context).phoneFromKey,
+                enumTextField: enumTextField,
+                controller: enumTextField == EnumTextField.name
+                    ? SettingCubit.get(context).nameTextEditingController
+                    : enumTextField == EnumTextField.email
+                        ? SettingCubit.get(context).emailTextEditingController
+                        : SettingCubit.get(context).phoneTextEditingController,
+                hintText: enumTextField == EnumTextField.name
+                    ? SettingCubit.get(context).userData!.message.user.name
+                    : enumTextField == EnumTextField.email
+                        ? SettingCubit.get(context).userData!.message.user.email
+                        : SettingCubit.get(context)
+                            .userData!
+                            .message
+                            .user
+                            .phone,
+              ),
+            ),
+          ],
+        );
+      },
     );
   }
 
@@ -250,13 +262,16 @@ class AccountInfoScreen extends StatelessWidget {
     );
   }
 
-///
-  ///
-  ///
-  ///
 
   BlocConsumer<SettingCubit, SettingStates> saveButton(BuildContext context) {
     return BlocConsumer<SettingCubit, SettingStates>(
+      buildWhen: (previous, current) {
+        if (current is PickFileSuccessState || current is ChangeSettingState) {
+          return true;
+        } else {
+          return false;
+        }
+      },
       listener: (context, state) {},
       builder: (context, state) {
         return Align(
@@ -264,14 +279,31 @@ class AccountInfoScreen extends StatelessWidget {
           child: Padding(
             padding: EdgeInsets.only(bottom: 30.h),
             child: ButtonSetting(
-                state:state is UpdateProfileLoadingState
+                state: (SettingCubit.get(context).fileToDisplay == null &&
+                        SettingCubit.get(context).nameTextEditingController.text.isEmpty &&
+                        SettingCubit.get(context).emailTextEditingController.text.isEmpty &&
+                        SettingCubit.get(context).phoneTextEditingController.text.isEmpty)
                     ? "OnLoadingState"
                     : "notOnLoadingState",
                 child: const Text(KString.save),
                 onPressed: () async {
-                  if(SettingCubit.get(context).emailFromKey.currentState!.validate()){
+                  ///
+                  ///
+
+                  if (MyConnectivity.isOnline()) {
+                    if (!SettingCubit.get(context).nameFromKey.currentState!.validate() ||
+                        !SettingCubit.get(context).emailFromKey.currentState!.validate() ||
+                        !SettingCubit.get(context).phoneFromKey.currentState!.validate() ||
+                        (SettingCubit.get(context).fileToDisplay == null &&
+                            SettingCubit.get(context).nameTextEditingController.text.isEmpty &&
+                            SettingCubit.get(context).emailTextEditingController.text.isEmpty &&
+                            SettingCubit.get(context).phoneTextEditingController.text.isEmpty)) {
+                      return;
+                    }
                     SettingCubit.get(context).updateProfile();
                     Navigator.of(context).pop();
+                  }else{
+                    KConstant.toast(KString.errorToast);
                   }
                 }),
           ),

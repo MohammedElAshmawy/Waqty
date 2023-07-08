@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:wqty/core/services/check_network.dart';
 import 'package:wqty/core/theme/app_colors/app_colors_white_theme.dart';
 import 'package:wqty/core/utils/app_constant.dart';
 import 'package:wqty/core/utils/app_strings.dart';
@@ -46,8 +47,13 @@ class SettingBodyScreen extends StatelessWidget {
             settingHeaderText(context,KString.otherSettings),
             SizedBox(height: 20.h,),
             settingPropertiesRow(context,KString.accountInfo,(){
-              SettingCubit.get(context).getAccountInfo();
-              KConstant.navigateToNextScreen(context,const AccountInfoScreen());
+              if(MyConnectivity.isOnline()){
+                SettingCubit.get(context).getAccountInfo();
+                KConstant.navigateToNextScreen(context,const AccountInfoScreen());
+              }else{
+                KConstant.toast(KString.errorToast);
+              }
+
             }),
             SizedBox(height: 10.h,),
             separator(context),
