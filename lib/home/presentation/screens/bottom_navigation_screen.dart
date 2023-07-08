@@ -8,7 +8,10 @@ import 'package:wqty/core/theme/app_colors/app_colors_white_theme.dart';
 import 'package:wqty/core/utils/app_constant.dart';
 import 'package:wqty/home/presentation/controller/cuibit/bottom_nav_bar_cubit.dart';
 import 'package:wqty/home/presentation/controller/state/bottom_nav_bar_state.dart';
-
+///
+///
+///
+///
 class BottomNavigationScreen extends StatelessWidget {
   const BottomNavigationScreen({Key? key}) : super(key: key);
 

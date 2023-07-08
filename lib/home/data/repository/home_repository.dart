@@ -97,7 +97,7 @@ class HomeRepository extends BaseHomeRepository {
   Future<Either<Failure, SearchResponseModel>> searchNameOrCategory(
       SearchParameter searchParameter) async {
     try {
-      return await baseHomeDataSource.searchNameOrCategory(searchParameter);
+      return right(await baseHomeDataSource.searchNameOrCategory(searchParameter));
     } on ServerException catch (failure) {
       return Left(ServerFailure(message: failure.serverFailure.message));
     }

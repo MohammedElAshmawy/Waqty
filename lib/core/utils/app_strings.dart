@@ -117,7 +117,7 @@ class KString {
   static const  bottomNavigationNearby="Nearby Places" ;
   static const  bottomNavigationSettings="Settings" ;
 
-  static const  searchNotFoundText1="Oops!" ;
+  static const  searchNotFoundText1="Oops! " ;
   static const  searchNotFoundText2="It seems we couldn't find any results matching your search. Don't worry, we're here to help! Feel free to try a different search name or explore our other amazing options." ;
 
 
@@ -166,6 +166,9 @@ class KString {
   static const  confirmAppointmentPrice= "Appointment Price";
   static const  confirmAppointmentPriceEGP= "EGP";
   static const  confirmAppointmentChooseGender= "choose the gender";
+  static const  noTimesImage = "assets/images/no_available_times.png";
+  static const  noTimesFoundText1 = "It looks like the service provider is not available on this day. Please select a different date";
+
 
 
   ///schedule

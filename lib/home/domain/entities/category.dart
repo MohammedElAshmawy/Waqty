@@ -4,7 +4,7 @@ class Category extends Equatable {
 
   final int id;
   final String title;
-  final int categoryCounts;
+  final int? categoryCounts;
   final String image;
 
   const Category({
@@ -16,5 +16,5 @@ class Category extends Equatable {
   });
 
   @override
-  List<Object> get props => [id, title,categoryCounts,image];
+  List<Object?> get props => [id, title,categoryCounts,image];
 }

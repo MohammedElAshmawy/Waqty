@@ -80,11 +80,10 @@ class HomeBodyScreen extends StatelessWidget {
     return GestureDetector(
       onTap: () {
         HomeCubit.get(context).clearSearchBar();
-        KConstant.navigateToNextScreen(context, const SearchScreen());
+        KConstant.navigateToNextScreen(context, const SearchScreen(isName: true,));
       },
       child: const SearchByNameOrCategory(
         isSearch: false,
-        nameForName: true,
       ),
     );
   }
@@ -447,7 +446,7 @@ class HomeBodyScreen extends StatelessWidget {
       backgroundColor: KColors.greenColor,
       backgroundImage:
           NetworkImage(
-                  HomeCubit.get(context).lastAppointmentData!.provider.photo!),
+                  HomeCubit.get(context).lastAppointmentData!.provider.photo),
     );
   }
 

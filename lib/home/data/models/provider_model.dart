@@ -27,8 +27,6 @@ class ProviderModel extends Provider {
         appointmentsCount: json["appointments_count"],
         averageRating: json["avg_rating"],
         ///
-    ///
-    ///
         photo:KApiConstant.getImageFromApi(json["avtar"]),
         clientTime: json["client_time"],
         latitude: json["latitude"],

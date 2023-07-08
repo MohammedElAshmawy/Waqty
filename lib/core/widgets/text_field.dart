@@ -199,11 +199,9 @@ class TextFieldWidget extends StatelessWidget {
             color: KColors.blackThinkColor,
           ),
         ),
-        ///
-        ///
         Icon(
           Icons.arrow_drop_down,
-          size: KSize.screenWidth > 400?15:12,
+          size: 13.r,
           color: KColors.blackThinkColor,
         ),
       ],

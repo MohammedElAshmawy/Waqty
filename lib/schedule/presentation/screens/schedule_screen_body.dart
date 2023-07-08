@@ -476,6 +476,7 @@ class ScheduleBody extends StatelessWidget {
       child: ElevatedButton(
         onPressed: () async {
           if (isCanceled == null || (numOfState == 2 && isCanceled)) {
+            HomeCubit.get(context).clearReview();
             await HomeCubit.get(context).getProviderDetails(item.provider.id);
             KConstant.navigateToNextScreen(context, const WriteReviewScreen());
           } else if (numOfState == 0 && isCanceled) {

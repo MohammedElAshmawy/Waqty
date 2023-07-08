@@ -26,9 +26,8 @@ abstract class BaseHomeRepository{
   Future<Either<Failure,SubCategoriesResponse>> getSubCategories(IdParameter idParameter);
   Future<Either<Failure,ProviderResponse>> getProviders(IdParameter idParameter);
   Future<Either<Failure,ProviderDetailsResponse>> getProviderDetails(IdParameter idParameter);
-
   Future<Either<Failure,SuccessResponseModel>> addReviewForProvider(AddReviewParameter addReviewParameter);
-  ///
+
   Future<Either<Failure,ProviderTimesResponse>> getProviderTimes(ProviderTimesParameter providerTimesParameter);
   Future<Either<Failure,SearchResponse>> searchNameOrCategory(SearchParameter searchParameter);
   Future<Either<Failure,AppointmentResponse>> addAppointment(AddAppointmentParameter addAppointmentParameter);

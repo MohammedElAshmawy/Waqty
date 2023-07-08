@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:toast/toast.dart';
+import 'package:wqty/core/services/check_network.dart';
 import 'package:wqty/core/theme/app_colors/app_colors_white_theme.dart';
 import 'package:wqty/core/utils/app_constant.dart';
 import 'package:wqty/core/utils/app_strings.dart';
@@ -23,7 +24,7 @@ class MakeAppointmentScreen extends StatelessWidget {
     ToastContext().init(context);
     return Scaffold(
       backgroundColor: KColors.backgroundColor,
-      appBar: const EmptyAppBar(),
+      appBar: const EmptyAppBar(title: null,),
       body: Padding(
         padding: EdgeInsets.symmetric(horizontal: 24.w),
         child: Stack(
@@ -39,18 +40,87 @@ class MakeAppointmentScreen extends StatelessWidget {
                   SizedBox(height: 20.h,),
                   buildDatePicker(context),
                   SizedBox(height: 30.h,),
-                  slotsTextWidget(context),
-                  SizedBox(height: 20.h,),
-                  slotsContainers(context),
-                  SizedBox(height: 30.h,),
-                  timeTextWidget(context),
-                  SizedBox(height: 30.h,),
-                  timeContainers(),
-                  SizedBox(height: 25.h,),
-                  appointmentTextWidget(context),
-                  SizedBox(height: 25.h,),
-                  appointmentTypeContainers(context),
-                  SizedBox(height: 200.h,),
+                  BlocConsumer<HomeCubit, HomeState>(
+                    buildWhen: (previous, current){
+                      if(current is OnGetProviderTimesLoadingState ||
+                          current is OnGetProviderTimesErrorState ||
+                          current is OnGetProviderTimesSuccessState ||
+                          current is OnGetProviderTimesCatchErrorState
+                      ){
+                        return true;
+                      }else{
+                        return false;
+                      }
+                    } ,
+                    listener: (context, state) {},
+                    builder: (context, state) {
+                      return HomeCubit.get(context).slotsData.isEmpty
+                          ? Column(
+                              children: [
+                                Center(
+                                    child: SizedBox(
+                                        height:
+                                            MediaQuery.of(context).size.height *
+                                                .3,
+                                        child:
+                                            Image.asset(KString.noTimesImage))),
+                                SizedBox(height: 20.h),
+                                Center(
+                                  child: RichText(
+                                    text: TextSpan(
+                                      style: Theme.of(context)
+                                          .textTheme
+                                          .headlineLarge!
+                                          .copyWith(
+                                            fontSize: 12.sp,
+                                            height: 1.2.h,
+                                            color: KColors
+                                                .blackColorWithNotOpacity,
+                                          ),
+                                      children: [
+                                        textSpanWidget(
+                                            KString.searchNotFoundText1,
+                                            KColors.errorColor),
+                                        textSpanWidget(
+                                            KString.noTimesFoundText1, null),
+                                      ],
+                                    ),
+                                    textAlign: TextAlign.center,
+                                  ),
+                                ),
+                              ],
+                            )
+                          : Column(
+                              crossAxisAlignment: CrossAxisAlignment.stretch,
+                              children: [
+                                slotsTextWidget(context),
+                                SizedBox(
+                                  height: 20.h,
+                                ),
+                                slotsContainers(context),
+                                SizedBox(
+                                  height: 30.h,
+                                ),
+                                timeTextWidget(context),
+                                SizedBox(
+                                  height: 30.h,
+                                ),
+                                timeContainers(),
+                                SizedBox(
+                                  height: 25.h,
+                                ),
+                                appointmentTextWidget(context),
+                                SizedBox(
+                                  height: 25.h,
+                                ),
+                                appointmentTypeContainers(context),
+                              ],
+                            );
+                    },
+                  ),
+                  SizedBox(
+                    height: 200.h,
+                  ),
                 ],
               ),
             ),
@@ -60,6 +130,14 @@ class MakeAppointmentScreen extends StatelessWidget {
 
 
 
+      ),
+    );
+  }
+  TextSpan textSpanWidget(String text, Color? color) {
+    return TextSpan(
+      text: text,
+      style: TextStyle(
+        color: color,
       ),
     );
   }
@@ -109,13 +187,13 @@ class MakeAppointmentScreen extends StatelessWidget {
         color: KColors.blackColorWithNotOpacity,
       ),
       onDateChange: (DateTime dateTime) {
-        ///
-        ///
-        ///
-
-        HomeCubit.get(context).changeMonthOnSelectedDay(dateTime);
-        HomeCubit.get(context).getSlotsAndTime(
-            "${dateTime.year}-${dateTime.month}-${dateTime.day}");
+        if(MyConnectivity.isOnline()){
+          HomeCubit.get(context).changeMonthOnSelectedDay(dateTime);
+          HomeCubit.get(context).getSlotsAndTime(
+              "${dateTime.year}-${dateTime.month}-${dateTime.day}");
+        }else{
+          KConstant.toast(KString.errorToast);
+        }
       },
     );
   }
@@ -145,7 +223,6 @@ class MakeAppointmentScreen extends StatelessWidget {
             ),
           );
         } else {
-          /// List slots is empty?
           return SizedBox(
             height: 40.h,
             child: ListView.separated(
@@ -289,11 +366,6 @@ class MakeAppointmentScreen extends StatelessWidget {
                   itemBuilder: (context, index) {
                     return InkWell(
                       onTap: () {
-                        ///
-                        ///
-                        /// لما تختار examinate الل erexaminate تتهمش
-                        ///
-                        ///
                         if (HomeCubit.get(context).appointmentData.contains(
                             HomeCubit.get(context).providerDetails.services![index])) {
                           HomeCubit.get(context).deleteItemFromAppointmentData(
@@ -303,7 +375,7 @@ class MakeAppointmentScreen extends StatelessWidget {
                         }
                         else {
                           if(HomeCubit.get(context).providerDetails.services![index].title.toUpperCase() =="EXAMINE"){
-                            bool isAdded=true;
+                              bool isAdded=true;
                             for(ProviderService providerService in HomeCubit.get(context).appointmentData){
                               if(providerService.title.toUpperCase() =="REEXAMINE"){
                                 isAdded=false;
@@ -319,6 +391,7 @@ class MakeAppointmentScreen extends StatelessWidget {
                             }
                           }
                           else if(HomeCubit.get(context).providerDetails.services![index].title.toUpperCase() =="REEXAMINE"){
+
                             bool isAdded=true;
                             for(ProviderService providerService in HomeCubit.get(context).appointmentData){
                               if(providerService.title.toUpperCase() =="EXAMINE"){
@@ -343,6 +416,8 @@ class MakeAppointmentScreen extends StatelessWidget {
                           }
                         }
                         },
+
+
                       child: appointmentTypeContainer(
                           context,
                           HomeCubit.get(context)
@@ -350,13 +425,19 @@ class MakeAppointmentScreen extends StatelessWidget {
                               .services![index]
                               .title,
 
+
                           HomeCubit.get(context).appointmentData.contains(
                               HomeCubit.get(context)
                                   .providerDetails
-                                  .services![index])
+                                  .services![index]),
 
 
-
+                          (HomeCubit.get(context).providerDetails.services![index].title.toUpperCase()=="REEXAMINE"
+                              && HomeCubit.get(context).checkIsShadedOrNot("EXAMINE")) ||
+                              (HomeCubit.get(context).providerDetails.services![index].title.toUpperCase()=="EXAMINE"
+                                  && HomeCubit.get(context).checkIsShadedOrNot("REEXAMINE"))
+                              ? true
+                              : false
                       ),
                     );
                   },
@@ -373,8 +454,8 @@ class MakeAppointmentScreen extends StatelessWidget {
     );
   }
 
-  Container appointmentTypeContainer(
-      BuildContext context, String text, bool isFound) {
+  Container appointmentTypeContainer
+      (BuildContext context, String text, bool isFound ,bool isShaded) {
     return Container(
         padding:  EdgeInsets.symmetric(horizontal: 20.w, vertical: 10.h),
         decoration: BoxDecoration(
@@ -387,7 +468,9 @@ class MakeAppointmentScreen extends StatelessWidget {
               text,
               style: Theme.of(context).textTheme.displayMedium!.copyWith(
                 fontSize: 14.sp,
-                color: isFound ? KColors.whiteColor : KColors.blackColor,
+                    color:isShaded?
+                        KColors.blackColorWithNotOpacity.withOpacity(.5):isFound?
+                KColors.whiteColor : KColors.blackColor,
               )),
         ));
   }
@@ -397,19 +480,43 @@ class MakeAppointmentScreen extends StatelessWidget {
       alignment: Alignment.bottomCenter,
       child: Padding(
         padding: EdgeInsets.only(bottom: 30.h),
-        child: ButtonHome(
-          state: "",
-          child: const Text(KString.makeAppointmentButtonText),
-          onPressed: () {
-            if (HomeCubit.get(context).appointmentDate == null ||
-                HomeCubit.get(context).timeChosenName == "" ||
-                HomeCubit.get(context).slotsChosenName == "" ||
-                HomeCubit.get(context).appointmentData.isEmpty) {
-              KConstant.toast("fill all fields");
-            } else {
-              KConstant.navigateToNextScreen(
-                  context,  AppointmentConfirmation(newAppointmentID: newAppointmentID,));
+        child: BlocConsumer<HomeCubit, HomeState>(
+          buildWhen: (previous, current){
+            if(current is OnGetProviderTimesLoadingState ||
+                current is OnGetProviderTimesErrorState ||
+                current is OnGetProviderTimesSuccessState ||
+                current is OnGetProviderTimesCatchErrorState
+            ){
+              return true;
+            }else{
+              return false;
             }
+          } ,
+          listener: (context, state) {},
+          builder: (context, state) {
+            return ButtonHome(
+              state: HomeCubit.get(context).slotsData.isEmpty
+                  ? "OnLoadingState"
+                  : "notOnLoadingState",
+              child: const Text(KString.makeAppointmentButtonText),
+              onPressed: () {
+                if( HomeCubit.get(context).slotsData.isNotEmpty){
+                  if (HomeCubit.get(context).appointmentDate == null ||
+                      HomeCubit.get(context).timeChosenName == "" ||
+                      HomeCubit.get(context).slotsChosenName == "" ||
+                      HomeCubit.get(context).appointmentData.isEmpty) {
+                    KConstant.toast("fill all fields");
+                  } else {
+                    HomeCubit.get(context).clearAnotherPersonData();
+                    KConstant.navigateToNextScreen(
+                        context,
+                        AppointmentConfirmation(
+                          newAppointmentID: newAppointmentID,
+                        ));
+                  }
+                }
+              },
+            );
           },
         ),
       ),
