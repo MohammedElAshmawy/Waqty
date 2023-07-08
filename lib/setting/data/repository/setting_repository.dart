@@ -4,7 +4,9 @@ import 'package:wqty/setting/data/models/error_update_profile_response.dart';
 import 'package:wqty/setting/data/models/feedback_response_model.dart';
 import 'package:wqty/setting/data/models/get_user_data_model.dart';
 import 'package:wqty/setting/data/models/update_profile_response_model.dart';
+import 'package:wqty/setting/domain/entities/errors/error_response_get_review_data.dart';
 import 'package:wqty/setting/domain/entities/errors/error_response_model_feedback.dart';
+import 'package:wqty/setting/domain/entities/errors/get_review_data.dart';
 import 'package:wqty/setting/domain/entities/feedback_request_model.dart';
 import 'package:wqty/setting/domain/entities/feedback_response_model.dart';
 import 'package:wqty/setting/domain/entities/update_profile_request.dart';
@@ -49,5 +51,10 @@ class SettingRepository extends BaseSettingRepository{
     return await baseSettingRemoteDataSource.giveFeedback(
         feedbackRequest.rate,
         feedbackRequest.feedback);
+  }
+
+  @override
+  Future<Either<ErrorGetReviewData, GetReviewData>> getReviewData() async{
+    return await baseSettingRemoteDataSource.getReviewData();
   }
 }

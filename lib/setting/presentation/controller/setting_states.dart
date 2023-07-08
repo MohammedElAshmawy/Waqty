@@ -16,6 +16,15 @@ class GetAccountInfoSuccessState extends SettingStates{}
 
 class GetAccountInfoOnCatchErrorState extends SettingStates{}
 
+class GetReviewDataLoadingState extends SettingStates{}
+
+class GetReviewDataSuccessState extends SettingStates{}
+
+class GetReviewDataOnCatchErrorState extends SettingStates{}
+
+
+
+
 class GetAccountInfoErrorState extends SettingStates{
   GetAccountInfoErrorState(String message);
 }
