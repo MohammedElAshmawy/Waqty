@@ -7,12 +7,11 @@ class SearchByNameOrCategory extends StatelessWidget {
   final TextEditingController? textController;
   final GlobalKey<FormState>? globalKey;
   final bool isSearch;
-  final bool nameForName;
   final Function(String)? onSubmitted;
 
   const SearchByNameOrCategory({
     required this.isSearch,
-    required this.nameForName,
+
       this.textController,
       this.globalKey,
       this.onSubmitted,
@@ -38,12 +37,6 @@ class SearchByNameOrCategory extends StatelessWidget {
             ),
         onFieldSubmitted: (String? value) {
           if (isSearch) {
-            ///
-            if(nameForName){
-
-            }else{
-
-            }
             onSubmitted!(value!);
           }
         },

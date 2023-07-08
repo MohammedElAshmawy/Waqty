@@ -1,5 +1,5 @@
+import 'package:wqty/home/data/models/category_model.dart';
 import 'package:wqty/home/data/models/provider_model.dart';
-import 'package:wqty/home/data/models/search_models/search_category_model.dart';
 import 'package:wqty/home/domain/entities/search/search_data.dart';
 
 class SearchDataModel extends SearchData {
@@ -12,7 +12,7 @@ class SearchDataModel extends SearchData {
       SearchDataModel(
         providersSearch: List<ProviderModel>.from(json["providers"]
             .map((provider) => ProviderModel.fromJson(provider))),
-        categoriesSearch: List<SearchCategoryModel>.from(json["category"]
-            .map((category) => SearchCategoryModel.fromJson(category))),
+        categoriesSearch: List<CategoryModel>.from(json["category"]
+            .map((category) => CategoryModel.fromJson(category))),
       );
 }

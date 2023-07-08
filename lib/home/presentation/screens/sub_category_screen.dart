@@ -1,4 +1,3 @@
-import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -7,13 +6,13 @@ import 'package:wqty/core/services/check_network.dart';
 import 'package:wqty/core/theme/app_colors/app_colors_white_theme.dart';
 import 'package:wqty/core/utils/app_constant.dart';
 import 'package:wqty/core/utils/app_strings.dart';
-import 'package:wqty/home/domain/entities/category.dart';
 import 'package:wqty/home/presentation/controller/cuibit/home_cubit.dart';
 import 'package:wqty/home/presentation/controller/state/home_state.dart';
 import 'package:wqty/home/presentation/screens/providers_screen.dart';
 import 'package:wqty/home/presentation/screens/search_screen.dart';
-import 'package:wqty/home/presentation/widgets/error_widget.dart';
+import 'package:wqty/core/widgets/error_widget.dart';
 import 'package:wqty/home/presentation/widgets/search_by_name.dart';
+import 'package:wqty/home/presentation/widgets/sub_category_design.dart';
 
 class SubCategoriesScreen extends StatelessWidget {
   const SubCategoriesScreen({Key? key}) : super(key: key);
@@ -39,7 +38,7 @@ class SubCategoriesScreen extends StatelessWidget {
             SizedBox(height: 15.h),
             majorsText(context, KString.subCategoryOtherMajorText),
             SizedBox(height: 10.h),
-            majorDesign(context, subCategory: null),
+            const SubCategoryDesign(subCategory: null),
             Divider(color: Colors.grey.withOpacity(.4)),
           ],
         ),
@@ -78,11 +77,11 @@ class SubCategoriesScreen extends StatelessWidget {
   Widget buildSearchWidget(context) {
     return GestureDetector(
       onTap: () {
-        KConstant.navigateToNextScreen(context, const SearchScreen());
+        HomeCubit.get(context).clearSearchBar();
+        KConstant.navigateToNextScreen(context, const SearchScreen(isName: false,));
       },
       child: const SearchByNameOrCategory(
         isSearch: false,
-        nameForName: false,
       ),
     );
   }
@@ -145,53 +144,13 @@ class SubCategoriesScreen extends StatelessWidget {
                   }
 
                 },
-                child: majorDesign(context,
-                    subCategory:
-                        HomeCubit.get(context).allSubCategories[index]),
+                child: SubCategoryDesign(subCategory:HomeCubit.get(context).allSubCategories[index] ,),
               );
             },
             itemCount: HomeCubit.get(context).allSubCategories.length,
           );
         }
       },
-    );
-  }
-
-  Padding majorDesign(context, {required Category? subCategory}) {
-    return Padding(
-      padding:  EdgeInsets.only(bottom: 5.h,top: 5.h,left: 1.5.w,right: 3.5.w),
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          subCategory != null
-              ? CachedNetworkImage(
-                  imageUrl: subCategory.image,
-                  placeholder: (context, url) => CircularProgressIndicator(
-                    color: KColors.blackColorWithNotOpacity,
-                  ),
-                  errorWidget: (context, url, error) => const Icon(
-                    Icons.error,
-                  ),
-                )
-              : Image.asset(KString.subCategoryComingSoonImage,color: KColors.blackColorWithNotOpacity,),
-          SizedBox(width: 8.w),
-          Text(
-            subCategory != null
-                ? subCategory.title
-                : KString.subCategoryComingSoonText,
-            style: Theme.of(context).textTheme.headlineMedium!.copyWith(
-                  fontSize: MediaQuery.of(context).size.width>100?20.sp:18.sp,
-                  color: KColors.blackColorWithNotOpacity,
-                ),
-          ),
-          const Spacer(),
-          Icon(
-            Icons.arrow_forward_ios_rounded,
-            size: 14.r,
-            color: KColors.blackColorWithNotOpacity,
-          ),
-        ],
-      ),
     );
   }
 }

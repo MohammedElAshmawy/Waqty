@@ -7,11 +7,10 @@ import 'package:wqty/core/utils/app_constant.dart';
 import 'package:wqty/core/utils/app_strings.dart';
 import 'package:wqty/home/domain/entities/Last_appointment/appointment.dart';
 import 'package:wqty/home/domain/entities/category.dart' as category;
+import 'package:wqty/home/domain/entities/category.dart';
 import 'package:wqty/home/domain/entities/popular_provider/popular_response.dart';
 import 'package:wqty/home/domain/entities/provider_times/provider_times_response.dart';
 import 'package:wqty/home/domain/entities/providers_details/service.dart';
-import 'package:wqty/home/domain/entities/search/search_caregory.dart';
-
 
 import 'package:wqty/home/domain/entities/provider.dart'
     as prov;
@@ -187,9 +186,6 @@ class HomeCubit extends Cubit<HomeState> {
             emit(OnAddReviewErrorState());
           }, (r) {
           emit(OnAddReviewSuccessState());
-            ///
-            ///
-            ///
           });
     }).catchError((error){
       emit(OnAddReviewCatchErrorState());
@@ -209,8 +205,7 @@ class HomeCubit extends Cubit<HomeState> {
     emit(OnSelectedDayState());
   }
 
-///كل لما تختار تاريخ جديد او وقت فهو بيرجع القيم للقيم الاصليه
-  ///
+
   List<String> slotsData = [];
   List<Time> timeMorningData=[];
   List<Time> timeAfternoonData=[];
@@ -255,6 +250,7 @@ class HomeCubit extends Cubit<HomeState> {
     });
   }
 
+
   String slotsChosenName="";
   choseSlots(String value){
      timeChosenName="" ;
@@ -290,10 +286,15 @@ class HomeCubit extends Cubit<HomeState> {
     emit(OnChangeAppointmentState());
   }
 
+  bool checkIsShadedOrNot(String text){
+    for(ProviderService providerService in appointmentData){
+      if(providerService.title.toUpperCase() ==text.toUpperCase()){
+        return true;
+      }
+    }
+   return false;
+  }
 
-  ///
-  ///
-  ///
 
   bool bookForAnother=true;
   changeBookForAnother(bool value){
@@ -326,36 +327,36 @@ class HomeCubit extends Cubit<HomeState> {
     emit(OnAddAppointmentLoadingState());
     addAppointmentUseCase(
       AddAppointmentParameter(
-          typeOfRequest: bookForAnother ? 1 : 0,
-          providerId: providerDetails.id,
-          name: nameConfirmTextEditingController.text,
-          phone: phoneConfirmTextEditingController.text,
-          countryCode: "+20",
-          gender: gender == "Female" && gender != null
-              ? genders.indexOf("Female")
-              : genders.indexOf("Male"),
-          age: int.tryParse(ageConfirmTextEditingController.text)??0,
-          date: appointmentDate!,
-          time: timeChosenName,
-          slotId: slotId!.toString(),
-        serviceIds:appointmentData.map((e) => e.id).toList(),
+        typeOfRequest: bookForAnother ? 1 : 0,
+        providerId: providerDetails.id,
+        name: nameConfirmTextEditingController.text,
+        phone: phoneConfirmTextEditingController.text,
+        countryCode: "+20",
+        gender: gender == "Female" ? 0 : 1,
+        age: int.tryParse(ageConfirmTextEditingController.text) ?? 0,
+        date: appointmentDate!,
+        time: timeChosenName,
+        slotId: slotId!.toString(),
+        serviceIds: appointmentData.map((e) => e.id).toList(),
       ),
     ).then((value) {
       value.fold((l) {
 
-        print(l.message);
         getSlotsAndTime(appointmentDate!);
         emit(OnAddAppointmentErrorState());
       }, (r) {
+
         emit(OnAddAppointmentSuccessState(r.appointmentId));
       });
+    }).catchError((error) {
+      emit(OnAddAppointmentCatchErrorState());
     });
   }
 
   GlobalKey<FormState> searchGlobalKey = GlobalKey();
   TextEditingController searchTextController = TextEditingController();
   List<prov.Provider> searchProviders=[];
-  List<SearchCategory> searchCategories=[];
+  List<Category> searchCategories=[];
 
   search(){
     emit(OnSearchLoadingState());
@@ -363,24 +364,17 @@ class HomeCubit extends Cubit<HomeState> {
       value.fold((l) {
         emit(OnSearchErrorState());
       }, (r) {
-        searchProviders.clear();
-        searchCategories.clear();
         searchProviders=r.data.providersSearch;
         searchCategories=r.data.categoriesSearch;
-        print(r.status);
-        print(searchProviders);
-        print(searchCategories);
-        print("hello hello hello ");
-
         emit(OnSearchSuccessState());
       });
-    } );
+    } ).catchError((error){
+      emit(OnSearchCatchErrorState());
+    });
   }
   clearSearchBar(){
     searchTextController.clear();
   }
-
-
 
   static HomeCubit get(context) => BlocProvider.of(context);
 }

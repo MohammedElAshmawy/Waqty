@@ -14,7 +14,7 @@ import 'package:wqty/home/presentation/screens/make_appointment_screen.dart';
 import 'package:wqty/home/presentation/screens/reviews_screen.dart';
 import 'package:wqty/home/presentation/screens/write_review_screen.dart';
 import 'package:wqty/home/presentation/widgets/button.dart';
-import 'package:wqty/home/presentation/widgets/error_widget.dart';
+import 'package:wqty/core/widgets/error_widget.dart';
 import 'package:wqty/home/presentation/widgets/location_paint.dart';
 import 'package:wqty/home/presentation/widgets/review_design.dart';
 
@@ -467,6 +467,7 @@ class ProviderDetailsScreen extends StatelessWidget {
   InkWell noReviewsWidget(context) {
     return InkWell(
         onTap: () {
+          HomeCubit.get(context).clearReview();
           KConstant.navigateToNextScreen(
               context, const WriteReviewScreen());
         },

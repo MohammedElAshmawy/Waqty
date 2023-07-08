@@ -16,7 +16,7 @@ class AppReviewsScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar:const EmptyAppBar(),
+      appBar:const EmptyAppBar(title: null,),
       body: Padding(
         padding: EdgeInsets.symmetric(horizontal: 24.w),
         child: Stack(

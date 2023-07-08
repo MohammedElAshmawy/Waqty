@@ -5,8 +5,8 @@ class KColors{
 
   static Color whiteColor=HexColor("FFFFFF");
   static Color blackColor=HexColor("000000");
-  static Color errorColor=Colors.redAccent;
-  static Color toastColor=HexColor("FF5263");
+  static Color errorColor=HexColor("FF5263");
+
   static Color backgroundColor=HexColor("FAFBFF");
   static Color checkConnectionColor=HexColor("77717D");
 

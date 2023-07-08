@@ -22,7 +22,7 @@ class WriteReviewScreen extends StatelessWidget {
     ToastContext().init(context);
     return Scaffold(
       backgroundColor: KColors.backgroundColor,
-      appBar: const EmptyAppBar(),
+      appBar: const EmptyAppBar(title: null,),
       body: Padding(
         padding: EdgeInsets.symmetric(horizontal: 24.w),
         child: Stack(

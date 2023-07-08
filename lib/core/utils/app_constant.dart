@@ -218,7 +218,7 @@ class KConstant {
       backgroundColor: KColors.categoriesColor,
       textStyle: TextStyle(
           fontWeight: FontWeight.w500,
-          color: KColors.toastColor,
+          color: KColors.errorColor,
       ),
     );
   }

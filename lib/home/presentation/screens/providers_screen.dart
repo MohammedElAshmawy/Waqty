@@ -3,11 +3,12 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:wqty/core/theme/app_colors/app_colors_white_theme.dart';
 import 'package:wqty/core/utils/app_constant.dart';
+import 'package:wqty/core/utils/app_strings.dart';
 import 'package:wqty/home/domain/entities/provider.dart';
 import 'package:wqty/home/presentation/controller/cuibit/home_cubit.dart';
 import 'package:wqty/home/presentation/controller/state/home_state.dart';
 import 'package:wqty/home/presentation/screens/search_screen.dart';
-import 'package:wqty/home/presentation/widgets/error_widget.dart';
+import 'package:wqty/core/widgets/error_widget.dart';
 import 'package:wqty/home/presentation/widgets/provider_design.dart';
 import 'package:wqty/home/presentation/widgets/search_by_name.dart';
 
@@ -18,32 +19,15 @@ class ProvidersScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+
     return Scaffold(
       backgroundColor: KColors.backgroundColor,
-      ///
-      ///
-      ///
-      ///
-      appBar: AppBar(
-        backgroundColor: Colors.white,
-        elevation: 0,
-        leading: IconButton(
-          icon: const Icon(
-            Icons.arrow_back_ios_new_rounded,
-            size: 24,
-            color: Colors.black,
-          ),
-          onPressed: () {
-            Navigator.of(context).pop();
-          },
-        ),
-      ),
+      appBar:providersAppBar(context),
       body: Padding(
         padding: EdgeInsets.symmetric(horizontal: 24.w),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            // popularMajor(context),
             SizedBox(height: 25.h),
             buildSearchWidget(context),
             SizedBox(height: 10.h),
@@ -54,14 +38,77 @@ class ProvidersScreen extends StatelessWidget {
     );
   }
 
+  AppBar providersAppBar(BuildContext context) {
+    return AppBar(
+      backgroundColor: KColors.backgroundColor,
+      surfaceTintColor: KColors.backgroundColor,
+      shadowColor: KColors.backgroundColor,
+      elevation: 0,
+      leading: IconButton(
+        icon: Icon(
+          Icons.arrow_back_ios_new_rounded,
+          size: 18.r,
+          color: KColors.blackColor,
+        ),
+        onPressed: () {
+          Navigator.of(context).pop(context);
+        },
+      ),
+      title: MediaQuery.of(context).size.width < 250
+          ? SizedBox(
+              width: 200.w,
+              child: FittedBox(
+                child: Row(
+                  children: [
+                    Image.asset(
+                      KString.homePopularImage,
+                    ),
+                    SizedBox(
+                      width: 8.w,
+                    ),
+                    Text(
+                      "${KString.homePopularText} $majorName",
+                      style:
+                          Theme.of(context).textTheme.displayMedium!.copyWith(
+                                fontSize: 20.sp,
+                                color: KColors.blackColorWithNotOpacity,
+                              ),
+                      // style: TextStyle(color: Colors.black),
+                    ),
+                  ],
+                ),
+              ),
+            )
+          : Row(
+              children: [
+                Image.asset(
+                  KString.homePopularImage,
+                ),
+                SizedBox(
+                  width: 8.w,
+                ),
+                Text(
+                  "${KString.homePopularText} $majorName",
+                  style: Theme.of(context).textTheme.displayMedium!.copyWith(
+                        fontSize: 20.sp,
+                        color: KColors.blackColorWithNotOpacity,
+                      ),
+                  // style: TextStyle(color: Colors.black),
+                ),
+              ],
+            ),
+      centerTitle: false,
+    );
+  }
+
   Widget buildSearchWidget(context) {
     return GestureDetector(
       onTap: () {
-        KConstant.navigateToNextScreen(context, const SearchScreen());
+        HomeCubit.get(context).clearSearchBar();
+        KConstant.navigateToNextScreen(context, const SearchScreen(isName:true));
       },
       child: const SearchByNameOrCategory(
         isSearch: false,
-        nameForName: true,
       ),
     );
   }

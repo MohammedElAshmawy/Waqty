@@ -1,54 +1,30 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:toast/toast.dart';
+import 'package:wqty/core/network/errors_screen/error_screen.dart';
+import 'package:wqty/core/services/check_network.dart';
 import 'package:wqty/core/theme/app_colors/app_colors_white_theme.dart';
 import 'package:wqty/core/utils/app_constant.dart';
-import 'package:wqty/core/utils/app_size.dart';
 import 'package:wqty/core/utils/app_strings.dart';
 import 'package:wqty/core/widgets/text_field.dart';
 import 'package:wqty/home/presentation/controller/cuibit/home_cubit.dart';
 import 'package:wqty/home/presentation/controller/state/home_state.dart';
 import 'package:wqty/home/presentation/screens/appointment_approved_screen.dart';
 import 'package:wqty/home/presentation/widgets/button.dart';
+import 'package:wqty/home/presentation/widgets/empty_app_bar.dart';
 
-///
-///
-/// space after check box
-///
-///
+
 class AppointmentConfirmation extends StatelessWidget {
   final int? newAppointmentID;
   const AppointmentConfirmation({this.newAppointmentID,Key? key}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
-    KSize().init(context);
+    ToastContext().init(context);
     return Scaffold(
       backgroundColor: KColors.backgroundColor,
-      appBar: AppBar(
-        backgroundColor: KColors.backgroundColor,
-        surfaceTintColor: KColors.backgroundColor,
-        shadowColor: KColors.backgroundColor,
-        elevation: 0,
-        leading: IconButton(
-          icon:  Icon(
-            Icons.arrow_back_ios_new_rounded,
-            size: 18.r,
-            color: KColors.blackColor,
-          ),
-          onPressed: () {
-            Navigator.of(context).pop();
-          },
-        ),
-        title: Text(
-          KString.confirmAppointmentConfirmation,
-          style: Theme.of(context).textTheme.headlineLarge!.copyWith(
-                fontSize: 20.sp,
-                color: KColors.blackColorWithNotOpacity,
-              ),
-        ),
-        centerTitle: false,
-      ),
+      appBar: const EmptyAppBar(title: KString.confirmAppointmentConfirmation,),
       body: Padding(
         padding: EdgeInsets.symmetric(horizontal: 26.w),
         child: Stack(
@@ -65,14 +41,10 @@ class AppointmentConfirmation extends StatelessWidget {
                   providerMajorWidget(context),
                   SizedBox(height: 30.h,),
                   checkBoxBookForAnother(context),
-                  SizedBox(height: 15.h,),
                   nameTextFieldForOther(),
-                  SizedBox(height: 15.h,),
                   phoneTextFieldForOther(),
-                  SizedBox(height: 15.h,),
                   genderDropdownButton(),
                   makeDividerWidget(),
-                  SizedBox(height: 15.h,),
                   ageTextFieldForOther(),
                   SizedBox(height: 15.h,),
                   bookingDetailsWidget(context),
@@ -93,7 +65,7 @@ class AppointmentConfirmation extends StatelessWidget {
                           .toStringAsFixed(0),
                       ""),
                   SizedBox(
-                    height: KSize.getProportionateScreenHeight(150),
+                    height: 150.h,
                   ),
                 ],
               ),
@@ -111,11 +83,9 @@ class AppointmentConfirmation extends StatelessWidget {
       width: 90.r,
       alignment: Alignment.center,
       decoration: BoxDecoration(
-        color: Colors.grey[300],
+        color: KColors.whiteColor,
         shape: BoxShape.circle,
-        image: HomeCubit.get(context).providerDetails.photo == null
-            ? null
-            : DecorationImage(
+        image: DecorationImage(
                 image: NetworkImage(
                     HomeCubit.get(context).providerDetails.photo.toString()),
                 fit: BoxFit.fitHeight,
@@ -193,13 +163,16 @@ class AppointmentConfirmation extends StatelessWidget {
         listener: (context, state) {},
         builder: (context, state) {
           return HomeCubit.get(context).bookForAnother
-              ? TextFieldWidget(
-                  formKey: HomeCubit.get(context).nameGlobalKey,
-                  controller:
-                      HomeCubit.get(context).nameConfirmTextEditingController,
-                  enumTextField: EnumTextField.name,
-                  isCircularBoarder: false,
-                )
+              ? Padding(
+                padding:  EdgeInsets.symmetric(vertical: 5.r),
+                child: TextFieldWidget(
+                    formKey: HomeCubit.get(context).nameGlobalKey,
+                    controller:
+                        HomeCubit.get(context).nameConfirmTextEditingController,
+                    enumTextField: EnumTextField.name,
+                    isCircularBoarder: false,
+                  ),
+              )
               : Container();
         });
   }
@@ -212,13 +185,16 @@ class AppointmentConfirmation extends StatelessWidget {
         listener: (context, state) {},
         builder: (context, state) {
           return HomeCubit.get(context).bookForAnother
-              ? TextFieldWidget(
-                  formKey: HomeCubit.get(context).phoneGlobalKey,
-                  controller:
-                      HomeCubit.get(context).phoneConfirmTextEditingController,
-                  enumTextField: EnumTextField.phone,
-                  isCircularBoarder: false,
-                )
+              ? Padding(
+            padding:  EdgeInsets.symmetric(vertical: 5.r),
+                child: TextFieldWidget(
+                    formKey: HomeCubit.get(context).phoneGlobalKey,
+                    controller:
+                        HomeCubit.get(context).phoneConfirmTextEditingController,
+                    enumTextField: EnumTextField.phone,
+                    isCircularBoarder: false,
+                  ),
+              )
               : Container();
         });
   }
@@ -277,7 +253,7 @@ class AppointmentConfirmation extends StatelessWidget {
       builder: (context, state) {
         return HomeCubit.get(context).bookForAnother
             ? Divider(
-          color: Colors.grey.withOpacity(.4),
+          color: Colors.grey.withOpacity(.6),
         )
             : Container();
       },
@@ -292,13 +268,16 @@ class AppointmentConfirmation extends StatelessWidget {
         listener: (context, state) {},
         builder: (context, state) {
           return HomeCubit.get(context).bookForAnother
-              ? TextFieldWidget(
-                  formKey: HomeCubit.get(context).ageGlobalKey,
-                  controller:
-                      HomeCubit.get(context).ageConfirmTextEditingController,
-                  enumTextField: EnumTextField.age,
-                  isCircularBoarder: false,
-                )
+              ? Padding(
+            padding:  EdgeInsets.symmetric(vertical: 5.r),
+                child: TextFieldWidget(
+                    formKey: HomeCubit.get(context).ageGlobalKey,
+                    controller:
+                        HomeCubit.get(context).ageConfirmTextEditingController,
+                    enumTextField: EnumTextField.age,
+                    isCircularBoarder: false,
+                  ),
+              )
               : Container();
         });
   }
@@ -410,17 +389,16 @@ class AppointmentConfirmation extends StatelessWidget {
           listener: (context, state) async{
 
             if (state is OnAddAppointmentSuccessState){
-
               Navigator.pushAndRemoveUntil(
                   context,
                   MaterialPageRoute(
-                      builder: (context) =>  AppointmentApprovedScreen(newAppointmentId: newAppointmentID, appointmentId: state.appointmentId,)),
-                      (route) => route.isFirst);
-            }else if(state is OnAddAppointmentErrorState){
-              KConstant.toast("time is token");
-            }
-            else {
-              print("that is an error");
+                      builder: (context) => AppointmentApprovedScreen(
+                            newAppointmentId: newAppointmentID,
+                            appointmentId: state.appointmentId,
+                          )),
+                  (route) => route.isFirst);
+            } else if(state is OnAddAppointmentErrorState || state is OnAddAppointmentCatchErrorState) {
+              KConstant.navigateToNextScreen(context,const ErrorScreen());
             }
           },
           builder: (context, state) {
@@ -430,57 +408,61 @@ class AppointmentConfirmation extends StatelessWidget {
                   : "notOnLoadingState",
               child: const Text(KString.makeAppointmentButtonText),
               onPressed: () {
-                if (HomeCubit.get(context).bookForAnother &&
-                    (!HomeCubit.get(context)
+                if(MyConnectivity.isOnline()){
+                  if (HomeCubit.get(context).bookForAnother &&
+                      (!HomeCubit.get(context)
+                          .nameGlobalKey
+                          .currentState!
+                          .validate() ||
+                          !HomeCubit.get(context)
+                              .phoneGlobalKey
+                              .currentState!
+                              .validate() ||
+                          !HomeCubit.get(context)
+                              .ageGlobalKey
+                              .currentState!
+                              .validate() ||
+                          HomeCubit.get(context).gender == null)) {
+                    if (HomeCubit.get(context).gender == null &&
+                        (HomeCubit.get(context)
                             .nameGlobalKey
                             .currentState!
-                            .validate() ||
-                        !HomeCubit.get(context)
-                            .phoneGlobalKey
-                            .currentState!
-                            .validate() ||
-                        !HomeCubit.get(context)
-                            .ageGlobalKey
-                            .currentState!
-                            .validate() ||
-                        HomeCubit.get(context).gender == null)) {
-                  if (HomeCubit.get(context).gender == null &&
+                            .validate() &&
+                            HomeCubit.get(context)
+                                .phoneGlobalKey
+                                .currentState!
+                                .validate() &&
+                            HomeCubit.get(context)
+                                .ageGlobalKey
+                                .currentState!
+                                .validate())) {
+                      KConstant.toast(KString.confirmAppointmentChooseGender);
+                    }
+                    return;
+                  } else if (HomeCubit.get(context).bookForAnother &&
                       (HomeCubit.get(context)
-                              .nameGlobalKey
-                              .currentState!
-                              .validate() &&
+                          .nameGlobalKey
+                          .currentState!
+                          .validate() ||
                           HomeCubit.get(context)
                               .phoneGlobalKey
                               .currentState!
-                              .validate() &&
+                              .validate() ||
                           HomeCubit.get(context)
                               .ageGlobalKey
                               .currentState!
-                              .validate())) {
-                    KConstant.toast(KString.confirmAppointmentChooseGender);
+                              .validate() ||
+                          HomeCubit.get(context).gender != null)) {
+                    FocusScope.of(context).unfocus();
+                    HomeCubit.get(context).nameGlobalKey.currentState!.save;
+                    HomeCubit.get(context).phoneGlobalKey.currentState!.save;
+                    HomeCubit.get(context).ageGlobalKey.currentState!.save;
+                    HomeCubit.get(context).confirmAppointment();
+                  } else if (!HomeCubit.get(context).bookForAnother) {
+                    HomeCubit.get(context).confirmAppointment();
                   }
-                  return;
-                } else if (HomeCubit.get(context).bookForAnother &&
-                    (HomeCubit.get(context)
-                            .nameGlobalKey
-                            .currentState!
-                            .validate() ||
-                        HomeCubit.get(context)
-                            .phoneGlobalKey
-                            .currentState!
-                            .validate() ||
-                        HomeCubit.get(context)
-                            .ageGlobalKey
-                            .currentState!
-                            .validate() ||
-                        HomeCubit.get(context).gender != null)) {
-                  FocusScope.of(context).unfocus();
-                  HomeCubit.get(context).nameGlobalKey.currentState!.save;
-                  HomeCubit.get(context).phoneGlobalKey.currentState!.save;
-                  HomeCubit.get(context).ageGlobalKey.currentState!.save;
-                  HomeCubit.get(context).confirmAppointment();
-                } else if (!HomeCubit.get(context).bookForAnother) {
-                  HomeCubit.get(context).confirmAppointment();
+                }else{
+                  KConstant.toast(KString.errorToast);
                 }
               },
             );

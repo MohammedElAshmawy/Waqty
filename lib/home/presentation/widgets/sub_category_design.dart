@@ -1,0 +1,57 @@
+import 'package:cached_network_image/cached_network_image.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:wqty/core/theme/app_colors/app_colors_white_theme.dart';
+import 'package:wqty/core/utils/app_strings.dart';
+import 'package:wqty/home/domain/entities/category.dart';
+
+class SubCategoryDesign extends StatelessWidget {
+  final Category? subCategory;
+
+  const SubCategoryDesign({required this.subCategory, super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding:
+          EdgeInsets.only(bottom: 5.h, top: 5.h, left: 1.5.w, right: 3.5.w),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          subCategory != null
+              ? CachedNetworkImage(
+                  imageUrl: subCategory!.image,
+                  placeholder: (context, url) => CircularProgressIndicator(
+                    color: KColors.blackColorWithNotOpacity,
+                  ),
+                  errorWidget: (context, url, error) => const Icon(Icons.error),
+                  fit:BoxFit.fitWidth,
+              width:30.r,
+                )
+              : Image.asset(
+                  KString.subCategoryComingSoonImage,
+                  color: KColors.blackColorWithNotOpacity,
+          width: 30.r,
+          ),
+          SizedBox(width: 10.w),
+          Text(
+            subCategory != null
+                ? subCategory!.title
+                : KString.subCategoryComingSoonText,
+            style: Theme.of(context).textTheme.headlineMedium!.copyWith(
+                  fontSize:
+                      MediaQuery.of(context).size.width > 100 ? 20.sp : 18.sp,
+                  color: KColors.blackColorWithNotOpacity,
+                ),
+          ),
+          const Spacer(),
+          Icon(
+            Icons.arrow_forward_ios_rounded,
+            size: 14.r,
+            color: KColors.blackColorWithNotOpacity,
+          ),
+        ],
+      ),
+    );
+  }
+}

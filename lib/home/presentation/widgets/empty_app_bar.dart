@@ -4,8 +4,10 @@ import 'package:wqty/core/theme/app_colors/app_colors_white_theme.dart';
 
 class EmptyAppBar extends StatelessWidget implements PreferredSizeWidget {
   final double height;
+  final String? title;
   const EmptyAppBar({
     Key? key,
+    required this.title,
     this.height = kToolbarHeight,
   }) : super(key: key);
 
@@ -26,6 +28,14 @@ class EmptyAppBar extends StatelessWidget implements PreferredSizeWidget {
           Navigator.of(context).pop(context);
         },
       ),
+      title: title==null ?null:Text(
+        title!,
+        style: Theme.of(context).textTheme.headlineLarge!.copyWith(
+          fontSize: 20.sp,
+          color: KColors.blackColorWithNotOpacity,
+        ),
+      ),
+      centerTitle: false,
     );
   }
 

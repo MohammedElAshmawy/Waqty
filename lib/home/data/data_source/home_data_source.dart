@@ -12,7 +12,6 @@ import 'package:wqty/home/data/models/Last_appointment_model/Last_appointment_mo
 import 'package:wqty/home/data/models/appointment_models/appointment_request_model.dart';
 import 'package:wqty/home/data/models/appointment_models/appointment_response_model.dart';
 import 'package:wqty/home/data/models/categories_models/categories_response_model.dart';
-import 'package:wqty/home/data/models/errors_response_models/error_response_unauthenticated_model.dart';
 import 'package:wqty/home/data/models/popular_provider_model/popular_request_model.dart';
 import 'package:wqty/home/data/models/popular_provider_model/popular_response_model.dart';
 import 'package:wqty/home/data/models/provider_times_model/provider_times_request_model.dart';
@@ -35,12 +34,10 @@ abstract class BaseHomeDataSource {
   Future<SubCategoriesResponseModel> getSubCategories(IdParameter idParameter);
   Future<ProviderResponseModel> getProviders(IdParameter idParameter);
   Future<ProviderDetailsResponseModel> getProviderDetails(IdParameter idParameter);
+  Future<Either<Failure, SuccessResponseModel>> addReviewForProvider(AddReviewParameter addReviewParameter);
 
-  Future<Either<Failure, SuccessResponseModel>>
-      addReviewForProvider(AddReviewParameter addReviewParameter);
-  ///
   Future<Either<Failure, ProviderTimesResponseModel>> getProviderTimes(ProviderTimesParameter providerTimesParameter);
-  Future<Either<Failure, SearchResponseModel>> searchNameOrCategory(SearchParameter searchParameter);
+  Future< SearchResponseModel> searchNameOrCategory(SearchParameter searchParameter);
   Future<Either<Failure, AppointmentResponseModel>> addAppointment(AddAppointmentParameter addAppointmentParameter);
 
 
@@ -223,7 +220,7 @@ class HomeDataSource implements BaseHomeDataSource {
   }
 
   @override
-  Future<Either<Failure, SearchResponseModel>> searchNameOrCategory(
+  Future< SearchResponseModel> searchNameOrCategory(
       SearchParameter searchParameter) async {
     final url = KApiConstant.searchUrl(searchParameter.name);
     final response = await http.get(
@@ -234,10 +231,8 @@ class HomeDataSource implements BaseHomeDataSource {
       },
     );
     if (response.statusCode == 200) {
-      return Right(SearchResponseModel.fromJson(json.decode(response.body)));
-    } else if (response.statusCode == 401) {
-      return Left(MessageError.fromJson(json.decode(response.body)));
-    } else {
+      return SearchResponseModel.fromJson(json.decode(response.body));
+    }  else {
       throw ServerException(
           serverFailure: ServerFailure.fromJson(json.decode(response.body)));
     }
@@ -272,6 +267,8 @@ class HomeDataSource implements BaseHomeDataSource {
     if (response.statusCode == 200) {
       return Right(
           AppointmentResponseModel.fromJson(json.decode(response.body)));
+    } else if (response.statusCode == 401) {
+      return Left(MessageError.fromJson(json.decode(response.body)));
     } else if (response.statusCode == 400) {
       return Left(TimeError.fromJson(json.decode(response.body)));
     } else {
@@ -279,6 +276,4 @@ class HomeDataSource implements BaseHomeDataSource {
           serverFailure: ServerFailure.fromJson(json.decode(response.body)));
     }
   }
-
-
 }
