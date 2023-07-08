@@ -2,19 +2,27 @@ import 'dart:io';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:wqty/setting/domain/entities/errors/get_review_data.dart';
-import 'package:wqty/setting/domain/entities/user_data_entities.dart';
+import 'package:wqty/setting/domain/entities/account_information/account_information_response.dart';
+import 'package:wqty/setting/domain/entities/get_review_data.dart';
 import 'package:wqty/setting/domain/use_cases/get_review_data_usecase.dart';
-import 'package:wqty/setting/domain/use_cases/get_user_data_usecase.dart';
+import 'package:wqty/setting/domain/use_cases/account_information_use_case.dart';
 import 'package:wqty/setting/domain/use_cases/send_feedback_usecase.dart';
 import 'package:wqty/setting/domain/use_cases/update_password_usecase.dart';
-import 'package:wqty/setting/domain/use_cases/update_profile_usecase.dart';
+import 'package:wqty/setting/domain/use_cases/update_profile_use_case.dart';
 import 'package:wqty/core/use_case/base_use_case.dart';
 import 'package:wqty/core/utils/app_constant.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:wqty/setting/presentation/controller/setting_states.dart';
 
 class SettingCubit extends Cubit<SettingStates>{
+
+  final GetUserDtaUseCase getUserDtaUseCase;
+  final UpdatePasswordUseCase updatePasswordUseCase;
+  final UpdateProfileUseCase updateProfileUseCase;
+  final SendFeedBackUseCase sendFeedBackUseCase;
+  final GetReviewDataUseCase getReviewDataUseCase;
+
+
   SettingCubit(
       this.getUserDtaUseCase,
       this.updatePasswordUseCase,
@@ -23,11 +31,6 @@ class SettingCubit extends Cubit<SettingStates>{
       this.getReviewDataUseCase
       ): super(SettingInitialState());
 
-  final GetUserDtaUseCase getUserDtaUseCase;
-  final UpdatePasswordUseCase updatePasswordUseCase;
-  final UpdateProfileUseCase updateProfileUseCase;
-  final SendFeedBackUseCase sendFeedBackUseCase;
-  final GetReviewDataUseCase getReviewDataUseCase;
 
   TextEditingController writeReviewTextEditingController=TextEditingController();
   int rate =0;
@@ -40,9 +43,8 @@ class SettingCubit extends Cubit<SettingStates>{
   TextEditingController oldPasswordTextEditingController=TextEditingController();
   TextEditingController newPasswordTextEditingController=TextEditingController();
   TextEditingController confirmPasswordTextEditingController=TextEditingController();
-  TextEditingController nameTextEditingController=TextEditingController();
-  TextEditingController emailTextEditingController=TextEditingController();
-  TextEditingController phoneTextEditingController=TextEditingController();
+
+
   TextEditingController locationTextEditingController=TextEditingController();
   TextEditingController genderTextEditingController=TextEditingController();
 
@@ -50,12 +52,94 @@ class SettingCubit extends Cubit<SettingStates>{
   final GlobalKey<FormState> oldPasswordFromKey=GlobalKey();
   final GlobalKey<FormState> newPasswordFromKey=GlobalKey();
   final GlobalKey<FormState> confirmPasswordFromKey=GlobalKey();
-  final GlobalKey<FormState> emailFromKey=GlobalKey();
-  final GlobalKey<FormState> phoneFromKey=GlobalKey();
+
 
   PlatformFile? pickedFile;
   File? fileToDisplay;
 
+  void pickFile() async{
+    emit(PickFileLoadingState());
+    dynamic result=await FilePicker.platform.pickFiles(
+      type: FileType.image,
+      allowMultiple: false,
+    );
+    if(result != null && result.files.isNotEmpty){
+      pickedFile=result!.files.first;
+      fileToDisplay=File(pickedFile!.path.toString());
+      emit(PickFileSuccessState());
+    }
+  }
+
+  changeState(){
+    emit(ChangeSettingState());
+  }
+
+
+
+
+
+  TextEditingController nameTextEditingController=TextEditingController();
+  TextEditingController emailTextEditingController=TextEditingController();
+  TextEditingController phoneTextEditingController=TextEditingController();
+  final GlobalKey<FormState> emailFromKey=GlobalKey();
+  final GlobalKey<FormState> phoneFromKey=GlobalKey();
+  final GlobalKey<FormState> nameFromKey=GlobalKey();
+
+  AccountInformationResponse? userData;
+
+   getAccountInfo() {
+     clearProfileData();
+    emit(GetAccountInfoLoadingState());
+    getUserDtaUseCase.call(const NoParameter()).
+    then((value) {
+      value.fold((l) {
+        emit(GetAccountInfoErrorState(l.message));
+      }, (r) {
+        userData=r;
+        emit(GetAccountInfoSuccessState());
+      });
+    }).catchError((error){
+      emit(GetAccountInfoOnCatchErrorState());
+    });
+  }
+
+  updateProfile(){
+     // print(nameTextEditingController.text);
+     // print(emailTextEditingController.text);
+     // print(phoneTextEditingController.text);
+    emit(UpdateProfileLoadingState());
+    updateProfileUseCase(UpdateProfileParameter(
+      name: nameTextEditingController.text.isEmpty
+          ? null
+          : nameTextEditingController.text,
+      email: emailTextEditingController.text.isEmpty
+          ? null
+          : emailTextEditingController.text,
+      phone:  phoneTextEditingController.text.isEmpty
+          ? null
+          : phoneTextEditingController.text,
+      photo: fileToDisplay == null ? null : fileToDisplay!.path.toString(),
+      // location: locationTextEditingController.text.isEmpty
+      //     ? null
+      //     : locationTextEditingController.text,
+    )).then((value) {
+      value.fold((l) {
+        emit(UpdateProfileErrorState(l.message));
+      },
+        (r) {
+        emit(UpdateProfileSuccessState());
+        });
+    }).catchError((error){
+       emit(UpdateProfileCatchErrorState());
+    });
+  }
+
+  clearProfileData(){
+    nameTextEditingController.clear();
+    emailTextEditingController.clear();
+    phoneTextEditingController.clear();
+    fileToDisplay=null;
+  }
 
 
   List<bool> obscureText = [true, true, true];
@@ -64,7 +148,7 @@ class SettingCubit extends Cubit<SettingStates>{
       {bool oldPassword = false,
         bool newPassword = false,
         bool confirmPassword = false,
-        }) {
+      }) {
     if (oldPassword) {
       obscureText[0] = !obscureText[0];
       emit(OnObscureTextChangedOldPasswordState(obscureText[0]));
@@ -78,36 +162,9 @@ class SettingCubit extends Cubit<SettingStates>{
   }
 
 
-  void pickFile() async{
-    emit(PickFileLoadingState());
-     dynamic result=await FilePicker.platform.pickFiles(
-      allowMultiple: false,
-    );
-    pickedFile=result!.files.first;
-    fileToDisplay=File(pickedFile!.path.toString());
-    getAccountInfo();
-    emit(PickFileSuccessState());
-  }
-
-  GetUserDataEntities? userData;
-   getAccountInfo() {
-    emit(GetAccountInfoLoadingState());
-    getUserDtaUseCase.call(const NoParameter()).
-    then((value) {
-      value.fold((l) {
-        emit(GetAccountInfoErrorState(l.message));
-      }, (r) {
-        emit(GetAccountInfoSuccessState());
-        userData=r;
-        print(userData!.name);
-      });
-    }).catchError((error){
-      emit(GetAccountInfoOnCatchErrorState());
-      print(error.toString());
-    });
-    return userData;
-  }
-
+  ///
+  ///
+  ///
   GetReviewData? reviewData;
 
    getReviewData(){
@@ -153,39 +210,7 @@ class SettingCubit extends Cubit<SettingStates>{
     });
   }
 
-  updateProfile(){
-     emit(UpdateProfileLoadingState());
-     updateProfileUseCase(
-       UpdateProfileParameter(
-            name: nameTextEditingController.text == ''
-                ? userData!.name
-                : nameTextEditingController.text,
-            email: emailTextEditingController.text == ''
-                ? userData!.email
-                : emailTextEditingController.text,
-            phone: phoneTextEditingController.text == ''
-                ? userData!.phone
-                : phoneTextEditingController.text,
-            location: locationTextEditingController.text == ''
-                ? userData!.address
-                : locationTextEditingController.text,
-            )
-     ).then((value) {
-       value.fold((l) {
-         emit(UpdateProfileErrorState(l.message));
-       },
-         (r) {
-         nameTextEditingController.clear();
-         emailTextEditingController.clear();
-         phoneTextEditingController.clear();
-         locationTextEditingController.clear();
-         genderTextEditingController.clear();
-         emit(UpdateProfileSuccessState());
-         });
-     }).catchError((error){
-        print(error.toString());
-     });
-  }
+
 
   sendFeedback(){
      emit(SendFeedbackLoadingState());

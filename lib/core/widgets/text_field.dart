@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:wqty/core/utils/app_size.dart';
 import '../../../core/theme/app_colors/app_colors_white_theme.dart';
 import '../../../core/utils/app_strings.dart';
 import '../../../core/utils/app_constant.dart';

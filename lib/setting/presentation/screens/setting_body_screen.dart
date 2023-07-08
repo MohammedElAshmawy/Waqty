@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:wqty/core/services/check_network.dart';
 import 'package:wqty/core/theme/app_colors/app_colors_white_theme.dart';
 import 'package:wqty/core/utils/app_constant.dart';
 import 'package:wqty/core/utils/app_strings.dart';
@@ -20,50 +21,52 @@ class SettingBodyScreen extends StatelessWidget {
     return Padding(
       padding: EdgeInsets.symmetric(horizontal: 24.w),
       child: SingleChildScrollView(
-        child: SizedBox(
-          height: 650,
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              SizedBox(height: 30.h,),
-              settingHeaderText(context,KString.appRelated),
-              SizedBox(height: 20.h,),
-              settingPropertiesRow(context,KString.allReviews,(){
-                KConstant.navigateToNextScreen(context, const AppReviewsScreen());
-              }),
-              SizedBox(height: 10.h,),
-              separator(context),
-              SizedBox(height: 10.h,),
-              settingPropertiesRow(context,KString.giveUsFeedback,(){
-               KConstant.navigateToNextScreen(context,const FeedbackScreen());
-              }),
-              SizedBox(height: 10.h,),
-              separator(context),
-              SizedBox(height: 10.h,),
-              settingPropertiesRow(context,KString.writeReview,(){
-              }),
-              SizedBox(height: 10.h,),
-              separator(context),
-              SizedBox(height: 20.h,),
-              settingHeaderText(context,KString.otherSettings),
-              SizedBox(height: 20.h,),
-              settingPropertiesRow(context,KString.accountInfo,(){
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            SizedBox(height: 30.h,),
+            settingHeaderText(context,KString.appRelated),
+            SizedBox(height: 20.h,),
+            settingPropertiesRow(context,KString.allReviews,(){
+              KConstant.navigateToNextScreen(context, const AppReviewsScreen());
+            }),
+            SizedBox(height: 10.h,),
+            separator(context),
+            SizedBox(height: 10.h,),
+            settingPropertiesRow(context,KString.giveUsFeedback,(){
+             KConstant.navigateToNextScreen(context,const FeedbackScreen());
+            }),
+            SizedBox(height: 10.h,),
+            separator(context),
+            SizedBox(height: 10.h,),
+            settingPropertiesRow(context,KString.writeReview,(){
+            }),
+            SizedBox(height: 10.h,),
+            separator(context),
+            SizedBox(height: 20.h,),
+            settingHeaderText(context,KString.otherSettings),
+            SizedBox(height: 20.h,),
+            settingPropertiesRow(context,KString.accountInfo,(){
+              if(MyConnectivity.isOnline()){
                 SettingCubit.get(context).getAccountInfo();
                 KConstant.navigateToNextScreen(context,const AccountInfoScreen());
-              }),
-              SizedBox(height: 10.h,),
-              separator(context),
-              SizedBox(height: 10.h,),
-              settingPropertiesRow(context,
-                  KString.changePassword,(){
-                    KConstant.navigateToNextScreen(context,const ChangePasswordScreen());
-                  }),
-              SizedBox(height: 10.h,),
-              separator(context),
-              SizedBox(height: 20.h,),
-              logOutText(context),
-            ],
-          ),
+              }else{
+                KConstant.toast(KString.errorToast);
+              }
+
+            }),
+            SizedBox(height: 10.h,),
+            separator(context),
+            SizedBox(height: 10.h,),
+            settingPropertiesRow(context,
+                KString.changePassword,(){
+                  KConstant.navigateToNextScreen(context,const ChangePasswordScreen());
+                }),
+            SizedBox(height: 10.h,),
+            separator(context),
+            SizedBox(height: 20.h,),
+            logOutText(context),
+          ],
         ),
       ),
     );

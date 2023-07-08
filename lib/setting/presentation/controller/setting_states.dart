@@ -2,6 +2,15 @@ abstract class SettingStates{}
 
 class SettingInitialState  extends SettingStates{}
 
+
+
+
+class ChangeSettingState extends SettingStates{}
+
+
+
+
+
 class OnChangeRateSettingState extends SettingStates{}
 
 class ChangeBottomNavigationState extends SettingStates{}
@@ -10,11 +19,18 @@ class PickFileLoadingState extends SettingStates{}
 
 class PickFileSuccessState extends SettingStates{}
 
+
+
 class GetAccountInfoLoadingState extends SettingStates{}
-
 class GetAccountInfoSuccessState extends SettingStates{}
-
+class GetAccountInfoErrorState extends SettingStates{
+  GetAccountInfoErrorState(String message);}
 class GetAccountInfoOnCatchErrorState extends SettingStates{}
+
+
+
+
+
 
 class GetReviewDataLoadingState extends SettingStates{}
 
@@ -25,9 +41,6 @@ class GetReviewDataOnCatchErrorState extends SettingStates{}
 
 
 
-class GetAccountInfoErrorState extends SettingStates{
-  GetAccountInfoErrorState(String message);
-}
 
 class UpdatePasswordLoadingState extends SettingStates{}
 
@@ -39,15 +52,16 @@ class UpdatePasswordErrorState extends SettingStates{
 
 class UpdatePasswordCatchErrorState extends SettingStates{}
 
+
+
 class UpdateProfileLoadingState extends SettingStates{}
-
 class UpdateProfileSuccessState extends SettingStates{}
-
 class UpdateProfileErrorState extends SettingStates{
-  UpdateProfileErrorState(Map<String,dynamic> message);
+  final String message;
+   UpdateProfileErrorState(this.message);
 }
-
 class UpdateProfileCatchErrorState extends SettingStates{}
+
 
 class EditingData extends SettingStates{}
 

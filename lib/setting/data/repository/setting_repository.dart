@@ -1,21 +1,19 @@
 import 'package:dartz/dartz.dart';
+import 'package:wqty/core/exceptions/exceptions.dart';
+import 'package:wqty/core/exceptions/failure.dart';
+import 'package:wqty/setting/data/models/account_information_model/account_information_response_model.dart';
 import 'package:wqty/setting/data/models/error_feedback_response_model.dart';
-import 'package:wqty/setting/data/models/error_update_profile_response.dart';
 import 'package:wqty/setting/data/models/feedback_response_model.dart';
-import 'package:wqty/setting/data/models/get_user_data_model.dart';
-import 'package:wqty/setting/data/models/update_profile_response_model.dart';
+import 'package:wqty/setting/data/models/update_profile_model/update_profile_response_model.dart';
 import 'package:wqty/setting/domain/entities/errors/error_response_get_review_data.dart';
-import 'package:wqty/setting/domain/entities/errors/error_response_model_feedback.dart';
-import 'package:wqty/setting/domain/entities/errors/get_review_data.dart';
+import 'package:wqty/setting/domain/entities/get_review_data.dart';
 import 'package:wqty/setting/domain/entities/feedback_request_model.dart';
-import 'package:wqty/setting/domain/entities/feedback_response_model.dart';
-import 'package:wqty/setting/domain/entities/update_profile_request.dart';
-import 'package:wqty/home/data/models/errors_response_models/error_response_unauthenticated_model.dart';
 import 'package:wqty/setting/data/data_source/setting_remote_data_sourece.dart';
 import 'package:wqty/setting/data/models/error_update_password_response_model.dart';
 import 'package:wqty/setting/data/models/update_password_response_model.dart';
 import 'package:wqty/setting/domain/entities/update_password_request.dart';
 import 'package:wqty/setting/domain/repository/base_setting_repository.dart';
+import 'package:wqty/setting/domain/use_cases/update_profile_use_case.dart';
 
 
 class SettingRepository extends BaseSettingRepository{
@@ -23,8 +21,12 @@ class SettingRepository extends BaseSettingRepository{
    SettingRepository(this.baseSettingRemoteDataSource);
 
   @override
-  Future<Either<ErrorResponseModel,GetUserDataModel>> getUserData() async{
-   return await baseSettingRemoteDataSource.getUserData();
+  Future<Either<Failure,AccountInformationResponseModel>> getUserData() async{
+   try {
+     return await baseSettingRemoteDataSource.getUserData();
+   } on ServerException catch (failure) {
+     return left(ServerFailure(message: failure.serverFailure.message));
+   }
   }
 
   @override
@@ -36,14 +38,12 @@ class SettingRepository extends BaseSettingRepository{
   }
 
   @override
-  Future<Either<ErrorUpdateProfileResponseModel, UpdateProfileResponseModel>>
-  updateProfile(UpdateProfileRequest updateProfileRequest) async{
-    return await baseSettingRemoteDataSource.updateProfile(
-        updateProfileRequest.name,
-        updateProfileRequest.email,
-        updateProfileRequest.phone,
-        updateProfileRequest.location
-        );
+  Future<Either<Failure, UpdateProfileResponseModel>> updateProfile(UpdateProfileParameter parameter) async{
+    try {
+      return await baseSettingRemoteDataSource.updateProfile(parameter);
+    } on ServerException catch (failure) {
+      return left(ServerFailure(message: failure.serverFailure.message));
+    }
   }
 
   @override

@@ -1,4 +1,4 @@
-import 'package:wqty/setting/domain/entities/errors/get_review_data.dart';
+import 'package:wqty/setting/domain/entities/get_review_data.dart';
 
 class GetReviewDataModel extends GetReviewData{
   const GetReviewDataModel({

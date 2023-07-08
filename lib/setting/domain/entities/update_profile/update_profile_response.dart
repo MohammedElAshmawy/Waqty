@@ -13,3 +13,5 @@ class UpdateProfileResponse extends Equatable{
   List<Object?> get props =>[status,message];
 
 }
+///
+/// email
