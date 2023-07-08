@@ -157,7 +157,7 @@ class ChangePasswordScreen extends StatelessWidget {
     return BlocConsumer<SettingCubit,SettingStates>(
       listener: (context,state){
         if(state is UpdatePasswordErrorState){
-          KConstant.toast("mmmmm");
+          KConstant.toast(KString.enterRightPassword);
         }if(state is UpdatePasswordSuccessState){
           Navigator.of(context).pop();
         }
@@ -190,4 +190,14 @@ class ChangePasswordScreen extends StatelessWidget {
       },
     );
   }
+
+
+
+
+
+
+
+
+
+
 }

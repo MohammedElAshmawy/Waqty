@@ -123,7 +123,7 @@ class MyApp extends StatelessWidget {
             // home:   RegisterScreen()
             // home:   ss(),
             // home: BoardingScreen(),
-            home: const SplashScreen(),
+            home:  const SplashScreen(),
           );
         }
       ),
