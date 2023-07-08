@@ -49,6 +49,8 @@ dependencies:
   flutter_rating_bar: ^4.0.1
   syncfusion_flutter_sliders: ^20.4.52
   awesome_bottom_bar: ^1.2.3
+  contextual_menu: ^0.1.2
+
 
   readmore: ^2.1.0
   url_launcher: ^6.1.10
