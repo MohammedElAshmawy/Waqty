@@ -248,7 +248,8 @@ class HomeBodyScreen extends StatelessWidget {
       },
       listener: (context, state) {},
       builder: (context, state) {
-        return state is OnGetLastAppointmentLoadingState
+        return buildNoUpComingAppointment(context);
+          state is OnGetLastAppointmentLoadingState
             ? Center(
                 child: CircularProgressIndicator(
                   color: KColors.blackColorWithNotOpacity,
@@ -260,7 +261,11 @@ class HomeBodyScreen extends StatelessWidget {
       },
     );
   }
-
+///
+  ///
+  ///
+  ///
+  ///
   Widget buildUpComingAppointmentWidget(BuildContext context) {
     return InkWell(
       onTap: () {
@@ -453,6 +458,7 @@ class HomeBodyScreen extends StatelessWidget {
   Widget buildNoUpComingAppointment(BuildContext context) {
     return Container(
       height: 90.h,
+      width: MediaQuery.of(context).size.width,
       padding: EdgeInsets.symmetric(
         horizontal: 20.w,
         vertical: 10.h,

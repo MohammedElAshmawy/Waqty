@@ -43,7 +43,7 @@ import 'package:wqty/setting/presentation/controller/setting_cubit.dart';
 
 import '../../setting/data/data_source/setting_remote_data_sourece.dart';
 import '../../setting/domain/repository/base_setting_repository.dart';
-import '../../setting/domain/use_cases/get_user_data_usecase.dart';
+import '../../setting/domain/use_cases/account_information_use_case.dart';
 import '../../setting/domain/use_cases/update_password_usecase.dart';
 import '../../setting/domain/use_cases/update_profile_usecase.dart';
 import '../../setting/data/repository/setting_repository.dart';

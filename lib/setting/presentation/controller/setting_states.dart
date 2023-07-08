@@ -10,11 +10,18 @@ class PickFileLoadingState extends SettingStates{}
 
 class PickFileSuccessState extends SettingStates{}
 
+
+
 class GetAccountInfoLoadingState extends SettingStates{}
-
 class GetAccountInfoSuccessState extends SettingStates{}
-
+class GetAccountInfoErrorState extends SettingStates{
+  GetAccountInfoErrorState(String message);}
 class GetAccountInfoOnCatchErrorState extends SettingStates{}
+
+
+
+
+
 
 class GetReviewDataLoadingState extends SettingStates{}
 
@@ -25,9 +32,6 @@ class GetReviewDataOnCatchErrorState extends SettingStates{}
 
 
 
-class GetAccountInfoErrorState extends SettingStates{
-  GetAccountInfoErrorState(String message);
-}
 
 class UpdatePasswordLoadingState extends SettingStates{}
 

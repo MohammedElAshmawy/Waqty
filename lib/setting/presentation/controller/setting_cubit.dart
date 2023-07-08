@@ -2,10 +2,10 @@ import 'dart:io';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:wqty/setting/domain/entities/errors/get_review_data.dart';
-import 'package:wqty/setting/domain/entities/user_data_entities.dart';
+import 'package:wqty/setting/domain/entities/account_information/account_information_response.dart';
+import 'package:wqty/setting/domain/entities/get_review_data.dart';
 import 'package:wqty/setting/domain/use_cases/get_review_data_usecase.dart';
-import 'package:wqty/setting/domain/use_cases/get_user_data_usecase.dart';
+import 'package:wqty/setting/domain/use_cases/account_information_use_case.dart';
 import 'package:wqty/setting/domain/use_cases/send_feedback_usecase.dart';
 import 'package:wqty/setting/domain/use_cases/update_password_usecase.dart';
 import 'package:wqty/setting/domain/use_cases/update_profile_usecase.dart';
@@ -40,9 +40,8 @@ class SettingCubit extends Cubit<SettingStates>{
   TextEditingController oldPasswordTextEditingController=TextEditingController();
   TextEditingController newPasswordTextEditingController=TextEditingController();
   TextEditingController confirmPasswordTextEditingController=TextEditingController();
-  TextEditingController nameTextEditingController=TextEditingController();
-  TextEditingController emailTextEditingController=TextEditingController();
-  TextEditingController phoneTextEditingController=TextEditingController();
+
+
   TextEditingController locationTextEditingController=TextEditingController();
   TextEditingController genderTextEditingController=TextEditingController();
 
@@ -50,12 +49,22 @@ class SettingCubit extends Cubit<SettingStates>{
   final GlobalKey<FormState> oldPasswordFromKey=GlobalKey();
   final GlobalKey<FormState> newPasswordFromKey=GlobalKey();
   final GlobalKey<FormState> confirmPasswordFromKey=GlobalKey();
-  final GlobalKey<FormState> emailFromKey=GlobalKey();
-  final GlobalKey<FormState> phoneFromKey=GlobalKey();
 
+
+  /// make piked file == null when out or in the page
   PlatformFile? pickedFile;
   File? fileToDisplay;
 
+  void pickFile() async{
+    emit(PickFileLoadingState());
+    dynamic result=await FilePicker.platform.pickFiles(
+      type: FileType.image,
+      allowMultiple: false,
+    );
+    pickedFile=result!.files.first;
+    fileToDisplay=File(pickedFile!.path.toString());
+    emit(PickFileSuccessState());
+  }
 
 
   List<bool> obscureText = [true, true, true];
@@ -78,18 +87,17 @@ class SettingCubit extends Cubit<SettingStates>{
   }
 
 
-  void pickFile() async{
-    emit(PickFileLoadingState());
-     dynamic result=await FilePicker.platform.pickFiles(
-      allowMultiple: false,
-    );
-    pickedFile=result!.files.first;
-    fileToDisplay=File(pickedFile!.path.toString());
-    getAccountInfo();
-    emit(PickFileSuccessState());
-  }
 
-  GetUserDataEntities? userData;
+
+  TextEditingController nameTextEditingController=TextEditingController();
+  TextEditingController emailTextEditingController=TextEditingController();
+  TextEditingController phoneTextEditingController=TextEditingController();
+  final GlobalKey<FormState> emailFromKey=GlobalKey();
+  final GlobalKey<FormState> phoneFromKey=GlobalKey();
+  final GlobalKey<FormState> nameFromKey=GlobalKey();
+
+  AccountInformationResponse? userData;
+
    getAccountInfo() {
     emit(GetAccountInfoLoadingState());
     getUserDtaUseCase.call(const NoParameter()).
@@ -97,17 +105,19 @@ class SettingCubit extends Cubit<SettingStates>{
       value.fold((l) {
         emit(GetAccountInfoErrorState(l.message));
       }, (r) {
-        emit(GetAccountInfoSuccessState());
         userData=r;
-        print(userData!.name);
+        emit(GetAccountInfoSuccessState());
       });
     }).catchError((error){
       emit(GetAccountInfoOnCatchErrorState());
-      print(error.toString());
     });
-    return userData;
   }
 
+
+
+///
+  ///
+  ///
   GetReviewData? reviewData;
 
    getReviewData(){
@@ -154,37 +164,38 @@ class SettingCubit extends Cubit<SettingStates>{
   }
 
   updateProfile(){
-     emit(UpdateProfileLoadingState());
-     updateProfileUseCase(
-       UpdateProfileParameter(
-            name: nameTextEditingController.text == ''
-                ? userData!.name
-                : nameTextEditingController.text,
-            email: emailTextEditingController.text == ''
-                ? userData!.email
-                : emailTextEditingController.text,
-            phone: phoneTextEditingController.text == ''
-                ? userData!.phone
-                : phoneTextEditingController.text,
-            location: locationTextEditingController.text == ''
-                ? userData!.address
-                : locationTextEditingController.text,
-            )
-     ).then((value) {
-       value.fold((l) {
-         emit(UpdateProfileErrorState(l.message));
-       },
-         (r) {
-         nameTextEditingController.clear();
-         emailTextEditingController.clear();
-         phoneTextEditingController.clear();
-         locationTextEditingController.clear();
-         genderTextEditingController.clear();
-         emit(UpdateProfileSuccessState());
-         });
-     }).catchError((error){
-        print(error.toString());
-     });
+     //
+     // emit(UpdateProfileLoadingState());
+     // updateProfileUseCase(
+     //   UpdateProfileParameter(
+     //   //      name: nameTextEditingController.text == ''
+     //   //          ? userData!.name
+     //   //          : nameTextEditingController.text,
+     //   //      email: emailTextEditingController.text == ''
+     //   //          ? userData!.email
+     //   //          : emailTextEditingController.text,
+     //   //      phone: phoneTextEditingController.text == ''
+     //   //          ? userData!.phone
+     //   //          : phoneTextEditingController.text,
+     //   //      location: locationTextEditingController.text == ''
+     //   //          ? userData!.address
+     //   //          : locationTextEditingController.text,
+     //   //      )
+     // ).then((value) {
+     //   value.fold((l) {
+     //     emit(UpdateProfileErrorState(l.message));
+     //   },
+     //     (r) {
+     //     nameTextEditingController.clear();
+     //     emailTextEditingController.clear();
+     //     phoneTextEditingController.clear();
+     //     locationTextEditingController.clear();
+     //     genderTextEditingController.clear();
+     //     emit(UpdateProfileSuccessState());
+     //     });
+     // }).catchError((error){
+     //    print(error.toString());
+     // });
   }
 
   sendFeedback(){
