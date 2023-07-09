@@ -198,17 +198,7 @@ class KConstant {
       MaterialPageRoute(builder: (context) => nextScreen),
     );
   }
-  // static SizedBox sizedBox(double height){
-  //   return  SizedBox(height: height,);
-  // }
-  // static Expanded expandedSizedBox(int flex ,{double height=0}){
-  //  return Expanded(
-  //    flex: flex,
-  //    child:  SizedBox(
-  //      height: height,
-  //    ),
-  //  );
-  // }
+
   /// To-Do
   /// toast Position
   static void toast(String message){
@@ -262,7 +252,14 @@ class KConstant {
   static dynamic getDataFromShared({required String key}){
     return getIt<SharedPreferences>().get(key);
   }
+
+  static  dynamic deleteDataFromShared({required String key})  {
+    return getIt<SharedPreferences>().remove(key);
+
+  }
+
 }
+
 
 /*shared
 * taken

@@ -384,7 +384,8 @@ class AppointmentConfirmation extends StatelessWidget {
           buildWhen: (previous, current) {
             return current is OnAddAppointmentLoadingState ||
                 current is OnAddAppointmentErrorState ||
-                current is OnAddAppointmentSuccessState;
+                current is OnAddAppointmentSuccessState||
+            current is OnAddAppointmentCatchErrorState;
           },
           listener: (context, state) async{
 
@@ -397,8 +398,11 @@ class AppointmentConfirmation extends StatelessWidget {
                             appointmentId: state.appointmentId,
                           )),
                   (route) => route.isFirst);
+              HomeCubit.get(context).clearAppointmentData();
             } else if(state is OnAddAppointmentErrorState || state is OnAddAppointmentCatchErrorState) {
               KConstant.navigateToNextScreen(context,const ErrorScreen());
+              HomeCubit.get(context).clearAppointmentData();
+
             }
           },
           builder: (context, state) {
@@ -458,6 +462,7 @@ class AppointmentConfirmation extends StatelessWidget {
                     HomeCubit.get(context).phoneGlobalKey.currentState!.save;
                     HomeCubit.get(context).ageGlobalKey.currentState!.save;
                     HomeCubit.get(context).confirmAppointment();
+
                   } else if (!HomeCubit.get(context).bookForAnother) {
                     HomeCubit.get(context).confirmAppointment();
                   }

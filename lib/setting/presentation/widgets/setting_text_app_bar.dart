@@ -35,7 +35,7 @@ class SettingTextAppBar extends StatelessWidget implements PreferredSizeWidget {
           color: KColors.blackColorWithNotOpacity,
         ),
       ),
-      centerTitle: false,
+      centerTitle: true,
     );
   }
 

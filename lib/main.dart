@@ -1,37 +1,24 @@
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:wqty/Authentication/presentation/Screens/gender_screen.dart';
-import 'package:wqty/authentication/presentation/Screens/forget_password_screen.dart';
-import 'package:wqty/authentication/presentation/Screens/register_screen.dart';
-import 'package:wqty/authentication/presentation/Screens/sign_in_screen.dart';
 import 'package:wqty/authentication/presentation/controller/authentication_cubit.dart';
 import 'package:wqty/authentication/presentation/controller/observer.dart';
-import 'package:wqty/authentication/presentation/screens/boarding_screen.dart';
-import 'package:wqty/authentication/presentation/screens/on_boarding_screen.dart';
-import 'package:wqty/authentication/presentation/screens/reset_password_screen.dart';
 import 'package:wqty/authentication/presentation/screens/splash_screen.dart';
-import 'package:wqty/authentication/presentation/screens/verification_screen.dart';
-import 'package:wqty/core/network/errors_screen/error_screen.dart';
+
 import 'package:wqty/core/services/check_network.dart';
 import 'package:wqty/core/services/location.dart';
 import 'package:wqty/core/services/services_Locator.dart';
 import 'package:wqty/core/theme/theme_data/theme_data_white_theme.dart';
 import 'package:wqty/core/utils/app_constant.dart';
-import 'package:wqty/core/utils/app_size.dart';
 import 'package:wqty/core/utils/app_strings.dart';
 
 import 'package:wqty/home/presentation/controller/cuibit/bottom_nav_bar_cubit.dart';
 import 'package:wqty/home/presentation/controller/cuibit/home_cubit.dart';
-import 'package:wqty/home/presentation/screens/bottom_navigation_screen.dart';
 import 'package:wqty/nearby/presentation/controller/cubit/nearby_cubit.dart';
 import 'package:wqty/schedule/presentation/controller/cuibit/schedule_cubit.dart';
 import 'package:wqty/setting/presentation/controller/setting_cubit.dart';
-import 'package:wqty/setting/presentation/screens/account_info_screen.dart';
-import 'package:wqty/setting/presentation/screens/change_password.dart';
-import 'package:wqty/ss.dart';
+
 
 
 Future<void> main() async {

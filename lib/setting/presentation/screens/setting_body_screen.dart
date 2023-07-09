@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:wqty/authentication/presentation/screens/boarding_screen.dart';
 import 'package:wqty/core/services/check_network.dart';
 import 'package:wqty/core/theme/app_colors/app_colors_white_theme.dart';
 import 'package:wqty/core/utils/app_constant.dart';
@@ -8,8 +9,8 @@ import 'package:wqty/core/utils/app_strings.dart';
 import 'package:wqty/setting/presentation/controller/setting_cubit.dart';
 import 'package:wqty/setting/presentation/controller/setting_states.dart';
 import 'package:wqty/setting/presentation/screens/account_info_screen.dart';
-import 'package:wqty/setting/presentation/screens/app_reviews.dart';
-import 'package:wqty/setting/presentation/screens/change_password.dart';
+import 'package:wqty/setting/presentation/screens/app_reviews_screen.dart';
+import 'package:wqty/setting/presentation/screens/change_password_screen.dart';
 import 'package:wqty/setting/presentation/screens/feedback_screen.dart';
 
 
@@ -28,7 +29,13 @@ class SettingBodyScreen extends StatelessWidget {
             settingHeaderText(context,KString.appRelated),
             SizedBox(height: 20.h,),
             settingPropertiesRow(context,KString.allReviews,(){
-              KConstant.navigateToNextScreen(context, const AppReviewsScreen());
+              if(MyConnectivity.isOnline()){
+                SettingCubit.get(context).getReviewData();
+                KConstant.navigateToNextScreen(context, const AppReviewsScreen());
+              }else{
+                KConstant.toast(KString.errorToast);
+              }
+
             }),
             SizedBox(height: 10.h,),
             separator(context),
@@ -115,7 +122,12 @@ class SettingBodyScreen extends StatelessWidget {
       builder: (context,state){
         return TextButton(
           onPressed: (){
-             SettingCubit.get(context).getReviewData();
+            KConstant.deleteDataFromShared(key: "token");
+            KConstant.deleteDataFromShared(key: "name");
+            KConstant.userName="";
+            KString.address="";
+            KConstant.navigateReplacementToNextScreen(context, const BoardingScreen());
+
           },
           child: Text(
             KString.logout,

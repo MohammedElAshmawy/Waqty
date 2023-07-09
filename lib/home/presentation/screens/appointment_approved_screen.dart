@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:wqty/core/theme/app_colors/app_colors_white_theme.dart';
 import 'package:wqty/core/utils/app_strings.dart';
+import 'package:wqty/home/presentation/controller/cuibit/home_cubit.dart';
 import 'package:wqty/home/presentation/widgets/button.dart';
 import 'package:wqty/schedule/presentation/controller/cuibit/schedule_cubit.dart';
 
@@ -99,6 +100,7 @@ class AppointmentApprovedScreen extends StatelessWidget {
               if(newAppointmentId != null){
                 ScheduleCubit.get(context).cancelSchedule(newAppointmentId!);
               }
+              HomeCubit.get(context).clearAppointmentData();
               Navigator.of(context).popUntil((route) => route.isFirst);
             }),
       ),

@@ -1,4 +1,4 @@
-import 'package:wqty/setting/data/models/reviews_model/reviews_user_data_model.dart';
+import 'package:wqty/setting/data/models/reviews_model/reviews_data_model.dart';
 import 'package:wqty/setting/domain/entities/reviews/all_reviews_response.dart';
 
 class AllReviewsResponseModel extends AllReviewsResponse{
@@ -8,7 +8,7 @@ class AllReviewsResponseModel extends AllReviewsResponse{
 
 factory AllReviewsResponseModel.fromJson(Map<String, dynamic> json) => AllReviewsResponseModel(
   status: json["status"],
-  data: ReviewsUserDataModel.fromJson(json["data"]),
+  data: ReviewsDataModel.fromJson(json["data"]),
 );
 
 }

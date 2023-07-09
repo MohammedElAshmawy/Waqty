@@ -11,6 +11,7 @@ import 'package:wqty/core/widgets/text_field.dart';
 import 'package:wqty/setting/presentation/controller/setting_states.dart';
 import 'package:wqty/setting/presentation/widgets/button.dart';
 import 'package:wqty/setting/presentation/controller/setting_cubit.dart';
+import 'package:wqty/setting/presentation/widgets/setting_text_app_bar.dart';
 
 
 
@@ -21,7 +22,7 @@ class FeedbackScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     ToastContext().init(context);
     return Scaffold(
-      appBar: feedbackAppBar(context),
+      appBar: const SettingTextAppBar(title:KString.giveUsFeedback ,),
       body: Padding(
         padding: EdgeInsets.symmetric(horizontal: 24.w),
         child: Stack(
@@ -44,32 +45,6 @@ class FeedbackScreen extends StatelessWidget {
           ],
         ),
       ),
-    );
-  }
-  AppBar feedbackAppBar(BuildContext context){
-    return AppBar(
-      elevation: 0.0,
-      backgroundColor: KColors.backgroundColor,
-      surfaceTintColor: KColors.backgroundColor,
-      shadowColor: KColors.backgroundColor,
-      leading: IconButton(
-        onPressed: () {
-          Navigator.of(context).pop();
-        },
-        icon: Icon(
-          Icons.arrow_back_ios_outlined,
-          size: 18.r,
-          color: KColors.blackColor,
-        ),
-      ),
-      title: Text(
-        KString.giveUsFeedback,
-        style: Theme.of(context).textTheme.displayMedium!.copyWith(
-            fontSize: 16.sp,
-          color: KColors.blackColorWithNotOpacity,
-        ),
-      ),
-      centerTitle: true,
     );
   }
 
@@ -116,6 +91,7 @@ class FeedbackScreen extends StatelessWidget {
       listener: (context, state) {
         if(state is SendFeedbackSuccessState){
           Navigator.of(context).pop();
+          SettingCubit.get(context).getReviewData();
         }
       },
       builder: (context, state) {

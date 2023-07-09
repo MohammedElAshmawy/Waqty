@@ -205,7 +205,11 @@ class HomeCubit extends Cubit<HomeState> {
     emit(OnSelectedDayState());
   }
 
-
+///
+  ///
+  ///
+  ///
+  ///
   List<String> slotsData = [];
   List<Time> timeMorningData=[];
   List<Time> timeAfternoonData=[];
@@ -298,7 +302,7 @@ class HomeCubit extends Cubit<HomeState> {
 
   bool bookForAnother=true;
   changeBookForAnother(bool value){
-    clearAnotherPersonData();
+    clearAnotherPerson();
     bookForAnother =value;
     emit(OnChangeBookForMeState());
   }
@@ -316,11 +320,31 @@ class HomeCubit extends Cubit<HomeState> {
     emit(OnChangeGenderState());
   }
 
-  clearAnotherPersonData(){
+  ///
+  ///
+  ///
+
+  clearAppointmentData(){
+    slotsData = [];
+    timeMorningData = [];
+    timeAfternoonData = [];
+    timeEveningData = [];
+    appointmentDate = null;
+    slotsChosenName="";
+    timeChosenName="";
+    chooseToTime="";
+    slotId=null;
+    appointmentData=[];
+    appointmentPrice=0;
+    bookForAnother=true;
+    clearAnotherPerson();
+  }
+  clearAnotherPerson(){
     nameConfirmTextEditingController.clear();
     phoneConfirmTextEditingController.clear();
     ageConfirmTextEditingController.clear();
     gender=null;
+
   }
 
   confirmAppointment() {

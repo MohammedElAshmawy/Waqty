@@ -2,14 +2,7 @@ abstract class SettingStates{}
 
 class SettingInitialState  extends SettingStates{}
 
-
-
 class ChangeSettingState extends SettingStates{}
-
-
-
-class OnChangeRateSettingState extends SettingStates{}
-class ChangeBottomNavigationState extends SettingStates{}
 
 class PickFileLoadingState extends SettingStates{}
 class PickFileSuccessState extends SettingStates{}
@@ -29,6 +22,7 @@ class GetAccountInfoOnCatchErrorState extends SettingStates{}
 
 class GetReviewDataLoadingState extends SettingStates{}
 class GetReviewDataSuccessState extends SettingStates{}
+class GetReviewDataErrorState extends SettingStates{}
 class GetReviewDataOnCatchErrorState extends SettingStates{}
 
 
@@ -55,7 +49,6 @@ class UpdateProfileErrorState extends SettingStates{
 class UpdateProfileCatchErrorState extends SettingStates{}
 
 
-class EditingData extends SettingStates{}
 
 
 class OnObscureTextChangedOldPasswordState extends SettingStates {

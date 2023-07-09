@@ -8,10 +8,8 @@ import 'package:wqty/core/network/errors/message_error.dart';
 import 'package:wqty/core/network/errors/old_password_error.dart';
 import 'package:wqty/core/utils/api_constant.dart';
 import 'package:wqty/setting/data/models/account_information_model/account_information_response_model.dart';
-import 'package:wqty/setting/data/models/error_get_review_response_model.dart';
 import 'package:wqty/setting/data/models/feedback_model/feedback_request_model.dart';
 import 'package:wqty/setting/data/models/feedback_model/feedback_response_model.dart';
-import 'package:wqty/setting/data/models/get_review_data_model.dart';
 import 'package:wqty/setting/data/models/reviews_model/all_reviews_response_model.dart';
 import 'package:wqty/setting/data/models/update_password_model/update_password_request_model.dart';
 import 'package:wqty/setting/data/models/update_password_model/update_password_response_model.dart';
@@ -50,15 +48,18 @@ class SettingRemoteDataSource implements BaseSettingRemoteDataSource{
     }
   }
 
+  ///
+  ///
   @override
   Future<Either<Failure, AllReviewsResponseModel>> getReviewData()async {
-    const url=KApiConstant.baseUrl + KApiConstant.getReviewData;
+    final url=KApiConstant.settingGetReviewsUrl();
     final response= await http.get(Uri.parse(url),
       headers: {
         "Content-Type": "application/json",
         "Authorization": "Bearer ${KApiConstant.userToken}",
       },
     );
+
     if(response.statusCode==200){
       return Right(AllReviewsResponseModel.fromJson(json.decode(response.body)));
     }else {
@@ -97,9 +98,6 @@ class SettingRemoteDataSource implements BaseSettingRemoteDataSource{
           serverFailure: ServerFailure.fromJson(json.decode(response.body)));
     }
   }
-
-
-
 
 
   @override

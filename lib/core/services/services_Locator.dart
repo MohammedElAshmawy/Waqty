@@ -143,6 +143,9 @@ class ServicesLocator {
     getIt.registerLazySingleton<SendFeedBackUseCase>(() => SendFeedBackUseCase(getIt()));
     getIt.registerLazySingleton<GetReviewDataUseCase>(() => GetReviewDataUseCase(getIt()));
 
+
+
+
     getIt.registerSingletonAsync<SharedPreferences>(()async =>await SharedPreferences.getInstance());
 
   }

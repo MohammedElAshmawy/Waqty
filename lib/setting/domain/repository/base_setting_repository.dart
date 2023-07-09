@@ -1,8 +1,6 @@
 import 'package:dartz/dartz.dart';
 import 'package:wqty/core/exceptions/failure.dart';
 import 'package:wqty/setting/domain/entities/account_information/account_information_response.dart';
-import 'package:wqty/setting/domain/entities/errors/error_response_get_review_data.dart';
-import 'package:wqty/setting/domain/entities/get_review_data.dart';
 import 'package:wqty/setting/domain/entities/feedback/feedback_response_model.dart';
 import 'package:wqty/setting/domain/entities/reviews/all_reviews_response.dart';
 import 'package:wqty/setting/domain/entities/update_password/update_password_response.dart';

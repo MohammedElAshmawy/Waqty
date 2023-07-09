@@ -5,22 +5,7 @@ import 'package:wqty/core/utils/app_constant.dart';
 class KApiConstant {
  ///
  static String? userToken=KConstant.getDataFromShared(key: "token");
- // static String? userToken="eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJodHRwczovL2JhY2tlbmQud2FxdHkubWwvYXBpL2F1dGgvbG9naW4iLCJpYXQiOjE2ODQ5NjYyODAsImV4cCI6MTY4NzU1ODI4MCwibmJmIjoxNjg0OTY2MjgwLCJqdGkiOiJxRWVmODZrZkdxMTVUb1U5Iiwic3ViIjoiMSIsInBydiI6IjIzYmQ1Yzg5NDlmNjAwYWRiMzllNzAxYzQwMDg3MmRiN2E1OTc2ZjcifQ.5wr58rAZ7JvSsZK6ZWBjI6hzFB7xgVWocMep7bUdHkM";
   static const baseUrl="https://backend.waqty.ml/";
- // static const providerTimesUrl="api/provider/time";
-
- ///
- // static const searchUrl="api/search/";
- // static const searchLocationUrl="api/search/location/";
-
- // static const getUserDataUrl="api/setting/get/data";
- static const updatePassword="api/setting/update/password";
- static const updateProfile="api/setting/update/profile";
- static const giveFeedback="api/feedback/our/add";
- static const getReviewData="api/feedback/our/get/all";
-///.........
-///
-
 
  ///auth
 
@@ -62,11 +47,11 @@ class KApiConstant {
  static String settingUpdateDataUrl()=> "${baseUrl}api/setting/update/profile";
  static String settingUpdatePasswordDataUrl()=> "${baseUrl}api/setting/update/password";
  static String settingGiveFeedbackUrl()=> "${baseUrl}api/feedback/our/add";
+ static String settingGetReviewsUrl()=> "${baseUrl}api/feedback/our/get/all";
 
 
  ///home
 
- // static String lastAppointmentUrl= "${baseUrl}api/last/appointments";
 
 
 

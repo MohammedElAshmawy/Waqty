@@ -525,6 +525,7 @@ class ProviderDetailsScreen extends StatelessWidget {
           child: const Text(KString.providerDetailsButtonText),
           onPressed: () {
             if(MyConnectivity.isOnline()){
+              HomeCubit.get(context).clearAppointmentData();
               HomeCubit.get(context).changeMonthOnSelectedDay(DateTime.now());
               HomeCubit.get(context).getSlotsAndTime(
                   "${DateTime.now().year}-${DateTime.now().month}-${DateTime.now().day}");

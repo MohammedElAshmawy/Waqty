@@ -507,7 +507,7 @@ class MakeAppointmentScreen extends StatelessWidget {
                       HomeCubit.get(context).appointmentData.isEmpty) {
                     KConstant.toast("fill all fields");
                   } else {
-                    HomeCubit.get(context).clearAnotherPersonData();
+
                     KConstant.navigateToNextScreen(
                         context,
                         AppointmentConfirmation(

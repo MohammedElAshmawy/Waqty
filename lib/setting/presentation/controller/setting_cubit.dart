@@ -3,7 +3,6 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:wqty/setting/domain/entities/account_information/account_information_response.dart';
-import 'package:wqty/setting/domain/entities/get_review_data.dart';
 import 'package:wqty/setting/domain/entities/reviews/all_reviews_response.dart';
 import 'package:wqty/setting/domain/use_cases/get_review_data_usecase.dart';
 import 'package:wqty/setting/domain/use_cases/account_information_use_case.dart';
@@ -11,7 +10,6 @@ import 'package:wqty/setting/domain/use_cases/send_feedback_usecase.dart';
 import 'package:wqty/setting/domain/use_cases/update_password_usecase.dart';
 import 'package:wqty/setting/domain/use_cases/update_profile_use_case.dart';
 import 'package:wqty/core/use_case/base_use_case.dart';
-import 'package:wqty/core/utils/app_constant.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:wqty/setting/presentation/controller/setting_states.dart';
 
@@ -183,17 +181,20 @@ class SettingCubit extends Cubit<SettingStates>{
   ///
   ///
   ///
-  AllReviewsResponse? reviewData;
+
+  AllReviewsResponse? reviewsData;
 
    getReviewData(){
      emit(GetReviewDataLoadingState());
      getReviewDataUseCase.call(const NoParameter()).then((value) {
        value.fold((l) {
-         emit(GetAccountInfoErrorState(l.message));
+         emit(GetReviewDataErrorState());
        }, (r)  {
          emit(GetReviewDataSuccessState());
-         reviewData=r;
+         reviewsData=r;
        });
+     }).catchError((error){
+       emit(GetReviewDataOnCatchErrorState());
      });
    }
 
@@ -219,6 +220,7 @@ class SettingCubit extends Cubit<SettingStates>{
     });
   }
   clearFeedBack(){
+    rate =0;
     writeReviewTextEditingController.clear();
   }
 
