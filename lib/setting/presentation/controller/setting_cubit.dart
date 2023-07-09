@@ -32,12 +32,6 @@ class SettingCubit extends Cubit<SettingStates>{
       ): super(SettingInitialState());
 
 
-  TextEditingController writeReviewTextEditingController=TextEditingController();
-  int rate =0;
-  changeRate(int value) {
-    rate = value;
-    emit(OnChangeRateSettingState());
-  }
 
 
 
@@ -203,20 +197,29 @@ class SettingCubit extends Cubit<SettingStates>{
      });
    }
 
+  TextEditingController writeReviewTextEditingController=TextEditingController();
+  int rate =0;
+  changeRate(int value) {
+    rate = value;
+  }
+
   sendFeedback() {
     emit(SendFeedbackLoadingState());
     sendFeedBackUseCase(SendFeedbackParameter(
-            rate: rate, feedback: writeReviewTextEditingController.text))
+            rate: rate, feedback: writeReviewTextEditingController.text,
+    ))
         .then((value) {
       value.fold((l) {
         emit(SendFeedbackErrorState());
-        KConstant.toast(l.message.toString());
       }, (r) {
         emit(SendFeedbackSuccessState());
       });
     }).catchError((error) {
       emit(SendFeedbackCatchErrorState());
     });
+  }
+  clearFeedBack(){
+    writeReviewTextEditingController.clear();
   }
 
   static SettingCubit get(context)=>BlocProvider.of(context);

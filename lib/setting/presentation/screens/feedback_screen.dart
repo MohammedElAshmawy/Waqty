@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_rating_bar/flutter_rating_bar.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:toast/toast.dart';
+import 'package:wqty/core/services/check_network.dart';
 import 'package:wqty/core/theme/app_colors/app_colors_white_theme.dart';
 import 'package:wqty/core/utils/app_constant.dart';
 import 'package:wqty/core/utils/app_strings.dart';
@@ -11,14 +12,13 @@ import 'package:wqty/setting/presentation/controller/setting_states.dart';
 import 'package:wqty/setting/presentation/widgets/button.dart';
 import 'package:wqty/setting/presentation/controller/setting_cubit.dart';
 
-import '../../../core/utils/app_size.dart';
+
 
 class FeedbackScreen extends StatelessWidget {
   const FeedbackScreen({Key? key}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
-    KSize().init(context);
     ToastContext().init(context);
     return Scaffold(
       appBar: feedbackAppBar(context),
@@ -102,23 +102,40 @@ class FeedbackScreen extends StatelessWidget {
 
   Widget submitButton(BuildContext context) {
     return BlocConsumer<SettingCubit, SettingStates>(
+      buildWhen: (previous, current){
+        if(current is SendFeedbackLoadingState ||
+        current is SendFeedbackErrorState ||
+        current is SendFeedbackSuccessState ||
+        current is SendFeedbackCatchErrorState
+        ){
+          return true;
+        }else{
+          return false;
+        }
+      },
       listener: (context, state) {
         if(state is SendFeedbackSuccessState){
           Navigator.of(context).pop();
         }
-
       },
       builder: (context, state) {
         return Align(
           alignment: Alignment.bottomCenter,
           child: ButtonSetting(
-              state: "",
+              state: state is SendFeedbackLoadingState
+                  ? "OnLoadingState"
+                  : "notOnLoadingState",
               child: const Text(KString.submit),
               onPressed: () async {
-                if(SettingCubit.get(context).writeReviewFromKey.currentState!.validate()){
+                if(MyConnectivity.isOnline()){
+                  if(!SettingCubit.get(context).writeReviewFromKey.currentState!.validate()){
+                    return ;
+                  }
                   SettingCubit.get(context).sendFeedback();
-                  Navigator.of(context).pop();
+                }else{
+                  KConstant.toast(KString.errorToast);
                 }
+
               }),
         );
       },

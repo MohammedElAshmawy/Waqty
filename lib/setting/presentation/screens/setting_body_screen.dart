@@ -34,6 +34,7 @@ class SettingBodyScreen extends StatelessWidget {
             separator(context),
             SizedBox(height: 10.h,),
             settingPropertiesRow(context,KString.giveUsFeedback,(){
+              SettingCubit.get(context).clearFeedBack();
              KConstant.navigateToNextScreen(context,const FeedbackScreen());
             }),
             SizedBox(height: 10.h,),

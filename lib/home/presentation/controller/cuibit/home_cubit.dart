@@ -171,7 +171,7 @@ class HomeCubit extends Cubit<HomeState> {
 
   changeRate(int value) {
     rate = value;
-    emit(OnChangeRateState());
+
   }
 
   addReview(int id) {
