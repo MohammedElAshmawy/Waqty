@@ -41,7 +41,7 @@ class ReviewDesign extends StatelessWidget {
         CircleAvatar(
           backgroundColor: Colors.grey[300],
           radius: 25.r,
-          backgroundImage: review.user.photo ==null ?null :NetworkImage(review.user.photo),
+          backgroundImage:NetworkImage(review.user.photo),
         ),
         SizedBox(width: 10.w),
         Column(

@@ -2,7 +2,6 @@
 import 'dart:async';
 
 import 'package:connectivity_plus/connectivity_plus.dart';
-import 'package:flutter/material.dart';
 
 ConnectivityResult? source = ConnectivityResult.none;
 MyConnectivity connectivity = MyConnectivity.instance;

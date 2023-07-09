@@ -1,7 +1,6 @@
 import 'package:wqty/authentication/data/models/token_model.dart';
 import 'package:wqty/authentication/domain/entities/person_data.dart';
 import 'package:wqty/core/utils/api_constant.dart';
-import 'package:wqty/core/utils/app_constant.dart';
 
 class PersonDataModel extends PersonData {
   const PersonDataModel({

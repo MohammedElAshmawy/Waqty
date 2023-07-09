@@ -120,7 +120,7 @@ class KConstant {
         }
       }
     } catch (e) {
-      print('Error retrieving location: $e');
+      // print('Error retrieving location: $e');
     }
     return 'Location not found';
   }

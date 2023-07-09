@@ -4,7 +4,6 @@ import 'package:wqty/core/use_case/base_use_case.dart';
 import 'package:wqty/home/domain/entities/Last_appointment/Last_appointment.dart';
 import 'package:wqty/home/domain/entities/appointment/appointment_response.dart';
 import 'package:wqty/home/domain/entities/categories/categories_response.dart';
-import 'package:wqty/home/domain/entities/errors_response/error_response_unauthenticated.dart';
 import 'package:wqty/home/domain/entities/popular_provider/popular_response.dart';
 import 'package:wqty/home/domain/entities/provider_times/provider_times_response.dart';
 import 'package:wqty/home/domain/entities/providers/provider_response.dart';
