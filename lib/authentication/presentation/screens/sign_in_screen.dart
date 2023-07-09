@@ -8,6 +8,7 @@ import 'package:wqty/core/services/check_network.dart';
 import 'package:wqty/core/theme/app_colors/app_colors_white_theme.dart';
 import 'package:wqty/core/utils/app_strings.dart';
 import 'package:wqty/core/utils/app_constant.dart';
+import 'package:wqty/home/presentation/controller/cuibit/bottom_nav_bar_cubit.dart';
 import 'package:wqty/home/presentation/screens/bottom_navigation_screen.dart';
 import '../Widgets/app_bar_authentication.dart';
 import '../Widgets/button.dart';
@@ -164,12 +165,16 @@ class SignInScreen extends StatelessWidget {
       if (state is OnLoginErrorState) {
         KConstant.toast(state.errorMessage);
       } else if (state is OnLoginSuccessState) {
-        print(state.data.image);
         KConstant.setDataInShared(key: 'token', value: state.data.token.accessToken);
         KConstant.setDataInShared(key: 'image', value: state.data.image);
         KConstant.setDataInShared(key: 'name', value: state.data.name.split(" ")[0]);
-        KConstant.navigateReplacementToNextScreen(
-            context,const BottomNavigationScreen());
+        BottomNavBarCubit.get(context).changeIndex(0);
+        Navigator.pushAndRemoveUntil(
+            context,
+            MaterialPageRoute(
+                builder: (context) => const  BottomNavigationScreen()),
+                (route) => false);
+
       } else if (state is OnLoginCatchErrorState) {
         KConstant.navigateToNextScreen(context, const ErrorScreen());
       }

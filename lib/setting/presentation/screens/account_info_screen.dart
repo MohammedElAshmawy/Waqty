@@ -4,7 +4,6 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:toast/toast.dart';
 import 'package:wqty/core/services/check_network.dart';
-import 'package:wqty/core/utils/api_constant.dart';
 import 'package:wqty/core/utils/app_constant.dart';
 import 'package:wqty/core/widgets/error_widget.dart';
 import 'package:wqty/setting/presentation/controller/setting_cubit.dart';
@@ -27,31 +26,31 @@ class AccountInfoScreen extends StatelessWidget {
       appBar: const SettingTextAppBar(title: KString.accountInfo,),
       body: Padding(
         padding: EdgeInsets.symmetric(horizontal: 24.w),
-        child: BlocConsumer<SettingCubit, SettingStates>(
-          buildWhen: (previous, current) {
-            if (current is GetAccountInfoLoadingState ||
-                current is GetAccountInfoErrorState ||
-                current is GetAccountInfoSuccessState ||
-                current is GetAccountInfoOnCatchErrorState) {
-              return true;
-            } else {
-              return false;
-            }
-          },
-          listener: (context, state) {},
-          builder: (context, state) {
-            return state is GetAccountInfoLoadingState
-                ? Center(
-                    child: CircularProgressIndicator(
-                      color: KColors.blackColorWithNotOpacity,
-                    ),
-                  )
-                : SettingCubit.get(context).userData != null
-                    ? Stack(
-                        alignment: Alignment.topCenter,
-                        children: [
-                          SingleChildScrollView(
-                            child: Column(
+        child: SingleChildScrollView(
+          child: BlocConsumer<SettingCubit, SettingStates>(
+            buildWhen: (previous, current) {
+              if (current is GetAccountInfoLoadingState ||
+                  current is GetAccountInfoErrorState ||
+                  current is GetAccountInfoSuccessState ||
+                  current is GetAccountInfoOnCatchErrorState) {
+                return true;
+              } else {
+                return false;
+              }
+            },
+            listener: (context, state) {},
+            builder: (context, state) {
+              return state is GetAccountInfoLoadingState
+                  ? Center(
+                      child: CircularProgressIndicator(
+                        color: KColors.blackColorWithNotOpacity,
+                      ),
+                    )
+                  : SettingCubit.get(context).userData != null
+                      ? Stack(
+                          alignment: Alignment.bottomCenter,
+                          children: [
+                            Column(
                               children: [
                                 SizedBox(height: 40.h),
                                 providerImage(context),
@@ -80,47 +79,22 @@ class AccountInfoScreen extends StatelessWidget {
                                 SizedBox(height: 12.h),
                                 separator(context),
                                 SizedBox(
-                                  height: 150.h,
+                                  height: 130.h,
                                 ),
                               ],
                             ),
-                          ),
-                          saveButton(context),
-                        ],
-                      )
-                    : const ErrorShape();
-          },
+                            saveButton(context),
+                          ],
+                        )
+                      : const ErrorShape();
+            },
+          ),
         ),
       ),
     );
   }
 
-  AppBar accountInfoAppBar(BuildContext context) {
-    return AppBar(
-      elevation: 0.0,
-      backgroundColor: KColors.backgroundColor,
-      surfaceTintColor: KColors.backgroundColor,
-      shadowColor: KColors.backgroundColor,
-      leading: IconButton(
-        onPressed: () {
-          Navigator.of(context).pop();
-        },
-        icon: Icon(
-          Icons.arrow_back_ios_outlined,
-          size: 18.r,
-          color: KColors.blackColor,
-        ),
-      ),
-      title: Text(
-        KString.accountInfo,
-        style: Theme.of(context).textTheme.displayMedium!.copyWith(
-              fontSize: 16.sp,
-              color: KColors.blackColorWithNotOpacity,
-            ),
-      ),
-      centerTitle: true,
-    );
-  }
+
 
   Widget providerImage(BuildContext context) {
     return BlocConsumer<SettingCubit, SettingStates>(
@@ -134,20 +108,22 @@ class AccountInfoScreen extends StatelessWidget {
           width: 100.r,
           alignment: Alignment.center,
           decoration: BoxDecoration(
-            color: KColors.whiteColor,
+            color: KColors.greyOfWhite,
             shape: BoxShape.circle,
             image: SettingCubit.get(context).fileToDisplay == null
-                ? DecorationImage(
+                ? SettingCubit.get(context).userData!.message.user.photo==null?
+            null
+                :DecorationImage(
                     image: NetworkImage(SettingCubit.get(context)
                         .userData!
                         .message
                         .user
                         .photo!),
-                    fit: BoxFit.fitHeight,
+                    fit: BoxFit.fitWidth,
                   )
                 : DecorationImage(
                     image: FileImage(SettingCubit.get(context).fileToDisplay!),
-                    fit: BoxFit.fitHeight,
+                    fit: BoxFit.fitWidth,
                   ),
           ),
         );
@@ -227,7 +203,7 @@ class AccountInfoScreen extends StatelessWidget {
         ),
         Expanded(
           child: Text(
-              SettingCubit.get(context).userData!.message.user.address.toString(),
+              SettingCubit.get(context).userData!.message.user.address??"....,....",
               textAlign: TextAlign.right,
               style:Theme.of(context)
                   .textTheme
@@ -276,14 +252,13 @@ class AccountInfoScreen extends StatelessWidget {
         }
       },
       listener: (context, state) {
-        print("asssssss");
-        print(SettingCubit.get(context).fileToDisplay);
-        if(state is UpdateProfileSuccessState ){
-          if( SettingCubit.get(context).fileToDisplay != null)
-          print("doneeeeee");
-          print(SettingCubit.get(context).fileToDisplay!.path);
-          KConstant.setDataInShared(key: "key", value: SettingCubit.get(context).fileToDisplay!.path.toString());
-        }
+        // print(1);
+        // if (SettingCubit.get(context).fileToDisplay != null) {
+        //   print(SettingCubit.get(context).userData!.message.user.photo);
+        //   KConstant.setDataInShared(
+        //       key: "image",
+        //       value: SettingCubit.get(context).fileToDisplay!.path);
+        // }
       },
       builder: (context, state) {
         return Align(
@@ -311,6 +286,7 @@ class AccountInfoScreen extends StatelessWidget {
                     }
                     SettingCubit.get(context).updateProfile();
                     Navigator.of(context).pop();
+                    SettingCubit.get(context).getAccountInfo();
                   }else{
                     KConstant.toast(KString.errorToast);
                   }

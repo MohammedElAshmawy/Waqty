@@ -33,36 +33,6 @@ Future<void> main() async {
        await KConstant.getDataFromShared(key:"longitude")??0);
    connectivity.initialise();
 
-
-  // runApp(MyApp());
-  // runApp(
-  //     DevicePreview(
-  //       enabled: !kReleaseMode,
-  //       builder: (context) => MyApp(),
-  //     ),
-  // );
-  // print(KConstant.userToken.isEmpty);
-  // print("hello111111");
-  // ProviderTimesUseCase(getIt()).call(ProviderTimesParameter(providerId: 7,date: "2023-3-29")).then((value) =>
-  //     value.fold((l) {
-  //   print(l.message);
-  // }, (r) {
-  //       if(r.data.day.morning !=null){
-  //         print(r.data.day.morning![0].slotId);
-  //       }
-  //
-  // }));
-  // AddAppointmentUseCase(getIt())
-  //     .call(AddAppointmentParameter(typeOfRequest: 0, providerId: 7,
-  //     date: "2023-03-21", time:"10:02" , slotId: "1", examinationType: 1))
-  //     .then((value) => value.fold((l) {
-  //       print(111);
-  //           print(l.message);
-  //         }, (r) {
-  //       print(222);
-  //       print(r.message);
-  //         }));
-
   runApp(const MyApp());
 }
 
@@ -71,8 +41,6 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // KSize.screenHeight;
-    // KSize.screenWidth;
     return MultiBlocProvider(
       providers: [
         BlocProvider<AuthenticationCubit>(
@@ -101,15 +69,8 @@ class MyApp extends StatelessWidget {
         builder: (context, snapshot) {
           return MaterialApp(
             debugShowCheckedModeBanner: false,
-            // useInheritedMediaQuery: true,
-            // locale: DevicePreview.locale(context),
-            // builder: DevicePreview.appBuilder,
             title: KString.appName,
             theme: themeData(),
-
-            // home:   RegisterScreen()
-            // home:   ss(),
-            // home: BoardingScreen(),
             home:  const SplashScreen(),
           );
         }

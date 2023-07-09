@@ -7,7 +7,7 @@ class PersonData extends Equatable {
   final String email;
   final String countryCode;
   final String phone;
-  final String image;
+  final String? image;
   final String? gender;
 
   final Token token;

@@ -2,6 +2,7 @@ import 'dart:io';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:wqty/core/utils/app_constant.dart';
 import 'package:wqty/setting/domain/entities/account_information/account_information_response.dart';
 import 'package:wqty/setting/domain/entities/reviews/all_reviews_response.dart';
 import 'package:wqty/setting/domain/use_cases/get_review_data_usecase.dart';
@@ -75,7 +76,7 @@ class SettingCubit extends Cubit<SettingStates>{
   AccountInformationResponse? userData;
 
    getAccountInfo() {
-     clearProfileData();
+
     emit(GetAccountInfoLoadingState());
     getUserDtaUseCase.call(const NoParameter()).
     then((value) {
@@ -83,6 +84,9 @@ class SettingCubit extends Cubit<SettingStates>{
         emit(GetAccountInfoErrorState(l.message));
       }, (r) {
         userData=r;
+        KConstant.setDataInShared(
+            key: "image",
+            value: r.message.user.photo);
         emit(GetAccountInfoSuccessState());
       });
     }).catchError((error){

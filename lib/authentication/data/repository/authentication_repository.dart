@@ -37,6 +37,7 @@ class AuthenticationRepository extends BaseAuthenticationRepository {
   Future<Either<Failure, DataRegisterModel>> register(
       RegisterParameter registerParameter) async {
     try {
+
       return await baseAuthenticationDataSource.register(registerParameter);
     } on ServerException catch (failure) {
       return Left(ServerFailure(message: failure.serverFailure.message));

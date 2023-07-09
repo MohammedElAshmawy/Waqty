@@ -267,7 +267,11 @@ class VerificationScreen extends StatelessWidget {
       listener: (context, state) {
         if (state is OnVerifyCodeSuccessState) {
           if (register) {
-            KConstant.navigateReplacementToNextScreen(context, const BottomNavigationScreen());
+            Navigator.pushAndRemoveUntil(
+                context,
+                MaterialPageRoute(
+                    builder: (context) => const  BottomNavigationScreen()),
+                    (route) => false);
           } else {
             AuthenticationCubit.get(context).timer!.cancel();
             KConstant.navigateReplacementToNextScreen(context, ResetPasswordScreen(email: email,name: name,));

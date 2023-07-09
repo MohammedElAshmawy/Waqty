@@ -9,6 +9,7 @@ import 'package:wqty/core/services/check_network.dart';
 import 'package:wqty/core/utils/app_constant.dart';
 
 import 'package:wqty/core/widgets/text_field.dart';
+import 'package:wqty/home/presentation/controller/cuibit/bottom_nav_bar_cubit.dart';
 import '../../../core/theme/app_colors/app_colors_white_theme.dart';
 import '../../../core/utils/app_strings.dart';
 import '../Widgets/app_bar_authentication.dart';
@@ -192,6 +193,7 @@ class RegisterScreen extends StatelessWidget {
               key: 'image', value: state.data.user.image);
           KConstant.setDataInShared(
               key: 'name', value: state.data.user.name.split(" ")[0]);
+          BottomNavBarCubit.get(context).changeIndex(0);
           KConstant.navigateReplacementToNextScreen(context, const GenderScreen());
         } else if (state is OnRegisterCatchErrorState) {
           KConstant.navigateToNextScreen(context, const ErrorScreen());

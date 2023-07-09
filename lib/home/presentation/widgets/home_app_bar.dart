@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:wqty/core/services/check_network.dart';
 import 'package:wqty/core/theme/app_colors/app_colors_white_theme.dart';
-import 'package:wqty/core/utils/api_constant.dart';
 import 'package:wqty/core/utils/app_constant.dart';
 import 'package:wqty/core/utils/app_strings.dart';
-import 'package:wqty/home/presentation/screens/notification_screen.dart';
 import 'package:wqty/setting/presentation/controller/setting_cubit.dart';
+import 'package:wqty/setting/presentation/screens/account_info_screen.dart';
 
 class AppBarHome extends StatelessWidget implements PreferredSizeWidget {
   final double height;
@@ -16,7 +16,6 @@ class AppBarHome extends StatelessWidget implements PreferredSizeWidget {
 
   @override
   Widget build(BuildContext context) {
-    print(KConstant.getDataFromShared(key: "image"));
     return AppBar(
       backgroundColor: KColors.backgroundColor,
       surfaceTintColor: KColors.backgroundColor,
@@ -31,7 +30,7 @@ class AppBarHome extends StatelessWidget implements PreferredSizeWidget {
         onPressed: () {
           ///
           ///
-          KConstant.navigateToNextScreen(context, const NotificationScreen());
+          // KConstant.navigateToNextScreen(context, const NotificationScreen());
 
         },
       ),
@@ -126,19 +125,28 @@ class AppBarHome extends StatelessWidget implements PreferredSizeWidget {
 
   InkWell providerImageWidget(BuildContext context) {
     return InkWell(
+      onTap: (){
+        if(MyConnectivity.isOnline()){
+          SettingCubit.get(context).clearProfileData();
+          SettingCubit.get(context).getAccountInfo();
+          KConstant.navigateToNextScreen(context,const AccountInfoScreen());
+        }else{
+          KConstant.toast(KString.errorToast);
+        }
+      },
       child: Container(
         width: 40.r,
         height: 40.r,
         decoration: BoxDecoration(
+          color: KColors.greyColorWithNoOpacity.withOpacity(.5),
           borderRadius: BorderRadius.circular(20.r),
-          image: DecorationImage(
-            image: NetworkImage(KApiConstant.getImageFromApi(KConstant.getDataFromShared(key: "image"),),
+          image: KConstant.getDataFromShared(key: "image") ==null?null:DecorationImage(
+            image: NetworkImage(KConstant.getDataFromShared(key: "image",),
             ),
             fit: BoxFit.fitWidth,
           )
         ),
       ),
-      onTap: () {},
     );
   }
 

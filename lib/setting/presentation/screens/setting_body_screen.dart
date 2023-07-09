@@ -6,6 +6,7 @@ import 'package:wqty/core/services/check_network.dart';
 import 'package:wqty/core/theme/app_colors/app_colors_white_theme.dart';
 import 'package:wqty/core/utils/app_constant.dart';
 import 'package:wqty/core/utils/app_strings.dart';
+import 'package:wqty/home/presentation/controller/cuibit/bottom_nav_bar_cubit.dart';
 import 'package:wqty/setting/presentation/controller/setting_cubit.dart';
 import 'package:wqty/setting/presentation/controller/setting_states.dart';
 import 'package:wqty/setting/presentation/screens/account_info_screen.dart';
@@ -56,6 +57,7 @@ class SettingBodyScreen extends StatelessWidget {
             SizedBox(height: 20.h,),
             settingPropertiesRow(context,KString.accountInfo,(){
               if(MyConnectivity.isOnline()){
+                SettingCubit.get(context).clearProfileData();
                 SettingCubit.get(context).getAccountInfo();
                 KConstant.navigateToNextScreen(context,const AccountInfoScreen());
               }else{
@@ -122,12 +124,18 @@ class SettingBodyScreen extends StatelessWidget {
       builder: (context,state){
         return TextButton(
           onPressed: (){
-            KConstant.deleteDataFromShared(key: "token");
-            KConstant.deleteDataFromShared(key: "name");
-            KConstant.deleteDataFromShared(key: "image");
-            KConstant.userName="";
-            KString.address="";
-            KConstant.navigateReplacementToNextScreen(context, const BoardingScreen());
+            Navigator.pushAndRemoveUntil(
+                context,
+                MaterialPageRoute(
+                    builder: (context) => const BoardingScreen()),
+                    (route) => false).then((value) {
+              KConstant.deleteDataFromShared(key: "token");
+              KConstant.deleteDataFromShared(key: "name");
+              KConstant.deleteDataFromShared(key: "image");
+              KConstant.userName="";
+
+              BottomNavBarCubit.get(context).changeIndex(0);
+            });
 
           },
           child: Text(
