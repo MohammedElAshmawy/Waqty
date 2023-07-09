@@ -7,6 +7,7 @@ class PersonData extends Equatable {
   final String email;
   final String countryCode;
   final String phone;
+  final String image;
   final String? gender;
   final Token token;
 
@@ -16,6 +17,7 @@ class PersonData extends Equatable {
     required this.email,
     required this.countryCode,
     required this.phone,
+    required this.image,
     required this.gender,
     required this.token,
   });

@@ -189,6 +189,8 @@ class RegisterScreen extends StatelessWidget {
           KConstant.setDataInShared(
               key: 'token', value: state.data.user.token.accessToken);
           KConstant.setDataInShared(
+              key: 'image', value: state.data.user.image);
+          KConstant.setDataInShared(
               key: 'name', value: state.data.user.name.split(" ")[0]);
           KConstant.navigateReplacementToNextScreen(context, const GenderScreen());
         } else if (state is OnRegisterCatchErrorState) {

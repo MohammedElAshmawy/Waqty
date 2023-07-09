@@ -164,7 +164,9 @@ class SignInScreen extends StatelessWidget {
       if (state is OnLoginErrorState) {
         KConstant.toast(state.errorMessage);
       } else if (state is OnLoginSuccessState) {
+        print(state.data.image);
         KConstant.setDataInShared(key: 'token', value: state.data.token.accessToken);
+        KConstant.setDataInShared(key: 'image', value: state.data.image);
         KConstant.setDataInShared(key: 'name', value: state.data.name.split(" ")[0]);
         KConstant.navigateReplacementToNextScreen(
             context,const BottomNavigationScreen());

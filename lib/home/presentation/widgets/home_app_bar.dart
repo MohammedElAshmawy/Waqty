@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:wqty/core/theme/app_colors/app_colors_white_theme.dart';
+import 'package:wqty/core/utils/api_constant.dart';
 import 'package:wqty/core/utils/app_constant.dart';
 import 'package:wqty/core/utils/app_strings.dart';
 import 'package:wqty/home/presentation/screens/notification_screen.dart';
+import 'package:wqty/setting/presentation/controller/setting_cubit.dart';
 
 class AppBarHome extends StatelessWidget implements PreferredSizeWidget {
   final double height;
@@ -14,6 +16,7 @@ class AppBarHome extends StatelessWidget implements PreferredSizeWidget {
 
   @override
   Widget build(BuildContext context) {
+    print(KConstant.getDataFromShared(key: "image"));
     return AppBar(
       backgroundColor: KColors.backgroundColor,
       surfaceTintColor: KColors.backgroundColor,
@@ -41,7 +44,7 @@ class AppBarHome extends StatelessWidget implements PreferredSizeWidget {
         ],
       ),
       actions: [
-        providerImageWidget(),
+        providerImageWidget(context),
         SizedBox(width: 18.w),
       ],
       centerTitle: true,
@@ -121,11 +124,19 @@ class AppBarHome extends StatelessWidget implements PreferredSizeWidget {
           );
   }
 
-  InkWell providerImageWidget() {
+  InkWell providerImageWidget(BuildContext context) {
     return InkWell(
-      child: CircleAvatar(
-        radius: 20.r,
-        backgroundColor: Colors.black,
+      child: Container(
+        width: 40.r,
+        height: 40.r,
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(20.r),
+          image: DecorationImage(
+            image: NetworkImage(KApiConstant.getImageFromApi(KConstant.getDataFromShared(key: "image"),),
+            ),
+            fit: BoxFit.fitWidth,
+          )
+        ),
       ),
       onTap: () {},
     );
