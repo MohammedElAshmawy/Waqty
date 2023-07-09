@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:wqty/setting/domain/entities/account_information/account_information_response.dart';
 import 'package:wqty/setting/domain/entities/get_review_data.dart';
+import 'package:wqty/setting/domain/entities/reviews/all_reviews_response.dart';
 import 'package:wqty/setting/domain/use_cases/get_review_data_usecase.dart';
 import 'package:wqty/setting/domain/use_cases/account_information_use_case.dart';
 import 'package:wqty/setting/domain/use_cases/send_feedback_usecase.dart';
@@ -188,13 +189,12 @@ class SettingCubit extends Cubit<SettingStates>{
   ///
   ///
   ///
-  GetReviewData? reviewData;
+  AllReviewsResponse? reviewData;
 
    getReviewData(){
      emit(GetReviewDataLoadingState());
      getReviewDataUseCase.call(const NoParameter()).then((value) {
        value.fold((l) {
-         print(reviewData!.createdAt);
          emit(GetAccountInfoErrorState(l.message));
        }, (r)  {
          emit(GetReviewDataSuccessState());

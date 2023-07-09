@@ -4,6 +4,7 @@ import 'package:wqty/core/exceptions/failure.dart';
 import 'package:wqty/setting/data/models/account_information_model/account_information_response_model.dart';
 import 'package:wqty/setting/data/models/error_feedback_response_model.dart';
 import 'package:wqty/setting/data/models/feedback_response_model.dart';
+import 'package:wqty/setting/data/models/reviews_model/all_reviews_response_model.dart';
 import 'package:wqty/setting/data/models/update_profile_model/update_profile_response_model.dart';
 import 'package:wqty/setting/domain/entities/errors/error_response_get_review_data.dart';
 import 'package:wqty/setting/domain/entities/get_review_data.dart';
@@ -52,7 +53,7 @@ class SettingRepository extends BaseSettingRepository{
   }
 
   @override
-  Future<Either<ErrorGetReviewData, GetReviewData>> getReviewData() async{
+  Future<Either<Failure, AllReviewsResponseModel>> getReviewData() async{
     return await baseSettingRemoteDataSource.getReviewData();
   }
 }
