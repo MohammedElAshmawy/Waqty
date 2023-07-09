@@ -498,6 +498,8 @@ class HomeBodyScreen extends StatelessWidget {
   Text noUpcomingAppointment(BuildContext context) {
     return Text(
       KString.homeNoComingAppointment,
+      //   overflow:TextOverflow.ellipsis,
+      // maxLines: 1,
       style: Theme.of(context).textTheme.headlineLarge!.copyWith(
             fontSize: 15.sp,
             color: KColors.whiteColor,

@@ -31,6 +31,7 @@ class ScheduleDataSource implements BaseScheduleDataSource {
         "Authorization": "Bearer ${KApiConstant.userToken}",
       },
     );
+
     if (response.statusCode == 200) {
       return Right(
           SchedulesResponseModel.fromJson(json.decode(response.body)));

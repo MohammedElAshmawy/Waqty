@@ -18,7 +18,8 @@ class ScheduleDetailsScreen extends StatelessWidget {
         buildWhen:(previous, current){
           return current is OnGetScheduleDetailsLoadingState ||
               current is OnGetScheduleDetailsErrorState ||
-              current is OnGetScheduleDetailsSuccessState;
+              current is OnGetScheduleDetailsSuccessState||
+              current is OnGetScheduleDetailsCatchErrorState;
         } ,
         listener: (context, state) {},
         builder: (context, state) {

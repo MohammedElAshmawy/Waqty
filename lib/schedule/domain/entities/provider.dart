@@ -5,7 +5,7 @@ class Provider extends Equatable {
   final String name;
   final String? image;
   final String specialist;
-  final double? rate;
+  final dynamic rate;
 
   const Provider({
     required this.id,

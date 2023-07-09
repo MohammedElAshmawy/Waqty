@@ -18,6 +18,7 @@ class ScheduleRepository extends BaseScheduleRepository {
   @override
   Future<Either<Failure, SchedulesResponseModel>> getAllSchedule() async {
     try {
+      print(baseScheduleDataSource.getAllSchedule());
       return await baseScheduleDataSource.getAllSchedule();
     } on ServerException catch (failure) {
       return Left(ServerFailure(message: failure.serverFailure.message));
@@ -27,6 +28,7 @@ class ScheduleRepository extends BaseScheduleRepository {
   @override
   Future<Either<Failure, ScheduleDetailsResponseModel>> getScheduleById(ScheduleDetailsParameter parameter)async {
     try {
+      print( baseScheduleDataSource.getScheduleById(parameter));
       return await baseScheduleDataSource.getScheduleById(parameter);
     } on ServerException catch (failure) {
       return Left(ServerFailure(message: failure.serverFailure.message));

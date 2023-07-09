@@ -28,12 +28,11 @@ class ScheduleCubit extends Cubit<ScheduleState> {
 
   getAllSchedules()async{
     emit(OnGetAllSchedulesLoadingState());
-    await allScheduleUseCase.call(const NoParameter()).then((value) {
+
+     allScheduleUseCase.call(const NoParameter()).then((value) {
       value.fold((l) {
-        print(l.message);
         emit(OnGetAllSchedulesErrorState());
       }, (r) {
-
         upcomingSchedules.clear();
         completedSchedules.clear();
         canceledSchedules.clear();
@@ -50,11 +49,13 @@ class ScheduleCubit extends Cubit<ScheduleState> {
         upcomingSchedules = upcomingSchedules.reversed.toList();
         completedSchedules = completedSchedules.reversed.toList();
         canceledSchedules = canceledSchedules.reversed.toList();
+
+
         emit(OnGetAllSchedulesSuccessState());
 
       });
     }).catchError(((error) {
-      // emit(OnGetAllSchedulesLoadingState());
+      emit(OnGetAllSchedulesCatchErrorState());
     }));
   }
 
@@ -63,16 +64,16 @@ class ScheduleCubit extends Cubit<ScheduleState> {
     emit(OnGetScheduleDetailsLoadingState());
     scheduleDetailsByIdUseCase.call(ScheduleDetailsParameter(id:id)).then((value) {
       value.fold((l) {
-        print(l.message);
+
         emit(OnGetScheduleDetailsErrorState());
       }, (r) {
-        print(r);
+
 
         scheduleDetails=r.data;
-        emit(OnGetScheduleDetailsSuccessState());
+        emit(OnGetScheduleDetailsCatchErrorState());
       });
     }).catchError(((error) {
-      // emit(OnGetAllSchedulesLoadingState());
+      emit(OnGetAllSchedulesLoadingState());
     }));
   }
 
@@ -89,7 +90,7 @@ class ScheduleCubit extends Cubit<ScheduleState> {
         emit(OnCanceledScheduleSuccessState());
       });
     }).catchError(((error) {
-      // emit(OnGetAllSchedulesLoadingState());
+      emit(OnCanceledScheduleCatchErrorState());
     }));
   }
 

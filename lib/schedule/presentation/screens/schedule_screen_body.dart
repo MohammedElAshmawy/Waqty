@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:wqty/core/services/check_network.dart';
 import 'package:wqty/core/theme/app_colors/app_colors_white_theme.dart';
 import 'package:wqty/core/utils/app_constant.dart';
 import 'package:wqty/core/utils/app_strings.dart';
@@ -51,8 +52,13 @@ class ScheduleBody extends StatelessWidget {
   GestureDetector upcomingWidget(BuildContext context) {
     return GestureDetector(
         onTap: () {
-          ScheduleCubit.get(context).changeStateOfAppointment(0);
-          ScheduleCubit.get(context).getAllSchedules();
+          if(MyConnectivity.isOnline()){
+            ScheduleCubit.get(context).changeStateOfAppointment(0);
+            ScheduleCubit.get(context).getAllSchedules();
+          }else{
+            KConstant.toast(KString.errorToast);
+          }
+
         },
         child: BlocConsumer<ScheduleCubit, ScheduleState>(
           buildWhen: (previous, current) {
@@ -69,8 +75,12 @@ class ScheduleBody extends StatelessWidget {
   GestureDetector completedWidget(BuildContext context) {
     return GestureDetector(
         onTap: () {
-          ScheduleCubit.get(context).changeStateOfAppointment(1);
-          ScheduleCubit.get(context).getAllSchedules();
+          if (MyConnectivity.isOnline()) {
+            ScheduleCubit.get(context).changeStateOfAppointment(1);
+            ScheduleCubit.get(context).getAllSchedules();
+          } else {
+            KConstant.toast(KString.errorToast);
+          }
         },
         child: BlocConsumer<ScheduleCubit, ScheduleState>(
           buildWhen: (previous, current) {
@@ -87,8 +97,13 @@ class ScheduleBody extends StatelessWidget {
   GestureDetector canceledWidget(BuildContext context) {
     return GestureDetector(
         onTap: () {
-          ScheduleCubit.get(context).changeStateOfAppointment(2);
-          ScheduleCubit.get(context).getAllSchedules();
+          if (MyConnectivity.isOnline()) {
+            ScheduleCubit.get(context).changeStateOfAppointment(2);
+            ScheduleCubit.get(context).getAllSchedules();
+          } else {
+            KConstant.toast(KString.errorToast);
+          }
+
         },
         child: BlocConsumer<ScheduleCubit, ScheduleState>(
           buildWhen: (previous, current) {
@@ -138,8 +153,14 @@ class ScheduleBody extends StatelessWidget {
                 child: CircularProgressIndicator(
                 color: KColors.blackColor,
               ))
-            : state is OnGetAllSchedulesErrorState
-                ? const Text("something wrong yet")
+            : (state is OnGetAllSchedulesErrorState || state is OnGetAllSchedulesCatchErrorState)
+                ? noScheduleWidget(
+                    context,
+                    ScheduleCubit.get(context).numberOfState == 0
+                        ? KString.scheduleUpcoming
+                        : ScheduleCubit.get(context).numberOfState == 1
+                            ? KString.scheduleCompleted
+                            : KString.scheduleCanceled)
                 : (ScheduleCubit.get(context).numberOfState == 0 &&
                             ScheduleCubit.get(context)
                                 .upcomingSchedules
@@ -230,12 +251,17 @@ class ScheduleBody extends StatelessWidget {
   Widget buildProvider(context, Schedule item) {
     return GestureDetector(
       onTap: () async {
-        if (item.appointment.status.toInt() != -1) {
-          ScheduleCubit.get(context)
-              .getScheduleDetailsById(item.appointment.id);
-          KConstant.navigateToNextScreen(
-              context, const ScheduleDetailsScreen());
+        if (MyConnectivity.isOnline()) {
+          if (item.appointment.status.toInt() != -1) {
+            ScheduleCubit.get(context)
+                .getScheduleDetailsById(item.appointment.id);
+            KConstant.navigateToNextScreen(
+                context, const ScheduleDetailsScreen());
+          }
+        } else {
+          KConstant.toast(KString.errorToast);
         }
+
       },
       child: Container(
         padding: EdgeInsets.symmetric(
@@ -475,31 +501,36 @@ class ScheduleBody extends StatelessWidget {
       height: 40.h,
       child: ElevatedButton(
         onPressed: () async {
-          if (isCanceled == null || (numOfState == 2 && isCanceled)) {
-            HomeCubit.get(context).clearReview();
-            await HomeCubit.get(context).getProviderDetails(item.provider.id);
-            KConstant.navigateToNextScreen(context, const WriteReviewScreen());
-          } else if (numOfState == 0 && isCanceled) {
-            ScheduleCubit.get(context).cancelSchedule(item.appointment.id);
-          } else if (numOfState == 0 && !isCanceled) {
-            await HomeCubit.get(context).getProviderDetails(item.provider.id);
-            HomeCubit.get(context).changeMonthOnSelectedDay(DateTime.now());
-            HomeCubit.get(context).getSlotsAndTime(
-                "${DateTime.now().year}-${DateTime.now().month}-${DateTime.now().day}");
-            Navigator.of(context).push(MaterialPageRoute(
-                builder: (context) => MakeAppointmentScreen(
-                      newAppointmentID: item.appointment.id,
-                    )));
-          } else if (numOfState == 2 && !isCanceled) {
-            await HomeCubit.get(context).getProviderDetails(item.provider.id);
-            HomeCubit.get(context).changeMonthOnSelectedDay(DateTime.now());
-            HomeCubit.get(context).getSlotsAndTime(
-                "${DateTime.now().year}-${DateTime.now().month}-${DateTime.now().day}");
-            Navigator.of(context).push(MaterialPageRoute(
-                builder: (context) => MakeAppointmentScreen(
-                      newAppointmentID: item.appointment.id,
-                    )));
+          if(MyConnectivity.isOnline()){
+            if (isCanceled == null || (numOfState == 2 && isCanceled)) {
+              HomeCubit.get(context).clearReview();
+              await HomeCubit.get(context).getProviderDetails(item.provider.id);
+              KConstant.navigateToNextScreen(context, const WriteReviewScreen());
+            } else if (numOfState == 0 && isCanceled) {
+              ScheduleCubit.get(context).cancelSchedule(item.appointment.id);
+            } else if (numOfState == 0 && !isCanceled) {
+              await HomeCubit.get(context).getProviderDetails(item.provider.id);
+              HomeCubit.get(context).changeMonthOnSelectedDay(DateTime.now());
+              HomeCubit.get(context).getSlotsAndTime(
+                  "${DateTime.now().year}-${DateTime.now().month}-${DateTime.now().day}");
+              Navigator.of(context).push(MaterialPageRoute(
+                  builder: (context) => MakeAppointmentScreen(
+                    newAppointmentID: item.appointment.id,
+                  )));
+            } else if (numOfState == 2 && !isCanceled) {
+              await HomeCubit.get(context).getProviderDetails(item.provider.id);
+              HomeCubit.get(context).changeMonthOnSelectedDay(DateTime.now());
+              HomeCubit.get(context).getSlotsAndTime(
+                  "${DateTime.now().year}-${DateTime.now().month}-${DateTime.now().day}");
+              Navigator.of(context).push(MaterialPageRoute(
+                  builder: (context) => MakeAppointmentScreen(
+                    newAppointmentID: item.appointment.id,
+                  )));
+            }
+          }else{
+            KConstant.toast(KString.errorToast);
           }
+
         },
         style: ButtonStyle(
           backgroundColor: MaterialStateProperty.all<Color>(

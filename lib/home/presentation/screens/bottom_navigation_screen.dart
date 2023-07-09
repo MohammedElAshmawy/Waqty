@@ -17,7 +17,7 @@ class BottomNavigationScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    print(MediaQuery.of(context).size.width);
+
     ToastContext().init(context);
     return BlocConsumer<BottomNavBarCubit, BottomNavBarState>(
       buildWhen: (previous, current) {
@@ -38,7 +38,7 @@ class BottomNavigationScreen extends StatelessWidget {
             color: KColors.greyColorAndOpacity,
             colorSelected: KColors.whiteColor,
             indexSelected: BottomNavBarCubit.get(context).currentIndex,
-            height: 50.h,
+            height: 40.h,
             elevation: 5,
             iconSize: 25.0.r,
             titleStyle: Theme.of(context).textTheme.displayMedium!.copyWith(
@@ -54,23 +54,7 @@ class BottomNavigationScreen extends StatelessWidget {
             animated: true,
           ),
 
-          // MotionTabBar(
-          //   initialSelectedTab: KString.bottomNavigationHome,
-          //   labels: KConstant.bottomNavBarLabelsList,
-          //   icons: KConstant.bottomNavBarIconsList,
-          //   tabSize: 60.r,
-          //   tabBarColor: Colors.white,
-          //   textStyle: Theme.of(context).textTheme.displayMedium!.copyWith(fontSize: 10.sp, color: KColors.blackColorWithNotOpacity),
-          //   tabIconColor: KColors.greyColorAndOpacity,
-          //   tabSelectedColor: KColors.blackColorWithNotOpacity,
-          //   tabIconSelectedColor: KColors.whiteColor,
-          //   tabIconSize: 25.0.r,
-          //   tabIconSelectedSize: 30.0.r,
-          //   onTabItemSelected: (int value) {
-          //     // print(value);
-          //     BottomNavBarCubit.get(context).changeIndex(value);
-          //   },
-          // ),
+
         );
       },
     );
