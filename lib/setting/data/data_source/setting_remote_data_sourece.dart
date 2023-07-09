@@ -8,15 +8,15 @@ import 'package:wqty/core/network/errors/message_error.dart';
 import 'package:wqty/core/network/errors/old_password_error.dart';
 import 'package:wqty/core/utils/api_constant.dart';
 import 'package:wqty/setting/data/models/account_information_model/account_information_response_model.dart';
-import 'package:wqty/setting/data/models/error_feedback_response_model.dart';
 import 'package:wqty/setting/data/models/error_get_review_response_model.dart';
-import 'package:wqty/setting/data/models/feedback_request_model.dart';
-import 'package:wqty/setting/data/models/feedback_response_model.dart';
+import 'package:wqty/setting/data/models/feedback_model/feedback_request_model.dart';
+import 'package:wqty/setting/data/models/feedback_model/feedback_response_model.dart';
 import 'package:wqty/setting/data/models/get_review_data_model.dart';
 import 'package:wqty/setting/data/models/reviews_model/all_reviews_response_model.dart';
 import 'package:wqty/setting/data/models/update_password_model/update_password_request_model.dart';
 import 'package:wqty/setting/data/models/update_password_model/update_password_response_model.dart';
 import 'package:wqty/setting/data/models/update_profile_model/update_profile_response_model.dart';
+import 'package:wqty/setting/domain/use_cases/send_feedback_usecase.dart';
 import 'package:wqty/setting/domain/use_cases/update_password_usecase.dart';
 import 'package:wqty/setting/domain/use_cases/update_profile_use_case.dart';
 
@@ -25,7 +25,7 @@ abstract class BaseSettingRemoteDataSource{
   Future<Either<Failure,AllReviewsResponseModel>> getReviewData();
   Future<Either<Failure, UpdatePasswordResponseModel>> updatePassword(UpdatePasswordParameter parameter);
   Future<Either<Failure, UpdateProfileResponseModel>> updateProfile(UpdateProfileParameter parameter);
-  Future<Either<ErrorFeedbackResponseModel, FeedbackResponseModel>> giveFeedback(rate,feedback);
+  Future<Either<Failure, FeedbackResponseModel>> sendFeedback(SendFeedbackParameter parameter);
 }
 
 class SettingRemoteDataSource implements BaseSettingRemoteDataSource{
@@ -85,7 +85,6 @@ class SettingRemoteDataSource implements BaseSettingRemoteDataSource{
         ).toJson(),
      )
     );
-    print(response.body);
     if (response.statusCode == 200) {
       return Right(
           UpdatePasswordResponseModel.fromJson(json.decode(response.body)));
@@ -151,24 +150,27 @@ class SettingRemoteDataSource implements BaseSettingRemoteDataSource{
 
 
   @override
-  Future<Either<ErrorFeedbackResponseModel, FeedbackResponseModel>> giveFeedback(rate, feedback)async {
-    const url=KApiConstant.baseUrl + KApiConstant.giveFeedback;
+  Future<Either<Failure, FeedbackResponseModel>>sendFeedback(SendFeedbackParameter parameter)async {
+    final url=KApiConstant.settingGiveFeedbackUrl();
     final response =await http.post(Uri.parse(url),
       headers: {
       "Content-Type": "application/json",
-      "Authorization": "Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJodHRwczovL2JhY2tlbmQud2FxdHkubWwvYXBpL2F1dGgvcmVnaXN0ZXIiLCJpYXQiOjE2ODg2MjU5NTAsIm5iZiI6MTY4ODYyNTk1MCwianRpIjoic0ZlYmF6RUZCQUZlMlZadSIsInN1YiI6IjEwNyIsInBydiI6IjIzYmQ1Yzg5NDlmNjAwYWRiMzllNzAxYzQwMDg3MmRiN2E1OTc2ZjcifQ.etfgRdG22IWzNXUk0A0AIU699f-r6_DayCPADoPWj64",
+        "Authorization": "Bearer ${KApiConstant.userToken}",
       },
       body: json.encode(
         FeedbackRequestModel(
-            rate: rate,
-            feedback: feedback
+            rate:  parameter.rate,
+            feedback: parameter.feedback,
         )
       )
     );
     if(response.statusCode==200){
       return Right(FeedbackResponseModel.fromJson(json.decode(response.body)));
-    }else{
-      return Left(ErrorFeedbackResponseModel.fromJson(json.decode(response.body)));
+    }else if (response.statusCode == 401) {
+      return Left(MessageError.fromJson(json.decode(response.body)));
+    }  else {
+      throw ServerException(
+          serverFailure: ServerFailure.fromJson(json.decode(response.body)));
     }
   }
 
