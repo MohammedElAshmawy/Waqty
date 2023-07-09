@@ -28,7 +28,6 @@ class ScheduleCubit extends Cubit<ScheduleState> {
 
   getAllSchedules()async{
     emit(OnGetAllSchedulesLoadingState());
-
      allScheduleUseCase.call(const NoParameter()).then((value) {
       value.fold((l) {
         emit(OnGetAllSchedulesErrorState());
@@ -64,16 +63,13 @@ class ScheduleCubit extends Cubit<ScheduleState> {
     emit(OnGetScheduleDetailsLoadingState());
     scheduleDetailsByIdUseCase.call(ScheduleDetailsParameter(id:id)).then((value) {
       value.fold((l) {
-
         emit(OnGetScheduleDetailsErrorState());
       }, (r) {
-
-
         scheduleDetails=r.data;
-        emit(OnGetScheduleDetailsCatchErrorState());
+        emit(OnGetScheduleDetailsSuccessState());
       });
     }).catchError(((error) {
-      emit(OnGetAllSchedulesLoadingState());
+      emit(OnGetScheduleDetailsCatchErrorState());
     }));
   }
 

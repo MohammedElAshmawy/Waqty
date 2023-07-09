@@ -288,9 +288,6 @@ class AccountInfoScreen extends StatelessWidget {
                     : "notOnLoadingState",
                 child: const Text(KString.save),
                 onPressed: () async {
-                  ///
-                  ///
-
                   if (MyConnectivity.isOnline()) {
                     if (!SettingCubit.get(context).nameFromKey.currentState!.validate() ||
                         !SettingCubit.get(context).emailFromKey.currentState!.validate() ||

@@ -8,6 +8,7 @@ class PersonData extends Equatable {
   final String countryCode;
   final String phone;
   final String? gender;
+
   final Token token;
 
   const PersonData({

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:readmore/readmore.dart';
+import 'package:wqty/core/services/check_network.dart';
 import 'package:wqty/core/theme/app_colors/app_colors_white_theme.dart';
 import 'package:wqty/core/utils/app_constant.dart';
 import 'package:wqty/core/utils/app_strings.dart';
@@ -18,10 +19,15 @@ class ProviderSearched extends StatelessWidget {
   Widget build(BuildContext context) {
     return GestureDetector(
       onTap: ()  {
-        HomeCubit.get(context).getProviderDetails(item.id);
-        KConstant.navigateToNextScreen(
-            context,
-            const ProviderDetailsScreen());
+        if(MyConnectivity.isOnline()){
+          HomeCubit.get(context).getProviderDetails(item.id);
+          KConstant.navigateToNextScreen(
+              context,
+              const ProviderDetailsScreen());
+        }else{
+          KConstant.toast(KString.errorToast);
+        }
+
       },
       child:SingleChildScrollView(
         child: Container(

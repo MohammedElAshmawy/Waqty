@@ -1,11 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:wqty/core/services/check_network.dart';
 import 'package:wqty/core/theme/app_colors/app_colors_white_theme.dart';
-// import 'package:wqty/core/utils/app_size.dart';
+import 'package:wqty/core/utils/app_constant.dart';
 import 'package:wqty/core/utils/app_strings.dart';
 import 'package:wqty/nearby/presentation/controller/cubit/nearby_cubit.dart';
 import 'package:wqty/nearby/presentation/controller/state/nearby_state.dart';
+import 'package:wqty/nearby/presentation/screens/no_location_found.dart';
 import 'package:wqty/nearby/presentation/widgets/provider_searched.dart';
 import 'package:wqty/nearby/presentation/widgets/search_by_location.dart';
 
@@ -38,7 +40,7 @@ class NearbyScreen extends StatelessWidget {
             searchLocation(context),
             SizedBox(height: MediaQuery.of(context).size.height*.42,),
             providersSearched(context),
-            SizedBox(height: 30.h,),
+            SizedBox(height: 200.h,),
 
           ],
         ),
@@ -54,15 +56,20 @@ class NearbyScreen extends StatelessWidget {
               current is OnSearchLocationSuccessState) ||
           (previous is OnSearchLocationLoadingState &&
               current is OnSearchLocationErrorState),
-      listener: (context, state) {},
+      listener: (context, state) {
+        if(state is OnSearchLocationCatchErrorState ||
+            state is OnSearchLocationErrorState
+        ){
+          KConstant.navigateToNextScreen(context, const NoLocationFoundScreen());
+        }
+
+      },
       builder: (context, state) {
         return NearbyCubit.get(context).searchTextController.text.isEmpty
             ? Container()
             : state is OnSearchLocationLoadingState
                 ? circularIndicator()
-                : NearbyCubit.get(context).searchLocationProviders.isEmpty
-                    ? noItem()
-                    : providers(context);
+                : providers(context);
       },
     );
   }
@@ -99,25 +106,6 @@ class NearbyScreen extends StatelessWidget {
     );
   }
 
-  ///To-Do
-  SizedBox noItem() {
-    return SizedBox(
-      height: 300,
-      child: SingleChildScrollView(
-        child: Container(
-          height: 50,
-          width: 300,
-          color: Colors.white,
-          alignment: Alignment.topCenter,
-          child: const Text(
-            "Not Item",
-            style: TextStyle(color: Colors.black),
-          ),
-        ),
-      ),
-    );
-  }
-
   Widget searchLocation(BuildContext context) {
     return BlocConsumer<NearbyCubit, NearbyState>(
       buildWhen: (previous, current) => current is OnSearchLocationLoadingState,
@@ -127,7 +115,12 @@ class NearbyScreen extends StatelessWidget {
             textController: NearbyCubit.get(context).searchTextController,
             globalKey: NearbyCubit.get(context).searchGlobalKey,
             onSubmitted: (String? value) {
-              NearbyCubit.get(context).searchLocation();
+              if(MyConnectivity.isOnline()){
+                NearbyCubit.get(context).searchLocation();
+              }else{
+                KConstant.toast(KString.errorToast);
+              }
+
             });
       },
     );

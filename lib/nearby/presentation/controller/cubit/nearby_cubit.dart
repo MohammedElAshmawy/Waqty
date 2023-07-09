@@ -19,15 +19,18 @@ class NearbyCubit extends Cubit<NearbyState> {
       emit(OnSearchLocationLoadingState());
       searchLocationUseCase(SearchLocationParameter(place: searchTextController.text)).then((value){
         value.fold((l) {
-          print(l.message);
           emit(OnSearchLocationErrorState());
         }, (r) {
           searchLocationProviders=r.data.providersSearch;
-          print(searchLocationProviders);
-          emit(OnSearchLocationSuccessState());
+          if(searchLocationProviders.isEmpty){
+            emit(OnSearchLocationErrorState());
+          }else{
+            emit(OnSearchLocationSuccessState());
+          }
+
         });
       } ).catchError((error){
-        print("error error");
+       emit(OnSearchLocationCatchErrorState());
       });
   }
 

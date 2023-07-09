@@ -4,10 +4,15 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:toast/toast.dart';
+import 'package:wqty/core/services/check_network.dart';
 import 'package:wqty/core/theme/app_colors/app_colors_white_theme.dart';
 import 'package:wqty/core/utils/app_constant.dart';
+import 'package:wqty/core/utils/app_strings.dart';
 import 'package:wqty/home/presentation/controller/cuibit/bottom_nav_bar_cubit.dart';
+import 'package:wqty/home/presentation/controller/cuibit/home_cubit.dart';
 import 'package:wqty/home/presentation/controller/state/bottom_nav_bar_state.dart';
+import 'package:wqty/nearby/presentation/controller/cubit/nearby_cubit.dart';
+import 'package:wqty/schedule/presentation/controller/cuibit/schedule_cubit.dart';
 ///
 ///
 ///
@@ -45,7 +50,22 @@ class BottomNavigationScreen extends StatelessWidget {
                   fontSize: 10.sp,
                 ),
             onTap: (int index) {
-              BottomNavBarCubit.get(context).changeIndex(index);
+              if(MyConnectivity.isOnline()){
+                if(index ==0 ){
+                  HomeCubit.get(context).getCategories();
+                  HomeCubit.get(context).lastAppointment();
+                  HomeCubit.get(context).getPopularProviders();
+                }if(index ==1 ){
+                  ScheduleCubit.get(context).changeStateOfAppointment(0);
+                  ScheduleCubit.get(context).getAllSchedules();
+                }if(index ==2 ){
+                  NearbyCubit.get(context).searchTextController.clear();
+                }
+                BottomNavBarCubit.get(context).changeIndex(index);
+              }else{
+                KConstant.toast(KString.errorToast);
+              }
+
             },
             chipStyle: ChipStyle(
                 convexBridge: true,

@@ -55,41 +55,7 @@ class MakeAppointmentScreen extends StatelessWidget {
                     listener: (context, state) {},
                     builder: (context, state) {
                       return HomeCubit.get(context).slotsData.isEmpty
-                          ? Column(
-                              children: [
-                                Center(
-                                    child: SizedBox(
-                                        height:
-                                            MediaQuery.of(context).size.height *
-                                                .3,
-                                        child:
-                                            Image.asset(KString.noTimesImage))),
-                                SizedBox(height: 20.h),
-                                Center(
-                                  child: RichText(
-                                    text: TextSpan(
-                                      style: Theme.of(context)
-                                          .textTheme
-                                          .headlineLarge!
-                                          .copyWith(
-                                            fontSize: 12.sp,
-                                            height: 1.2.h,
-                                            color: KColors
-                                                .blackColorWithNotOpacity,
-                                          ),
-                                      children: [
-                                        textSpanWidget(
-                                            KString.searchNotFoundText1,
-                                            KColors.errorColor),
-                                        textSpanWidget(
-                                            KString.noTimesFoundText1, null),
-                                      ],
-                                    ),
-                                    textAlign: TextAlign.center,
-                                  ),
-                                ),
-                              ],
-                            )
+                          ? noDatesFind(context)
                           : Column(
                               crossAxisAlignment: CrossAxisAlignment.stretch,
                               children: [
@@ -133,6 +99,35 @@ class MakeAppointmentScreen extends StatelessWidget {
       ),
     );
   }
+
+  Column noDatesFind(BuildContext context) {
+    return Column(
+      children: [
+        Center(
+            child: SizedBox(
+                height: MediaQuery.of(context).size.height * .3,
+                child: Image.asset(KString.noTimesImage))),
+        SizedBox(height: 20.h),
+        Center(
+          child: RichText(
+            text: TextSpan(
+              style: Theme.of(context).textTheme.headlineLarge!.copyWith(
+                    fontSize: 12.sp,
+                    height: 1.2.h,
+                    color: KColors.blackColorWithNotOpacity,
+                  ),
+              children: [
+                textSpanWidget(KString.searchNotFoundText1, KColors.errorColor),
+                textSpanWidget(KString.noTimesFoundText1, null),
+              ],
+            ),
+            textAlign: TextAlign.center,
+          ),
+        ),
+      ],
+    );
+  }
+
   TextSpan textSpanWidget(String text, Color? color) {
     return TextSpan(
       text: text,
@@ -416,21 +411,16 @@ class MakeAppointmentScreen extends StatelessWidget {
                           }
                         }
                         },
-
-
                       child: appointmentTypeContainer(
                           context,
                           HomeCubit.get(context)
                               .providerDetails
                               .services![index]
                               .title,
-
-
                           HomeCubit.get(context).appointmentData.contains(
                               HomeCubit.get(context)
                                   .providerDetails
                                   .services![index]),
-
 
                           (HomeCubit.get(context).providerDetails.services![index].title.toUpperCase()=="REEXAMINE"
                               && HomeCubit.get(context).checkIsShadedOrNot("EXAMINE")) ||
@@ -507,7 +497,6 @@ class MakeAppointmentScreen extends StatelessWidget {
                       HomeCubit.get(context).appointmentData.isEmpty) {
                     KConstant.toast("fill all fields");
                   } else {
-
                     KConstant.navigateToNextScreen(
                         context,
                         AppointmentConfirmation(

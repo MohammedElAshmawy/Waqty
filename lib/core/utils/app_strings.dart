@@ -169,6 +169,7 @@ class KString {
   static const  confirmAppointmentChooseGender= "choose the gender";
   static const  noTimesImage = "assets/images/no_available_times.png";
   static const  noTimesFoundText1 = "It looks like the service provider is not available on this day. Please select a different date";
+  static const  noPlaceText1 = " It looks like the service provider is not available on this day. Please select a different date";
 
 
 

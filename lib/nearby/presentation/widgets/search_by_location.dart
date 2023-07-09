@@ -32,7 +32,8 @@ class SearchByLocation extends StatelessWidget {
           },
         decoration: InputDecoration(
           prefixIcon:const Icon(Icons.search),
-          suffixIcon:Image.asset("assets/images/search_filter.png"),
+
+          // suffixIcon:Image.asset("assets/images/search_filter.png"),
           hintText: KString.homeSearch,
           hintStyle: Theme.of(context).textTheme.headlineMedium!.copyWith(
             fontSize: 16.sp,

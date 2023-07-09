@@ -16,7 +16,6 @@ class NearbyRepository extends BaseNearbyRepository {
   Future<Either<Failure, SearchLocation>> searchLocation(
       SearchLocationParameter searchLocationParameter) async {
     try {
-      print(baseNearbyDataSource.searchLocation(searchLocationParameter));
       return right(
           await baseNearbyDataSource.searchLocation(searchLocationParameter));
     } on ServerException catch (failure) {

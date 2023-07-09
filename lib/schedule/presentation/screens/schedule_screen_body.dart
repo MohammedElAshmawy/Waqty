@@ -509,6 +509,7 @@ class ScheduleBody extends StatelessWidget {
             } else if (numOfState == 0 && isCanceled) {
               ScheduleCubit.get(context).cancelSchedule(item.appointment.id);
             } else if (numOfState == 0 && !isCanceled) {
+              HomeCubit.get(context).clearAppointmentData();
               await HomeCubit.get(context).getProviderDetails(item.provider.id);
               HomeCubit.get(context).changeMonthOnSelectedDay(DateTime.now());
               HomeCubit.get(context).getSlotsAndTime(
@@ -518,6 +519,7 @@ class ScheduleBody extends StatelessWidget {
                     newAppointmentID: item.appointment.id,
                   )));
             } else if (numOfState == 2 && !isCanceled) {
+              HomeCubit.get(context).clearAppointmentData();
               await HomeCubit.get(context).getProviderDetails(item.provider.id);
               HomeCubit.get(context).changeMonthOnSelectedDay(DateTime.now());
               HomeCubit.get(context).getSlotsAndTime(
