@@ -61,6 +61,7 @@ class KApiConstant {
  static String settingGetUserDataUrl()=> "${baseUrl}api/setting/get/data";
  static String settingUpdateDataUrl()=> "${baseUrl}api/setting/update/profile";
  static String settingUpdatePasswordDataUrl()=> "${baseUrl}api/setting/update/password";
+ static String settingGiveFeedbackUrl()=> "${baseUrl}api/feedback/our/add";
 
 
  ///home

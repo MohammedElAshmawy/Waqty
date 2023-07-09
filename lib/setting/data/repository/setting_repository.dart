@@ -2,17 +2,14 @@ import 'package:dartz/dartz.dart';
 import 'package:wqty/core/exceptions/exceptions.dart';
 import 'package:wqty/core/exceptions/failure.dart';
 import 'package:wqty/setting/data/models/account_information_model/account_information_response_model.dart';
-import 'package:wqty/setting/data/models/error_feedback_response_model.dart';
-import 'package:wqty/setting/data/models/feedback_response_model.dart';
+import 'package:wqty/setting/data/models/feedback_model/feedback_response_model.dart';
 import 'package:wqty/setting/data/models/update_profile_model/update_profile_response_model.dart';
 import 'package:wqty/setting/domain/entities/errors/error_response_get_review_data.dart';
 import 'package:wqty/setting/domain/entities/get_review_data.dart';
-import 'package:wqty/setting/domain/entities/feedback/feedback_request_model.dart';
 import 'package:wqty/setting/data/data_source/setting_remote_data_sourece.dart';
-import 'package:wqty/setting/data/models/error_update_password_response_model.dart';
 import 'package:wqty/setting/data/models/update_password_model/update_password_response_model.dart';
-import 'package:wqty/setting/domain/entities/update_password/update_password_request.dart';
 import 'package:wqty/setting/domain/repository/base_setting_repository.dart';
+import 'package:wqty/setting/domain/use_cases/send_feedback_usecase.dart';
 import 'package:wqty/setting/domain/use_cases/update_password_usecase.dart';
 import 'package:wqty/setting/domain/use_cases/update_profile_use_case.dart';
 
@@ -45,10 +42,8 @@ class SettingRepository extends BaseSettingRepository{
   }
 
   @override
-  Future<Either<ErrorFeedbackResponseModel, FeedbackResponseModel>> giveFeedback(FeedbackRequest feedbackRequest) async{
-    return await baseSettingRemoteDataSource.giveFeedback(
-        feedbackRequest.rate,
-        feedbackRequest.feedback);
+  Future<Either<Failure, FeedbackResponseModel>> sendFeedback(SendFeedbackParameter parameter) async{
+    return await baseSettingRemoteDataSource.sendFeedback(parameter);
   }
 
   @override

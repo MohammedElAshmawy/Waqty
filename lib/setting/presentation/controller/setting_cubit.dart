@@ -203,29 +203,20 @@ class SettingCubit extends Cubit<SettingStates>{
      });
    }
 
-
-
-
-
-
-  sendFeedback(){
-     emit(SendFeedbackLoadingState());
-     sendFeedBackUseCase(
-       SendFeedbackParameter(
-           rate: rate,
-           feedback: writeReviewTextEditingController.text)
-     ).then((value) {
-       value.fold(
-               (l) {
-                 emit(SendFeedbackErrorState(l.message));
-                 print(l.message.toString());
-                 KConstant.toast(l.message.toString());
-               },
-               (r) {
-                 writeReviewTextEditingController.clear();
-                 emit(SendFeedbackSuccessState());
-               });
-     });
+  sendFeedback() {
+    emit(SendFeedbackLoadingState());
+    sendFeedBackUseCase(SendFeedbackParameter(
+            rate: rate, feedback: writeReviewTextEditingController.text))
+        .then((value) {
+      value.fold((l) {
+        emit(SendFeedbackErrorState());
+        KConstant.toast(l.message.toString());
+      }, (r) {
+        emit(SendFeedbackSuccessState());
+      });
+    }).catchError((error) {
+      emit(SendFeedbackCatchErrorState());
+    });
   }
 
   static SettingCubit get(context)=>BlocProvider.of(context);

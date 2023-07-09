@@ -4,19 +4,14 @@ class SettingInitialState  extends SettingStates{}
 
 
 
-
 class ChangeSettingState extends SettingStates{}
 
 
 
-
-
 class OnChangeRateSettingState extends SettingStates{}
-
 class ChangeBottomNavigationState extends SettingStates{}
 
 class PickFileLoadingState extends SettingStates{}
-
 class PickFileSuccessState extends SettingStates{}
 
 
@@ -33,9 +28,7 @@ class GetAccountInfoOnCatchErrorState extends SettingStates{}
 
 
 class GetReviewDataLoadingState extends SettingStates{}
-
 class GetReviewDataSuccessState extends SettingStates{}
-
 class GetReviewDataOnCatchErrorState extends SettingStates{}
 
 
@@ -81,11 +74,11 @@ class OnObscureTextChangedConfirmPasswordState extends SettingStates {
   OnObscureTextChangedConfirmPasswordState(this.confirmPassword);
 }
 
+
+
 class SendFeedbackLoadingState extends SettingStates{}
 class SendFeedbackSuccessState extends SettingStates{}
-class SendFeedbackErrorState extends SettingStates{
-  SendFeedbackErrorState(dynamic message);
-}
+class SendFeedbackErrorState extends SettingStates{}
 class SendFeedbackCatchErrorState extends SettingStates{}
 
 
