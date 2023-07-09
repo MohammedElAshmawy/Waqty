@@ -210,12 +210,14 @@ class HomeBodyScreen extends StatelessWidget {
   Row upComingAppointmentTextWidget(BuildContext context) {
     return Row(
       children: [
-        Text(
-          KString.homeComingAppointmentText,
-          style: Theme.of(context).textTheme.headlineLarge!.copyWith(
-                fontSize: 15.sp,
-                color: KColors.blackColorWithNotOpacity,
-              ),
+        SizedBox(
+          child: Text(
+            KString.homeComingAppointmentText,
+            style: Theme.of(context).textTheme.headlineLarge!.copyWith(
+                  fontSize: 15.sp,
+                  color: KColors.blackColorWithNotOpacity,
+                ),
+          ),
         ),
         const Spacer(),
         InkWell(
@@ -495,16 +497,28 @@ class HomeBodyScreen extends StatelessWidget {
     );
   }
 
-  Text noUpcomingAppointment(BuildContext context) {
-    return Text(
-      KString.homeNoComingAppointment,
-      //   overflow:TextOverflow.ellipsis,
-      // maxLines: 1,
-      style: Theme.of(context).textTheme.headlineLarge!.copyWith(
-            fontSize: 15.sp,
-            color: KColors.whiteColor,
+  Widget noUpcomingAppointment(BuildContext context) {
+    return
+      MediaQuery.of(context).size.width>400?
+      Text(
+        KString.homeNoComingAppointment,
+        style: Theme.of(context).textTheme.headlineLarge!.copyWith(
+          fontSize: 15.sp,
+          color: KColors.whiteColor,
+        ),
+      ):
+      SizedBox(
+        width: 200.w,
+        child: FittedBox(
+          child: Text(
+            KString.homeNoComingAppointment,
+            style: Theme.of(context).textTheme.headlineLarge!.copyWith(
+                  fontSize: 15.sp,
+                  color: KColors.whiteColor,
+                ),
           ),
-    );
+        ),
+      );
   }
 
   Text makeAppointmentTextWidget(BuildContext context) {
