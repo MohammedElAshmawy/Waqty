@@ -5,23 +5,24 @@ import 'package:wqty/core/exceptions/exceptions.dart';
 import 'package:wqty/core/exceptions/failure.dart';
 import 'package:wqty/core/network/errors/email_error.dart';
 import 'package:wqty/core/network/errors/message_error.dart';
+import 'package:wqty/core/network/errors/old_password_error.dart';
 import 'package:wqty/core/utils/api_constant.dart';
 import 'package:wqty/setting/data/models/account_information_model/account_information_response_model.dart';
 import 'package:wqty/setting/data/models/error_feedback_response_model.dart';
 import 'package:wqty/setting/data/models/error_get_review_response_model.dart';
-import 'package:wqty/setting/data/models/error_update_password_response_model.dart';
 import 'package:wqty/setting/data/models/feedback_request_model.dart';
 import 'package:wqty/setting/data/models/feedback_response_model.dart';
 import 'package:wqty/setting/data/models/get_review_data_model.dart';
-import 'package:wqty/setting/data/models/update_password_request_model.dart';
-import 'package:wqty/setting/data/models/update_password_response_model.dart';
+import 'package:wqty/setting/data/models/update_password_model/update_password_request_model.dart';
+import 'package:wqty/setting/data/models/update_password_model/update_password_response_model.dart';
 import 'package:wqty/setting/data/models/update_profile_model/update_profile_response_model.dart';
+import 'package:wqty/setting/domain/use_cases/update_password_usecase.dart';
 import 'package:wqty/setting/domain/use_cases/update_profile_use_case.dart';
 
 abstract class BaseSettingRemoteDataSource{
   Future<Either<Failure,AccountInformationResponseModel>> getUserData();
   Future<Either<ErrorGetReviewModel,GetReviewDataModel>> getReviewData();
-  Future<Either<ErrorUpdatePasswordResponseModel, UpdatePasswordResponseModel>> updatePassword(oldPassword,newPassword,confirmationPassword);
+  Future<Either<Failure, UpdatePasswordResponseModel>> updatePassword(UpdatePasswordParameter parameter);
   Future<Either<Failure, UpdateProfileResponseModel>> updateProfile(UpdateProfileParameter parameter);
   Future<Either<ErrorFeedbackResponseModel, FeedbackResponseModel>> giveFeedback(rate,feedback);
 }
@@ -58,17 +59,18 @@ class SettingRemoteDataSource implements BaseSettingRemoteDataSource{
       },
     );
     if(response.statusCode==200){
-      print(response.body);
       return Right(GetReviewDataModel.fromJson(json.decode(response.body)));
-    }else{
-      return Left(ErrorGetReviewModel.fromJson(json.decode(response.body)));
+    }else {
+      throw ServerException(
+          serverFailure: ServerFailure.fromJson(json.decode(response.body)));
     }
   }
 
 
+
   @override
-  Future<Either<ErrorUpdatePasswordResponseModel, UpdatePasswordResponseModel>> updatePassword(oldPassword,newPassword,confirmationPassword) async{
-    const url= KApiConstant.baseUrl + KApiConstant.updatePassword;
+  Future<Either<Failure, UpdatePasswordResponseModel>> updatePassword(UpdatePasswordParameter parameter) async{
+    final url= KApiConstant.settingUpdatePasswordDataUrl();
     final response= await http.post(Uri.parse(url),
     headers: {
       "Content-Type": "application/json",
@@ -76,20 +78,29 @@ class SettingRemoteDataSource implements BaseSettingRemoteDataSource{
         },
     body: json.encode(
         UpdatePasswordRequestModel(
-        oldPassword: oldPassword,
-        newPassword: newPassword,
-        confirmationPassword: confirmationPassword).toJson(),
+        oldPassword: parameter.oldPassword,
+        newPassword: parameter.newPassword,
+        confirmationPassword: parameter.confirmationPassword,
+        ).toJson(),
      )
     );
-    if(response.statusCode==200){
-      return Right(UpdatePasswordResponseModel.fromJson(json.decode(response.body)));
-    }
-    else if(response.statusCode==400) {
-      return Left(ErrorUpdatePasswordResponseModel.fromJson(json.decode(response.body)));
-    }else{
-      return Left(ErrorUpdatePasswordResponseModel.fromJson(json.decode(response.body)));
+    print(response.body);
+    if (response.statusCode == 200) {
+      return Right(
+          UpdatePasswordResponseModel.fromJson(json.decode(response.body)));
+    } else if (response.statusCode == 401) {
+      return Left(MessageError.fromJson(json.decode(response.body)));
+    } else if (response.statusCode == 400) {
+      return Left(OldPasswordError.fromJson(json.decode(response.body)));
+    } else {
+      throw ServerException(
+          serverFailure: ServerFailure.fromJson(json.decode(response.body)));
     }
   }
+
+
+
+
 
   @override
   Future<Either<Failure, UpdateProfileResponseModel>> updateProfile(

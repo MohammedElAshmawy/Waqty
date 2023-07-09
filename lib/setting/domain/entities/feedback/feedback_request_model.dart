@@ -11,6 +11,6 @@ class FeedbackRequest extends Equatable{
 });
 
   @override
-  List<Object?> get props => [rate,feedback];
+  List<Object> get props => [rate,feedback];
 
 }

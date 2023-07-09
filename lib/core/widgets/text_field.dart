@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:wqty/setting/presentation/controller/setting_cubit.dart';
 import '../../../core/theme/app_colors/app_colors_white_theme.dart';
 import '../../../core/utils/app_strings.dart';
 import '../../../core/utils/app_constant.dart';
@@ -72,6 +73,9 @@ class TextFieldWidget extends StatelessWidget {
             : false,
         cursorColor: KColors.greyColorWithNotOpacityThink,
         decoration: textFormFieldInputDecoration(context),
+        onChanged: (String value){
+          SettingCubit.get(context).changeState();
+        },
         validator: (String? value) => validatorTextFormField(
           value: value,
           enumTextField: enumTextField,

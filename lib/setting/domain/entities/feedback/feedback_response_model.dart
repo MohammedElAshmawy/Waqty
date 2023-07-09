@@ -2,7 +2,7 @@ import 'package:equatable/equatable.dart';
 
 class FeedbackResponse extends Equatable{
   final bool status;
-  final dynamic message;
+  final String message;
 
   const FeedbackResponse({
     required this.status,
@@ -10,6 +10,6 @@ class FeedbackResponse extends Equatable{
   });
 
   @override
-  List<Object?> get props =>[status,message];
+  List<Object> get props =>[status,message];
 
 }

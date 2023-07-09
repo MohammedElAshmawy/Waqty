@@ -11,6 +11,7 @@ import 'package:wqty/setting/presentation/controller/setting_states.dart';
 import 'package:wqty/core/theme/app_colors/app_colors_white_theme.dart';
 import 'package:wqty/core/utils/app_strings.dart';
 import 'package:wqty/setting/presentation/widgets/button.dart';
+import 'package:wqty/setting/presentation/widgets/setting_text_app_bar.dart';
 import 'package:wqty/setting/presentation/widgets/text_field.dart';
 
 
@@ -22,7 +23,7 @@ class AccountInfoScreen extends StatelessWidget {
     ToastContext().init(context);
     return Scaffold(
       backgroundColor: KColors.backgroundColor,
-      appBar: accountInfoAppBar(context),
+      appBar: const SettingTextAppBar(title: KString.accountInfo,),
       body: Padding(
         padding: EdgeInsets.symmetric(horizontal: 24.w),
         child: BlocConsumer<SettingCubit, SettingStates>(

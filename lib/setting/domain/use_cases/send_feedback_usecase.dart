@@ -2,8 +2,8 @@ import 'package:dartz/dartz.dart';
 import 'package:equatable/equatable.dart';
 import 'package:wqty/core/use_case/base_use_case.dart';
 import 'package:wqty/setting/domain/entities/errors/error_response_model_feedback.dart';
-import 'package:wqty/setting/domain/entities/feedback_request_model.dart';
-import 'package:wqty/setting/domain/entities/feedback_response_model.dart';
+import 'package:wqty/setting/domain/entities/feedback/feedback_request_model.dart';
+import 'package:wqty/setting/domain/entities/feedback/feedback_response_model.dart';
 
 import '../repository/base_setting_repository.dart';
 

@@ -14,7 +14,6 @@ class AppBarHome extends StatelessWidget implements PreferredSizeWidget {
 
   @override
   Widget build(BuildContext context) {
-    print(MediaQuery.of(context).size.width);
     return AppBar(
       backgroundColor: KColors.backgroundColor,
       surfaceTintColor: KColors.backgroundColor,

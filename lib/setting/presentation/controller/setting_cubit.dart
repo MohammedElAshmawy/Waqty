@@ -40,18 +40,12 @@ class SettingCubit extends Cubit<SettingStates>{
   }
 
 
-  TextEditingController oldPasswordTextEditingController=TextEditingController();
-  TextEditingController newPasswordTextEditingController=TextEditingController();
-  TextEditingController confirmPasswordTextEditingController=TextEditingController();
-
 
   TextEditingController locationTextEditingController=TextEditingController();
   TextEditingController genderTextEditingController=TextEditingController();
 
   final GlobalKey<FormState> writeReviewFromKey=GlobalKey();
-  final GlobalKey<FormState> oldPasswordFromKey=GlobalKey();
-  final GlobalKey<FormState> newPasswordFromKey=GlobalKey();
-  final GlobalKey<FormState> confirmPasswordFromKey=GlobalKey();
+
 
 
   PlatformFile? pickedFile;
@@ -104,9 +98,6 @@ class SettingCubit extends Cubit<SettingStates>{
   }
 
   updateProfile(){
-     // print(nameTextEditingController.text);
-     // print(emailTextEditingController.text);
-     // print(phoneTextEditingController.text);
     emit(UpdateProfileLoadingState());
     updateProfileUseCase(UpdateProfileParameter(
       name: nameTextEditingController.text.isEmpty
@@ -161,6 +152,38 @@ class SettingCubit extends Cubit<SettingStates>{
     }
   }
 
+  TextEditingController oldPasswordTextEditingController=TextEditingController();
+  TextEditingController newPasswordTextEditingController=TextEditingController();
+  TextEditingController confirmPasswordTextEditingController=TextEditingController();
+  final GlobalKey<FormState> oldPasswordFromKey=GlobalKey();
+  final GlobalKey<FormState> newPasswordFromKey=GlobalKey();
+  final GlobalKey<FormState> confirmPasswordFromKey=GlobalKey();
+
+
+  updatePassword() {
+    emit(UpdatePasswordLoadingState());
+    updatePasswordUseCase(
+      UpdatePasswordParameter(
+          oldPassword: oldPasswordTextEditingController.text,
+          newPassword: newPasswordTextEditingController.text,
+          confirmationPassword: confirmPasswordTextEditingController.text),
+    ).then((value) {
+      value.fold((l) {
+        emit(UpdatePasswordErrorState(l.message));
+      }, (r) {
+        emit(UpdatePasswordSuccessState());
+      });
+    }).catchError((e) {
+      emit(UpdatePasswordCatchErrorState());
+    });
+  }
+
+  clearUpdatePasswordData(){
+    oldPasswordTextEditingController.clear();
+    newPasswordTextEditingController.clear();
+    confirmPasswordTextEditingController.clear();
+  }
+
 
   ///
   ///
@@ -181,34 +204,7 @@ class SettingCubit extends Cubit<SettingStates>{
    }
 
 
-  updatePassword() {
-    emit(UpdatePasswordLoadingState());
 
-    print("updatePassword fun");
-    updatePasswordUseCase(
-      UpdatePasswordParameter(
-          oldPassword: oldPasswordTextEditingController.text,
-          newPassword: newPasswordTextEditingController.text,
-          confirmationPassword: confirmPasswordTextEditingController.text),
-    ).then((value) {
-      value.fold((l) {
-        print("not done");
-        emit(UpdatePasswordErrorState(l.message));
-        // KConstant.toast(l.message.toString());
-      }, (r) {
-        print("done");
-
-        // oldPasswordTextEditingController.clear();
-        // newPasswordTextEditingController.clear();
-        // confirmPasswordTextEditingController.clear();
-        // KConstant.toast(KString.passwordUpdatedSuccessfully);
-        emit(UpdatePasswordSuccessState());
-      });
-    }).catchError((e) {
-      print("error");
-      emit(UpdatePasswordCatchErrorState());
-    });
-  }
 
 
 

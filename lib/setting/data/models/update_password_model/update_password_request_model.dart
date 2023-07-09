@@ -1,7 +1,7 @@
-import 'package:wqty/setting/domain/entities/update_password_request.dart';
+import 'package:wqty/setting/domain/entities/update_password/update_password_request.dart';
 
 class UpdatePasswordRequestModel extends UpdatePasswordRequest{
-  UpdatePasswordRequestModel({
+  const UpdatePasswordRequestModel({
     required super.oldPassword,
     required super.newPassword,
     required super.confirmationPassword});

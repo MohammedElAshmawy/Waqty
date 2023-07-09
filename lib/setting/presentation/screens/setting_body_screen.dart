@@ -38,11 +38,11 @@ class SettingBodyScreen extends StatelessWidget {
             }),
             SizedBox(height: 10.h,),
             separator(context),
-            SizedBox(height: 10.h,),
-            settingPropertiesRow(context,KString.writeReview,(){
-            }),
-            SizedBox(height: 10.h,),
-            separator(context),
+            // SizedBox(height: 10.h,),
+            // settingPropertiesRow(context,KString.writeReview,(){
+            // }),
+            // SizedBox(height: 10.h,),
+            // separator(context),
             SizedBox(height: 20.h,),
             settingHeaderText(context,KString.otherSettings),
             SizedBox(height: 20.h,),
@@ -60,6 +60,7 @@ class SettingBodyScreen extends StatelessWidget {
             SizedBox(height: 10.h,),
             settingPropertiesRow(context,
                 KString.changePassword,(){
+              SettingCubit.get(context).clearUpdatePasswordData();
                   KConstant.navigateToNextScreen(context,const ChangePasswordScreen());
                 }),
             SizedBox(height: 10.h,),

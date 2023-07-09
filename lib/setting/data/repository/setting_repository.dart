@@ -7,12 +7,13 @@ import 'package:wqty/setting/data/models/feedback_response_model.dart';
 import 'package:wqty/setting/data/models/update_profile_model/update_profile_response_model.dart';
 import 'package:wqty/setting/domain/entities/errors/error_response_get_review_data.dart';
 import 'package:wqty/setting/domain/entities/get_review_data.dart';
-import 'package:wqty/setting/domain/entities/feedback_request_model.dart';
+import 'package:wqty/setting/domain/entities/feedback/feedback_request_model.dart';
 import 'package:wqty/setting/data/data_source/setting_remote_data_sourece.dart';
 import 'package:wqty/setting/data/models/error_update_password_response_model.dart';
-import 'package:wqty/setting/data/models/update_password_response_model.dart';
-import 'package:wqty/setting/domain/entities/update_password_request.dart';
+import 'package:wqty/setting/data/models/update_password_model/update_password_response_model.dart';
+import 'package:wqty/setting/domain/entities/update_password/update_password_request.dart';
 import 'package:wqty/setting/domain/repository/base_setting_repository.dart';
+import 'package:wqty/setting/domain/use_cases/update_password_usecase.dart';
 import 'package:wqty/setting/domain/use_cases/update_profile_use_case.dart';
 
 
@@ -30,11 +31,8 @@ class SettingRepository extends BaseSettingRepository{
   }
 
   @override
-  Future<Either<ErrorUpdatePasswordResponseModel, UpdatePasswordResponseModel>> updatePassword(UpdatePasswordRequest updatePasswordRequest)async {
-    return await baseSettingRemoteDataSource.updatePassword(
-        updatePasswordRequest.oldPassword,
-        updatePasswordRequest.newPassword,
-        updatePasswordRequest.confirmationPassword);
+  Future<Either<Failure, UpdatePasswordResponseModel>> updatePassword(UpdatePasswordParameter parameter)async {
+    return await baseSettingRemoteDataSource.updatePassword(parameter);
   }
 
   @override

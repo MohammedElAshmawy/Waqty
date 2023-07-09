@@ -43,13 +43,12 @@ class GetReviewDataOnCatchErrorState extends SettingStates{}
 
 
 class UpdatePasswordLoadingState extends SettingStates{}
-
 class UpdatePasswordSuccessState extends SettingStates{}
-
 class UpdatePasswordErrorState extends SettingStates{
-  UpdatePasswordErrorState(Map<String,dynamic> message);
-}
+  final String message;
 
+  UpdatePasswordErrorState(this.message);
+}
 class UpdatePasswordCatchErrorState extends SettingStates{}
 
 
