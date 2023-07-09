@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:wqty/core/services/cache_helper.dart';
 import 'package:wqty/core/services/check_network.dart';
 import 'package:wqty/core/theme/app_colors/app_colors_white_theme.dart';
 import 'package:wqty/core/utils/app_constant.dart';
 import 'package:wqty/core/utils/app_strings.dart';
-import 'package:wqty/setting/presentation/controller/setting_cubit.dart';
 import 'package:wqty/setting/presentation/screens/account_info_screen.dart';
 
 class AppBarHome extends StatelessWidget implements PreferredSizeWidget {
@@ -127,8 +127,8 @@ class AppBarHome extends StatelessWidget implements PreferredSizeWidget {
     return InkWell(
       onTap: (){
         if(MyConnectivity.isOnline()){
-          SettingCubit.get(context).clearProfileData();
-          SettingCubit.get(context).getAccountInfo();
+          // SettingCubit.get(context).clearProfileData();
+          // SettingCubit.get(context).getAccountInfo();
           KConstant.navigateToNextScreen(context,const AccountInfoScreen());
         }else{
           KConstant.toast(KString.errorToast);
@@ -140,8 +140,8 @@ class AppBarHome extends StatelessWidget implements PreferredSizeWidget {
         decoration: BoxDecoration(
           color: KColors.greyColorWithNoOpacity.withOpacity(.5),
           borderRadius: BorderRadius.circular(20.r),
-          image: KConstant.getDataFromShared(key: "image") ==null?null:DecorationImage(
-            image: NetworkImage(KConstant.getDataFromShared(key: "image",),
+          image: CacheHelper.getStringDataFromShared("image") ==null?null:DecorationImage(
+            image: NetworkImage(CacheHelper.getStringDataFromShared("image")!,
             ),
             fit: BoxFit.fitWidth,
           )

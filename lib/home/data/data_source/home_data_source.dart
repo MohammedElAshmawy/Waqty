@@ -264,6 +264,7 @@ class HomeDataSource implements BaseHomeDataSource {
         ).toJson(),
       ),
     );
+    print(response.body);
     if (response.statusCode == 200) {
       return Right(
           AppointmentResponseModel.fromJson(json.decode(response.body)));

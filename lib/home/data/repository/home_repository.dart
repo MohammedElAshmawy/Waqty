@@ -107,6 +107,8 @@ class HomeRepository extends BaseHomeRepository {
   Future<Either<Failure, AppointmentResponseModel>> addAppointment(
       AddAppointmentParameter addAppointmentParameter) async {
     try {
+      print(123123);
+      print(baseHomeDataSource.addAppointment(addAppointmentParameter));
       return await baseHomeDataSource.addAppointment(addAppointmentParameter);
     } on ServerException catch (failure) {
       return Left(ServerFailure(message: failure.serverFailure.message));

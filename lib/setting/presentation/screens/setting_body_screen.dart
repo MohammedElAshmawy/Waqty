@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:wqty/authentication/presentation/screens/boarding_screen.dart';
+import 'package:wqty/core/services/cache_helper.dart';
 import 'package:wqty/core/services/check_network.dart';
 import 'package:wqty/core/theme/app_colors/app_colors_white_theme.dart';
 import 'package:wqty/core/utils/app_constant.dart';
@@ -128,14 +129,13 @@ class SettingBodyScreen extends StatelessWidget {
                 context,
                 MaterialPageRoute(
                     builder: (context) => const BoardingScreen()),
-                    (route) => false).then((value) {
-              KConstant.deleteDataFromShared(key: "token");
-              KConstant.deleteDataFromShared(key: "name");
-              KConstant.deleteDataFromShared(key: "image");
-              KConstant.userName="";
+                    (route) => false);
+            CacheHelper.removeDataFromShared("token");
+            CacheHelper.removeDataFromShared("name");
+            CacheHelper.removeDataFromShared("image");
+            KConstant.userName="";
 
-              BottomNavBarCubit.get(context).changeIndex(0);
-            });
+            BottomNavBarCubit.get(context).changeIndex(0);
 
           },
           child: Text(

@@ -1,8 +1,8 @@
 
 import 'package:flutter/cupertino.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:wqty/core/services/cache_helper.dart';
 import 'package:wqty/core/use_case/base_use_case.dart';
-import 'package:wqty/core/utils/app_constant.dart';
 
 import 'package:wqty/core/utils/app_strings.dart';
 import 'package:wqty/home/domain/entities/Last_appointment/appointment.dart';
@@ -93,8 +93,8 @@ class HomeCubit extends Cubit<HomeState> {
   getPopularProviders(){
     emit(OnGetPopularProvidersLoadingState());
     popularProviderUseCase(PopularProviderParameter(
-            latitude: KConstant.getDataFromShared(key: "latitude"),
-            longitude: KConstant.getDataFromShared(key: "longitude")))
+            latitude: CacheHelper.getDoubleDataFromShared("latitude"),
+            longitude: CacheHelper.getDoubleDataFromShared("longitude")))
         .then((value) {
       value.fold((l) {
         emit(OnGetPopularProvidersErrorState());
@@ -229,23 +229,26 @@ class HomeCubit extends Cubit<HomeState> {
         timeMorningData.clear();
         timeAfternoonData.clear();
         timeEveningData.clear();
+
+        if(r.data.evening != null){
+          slotsChosenName=KString.appointmentEveningText;
+          slotsData.add(KString.appointmentEveningText);
+          timeEveningData.addAll(r.data.evening!.map((time) =>time).toList());
+        }
+        if(r.data.afternoon != null){
+          slotsChosenName=KString.appointmentAfternoonText;
+          slotsData.add(KString.appointmentAfternoonText);
+          timeAfternoonData.addAll(r.data.afternoon!.map((time) =>time).toList());
+
+        }
           if(r.data.morning != null){
             slotsChosenName=KString.appointmentMorningText;
             slotsData.add(KString.appointmentMorningText);
             timeMorningData.addAll(r.data.morning!.map((time) =>time).toList());
 
           }
-          if(r.data.afternoon != null){
-            slotsChosenName=KString.appointmentAfternoonText;
-            slotsData.add(KString.appointmentAfternoonText);
-            timeAfternoonData.addAll(r.data.afternoon!.map((time) =>time).toList());
 
-          }
-          if(r.data.evening != null){
-            slotsChosenName=KString.appointmentEveningText;
-            slotsData.add(KString.appointmentEveningText);
-            timeEveningData.addAll(r.data.evening!.map((time) =>time).toList());
-          }
+
 
         emit(OnGetProviderTimesSuccessState());
       });
@@ -273,6 +276,7 @@ class HomeCubit extends Cubit<HomeState> {
   int? slotId;
   choseSlotId(int value){
     slotId=value;
+    print(slotId);
   }
 
 
@@ -348,6 +352,16 @@ class HomeCubit extends Cubit<HomeState> {
   }
 
   confirmAppointment() {
+    print(bookForAnother);
+    print(providerDetails.id);
+    print(nameConfirmTextEditingController.text,);
+    print(phoneConfirmTextEditingController.text);
+    print(gender);
+    print(ageConfirmTextEditingController.text);
+    print(appointmentDate);
+    print(timeChosenName);
+    print(slotId);
+    print(appointmentData);
     emit(OnAddAppointmentLoadingState());
     addAppointmentUseCase(
       AddAppointmentParameter(
@@ -365,9 +379,8 @@ class HomeCubit extends Cubit<HomeState> {
       ),
     ).then((value) {
       value.fold((l) {
-
         getSlotsAndTime(appointmentDate!);
-        emit(OnAddAppointmentErrorState());
+        emit(OnAddAppointmentErrorState(l.message));
       }, (r) {
 
         emit(OnAddAppointmentSuccessState(r.appointmentId));

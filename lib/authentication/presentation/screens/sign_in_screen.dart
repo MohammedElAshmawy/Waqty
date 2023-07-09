@@ -4,6 +4,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:toast/toast.dart';
 import 'package:wqty/authentication/presentation/controller/authentication_cubit.dart';
 import 'package:wqty/core/network/errors_screen/error_screen.dart';
+import 'package:wqty/core/services/cache_helper.dart';
 import 'package:wqty/core/services/check_network.dart';
 import 'package:wqty/core/theme/app_colors/app_colors_white_theme.dart';
 import 'package:wqty/core/utils/app_strings.dart';
@@ -165,9 +166,9 @@ class SignInScreen extends StatelessWidget {
       if (state is OnLoginErrorState) {
         KConstant.toast(state.errorMessage);
       } else if (state is OnLoginSuccessState) {
-        KConstant.setDataInShared(key: 'token', value: state.data.token.accessToken);
-        KConstant.setDataInShared(key: 'image', value: state.data.image);
-        KConstant.setDataInShared(key: 'name', value: state.data.name.split(" ")[0]);
+        CacheHelper.setDataInShared(key: 'token', value: state.data.token.accessToken);
+        CacheHelper.setDataInShared(key: 'image', value: state.data.image);
+        CacheHelper.setDataInShared(key: 'name', value: state.data.name.split(" ")[0]);
         BottomNavBarCubit.get(context).changeIndex(0);
         Navigator.pushAndRemoveUntil(
             context,

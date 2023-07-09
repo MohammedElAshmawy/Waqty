@@ -2,6 +2,7 @@ import 'dart:io';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:wqty/core/services/cache_helper.dart';
 import 'package:wqty/core/utils/app_constant.dart';
 import 'package:wqty/setting/domain/entities/account_information/account_information_response.dart';
 import 'package:wqty/setting/domain/entities/reviews/all_reviews_response.dart';
@@ -84,9 +85,10 @@ class SettingCubit extends Cubit<SettingStates>{
         emit(GetAccountInfoErrorState(l.message));
       }, (r) {
         userData=r;
-        KConstant.setDataInShared(
+        CacheHelper.setDataInShared(
             key: "image",
             value: r.message.user.photo);
+        print(r.message.user.photo);
         emit(GetAccountInfoSuccessState());
       });
     }).catchError((error){

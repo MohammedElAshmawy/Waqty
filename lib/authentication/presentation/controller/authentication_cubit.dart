@@ -12,6 +12,7 @@ import 'package:wqty/authentication/domain/use_cases/register_use_case.dart';
 import 'package:wqty/authentication/domain/use_cases/reser_password_use_case.dart';
 import 'package:wqty/authentication/domain/use_cases/verify_code_use_case.dart';
 import 'package:wqty/authentication/presentation/screens/boarding_screen.dart';
+import 'package:wqty/core/services/cache_helper.dart';
 import 'package:wqty/core/utils/app_constant.dart';
 
 part 'authentication_state.dart';
@@ -65,7 +66,7 @@ class AuthenticationCubit extends Cubit<AuthenticationState> {
     if (currentPage != 2) {
       nextPageView(context);
     } else if (currentPage == 2) {
-      KConstant.setDataInShared(key: "boarding", value: false);
+      CacheHelper.setDataInShared(key: "boarding", value: false);
       KConstant.navigateReplacementToNextScreen(
           context, const BoardingScreen());
     }

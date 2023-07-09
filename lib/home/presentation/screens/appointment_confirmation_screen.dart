@@ -385,9 +385,11 @@ class AppointmentConfirmation extends StatelessWidget {
             return current is OnAddAppointmentLoadingState ||
                 current is OnAddAppointmentErrorState ||
                 current is OnAddAppointmentSuccessState||
-            current is OnAddAppointmentCatchErrorState;
+                current is OnAddAppointmentSuccessState||
+                current is OnChangeBookForMeState||
+            current is OnAddAppointmentCatchErrorState ;
           },
-          listener: (context, state) async{
+          listener: (context, state) {
 
             if (state is OnAddAppointmentSuccessState){
               Navigator.pushAndRemoveUntil(
@@ -398,11 +400,8 @@ class AppointmentConfirmation extends StatelessWidget {
                             appointmentId: state.appointmentId,
                           )),
                   (route) => route.isFirst);
-              HomeCubit.get(context).clearAppointmentData();
-            } else if(state is OnAddAppointmentErrorState || state is OnAddAppointmentCatchErrorState) {
-              KConstant.navigateToNextScreen(context,const ErrorScreen());
-              HomeCubit.get(context).clearAppointmentData();
-
+            } else if(state is OnAddAppointmentErrorState) {
+             KConstant.toast(state.message);
             }
           },
           builder: (context, state) {
@@ -414,48 +413,21 @@ class AppointmentConfirmation extends StatelessWidget {
               onPressed: () {
                 if(MyConnectivity.isOnline()){
                   if (HomeCubit.get(context).bookForAnother &&
-                      (!HomeCubit.get(context)
-                          .nameGlobalKey
-                          .currentState!
-                          .validate() ||
-                          !HomeCubit.get(context)
-                              .phoneGlobalKey
-                              .currentState!
-                              .validate() ||
-                          !HomeCubit.get(context)
-                              .ageGlobalKey
-                              .currentState!
-                              .validate() ||
-                          HomeCubit.get(context).gender == null)) {
+                      (!HomeCubit.get(context).nameGlobalKey.currentState!.validate() ||
+                          !HomeCubit.get(context).phoneGlobalKey.currentState!.validate() ||
+                          !HomeCubit.get(context).ageGlobalKey.currentState!.validate() ||
+                          HomeCubit.get(context).gender == null)){
                     if (HomeCubit.get(context).gender == null &&
-                        (HomeCubit.get(context)
-                            .nameGlobalKey
-                            .currentState!
-                            .validate() &&
-                            HomeCubit.get(context)
-                                .phoneGlobalKey
-                                .currentState!
-                                .validate() &&
-                            HomeCubit.get(context)
-                                .ageGlobalKey
-                                .currentState!
-                                .validate())) {
+                        (HomeCubit.get(context).nameGlobalKey.currentState!.validate() &&
+                            HomeCubit.get(context).phoneGlobalKey.currentState!.validate() &&
+                            HomeCubit.get(context).ageGlobalKey.currentState!.validate())) {
                       KConstant.toast(KString.confirmAppointmentChooseGender);
                     }
                     return;
                   } else if (HomeCubit.get(context).bookForAnother &&
-                      (HomeCubit.get(context)
-                          .nameGlobalKey
-                          .currentState!
-                          .validate() ||
-                          HomeCubit.get(context)
-                              .phoneGlobalKey
-                              .currentState!
-                              .validate() ||
-                          HomeCubit.get(context)
-                              .ageGlobalKey
-                              .currentState!
-                              .validate() ||
+                      (HomeCubit.get(context).nameGlobalKey.currentState!.validate() ||
+                          HomeCubit.get(context).phoneGlobalKey.currentState!.validate() ||
+                          HomeCubit.get(context).ageGlobalKey.currentState!.validate() ||
                           HomeCubit.get(context).gender != null)) {
                     FocusScope.of(context).unfocus();
                     HomeCubit.get(context).nameGlobalKey.currentState!.save;

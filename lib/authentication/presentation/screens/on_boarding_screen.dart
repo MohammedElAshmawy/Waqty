@@ -4,6 +4,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:percent_indicator/circular_percent_indicator.dart';
 import 'package:wqty/authentication/presentation/controller/authentication_cubit.dart';
+import 'package:wqty/core/services/cache_helper.dart';
 import 'package:wqty/core/theme/app_colors/app_colors_white_theme.dart';
 import 'package:wqty/core/utils/app_strings.dart';
 import 'package:wqty/core/utils/app_constant.dart';
@@ -106,7 +107,7 @@ class OnBoardingScreen extends StatelessWidget {
   GestureDetector skipFromPageView(BuildContext context) {
     return GestureDetector(
       onTap: () {
-        KConstant.setDataInShared(key: "boarding", value: false);
+        CacheHelper.setDataInShared(key: "boarding", value: false);
         KConstant.navigateReplacementToNextScreen(
             context, const BoardingScreen());
       },

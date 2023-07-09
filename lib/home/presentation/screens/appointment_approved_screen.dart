@@ -100,7 +100,7 @@ class AppointmentApprovedScreen extends StatelessWidget {
               if(newAppointmentId != null){
                 ScheduleCubit.get(context).cancelSchedule(newAppointmentId!);
               }
-              HomeCubit.get(context).clearAppointmentData();
+              // HomeCubit.get(context).clearAppointmentData();
               Navigator.of(context).popUntil((route) => route.isFirst);
             }),
       ),

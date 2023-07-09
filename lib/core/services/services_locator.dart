@@ -1,5 +1,4 @@
 import 'package:get_it/get_it.dart';
-import 'package:shared_preferences/shared_preferences.dart';
 import 'package:wqty/authentication/data/data_source/authentication_data_source.dart';
 import 'package:wqty/authentication/data/repository/authentication_repository.dart';
 import 'package:wqty/authentication/domain/repository/base_authentication_repository.dart';
@@ -51,7 +50,7 @@ import '../../setting/data/repository/setting_repository.dart';
 final getIt = GetIt.instance;
 
 class ServicesLocator {
-  Future<void> init()async{
+  void init(){
     ///
     getIt.registerFactory<AuthenticationCubit>(
             () => AuthenticationCubit(getIt(),getIt(),getIt(),getIt(),getIt(),getIt()));
@@ -146,7 +145,7 @@ class ServicesLocator {
 
 
 
-    getIt.registerSingletonAsync<SharedPreferences>(()async =>await SharedPreferences.getInstance());
+    // getIt.registerSingletonAsync<SharedPreferences>(()async =>await SharedPreferences.getInstance());
 
   }
 }

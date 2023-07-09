@@ -276,6 +276,7 @@ class MakeAppointmentScreen extends StatelessWidget {
                 ? slotsContainer(context, item[index].timeFrom, null)
                 : InkWell(
                 onTap: () {
+                  print(HomeCubit.get(context).choseSlotId(item[index].slotId));
                   HomeCubit.get(context).choseTime(item[index].timeFrom,item[index].timeTo);
                   HomeCubit.get(context).choseSlotId(item[index].slotId);
                 },

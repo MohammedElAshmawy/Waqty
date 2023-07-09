@@ -5,7 +5,8 @@ import 'package:geocoding/geocoding.dart';
 import 'package:intl/intl.dart';
 import 'package:toast/toast.dart';
 import 'package:url_launcher/url_launcher.dart';
-import 'package:wqty/core/services/services_Locator.dart';
+import 'package:wqty/core/services/cache_helper.dart';
+import 'package:wqty/core/services/services_locator.dart';
 import 'package:wqty/core/theme/app_colors/app_colors_white_theme.dart';
 import 'package:wqty/home/presentation/screens/home_screen_body.dart';
 import 'package:wqty/home/presentation/widgets/home_app_bar.dart';
@@ -71,7 +72,7 @@ class KConstant {
       description: KString.onBoarding3Description,
     ),
   ];
-  static String userName = getDataFromShared(key: "name")??"";
+  static String userName = CacheHelper.getStringDataFromShared("name")??"";
 
   static String getTimeOfDay(int hour) {
     if (hour >= 3 && hour < 12) {
@@ -229,34 +230,29 @@ class KConstant {
     return formatter.format(DateTime.parse(date));
   }
 
-
-  static Future<bool> setDataInShared(
-      {required String key, required dynamic value}) async {
-    if (value is int) {
-      return getIt.getAsync<SharedPreferences>().then((data) {
-        return data.setInt(key,value);
-      });
-    }
-    if (value is String) {
-      return getIt.getAsync<SharedPreferences>().then((data) {
-        return data.setString(key,value);
-      });    }
-    if (value is bool) {
-      return getIt.getAsync<SharedPreferences>().then((data) {
-        return data.setBool(key,value);
-      });    }
-    return getIt.getAsync<SharedPreferences>().then((data) {
-      return data.setDouble(key,value);
-    });  }
-
-  static dynamic getDataFromShared({required String key}){
-    return getIt<SharedPreferences>().get(key);
-  }
-
-  static  dynamic deleteDataFromShared({required String key})  {
-    return getIt<SharedPreferences>().remove(key);
-
-  }
+//
+//
+//   static dynamic getDataFromShared({required String key})async{
+//     SharedPreferences prefs = await SharedPreferences.getInstance();
+//     return
+//     prefs.getString(key);
+//
+// // Read an int value
+//     int? intValue = prefs.getInt('key');
+//
+// // Read a double value
+//     double? doubleValue = prefs.getDouble('key');
+//
+// // Read a bool value
+//     bool? boolValue = prefs.getBool('key');
+//     return
+//   }
+//
+//   static  dynamic deleteDataFromShared({required String key})  {
+//
+//     return getIt<SharedPreferences>().remove(key);
+//
+//   }
 
 }
 
