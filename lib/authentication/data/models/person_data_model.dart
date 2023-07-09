@@ -9,6 +9,7 @@ class PersonDataModel extends PersonData {
     required super.countryCode,
     required super.gender,
     required super.phone,
+    required super.image,
     required super.token,
   });
 
@@ -20,6 +21,7 @@ class PersonDataModel extends PersonData {
         countryCode: json["country_code"],
         gender: json["gender"].toString(),
         phone: json["phone"],
+        image: json['avtar'],
         token: TokenModel.fromJson(json["token"]),
       );
 }

@@ -124,6 +124,7 @@ class SettingBodyScreen extends StatelessWidget {
           onPressed: (){
             KConstant.deleteDataFromShared(key: "token");
             KConstant.deleteDataFromShared(key: "name");
+            KConstant.deleteDataFromShared(key: "image");
             KConstant.userName="";
             KString.address="";
             KConstant.navigateReplacementToNextScreen(context, const BoardingScreen());

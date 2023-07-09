@@ -4,6 +4,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:toast/toast.dart';
 import 'package:wqty/core/services/check_network.dart';
+import 'package:wqty/core/utils/api_constant.dart';
 import 'package:wqty/core/utils/app_constant.dart';
 import 'package:wqty/core/widgets/error_widget.dart';
 import 'package:wqty/setting/presentation/controller/setting_cubit.dart';
@@ -158,6 +159,7 @@ class AccountInfoScreen extends StatelessWidget {
     return TextButton(
         onPressed: () {
           SettingCubit.get(context).pickFile();
+
         },
         child: Text(KString.uploadImage,
             style: GoogleFonts.ibmPlexSansKr().copyWith(
@@ -273,7 +275,16 @@ class AccountInfoScreen extends StatelessWidget {
           return false;
         }
       },
-      listener: (context, state) {},
+      listener: (context, state) {
+        print("asssssss");
+        print(SettingCubit.get(context).fileToDisplay);
+        if(state is UpdateProfileSuccessState ){
+          if( SettingCubit.get(context).fileToDisplay != null)
+          print("doneeeeee");
+          print(SettingCubit.get(context).fileToDisplay!.path);
+          KConstant.setDataInShared(key: "key", value: SettingCubit.get(context).fileToDisplay!.path.toString());
+        }
+      },
       builder: (context, state) {
         return Align(
           alignment: Alignment.bottomCenter,
