@@ -86,7 +86,7 @@ class AccountInfoScreen extends StatelessWidget {
                             saveButton(context),
                           ],
                         )
-                      : const ErrorShape();
+                      :  const ErrorShape();
             },
           ),
         ),
@@ -245,7 +245,10 @@ class AccountInfoScreen extends StatelessWidget {
   BlocConsumer<SettingCubit, SettingStates> saveButton(BuildContext context) {
     return BlocConsumer<SettingCubit, SettingStates>(
       buildWhen: (previous, current) {
-        if (current is PickFileSuccessState || current is ChangeSettingState) {
+        if (current is PickFileSuccessState || current is ChangeSettingState ||
+            current is UpdateProfileLoadingState ||current is  UpdateProfileSuccessState ||
+            current is UpdateProfileErrorState ||current is  UpdateProfileCatchErrorState
+        ) {
           return true;
         } else {
           return false;
@@ -269,7 +272,7 @@ class AccountInfoScreen extends StatelessWidget {
                 state: (SettingCubit.get(context).fileToDisplay == null &&
                         SettingCubit.get(context).nameTextEditingController.text.isEmpty &&
                         SettingCubit.get(context).emailTextEditingController.text.isEmpty &&
-                        SettingCubit.get(context).phoneTextEditingController.text.isEmpty)
+                        SettingCubit.get(context).phoneTextEditingController.text.isEmpty)||(state is UpdateProfileLoadingState)
                     ? "OnLoadingState"
                     : "notOnLoadingState",
                 child: const Text(KString.save),
@@ -284,8 +287,11 @@ class AccountInfoScreen extends StatelessWidget {
                             SettingCubit.get(context).phoneTextEditingController.text.isEmpty)) {
                       return;
                     }
-                    SettingCubit.get(context).updateProfile();
+                    print(12);
+                    await  SettingCubit.get(context).updateProfile();
+
                     Navigator.of(context).pop();
+                    print(34);
                     SettingCubit.get(context).getAccountInfo();
                   }else{
                     KConstant.toast(KString.errorToast);

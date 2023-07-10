@@ -20,6 +20,7 @@ class SettingRepository extends BaseSettingRepository {
   @override
   Future<Either<Failure, AccountInformationResponseModel>> getUserData() async {
     try {
+      print(baseSettingRemoteDataSource.getUserData());
       return await baseSettingRemoteDataSource.getUserData();
     } on ServerException catch (failure) {
       return left(

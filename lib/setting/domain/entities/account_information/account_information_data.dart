@@ -7,7 +7,7 @@ class AccountInformationData extends Equatable {
   final String email;
   final String phone;
   final String? address;
-  final int gender;
+  final int? gender;
 
   const AccountInformationData({
     required this.id,

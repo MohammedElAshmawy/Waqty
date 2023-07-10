@@ -222,6 +222,11 @@ class HomeBodyScreen extends StatelessWidget {
         const Spacer(),
         InkWell(
           onTap: () {
+            if(MyConnectivity.isOnline()){
+
+            }else{
+              KConstant.toast(KString.errorToast);
+            }
             BottomNavBarCubit.get(context).changeIndex(1);
           },
           child: Text(

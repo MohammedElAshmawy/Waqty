@@ -392,6 +392,7 @@ class AppointmentConfirmation extends StatelessWidget {
           listener: (context, state) {
 
             if (state is OnAddAppointmentSuccessState){
+              HomeCubit.get(context).clearAppointmentData();
               Navigator.pushAndRemoveUntil(
                   context,
                   MaterialPageRoute(

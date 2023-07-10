@@ -1,10 +1,14 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:wqty/core/services/cache_helper.dart';
 import 'package:wqty/core/services/check_network.dart';
 import 'package:wqty/core/theme/app_colors/app_colors_white_theme.dart';
 import 'package:wqty/core/utils/app_constant.dart';
 import 'package:wqty/core/utils/app_strings.dart';
+import 'package:wqty/home/presentation/controller/cuibit/bottom_nav_bar_cubit.dart';
+import 'package:wqty/home/presentation/controller/state/bottom_nav_bar_state.dart';
+import 'package:wqty/setting/presentation/controller/setting_cubit.dart';
 import 'package:wqty/setting/presentation/screens/account_info_screen.dart';
 
 class AppBarHome extends StatelessWidget implements PreferredSizeWidget {
@@ -127,25 +131,35 @@ class AppBarHome extends StatelessWidget implements PreferredSizeWidget {
     return InkWell(
       onTap: (){
         if(MyConnectivity.isOnline()){
-          // SettingCubit.get(context).clearProfileData();
-          // SettingCubit.get(context).getAccountInfo();
+          SettingCubit.get(context).clearProfileData();
+          SettingCubit.get(context).getAccountInfo();
           KConstant.navigateToNextScreen(context,const AccountInfoScreen());
         }else{
           KConstant.toast(KString.errorToast);
         }
       },
-      child: Container(
-        width: 40.r,
-        height: 40.r,
-        decoration: BoxDecoration(
-          color: KColors.greyColorWithNoOpacity.withOpacity(.5),
-          borderRadius: BorderRadius.circular(20.r),
-          image: CacheHelper.getStringDataFromShared("image") ==null?null:DecorationImage(
-            image: NetworkImage(CacheHelper.getStringDataFromShared("image")!,
-            ),
-            fit: BoxFit.fitWidth,
-          )
-        ),
+      child: BlocConsumer<BottomNavBarCubit, BottomNavBarState>(
+        buildWhen: (previous, current) {
+          return current is OnBottomNavBarChangedState;
+        },
+        listener: (context, state) {},
+        builder: (context, state) {
+          return Container(
+            width: 40.r,
+            height: 40.r,
+            decoration: BoxDecoration(
+                color: KColors.greyColorWithNoOpacity.withOpacity(.5),
+                borderRadius: BorderRadius.circular(20.r),
+                image: CacheHelper.getStringDataFromShared("image") == null
+                    ? null
+                    : DecorationImage(
+                        image: NetworkImage(
+                          CacheHelper.getStringDataFromShared("image")!,
+                        ),
+                        fit: BoxFit.fitWidth,
+                      )),
+          );
+        },
       ),
     );
   }

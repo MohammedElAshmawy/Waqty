@@ -9,31 +9,28 @@ class ErrorShape extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-   MediaQueryData queryData= MediaQuery.of(context);
-    return Padding(
-      padding: EdgeInsets.symmetric(horizontal: 24.0.w),
-      child: Stack(
-        alignment: Alignment.bottomCenter,
+    MediaQueryData queryData = MediaQuery.of(context);
+    return SingleChildScrollView(
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              const Spacer(),
-              errorImage(context),
-              SizedBox(
-                height: queryData.size.height*.03,
-              ),
-              errorText(context),
-              SizedBox(
-                height:queryData.size.height*.03,
-              ),
-              checkConnectionText(context),
-              const Spacer(),
-
-              SizedBox(
-                height: queryData.size.height*.03,
-              ),
-            ],
+          SizedBox(
+            height: queryData.size.height * .2,
+          ),
+          errorImage(context),
+          SizedBox(
+            height: queryData.size.height * .03,
+          ),
+          errorText(context),
+          SizedBox(
+            height: queryData.size.height * .03,
+          ),
+          checkConnectionText(context),
+          SizedBox(
+            height: queryData.size.height * .04,
+          ),
+          SizedBox(
+            height: queryData.size.height * .2,
           ),
           button(context),
         ],
@@ -42,12 +39,9 @@ class ErrorShape extends StatelessWidget {
   }
 
   Widget errorImage(BuildContext context) {
-    return Expanded(
-      flex: 1,
-      child: Image.asset(
-        KString.errorImage,
-        fit: BoxFit.fitWidth,
-      ),
+    return Image.asset(
+      KString.errorImage,
+      fit: BoxFit.fitWidth,
     );
   }
 
@@ -76,7 +70,8 @@ class ErrorShape extends StatelessWidget {
     return Align(
       alignment: Alignment.bottomCenter,
       child: Padding(
-        padding:  EdgeInsets.only(bottom:MediaQuery.of(context).size.height*.03),
+        padding:
+            EdgeInsets.only(bottom: MediaQuery.of(context).size.height * .03),
         child: Button(
             state: "",
             child: const Text(

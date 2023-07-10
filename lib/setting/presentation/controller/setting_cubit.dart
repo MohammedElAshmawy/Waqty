@@ -82,8 +82,10 @@ class SettingCubit extends Cubit<SettingStates>{
     getUserDtaUseCase.call(const NoParameter()).
     then((value) {
       value.fold((l) {
+        print("done 1");
         emit(GetAccountInfoErrorState(l.message));
       }, (r) {
+        print("done2");
         userData=r;
         CacheHelper.setDataInShared(
             key: "image",
@@ -92,13 +94,14 @@ class SettingCubit extends Cubit<SettingStates>{
         emit(GetAccountInfoSuccessState());
       });
     }).catchError((error){
+      print("done3");
       emit(GetAccountInfoOnCatchErrorState());
     });
   }
 
-  updateProfile(){
+  updateProfile()async{
     emit(UpdateProfileLoadingState());
-    updateProfileUseCase(UpdateProfileParameter(
+    await  updateProfileUseCase(UpdateProfileParameter(
       name: nameTextEditingController.text.isEmpty
           ? null
           : nameTextEditingController.text,

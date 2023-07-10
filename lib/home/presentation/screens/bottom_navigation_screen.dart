@@ -14,6 +14,7 @@ import 'package:wqty/home/presentation/controller/cuibit/home_cubit.dart';
 import 'package:wqty/home/presentation/controller/state/bottom_nav_bar_state.dart';
 import 'package:wqty/nearby/presentation/controller/cubit/nearby_cubit.dart';
 import 'package:wqty/schedule/presentation/controller/cuibit/schedule_cubit.dart';
+import 'package:wqty/setting/presentation/controller/setting_cubit.dart';
 ///
 ///
 ///
@@ -58,11 +59,14 @@ class BottomNavigationScreen extends StatelessWidget {
                   HomeCubit.get(context).getCategories();
                   HomeCubit.get(context).lastAppointment();
                   HomeCubit.get(context).getPopularProviders();
+                  SettingCubit.get(context).getAccountInfo();
                 }if(index ==1 ){
                   ScheduleCubit.get(context).changeStateOfAppointment(0);
                   ScheduleCubit.get(context).getAllSchedules();
                 }if(index ==2 ){
                   NearbyCubit.get(context).searchTextController.clear();
+                }if(index ==3){
+                  SettingCubit.get(context).getAccountInfo();
                 }
                 BottomNavBarCubit.get(context).changeIndex(index);
               }else{
