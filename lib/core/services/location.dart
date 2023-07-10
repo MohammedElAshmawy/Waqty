@@ -1,6 +1,5 @@
 import 'package:geolocator/geolocator.dart';
 import 'package:wqty/core/services/cache_helper.dart';
-import 'package:wqty/core/utils/app_constant.dart';
 
 class YourLocation{
 

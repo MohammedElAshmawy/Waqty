@@ -29,9 +29,7 @@ Future<void> main() async {
   print(CacheHelper.getStringDataFromShared("token"));
   print(CacheHelper.getStringDataFromShared("name"));
   print(CacheHelper.getStringDataFromShared("image"));
-
   await YourLocation.getLocation();
-
    await KConstant.getLocationFromCoordinates(
        CacheHelper.getDoubleDataFromShared("latitude")??0,
        CacheHelper.getDoubleDataFromShared("longitude")??0);
