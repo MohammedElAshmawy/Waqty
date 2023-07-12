@@ -272,7 +272,8 @@ class AccountInfoScreen extends StatelessWidget {
                 state: (SettingCubit.get(context).fileToDisplay == null &&
                         SettingCubit.get(context).nameTextEditingController.text.isEmpty &&
                         SettingCubit.get(context).emailTextEditingController.text.isEmpty &&
-                        SettingCubit.get(context).phoneTextEditingController.text.isEmpty)||(state is UpdateProfileLoadingState)
+                        SettingCubit.get(context).phoneTextEditingController.text.isEmpty)||
+                    (state is UpdateProfileLoadingState)
                     ? "OnLoadingState"
                     : "notOnLoadingState",
                 child: const Text(KString.save),

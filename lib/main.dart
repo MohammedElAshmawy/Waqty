@@ -5,14 +5,12 @@ import 'package:wqty/authentication/presentation/controller/authentication_cubit
 import 'package:wqty/authentication/presentation/controller/observer.dart';
 import 'package:wqty/authentication/presentation/screens/splash_screen.dart';
 import 'package:wqty/core/services/cache_helper.dart';
-
 import 'package:wqty/core/services/check_network.dart';
 import 'package:wqty/core/services/location.dart';
 import 'package:wqty/core/services/services_locator.dart';
 import 'package:wqty/core/theme/theme_data/theme_data_white_theme.dart';
 import 'package:wqty/core/utils/app_constant.dart';
 import 'package:wqty/core/utils/app_strings.dart';
-
 import 'package:wqty/home/presentation/controller/cuibit/bottom_nav_bar_cubit.dart';
 import 'package:wqty/home/presentation/controller/cuibit/home_cubit.dart';
 import 'package:wqty/nearby/presentation/controller/cubit/nearby_cubit.dart';
