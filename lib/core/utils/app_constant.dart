@@ -5,20 +5,20 @@ import 'package:geocoding/geocoding.dart';
 import 'package:intl/intl.dart';
 import 'package:toast/toast.dart';
 import 'package:url_launcher/url_launcher.dart';
+import 'package:wqty/core/utils/app_colors_white_theme.dart';
 import 'package:wqty/core/services/cache_helper.dart';
 import 'package:wqty/core/services/services_locator.dart';
-import 'package:wqty/core/theme/app_colors/app_colors_white_theme.dart';
-import 'package:wqty/home/presentation/screens/home_screen_body.dart';
-import 'package:wqty/home/presentation/widgets/home_app_bar.dart';
-import 'package:wqty/nearby/presentation/screens/nearby_screen_body.dart';
-import 'package:wqty/nearby/presentation/widgets/appBar_nearby.dart';
-import 'package:wqty/schedule/presentation/screens/schedule_screen_body.dart';
+import 'package:wqty/features/authentication/presentation/widgets/custom_on_boarding.dart';
+import 'package:wqty/features/home/presentation/screens/home_screen_body.dart';
+import 'package:wqty/features/home/presentation/widgets/home_app_bar.dart';
+import 'package:wqty/features/nearby/presentation/screens/nearby_screen_body.dart';
+import 'package:wqty/features/nearby/presentation/widgets/appBar_nearby.dart';
+import 'package:wqty/features/schedule/presentation/screens/schedule_screen_body.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:wqty/schedule/presentation/widgets/schedule_app_bar.dart';
-import 'package:wqty/setting/presentation/widgets/setting_app_bar.dart';
+import 'package:wqty/features/schedule/presentation/widgets/schedule_app_bar.dart';
+import 'package:wqty/features/setting/presentation/screens/setting_body_screen.dart';
+import 'package:wqty/features/setting/presentation/widgets/setting_app_bar.dart';
 
-import '../../Authentication/presentation/Widgets/custom_on_boarding.dart';
-import '../../setting/presentation/screens/setting_body_screen.dart';
 import 'app_strings.dart';
 
 
@@ -156,18 +156,18 @@ class KConstant {
     NearbyScreen(),
     SettingBodyScreen(),
   ];
-  static List<String> bottomNavBarLabelsList = const [
-    KString.bottomNavigationHome,
-    KString.bottomNavigationSchedule,
-    KString.bottomNavigationNearby,
-    KString.bottomNavigationSettings
-  ];
-  static List<IconData> bottomNavBarIconsList = const [
-    Icons.home,
-    Icons.calendar_month,
-    Icons.location_on,
-    Icons.settings
-  ];
+  // static List<String> bottomNavBarLabelsList = const [
+  //   KString.bottomNavigationHome,
+  //   KString.bottomNavigationSchedule,
+  //   KString.bottomNavigationNearby,
+  //   KString.bottomNavigationSettings
+  // ];
+  // static List<IconData> bottomNavBarIconsList = const [
+  //   Icons.home,
+  //   Icons.calendar_month,
+  //   Icons.location_on,
+  //   Icons.settings
+  // ];
   static List<TabItem> bottomNavBarItemsList = const[
     TabItem(
       icon: Icons.home,

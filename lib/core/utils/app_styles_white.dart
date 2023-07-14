@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:wqty/core/theme/app_colors/app_colors_white_theme.dart';
+import 'package:wqty/core/utils/app_colors_white_theme.dart';
 
 class KStyles {
   static TextStyle bold = GoogleFonts.inter(

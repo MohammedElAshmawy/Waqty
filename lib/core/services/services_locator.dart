@@ -1,51 +1,50 @@
 import 'package:get_it/get_it.dart';
-import 'package:wqty/authentication/data/data_source/authentication_data_source.dart';
-import 'package:wqty/authentication/data/repository/authentication_repository.dart';
-import 'package:wqty/authentication/domain/repository/base_authentication_repository.dart';
-import 'package:wqty/authentication/domain/use_cases/login_use_case.dart';
-import 'package:wqty/authentication/domain/use_cases/forget_password_or_recent_code_use_case.dart';
-import 'package:wqty/authentication/domain/use_cases/gender_use_case.dart';
-import 'package:wqty/authentication/domain/use_cases/register_use_case.dart';
-import 'package:wqty/authentication/domain/use_cases/reser_password_use_case.dart';
-import 'package:wqty/authentication/domain/use_cases/verify_code_use_case.dart';
-import 'package:wqty/authentication/presentation/controller/authentication_cubit.dart';
-import 'package:wqty/home/data/data_source/home_data_source.dart';
-import 'package:wqty/home/data/repository/home_repository.dart';
-import 'package:wqty/home/domain/repository/base_home_repository.dart';
-import 'package:wqty/home/domain/use_cases/add_appointment_use_case.dart';
-import 'package:wqty/home/domain/use_cases/add_review_use_case.dart';
-import 'package:wqty/home/domain/use_cases/categories_use_case.dart';
-import 'package:wqty/home/domain/use_cases/get_provider_times_use_case.dart';
-import 'package:wqty/home/domain/use_cases/last_appointment_use_case.dart';
-import 'package:wqty/home/domain/use_cases/popular_provider_use_case.dart';
-import 'package:wqty/home/domain/use_cases/provider_details_use_case.dart';
-import 'package:wqty/home/domain/use_cases/providers_use_case.dart';
-import 'package:wqty/home/domain/use_cases/search_use_case.dart';
-import 'package:wqty/home/domain/use_cases/sub_categories_use_case.dart';
-import 'package:wqty/home/presentation/controller/cuibit/bottom_nav_bar_cubit.dart';
-import 'package:wqty/home/presentation/controller/cuibit/home_cubit.dart';
-import 'package:wqty/nearby/data/data_source/nearby_remote_data_source.dart';
-import 'package:wqty/nearby/data/repository/nearby_repository.dart';
-import 'package:wqty/nearby/domain/repository/base_nearby_repository.dart';
-import 'package:wqty/nearby/domain/use_cases/search_Location_use_case.dart';
-import 'package:wqty/nearby/presentation/controller/cubit/nearby_cubit.dart';
-import 'package:wqty/schedule/data/data_source/schedule_data_source.dart';
-import 'package:wqty/schedule/data/repository/schedule_repository.dart';
-import 'package:wqty/schedule/domain/repository/base_schedule_repository.dart';
-import 'package:wqty/schedule/domain/use_cases/cancel_schedule_use_case.dart';
-import 'package:wqty/schedule/domain/use_cases/get_all_schedules_use_case.dart';
-import 'package:wqty/schedule/domain/use_cases/get_schedule_by_id_use_case.dart';
-import 'package:wqty/schedule/presentation/controller/cuibit/schedule_cubit.dart';
-import 'package:wqty/setting/domain/use_cases/get_review_data_usecase.dart';
-import 'package:wqty/setting/domain/use_cases/send_feedback_usecase.dart';
-import 'package:wqty/setting/presentation/controller/setting_cubit.dart';
-
-import '../../setting/data/data_source/setting_remote_data_sourece.dart';
-import '../../setting/domain/repository/base_setting_repository.dart';
-import '../../setting/domain/use_cases/account_information_use_case.dart';
-import '../../setting/domain/use_cases/update_password_usecase.dart';
-import '../../setting/domain/use_cases/update_profile_use_case.dart';
-import '../../setting/data/repository/setting_repository.dart';
+import 'package:wqty/features/authentication/data/data_source/authentication_data_source.dart';
+import 'package:wqty/features/authentication/data/repository/authentication_repository.dart';
+import 'package:wqty/features/authentication/domain/repository/base_authentication_repository.dart';
+import 'package:wqty/features/authentication/domain/use_cases/forget_password_or_recent_code_use_case.dart';
+import 'package:wqty/features/authentication/domain/use_cases/gender_use_case.dart';
+import 'package:wqty/features/authentication/domain/use_cases/login_use_case.dart';
+import 'package:wqty/features/authentication/domain/use_cases/register_use_case.dart';
+import 'package:wqty/features/authentication/domain/use_cases/reser_password_use_case.dart';
+import 'package:wqty/features/authentication/domain/use_cases/verify_code_use_case.dart';
+import 'package:wqty/features/authentication/presentation/controller/authentication_cubit.dart';
+import 'package:wqty/features/home/data/data_source/home_data_source.dart';
+import 'package:wqty/features/home/data/repository/home_repository.dart';
+import 'package:wqty/features/home/domain/repository/base_home_repository.dart';
+import 'package:wqty/features/home/domain/use_cases/add_appointment_use_case.dart';
+import 'package:wqty/features/home/domain/use_cases/add_review_use_case.dart';
+import 'package:wqty/features/home/domain/use_cases/categories_use_case.dart';
+import 'package:wqty/features/home/domain/use_cases/get_provider_times_use_case.dart';
+import 'package:wqty/features/home/domain/use_cases/last_appointment_use_case.dart';
+import 'package:wqty/features/home/domain/use_cases/popular_provider_use_case.dart';
+import 'package:wqty/features/home/domain/use_cases/provider_details_use_case.dart';
+import 'package:wqty/features/home/domain/use_cases/providers_use_case.dart';
+import 'package:wqty/features/home/domain/use_cases/search_use_case.dart';
+import 'package:wqty/features/home/domain/use_cases/sub_categories_use_case.dart';
+import 'package:wqty/features/home/presentation/controller/cubit/bottom_nav_bar_cubit.dart';
+import 'package:wqty/features/home/presentation/controller/cubit/home_cubit.dart';
+import 'package:wqty/features/nearby/data/data_source/nearby_remote_data_source.dart';
+import 'package:wqty/features/nearby/data/repository/nearby_repository.dart';
+import 'package:wqty/features/nearby/domain/repository/base_nearby_repository.dart';
+import 'package:wqty/features/nearby/domain/use_cases/search_Location_use_case.dart';
+import 'package:wqty/features/nearby/presentation/controller/cubit/nearby_cubit.dart';
+import 'package:wqty/features/schedule/data/data_source/schedule_data_source.dart';
+import 'package:wqty/features/schedule/data/repository/schedule_repository.dart';
+import 'package:wqty/features/schedule/domain/repository/base_schedule_repository.dart';
+import 'package:wqty/features/schedule/domain/use_cases/cancel_schedule_use_case.dart';
+import 'package:wqty/features/schedule/domain/use_cases/get_all_schedules_use_case.dart';
+import 'package:wqty/features/schedule/domain/use_cases/get_schedule_by_id_use_case.dart';
+import 'package:wqty/features/schedule/presentation/controller/cubit/schedule_cubit.dart';
+import 'package:wqty/features/setting/data/data_source/setting_remote_data_sourece.dart';
+import 'package:wqty/features/setting/data/repository/setting_repository.dart';
+import 'package:wqty/features/setting/domain/repository/base_setting_repository.dart';
+import 'package:wqty/features/setting/domain/use_cases/account_information_use_case.dart';
+import 'package:wqty/features/setting/domain/use_cases/get_review_data_usecase.dart';
+import 'package:wqty/features/setting/domain/use_cases/send_feedback_usecase.dart';
+import 'package:wqty/features/setting/domain/use_cases/update_password_usecase.dart';
+import 'package:wqty/features/setting/domain/use_cases/update_profile_use_case.dart';
+import 'package:wqty/features/setting/presentation/controller/setting_cubit.dart';
 
 final getIt = GetIt.instance;
 
@@ -142,10 +141,6 @@ class ServicesLocator {
     getIt.registerLazySingleton<SendFeedBackUseCase>(() => SendFeedBackUseCase(getIt()));
     getIt.registerLazySingleton<GetReviewDataUseCase>(() => GetReviewDataUseCase(getIt()));
 
-
-
-
-    // getIt.registerSingletonAsync<SharedPreferences>(()async =>await SharedPreferences.getInstance());
 
   }
 }

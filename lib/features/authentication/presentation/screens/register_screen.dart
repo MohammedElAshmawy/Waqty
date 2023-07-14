@@ -1,0 +1,281 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:toast/toast.dart';
+import 'package:wqty/features/Authentication/presentation/Screens/sign_in_screen.dart';
+import 'package:wqty/core/utils/app_colors_white_theme.dart';
+import 'package:wqty/core/utils/app_strings.dart';
+import 'package:wqty/features/authentication/presentation/controller/authentication_cubit.dart';
+import 'package:wqty/core/network/errors_screen/error_screen.dart';
+import 'package:wqty/core/services/cache_helper.dart';
+import 'package:wqty/core/services/check_network.dart';
+import 'package:wqty/core/utils/app_constant.dart';
+
+import 'package:wqty/core/widgets/text_field.dart';
+import 'package:wqty/features/home/presentation/controller/cubit/bottom_nav_bar_cubit.dart';
+import '../Widgets/app_bar_authentication.dart';
+import '../Widgets/button.dart';
+import '../widgets/text_span_have_account.dart';
+import 'gender_screen.dart';
+
+class RegisterScreen extends StatelessWidget {
+   const RegisterScreen({Key? key}) : super(key: key);
+  @override
+  Widget build(BuildContext context) {
+    MediaQueryData queryData=MediaQuery.of(context);
+    ToastContext().init(context);
+
+    return Scaffold(
+        backgroundColor: KColors.backgroundColor,
+        appBar: const AppBarAuthentication(),
+      body:Padding(
+        padding: EdgeInsets.symmetric(horizontal: 24.w),
+        child: SingleChildScrollView(
+          physics: const BouncingScrollPhysics(),
+          child: Stack(
+            alignment: Alignment.bottomCenter,
+            children: [
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  SizedBox(height: queryData.size.height*.05),
+                  title(context),
+                  SizedBox(height: queryData.size.height*.005),
+                  text(context),
+                  SizedBox(height: queryData.size.height*.04),
+                  firstNameAndLastName(context),
+                  SizedBox(height: 10.h),
+                  emailTextField(context),
+                  SizedBox(height: 10.h),
+                  codeAndPhone(context),
+                  SizedBox(height: 10.h),
+                  passwordField(),
+                  SizedBox(height: queryData.size.height*.04),
+                  nextButton(context),
+                  SizedBox(height: queryData.size.height*.28),
+                ],
+              ),
+              methodTextSpanHaveAccountOrSignIn(context),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+   Text title(BuildContext context) {
+    return Text(
+      KString.registerScreenTitle,
+      style: Theme.of(context).textTheme.headlineLarge!.copyWith(
+            fontSize: MediaQuery.of(context).size.height > 500 ? 26.sp : 20.sp,
+            color: KColors.blackColorWithNotOpacity,
+          ),
+    );
+  }
+
+  Text text(BuildContext context) {
+    return Text(
+      KString.registerScreenText,
+      style: Theme.of(context).textTheme.headlineMedium!.copyWith(
+        fontSize: MediaQuery.of(context).size.height>500?26.sp:20.sp,
+      ),
+    );
+  }
+
+  Row firstNameAndLastName(context) {
+    return Row(
+      children: [
+        Expanded(
+          flex: 7,
+          child: TextFieldWidget(
+            formKey:
+            AuthenticationCubit.get(context).firstNameRegisterGlobalKey,
+            enumTextField: EnumTextField.firstName,
+            controller: AuthenticationCubit.get(context)
+                .firstNameEditingControllerRegister,
+            isCircularBoarder: true,
+          ),
+        ),
+         SizedBox(width: 10.w),
+        Expanded(
+          flex: 7,
+          child: TextFieldWidget(
+            formKey: AuthenticationCubit.get(context).lastNameRegisterGlobalKey,
+            enumTextField: EnumTextField.lastName,
+            controller: AuthenticationCubit.get(context)
+                .lastNameEditingControllerRegister,
+            isCircularBoarder: true,
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget emailTextField(context) {
+    return TextFieldWidget(
+      formKey: AuthenticationCubit.get(context).emailRegisterGlobalKey,
+      enumTextField: EnumTextField.email,
+      controller:
+      AuthenticationCubit.get(context).emailEditingControllerRegister,
+      isCircularBoarder: true,
+    );
+  }
+
+  Row codeAndPhone(context) {
+    return Row(
+      children: [
+        Expanded(
+          flex: 7,
+          child: TextFieldWidget(
+              formKey: AuthenticationCubit.get(context).codeRegisterGlobalKey,
+            enumTextField:  EnumTextField.stateCode,
+            isCircularBoarder: true,
+          ),
+        ),
+        SizedBox(width: 10.w),
+        Expanded(
+          flex: 25,
+          child: TextFieldWidget(
+            formKey: AuthenticationCubit.get(context).phoneRegisterGlobalKey,
+            enumTextField: EnumTextField.phone,
+            controller:
+            AuthenticationCubit.get(context).phoneEditingControllerRegister,
+            isCircularBoarder: true,
+          ),
+        ),
+      ],
+    );
+  }
+
+  BlocConsumer passwordField() {
+    return BlocConsumer<AuthenticationCubit, AuthenticationState>(
+      buildWhen: (previous,current){
+        if(current is OnObscureTextChangedRegisterState){
+          return true;
+        }else{
+          return false;
+        }
+      },
+      listener: (context, state) {},
+      builder: (context, state) {
+        return TextFieldWidget(
+          formKey: AuthenticationCubit.get(context).passwordRegisterGlobalKey,
+          enumTextField: EnumTextField.password,
+          controller: AuthenticationCubit.get(context)
+              .passwordEditingControllerRegister,
+          obscureText: AuthenticationCubit.get(context).obscureText[1],
+          functionVisibility: () => AuthenticationCubit.get(context)
+              .changeObscureText(register: true),
+          isCircularBoarder: true,
+        );
+      },
+    );
+  }
+
+  BlocConsumer nextButton(BuildContext context) {
+    return BlocConsumer<AuthenticationCubit, AuthenticationState>(
+      buildWhen: (previous, current) {
+        if (current is OnLoadingRegisterState ||
+            current is OnRegisterErrorState ||
+            current is OnRegisterSuccessState ||
+            current is OnRegisterCatchErrorState) {
+          return true;
+        } else {
+          return false;
+        }
+      },
+      listener: (context, state) async {
+        if (state is OnRegisterErrorState) {
+          KConstant.toast(state.errorMessage);
+        } else if (state is OnRegisterSuccessState) {
+          CacheHelper.setDataInShared(
+              key: 'token', value: state.data.user.token.accessToken);
+          CacheHelper.setDataInShared(
+              key: 'image', value: state.data.user.image);
+          CacheHelper.setDataInShared(
+              key: 'name', value: state.data.user.name.split(" ")[0]);
+          BottomNavBarCubit.get(context).changeIndex(0);
+          KConstant.navigateReplacementToNextScreen(context, const GenderScreen());
+        } else if (state is OnRegisterCatchErrorState) {
+          KConstant.navigateToNextScreen(context, const ErrorScreen());
+        }
+      },
+      builder: (context, state) {
+        return Center(
+          child: Button(
+              state: state is OnLoadingRegisterState
+                  ? "OnLoadingState"
+                  : "notOnLoadingState",
+              child: const Text(
+                KString.textNext,
+              ),
+              onPressed: () {
+                if (MyConnectivity.isOnline()) {
+                  if (!AuthenticationCubit.get(context)
+                          .firstNameRegisterGlobalKey
+                          .currentState!
+                          .validate() ||
+                      !AuthenticationCubit.get(context)
+                          .lastNameRegisterGlobalKey
+                          .currentState!
+                          .validate() ||
+                      !AuthenticationCubit.get(context)
+                          .emailRegisterGlobalKey
+                          .currentState!
+                          .validate() ||
+                      !AuthenticationCubit.get(context)
+                          .phoneRegisterGlobalKey
+                          .currentState!
+                          .validate() ||
+                      !AuthenticationCubit.get(context)
+                          .passwordRegisterGlobalKey
+                          .currentState!
+                          .validate()) {
+                    return;
+                  }
+                  FocusScope.of(context).unfocus();
+                  AuthenticationCubit.get(context)
+                      .firstNameRegisterGlobalKey
+                      .currentState!
+                      .save;
+                  AuthenticationCubit.get(context)
+                      .lastNameRegisterGlobalKey
+                      .currentState!
+                      .save;
+                  AuthenticationCubit.get(context)
+                      .emailRegisterGlobalKey
+                      .currentState!
+                      .save;
+                  AuthenticationCubit.get(context)
+                      .phoneRegisterGlobalKey
+                      .currentState!
+                      .save;
+                  AuthenticationCubit.get(context)
+                      .passwordRegisterGlobalKey
+                      .currentState!
+                      .save;
+                  AuthenticationCubit.get(context).register();
+                } else {
+                  KConstant.toast(KString.errorToast);
+                }
+              }),
+        );
+      },
+    );
+  }
+
+   Padding methodTextSpanHaveAccountOrSignIn(BuildContext context) {
+     return Padding(
+       padding: EdgeInsets.only(bottom:MediaQuery.of(context).size.height*.03),
+       child: TextSpanHaveAccount(
+         baseText: KString.registerHaveAccount,
+         otherText: KString.textSignIn,
+         onPressed: () => KConstant.navigateReplacementToNextScreen(
+           context,
+           const SignInScreen(),
+         ),
+       ),
+     );
+   }
+
+}

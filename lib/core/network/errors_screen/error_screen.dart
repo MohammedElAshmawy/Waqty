@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:wqty/core/theme/app_colors/app_colors_white_theme.dart';
+import 'package:wqty/core/utils/app_colors_white_theme.dart';
 import 'package:wqty/core/widgets/error_widget.dart';
 
 class ErrorScreen extends StatelessWidget {
