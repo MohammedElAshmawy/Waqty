@@ -28,21 +28,21 @@ class SettingBodyScreen extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             SizedBox(height: 30.h,),
-            settingHeaderText(context,KString.appRelated),
+            settingHeaderText(context,AppStrings.appRelated),
             SizedBox(height: 20.h,),
-            settingPropertiesRow(context,KString.allReviews,(){
+            settingPropertiesRow(context,AppStrings.allReviews,(){
               if(MyConnectivity.isOnline()){
                 SettingCubit.get(context).getReviewData();
                 KConstant.navigateToNextScreen(context, const AppReviewsScreen());
               }else{
-                KConstant.toast(KString.errorToast);
+                KConstant.toast(AppStrings.errorToast);
               }
 
             }),
             SizedBox(height: 10.h,),
             separator(context),
             SizedBox(height: 10.h,),
-            settingPropertiesRow(context,KString.giveUsFeedback,(){
+            settingPropertiesRow(context,AppStrings.giveUsFeedback,(){
               SettingCubit.get(context).clearFeedBack();
              KConstant.navigateToNextScreen(context,const FeedbackScreen());
             }),
@@ -54,15 +54,15 @@ class SettingBodyScreen extends StatelessWidget {
             // SizedBox(height: 10.h,),
             // separator(context),
             SizedBox(height: 20.h,),
-            settingHeaderText(context,KString.otherSettings),
+            settingHeaderText(context,AppStrings.otherSettings),
             SizedBox(height: 20.h,),
-            settingPropertiesRow(context,KString.accountInfo,(){
+            settingPropertiesRow(context,AppStrings.accountInfo,(){
               if(MyConnectivity.isOnline()){
                 SettingCubit.get(context).clearProfileData();
                 SettingCubit.get(context).getAccountInfo();
                 KConstant.navigateToNextScreen(context,const AccountInfoScreen());
               }else{
-                KConstant.toast(KString.errorToast);
+                KConstant.toast(AppStrings.errorToast);
               }
 
             }),
@@ -70,7 +70,7 @@ class SettingBodyScreen extends StatelessWidget {
             separator(context),
             SizedBox(height: 10.h,),
             settingPropertiesRow(context,
-                KString.changePassword,(){
+                AppStrings.changePassword,(){
               SettingCubit.get(context).clearUpdatePasswordData();
                   KConstant.navigateToNextScreen(context,const ChangePasswordScreen());
                 }),
@@ -139,7 +139,7 @@ class SettingBodyScreen extends StatelessWidget {
 
           },
           child: Text(
-            KString.logout,
+            AppStrings.logout,
             style: Theme.of(context).textTheme.displayMedium!.copyWith(
                 fontSize: 16.sp,
                 color: KColors.redColor

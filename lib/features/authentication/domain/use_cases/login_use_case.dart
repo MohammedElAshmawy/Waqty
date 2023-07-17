@@ -6,7 +6,7 @@ import 'package:wqty/core/exceptions/failure.dart';
 import 'package:wqty/core/use_case/base_use_case.dart';
 
 class LoginWithEmailAndPasswordUseCase
-    extends BaseUseCase<Failure, Login, LoginParameter> {
+    extends BaseUseCase< Login, LoginParameter> {
   final BaseAuthenticationRepository baseAuthenticationRepository;
 
   LoginWithEmailAndPasswordUseCase(this.baseAuthenticationRepository);

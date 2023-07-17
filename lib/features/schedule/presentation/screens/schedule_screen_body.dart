@@ -56,7 +56,7 @@ class ScheduleBody extends StatelessWidget {
             ScheduleCubit.get(context).changeStateOfAppointment(0);
             ScheduleCubit.get(context).getAllSchedules();
           }else{
-            KConstant.toast(KString.errorToast);
+            KConstant.toast(AppStrings.errorToast);
           }
 
         },
@@ -66,7 +66,7 @@ class ScheduleBody extends StatelessWidget {
           },
           listener: (context, state) {},
           builder: (context, state) {
-            return slotsContainer(context, KString.scheduleUpcoming,
+            return slotsContainer(context, AppStrings.scheduleUpcoming,
                 ScheduleCubit.get(context).numberOfState == 0);
           },
         ));
@@ -79,7 +79,7 @@ class ScheduleBody extends StatelessWidget {
             ScheduleCubit.get(context).changeStateOfAppointment(1);
             ScheduleCubit.get(context).getAllSchedules();
           } else {
-            KConstant.toast(KString.errorToast);
+            KConstant.toast(AppStrings.errorToast);
           }
         },
         child: BlocConsumer<ScheduleCubit, ScheduleState>(
@@ -88,7 +88,7 @@ class ScheduleBody extends StatelessWidget {
           },
           listener: (context, state) {},
           builder: (context, state) {
-            return slotsContainer(context, KString.scheduleCompleted,
+            return slotsContainer(context, AppStrings.scheduleCompleted,
                 ScheduleCubit.get(context).numberOfState == 1);
           },
         ));
@@ -101,7 +101,7 @@ class ScheduleBody extends StatelessWidget {
             ScheduleCubit.get(context).changeStateOfAppointment(2);
             ScheduleCubit.get(context).getAllSchedules();
           } else {
-            KConstant.toast(KString.errorToast);
+            KConstant.toast(AppStrings.errorToast);
           }
 
         },
@@ -111,7 +111,7 @@ class ScheduleBody extends StatelessWidget {
           },
           listener: (context, state) {},
           builder: (context, state) {
-            return slotsContainer(context, KString.scheduleCanceled,
+            return slotsContainer(context, AppStrings.scheduleCanceled,
                 ScheduleCubit.get(context).numberOfState == 2);
           },
         ));
@@ -157,10 +157,10 @@ class ScheduleBody extends StatelessWidget {
                 ? noScheduleWidget(
                     context,
                     ScheduleCubit.get(context).numberOfState == 0
-                        ? KString.scheduleUpcoming
+                        ? AppStrings.scheduleUpcoming
                         : ScheduleCubit.get(context).numberOfState == 1
-                            ? KString.scheduleCompleted
-                            : KString.scheduleCanceled)
+                            ? AppStrings.scheduleCompleted
+                            : AppStrings.scheduleCanceled)
                 : (ScheduleCubit.get(context).numberOfState == 0 &&
                             ScheduleCubit.get(context)
                                 .upcomingSchedules
@@ -176,10 +176,10 @@ class ScheduleBody extends StatelessWidget {
                     ? noScheduleWidget(
                         context,
                         ScheduleCubit.get(context).numberOfState == 0
-                            ? KString.scheduleUpcoming
+                            ? AppStrings.scheduleUpcoming
                             : ScheduleCubit.get(context).numberOfState == 1
-                                ? KString.scheduleCompleted
-                                : KString.scheduleCanceled)
+                                ? AppStrings.scheduleCompleted
+                                : AppStrings.scheduleCanceled)
                     : ListView.separated(
                         shrinkWrap: true,
                         physics: const BouncingScrollPhysics(),
@@ -210,7 +210,7 @@ class ScheduleBody extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         const Spacer(),
-        Flexible(child: Image.asset(KString.noScheduleImage)),
+        Flexible(child: Image.asset(AppStrings.noScheduleImage)),
         SizedBox(height: 20.h),
         RichText(
           text: TextSpan(
@@ -224,12 +224,12 @@ class ScheduleBody extends StatelessWidget {
                   color: KColors.blackColorWithNotOpacity,
                 ),
             children: [
-              textSpanWidget(KString.noScheduleReady, KColors.greenColor),
-              textSpanWidget(KString.noScheduleToBook, null),
+              textSpanWidget(AppStrings.noScheduleReady, KColors.greenColor),
+              textSpanWidget(AppStrings.noScheduleToBook, null),
               textSpanWidget(scheduleType, KColors.errorColor),
-              textSpanWidget(KString.noScheduleAppointment, null),
-              textSpanWidget(KString.noScheduleStart, KColors.greenColor),
-              textSpanWidget(KString.noScheduleMakeNew, null),
+              textSpanWidget(AppStrings.noScheduleAppointment, null),
+              textSpanWidget(AppStrings.noScheduleStart, KColors.greenColor),
+              textSpanWidget(AppStrings.noScheduleMakeNew, null),
             ],
           ),
           textAlign: TextAlign.center,
@@ -259,7 +259,7 @@ class ScheduleBody extends StatelessWidget {
                 context, const ScheduleDetailsScreen());
           }
         } else {
-          KConstant.toast(KString.errorToast);
+          KConstant.toast(AppStrings.errorToast);
         }
 
       },
@@ -397,7 +397,7 @@ class ScheduleBody extends StatelessWidget {
 
   Text dateAndTimeTextWidget(context) {
     return Text(
-      KString.providersDateAndTimeText,
+      AppStrings.providersDateAndTimeText,
       style: Theme.of(context).textTheme.displayMedium!.copyWith(
             fontSize: 16.sp,
             color: KColors.blackColorWithNotOpacity,
@@ -530,7 +530,7 @@ class ScheduleBody extends StatelessWidget {
                   )));
             }
           }else{
-            KConstant.toast(KString.errorToast);
+            KConstant.toast(AppStrings.errorToast);
           }
 
         },
@@ -549,12 +549,12 @@ class ScheduleBody extends StatelessWidget {
         child: FittedBox(
           child: Text(
             isCanceled == null || (numOfState == 2 && isCanceled)
-                ? KString.scheduleButtonWriteReview
+                ? AppStrings.scheduleButtonWriteReview
                 : numOfState == 0 && isCanceled
-                    ? KString.scheduleButtonCancel
+                    ? AppStrings.scheduleButtonCancel
                     : numOfState == 0 && !isCanceled
-                        ? KString.scheduleButtonReschedule
-                        : KString.scheduleButtonRebook,
+                        ? AppStrings.scheduleButtonReschedule
+                        : AppStrings.scheduleButtonRebook,
             style: Theme.of(context).textTheme.displayMedium!.copyWith(
                   fontSize: 14.sp,
                   color: KColors.blackColorWithNotOpacity,

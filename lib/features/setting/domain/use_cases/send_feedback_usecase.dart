@@ -7,7 +7,7 @@ import 'package:wqty/features/setting/domain/entities/feedback/feedback_response
 import '../repository/base_setting_repository.dart';
 
 class SendFeedBackUseCase
-    extends BaseUseCase<Failure, FeedbackResponse, SendFeedbackParameter> {
+    extends BaseUseCase< FeedbackResponse, SendFeedbackParameter> {
   final BaseSettingRepository baseSettingRepository;
 
   SendFeedBackUseCase(this.baseSettingRepository);

@@ -280,37 +280,37 @@ class TextFieldWidget extends StatelessWidget {
   String hintTextForTextFormField(EnumTextField enumTextField) {
     if (enumTextField == EnumTextField.phone) {
       if(isCircularBoarder){
-        return KString.registerFormFieldPhone;
+        return AppStrings.registerFormFieldPhone;
       }else{
-        return KString.confirmAppointmentPhoneNumber;
+        return AppStrings.confirmAppointmentPhoneNumber;
       }
     } else if (enumTextField == EnumTextField.password) {
-      return KString.registerFormFieldPassword;
+      return AppStrings.registerFormFieldPassword;
     } else if (enumTextField == EnumTextField.confirmPasswordAuth) {
-      return KString.confirmPassword;
+      return AppStrings.confirmPassword;
     } else if (enumTextField == EnumTextField.oldPassword ||
         enumTextField == EnumTextField.newPassword ||
         enumTextField == EnumTextField.confirmPasswordSetting) {
-      return KString.typeHere;
+      return AppStrings.typeHere;
     } else if (enumTextField == EnumTextField.firstName) {
-      return KString.registerFormFieldFirstName;
+      return AppStrings.registerFormFieldFirstName;
     } else if (enumTextField == EnumTextField.lastName) {
-      return KString.registerFormFieldLastName;
+      return AppStrings.registerFormFieldLastName;
     } else if (enumTextField == EnumTextField.email) {
-      return KString.registerFormFieldEmail;
+      return AppStrings.registerFormFieldEmail;
     } else if (enumTextField == EnumTextField.stateCode) {
-      return KString.registerFormFieldCode;
+      return AppStrings.registerFormFieldCode;
     } else if (enumTextField == EnumTextField.verifyCode) {
       return "_";
     } else if (enumTextField == EnumTextField.writeReview) {
-      return KString.writeReviewsHintControllerText;
+      return AppStrings.writeReviewsHintControllerText;
     } else if (enumTextField == EnumTextField.name) {
-      return KString.confirmAppointmentName;
+      return AppStrings.confirmAppointmentName;
     } else if (enumTextField == EnumTextField.age) {
-      return KString.confirmAppointmentAge;
+      return AppStrings.confirmAppointmentAge;
     }
     else if (enumTextField==EnumTextField.oldPassword){
-      return KString.typeHere;
+      return AppStrings.typeHere;
     }
     else {
       return "";

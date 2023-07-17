@@ -1,12 +1,12 @@
 import 'package:dartz/dartz.dart';
 import 'package:equatable/equatable.dart';
+import 'package:wqty/core/errors_and_success_response/success/success_response.dart';
 import 'package:wqty/core/exceptions/failure.dart';
 import 'package:wqty/core/use_case/base_use_case.dart';
-import 'package:wqty/core/network/success/success_response.dart';
 import 'package:wqty/features/home/domain/repository/base_home_repository.dart';
 
 class AddReviewsForProviderUseCase
-    extends BaseUseCase<Failure, SuccessResponseModel, AddReviewParameter> {
+    extends BaseUseCase< SuccessResponseModel, AddReviewParameter> {
   final BaseHomeRepository baseHomeRepository;
 
   AddReviewsForProviderUseCase(this.baseHomeRepository);

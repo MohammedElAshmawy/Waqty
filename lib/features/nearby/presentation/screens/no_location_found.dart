@@ -36,7 +36,7 @@ class NoLocationFoundScreen extends StatelessWidget {
                   Expanded(
                     flex: 4,
                     child: Image.asset(
-                      KString.noTimesImage,
+                      AppStrings.noTimesImage,
                       fit: BoxFit.fitWidth,
                     ),
                   ),
@@ -52,8 +52,8 @@ class NoLocationFoundScreen extends StatelessWidget {
                                 ),
                         children: [
                           textSpanWidget(
-                              KString.searchNotFoundText1, KColors.errorColor),
-                          textSpanWidget(KString.noPlaceText1, null),
+                              AppStrings.searchNotFoundText1, KColors.errorColor),
+                          textSpanWidget(AppStrings.noPlaceText1, null),
                         ],
                       ),
                       textAlign: TextAlign.center,
@@ -88,7 +88,7 @@ class NoLocationFoundScreen extends StatelessWidget {
         child: Button(
             state: "",
             child: const Text(
-              KString.homeSearch,
+              AppStrings.homeSearch,
             ),
             onPressed: () {
               Navigator.pop(context);

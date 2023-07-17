@@ -8,7 +8,7 @@ import 'package:wqty/core/utils/app_constant.dart';
 import 'package:wqty/core/utils/app_strings.dart';
 import 'package:wqty/features/authentication/presentation/controller/authentication_cubit.dart';
 import 'package:wqty/features/authentication/presentation/screens/reset_password_screen.dart';
-import 'package:wqty/core/network/errors_screen/error_screen.dart';
+import 'package:wqty/core/errors_and_success_response/errors_screen/error_screen.dart';
 import 'package:wqty/core/services/check_network.dart';
 import 'package:wqty/core/utils/app_colors_white_theme.dart';
 import 'package:wqty/features/home/presentation/screens/bottom_navigation_screen.dart';
@@ -46,13 +46,13 @@ class VerificationScreen extends StatelessWidget {
                   SizedBox(height: queryData.size.height*.05),
                   title(context),
                   SizedBox(height: queryData.size.height*.017),
-                  text(context, KString.verificationTextHey + name),
+                  text(context, AppStrings.verificationTextHey + name),
                   SizedBox(height: queryData.size.height*.009),
-                  text(context, KString.verificationTextVerify),
+                  text(context, AppStrings.verificationTextVerify),
                   SizedBox(height: queryData.size.height*.009),
                   subText(
                       context,
-                      "${KString.verificationSubTextVerification}${email.substring(0, (email.indexOf("@") / 2).floor())}***"
+                      "${AppStrings.verificationSubTextVerification}${email.substring(0, (email.indexOf("@") / 2).floor())}***"
                           "${email.substring(email.indexOf("@") + ((email.length - email.indexOf("@")) / 2).floor())}",
                       false),
                   SizedBox(height: queryData.size.height*.06),
@@ -72,13 +72,13 @@ class VerificationScreen extends StatelessWidget {
                               .isActive
                               ? subText(
                               context,
-                              "${KString.verificationResendIn} ${AuthenticationCubit.get(context).minutes.toString().padLeft(2, '0')}:"
+                              "${AppStrings.verificationResendIn} ${AuthenticationCubit.get(context).minutes.toString().padLeft(2, '0')}:"
                                   "${AuthenticationCubit.get(context).second.toString().padLeft(2, '0')}",
                               false)
                               : TextButton(
                             child: subText(
                                 context,
-                                KString.verificationResendIn
+                                AppStrings.verificationResendIn
                                     .split(" ")[0],
                                 true),
                             onPressed: () {
@@ -104,7 +104,7 @@ class VerificationScreen extends StatelessWidget {
 
   Text title(BuildContext context) {
     return Text(
-      KString.verificationTitle,
+      AppStrings.verificationTitle,
       style: Theme.of(context).textTheme.headlineLarge!.copyWith(
         fontSize: MediaQuery.of(context).size.height>500?26.sp:20.sp,
         color: KColors.blackColorWithNotOpacity,
@@ -289,7 +289,7 @@ class VerificationScreen extends StatelessWidget {
             state: state is OnLoadingVerifyCodeState
                 ? "OnLoadingState"
                 : "notOnLoadingState",
-            child: const Text(KString.textConfirm),
+            child: const Text(AppStrings.textConfirm),
             onPressed: () {
     if (MyConnectivity.isOnline()) {
                   if (register) {
@@ -371,7 +371,7 @@ class VerificationScreen extends StatelessWidget {
                     AuthenticationCubit.get(context).verifyCodeForgetPasswordTrueOrFalse();
                   }
                 } else {
-                  KConstant.toast(KString.errorToast);
+                  KConstant.toast(AppStrings.errorToast);
                 }
             }
           ),

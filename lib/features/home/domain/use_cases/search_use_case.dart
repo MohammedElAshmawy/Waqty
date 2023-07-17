@@ -6,7 +6,7 @@ import 'package:wqty/features/home/domain/entities/search/search_response.dart';
 import 'package:wqty/features/home/domain/repository/base_home_repository.dart';
 
 class SearchUseCase
-    extends BaseUseCase<Failure, SearchResponse, SearchParameter> {
+    extends BaseUseCase< SearchResponse, SearchParameter> {
   final BaseHomeRepository baseHomeRepository;
 
   SearchUseCase(this.baseHomeRepository);

@@ -6,6 +6,6 @@ class MessageError extends Failure {
   });
 
   factory MessageError.fromJson(Map<String, dynamic> json) => MessageError(
-        message: json["message"],
+        message: json["message"].toString(),
       );
 }

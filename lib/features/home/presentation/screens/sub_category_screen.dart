@@ -31,12 +31,12 @@ class SubCategoriesScreen extends StatelessWidget {
             SizedBox(height: 30.h),
             buildSearchWidget(context),
             SizedBox(height: 16.h),
-            majorsText(context, KString.subCategoryMajorText),
+            majorsText(context, AppStrings.subCategoryMajorText),
             SizedBox(height: 20.h),
             subCategoriesMethod(),
             Divider(color: Colors.grey.withOpacity(.4)),
             SizedBox(height: 15.h),
-            majorsText(context, KString.subCategoryOtherMajorText),
+            majorsText(context, AppStrings.subCategoryOtherMajorText),
             SizedBox(height: 10.h),
             const SubCategoryDesign(subCategory: null),
             Divider(color: Colors.grey.withOpacity(.4)),
@@ -63,7 +63,7 @@ class SubCategoriesScreen extends StatelessWidget {
         },
       ),
       title: Text(
-        KString.subCategoryTitle,
+        AppStrings.subCategoryTitle,
         style: Theme.of(context).textTheme.displayMedium!.copyWith(
               fontSize: 20.sp,
               color: KColors.blackColorWithNotOpacity,
@@ -140,7 +140,7 @@ class SubCategoriesScreen extends StatelessWidget {
                               .title,
                         ));
                   }else{
-                    KConstant.toast(KString.errorToast);
+                    KConstant.toast(AppStrings.errorToast);
                   }
 
                 },

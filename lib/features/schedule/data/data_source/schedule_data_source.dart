@@ -1,9 +1,9 @@
 import 'dart:convert';
 import 'package:http/http.dart' as http;
 import 'package:dartz/dartz.dart';
+import 'package:wqty/core/errors_and_success_response/errors_model/message_error.dart';
 import 'package:wqty/core/exceptions/exceptions.dart';
 import 'package:wqty/core/exceptions/failure.dart';
-import 'package:wqty/core/network/errors/message_error.dart';
 import 'package:wqty/core/utils/api_constant.dart';
 import 'package:wqty/features/schedule/data/models/cancel_schedule_model/cancel_schedule_request_model.dart';
 import 'package:wqty/features/schedule/data/models/cancel_schedule_model/canceled_schedule_response.dart';

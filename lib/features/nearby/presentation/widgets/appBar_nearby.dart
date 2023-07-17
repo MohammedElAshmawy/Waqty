@@ -27,7 +27,7 @@ class AppBarNearby extends StatelessWidget implements PreferredSizeWidget {
         ),
       ),
       title: Text(
-        KString.address,
+        AppStrings.address,
         style: Theme.of(context).textTheme.displayMedium!.copyWith(
           fontSize: 15.sp,
           color: KColors.greyColorWithNotOpacityThink,

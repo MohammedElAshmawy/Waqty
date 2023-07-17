@@ -24,7 +24,7 @@ class ChangePasswordScreen extends StatelessWidget {
     return Scaffold(
       backgroundColor: KColors.backgroundColor,
       appBar: const SettingTextAppBar(
-        title: KString.changePassword,
+        title: AppStrings.changePassword,
       ),
       body: Padding(
         padding: EdgeInsets.symmetric(horizontal: 24.w),
@@ -37,15 +37,15 @@ class ChangePasswordScreen extends StatelessWidget {
                   SizedBox(
                     height: queryData.size.height * .04,
                   ),
-                  changePasswordTexts(context, KString.oldPassword),
+                  changePasswordTexts(context, AppStrings.oldPassword),
                   SizedBox(height: queryData.size.height * .02),
                   oldPasswordTextField(context),
                   SizedBox(height: queryData.size.height * .03),
-                  changePasswordTexts(context, KString.newPassword),
+                  changePasswordTexts(context, AppStrings.newPassword),
                   SizedBox(height: queryData.size.height * .02),
                   newPasswordTextField(context),
                   SizedBox(height: queryData.size.height * .03),
-                  changePasswordTexts(context, KString.confirmPassword),
+                  changePasswordTexts(context, AppStrings.confirmPassword),
                   SizedBox(height: queryData.size.height * .02),
                   confirmPasswordTextField(context),
                   SizedBox(
@@ -175,7 +175,7 @@ class ChangePasswordScreen extends StatelessWidget {
                             .isEmpty
                     ? "OnLoadingState"
                     : "notOnLoadingState",
-                child: const Text(KString.submit),
+                child: const Text(AppStrings.submit),
                 onPressed: () async {
                   if (MyConnectivity.isOnline()) {
                     if (!SettingCubit
@@ -208,7 +208,7 @@ class ChangePasswordScreen extends StatelessWidget {
                         .save();
                     SettingCubit.get(context).updatePassword();
                   } else {
-                    KConstant.toast(KString.errorToast);
+                    KConstant.toast(AppStrings.errorToast);
                   }
                 }),
           ),

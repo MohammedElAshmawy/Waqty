@@ -5,7 +5,7 @@ import 'package:wqty/features/setting/domain/entities/update_profile/update_prof
 import 'package:wqty/features/setting/domain/repository/base_setting_repository.dart';
 import 'package:wqty/core/use_case/base_use_case.dart';
 
-class UpdateProfileUseCase extends BaseUseCase<Failure,UpdateProfileResponse,UpdateProfileParameter>{
+class UpdateProfileUseCase extends BaseUseCase<UpdateProfileResponse,UpdateProfileParameter>{
   final BaseSettingRepository baseSettingRepository;
   UpdateProfileUseCase(this.baseSettingRepository);
 

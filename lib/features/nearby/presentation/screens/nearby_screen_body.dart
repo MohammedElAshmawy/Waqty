@@ -30,7 +30,7 @@ class NearbyScreen extends StatelessWidget {
       ),
       decoration: const BoxDecoration(
         image: DecorationImage(
-          image: AssetImage(KString.nearByImage),
+          image: AssetImage(AppStrings.nearByImage),
           fit: BoxFit.cover,
         ),
       ),
@@ -118,7 +118,7 @@ class NearbyScreen extends StatelessWidget {
               if(MyConnectivity.isOnline()){
                 NearbyCubit.get(context).searchLocation();
               }else{
-                KConstant.toast(KString.errorToast);
+                KConstant.toast(AppStrings.errorToast);
               }
 
             });

@@ -58,7 +58,7 @@ class HomeBodyScreen extends StatelessWidget {
 
   Text welcomeText(BuildContext context) {
     return Text(
-      KString.homeNameText,
+      AppStrings.homeNameText,
       style: Theme.of(context).textTheme.headlineMedium!.copyWith(
             fontSize: 15.sp,
             color: KColors.greyColorWithNotOpacityThink,
@@ -68,7 +68,7 @@ class HomeBodyScreen extends StatelessWidget {
 
   Text howAreYouText(BuildContext context) {
     return Text(
-      KString.homeText1,
+      AppStrings.homeText1,
       style: Theme.of(context).textTheme.headlineLarge!.copyWith(
             fontSize: 26.sp,
             color: KColors.babyDarkColor,
@@ -90,7 +90,7 @@ class HomeBodyScreen extends StatelessWidget {
 
   Text categoriesText(BuildContext context) {
     return Text(
-      KString.homeCategoriesText,
+      AppStrings.homeCategoriesText,
       style: Theme.of(context).textTheme.headlineLarge!.copyWith(
             fontSize: 15.sp,
             color: KColors.blackColorWithNotOpacity,
@@ -172,7 +172,7 @@ class HomeBodyScreen extends StatelessWidget {
                 context, const SubCategoriesScreen());
           }
         } else {
-          KConstant.toast(KString.errorToast);
+          KConstant.toast(AppStrings.errorToast);
         }
       },
       child: Container(
@@ -212,7 +212,7 @@ class HomeBodyScreen extends StatelessWidget {
       children: [
         SizedBox(
           child: Text(
-            KString.homeComingAppointmentText,
+            AppStrings.homeComingAppointmentText,
             style: Theme.of(context).textTheme.headlineLarge!.copyWith(
                   fontSize: 15.sp,
                   color: KColors.blackColorWithNotOpacity,
@@ -225,12 +225,12 @@ class HomeBodyScreen extends StatelessWidget {
             if(MyConnectivity.isOnline()){
 
             }else{
-              KConstant.toast(KString.errorToast);
+              KConstant.toast(AppStrings.errorToast);
             }
             BottomNavBarCubit.get(context).changeIndex(1);
           },
           child: Text(
-            KString.homeSeeAllText,
+            AppStrings.homeSeeAllText,
             style: Theme.of(context).textTheme.headlineMedium!.copyWith(
                   fontSize: 12.sp,
                   color: KColors.blackColorWithNotOpacity,
@@ -283,7 +283,7 @@ class HomeBodyScreen extends StatelessWidget {
           KConstant.navigateToNextScreen(
               context, const ScheduleDetailsScreen());
         } else {
-          KConstant.toast(KString.errorToast);
+          KConstant.toast(AppStrings.errorToast);
         }
         ScheduleCubit.get(context).getScheduleDetailsById(
             HomeCubit.get(context).lastAppointmentData!.id);
@@ -506,7 +506,7 @@ class HomeBodyScreen extends StatelessWidget {
     return
       MediaQuery.of(context).size.width>400?
       Text(
-        KString.homeNoComingAppointment,
+        AppStrings.homeNoComingAppointment,
         style: Theme.of(context).textTheme.headlineLarge!.copyWith(
           fontSize: 15.sp,
           color: KColors.whiteColor,
@@ -516,7 +516,7 @@ class HomeBodyScreen extends StatelessWidget {
         width: 200.w,
         child: FittedBox(
           child: Text(
-            KString.homeNoComingAppointment,
+            AppStrings.homeNoComingAppointment,
             style: Theme.of(context).textTheme.headlineLarge!.copyWith(
                   fontSize: 15.sp,
                   color: KColors.whiteColor,
@@ -528,7 +528,7 @@ class HomeBodyScreen extends StatelessWidget {
 
   Text makeAppointmentTextWidget(BuildContext context) {
     return Text(
-      KString.homeNoComingAppointmentMakeOne,
+      AppStrings.homeNoComingAppointmentMakeOne,
       style: Theme.of(context).textTheme.headlineMedium!.copyWith(
             fontSize: 8.sp,
             color: KColors.whiteThinkColor,
@@ -540,13 +540,13 @@ class HomeBodyScreen extends StatelessWidget {
     return Row(
       children: [
         Image.asset(
-          KString.homePopularImage,
+          AppStrings.homePopularImage,
         ),
         SizedBox(
           width: 8.w,
         ),
         Text(
-          KString.homePopularText,
+          AppStrings.homePopularText,
           style: Theme.of(context).textTheme.headlineLarge!.copyWith(
                 fontSize: 15.sp,
                 color: KColors.blackColorWithNotOpacity,
@@ -556,7 +556,7 @@ class HomeBodyScreen extends StatelessWidget {
         InkWell(
           onTap: () {},
           child: Text(
-            KString.homeSeeAllText,
+            AppStrings.homeSeeAllText,
             style: Theme.of(context).textTheme.headlineMedium!.copyWith(
                   fontSize: 12.sp,
                   color: KColors.blackColorWithNotOpacity,

@@ -5,7 +5,7 @@ import 'package:wqty/core/use_case/base_use_case.dart';
 import 'package:wqty/features/nearby/domain/entities/search_Location/search_location.dart';
 import 'package:wqty/features/nearby/domain/repository/base_nearby_repository.dart';
 
-class SearchLocationUseCase extends BaseUseCase<Failure,
+class SearchLocationUseCase extends BaseUseCase<
     SearchLocation,
     SearchLocationParameter> {
   final BaseNearbyRepository baseNearbyRepository;

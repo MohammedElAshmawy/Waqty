@@ -25,7 +25,7 @@ class ProviderSearched extends StatelessWidget {
               context,
               const ProviderDetailsScreen());
         }else{
-          KConstant.toast(KString.errorToast);
+          KConstant.toast(AppStrings.errorToast);
         }
 
       },
@@ -125,7 +125,7 @@ class ProviderSearched extends StatelessWidget {
 
   Text aboutText(BuildContext context) {
     return Text(
-      item.description != null ? KString.providerDetailsAbout : "",
+      item.description != null ? AppStrings.providerDetailsAbout : "",
       style: Theme.of(context).textTheme.displayMedium!.copyWith(
             fontSize: 15.sp,
             color: KColors.blackColorWithNotOpacity,
@@ -138,8 +138,8 @@ class ProviderSearched extends StatelessWidget {
       item.description??"",
       trimLines: 2,
       trimMode: TrimMode.Line,
-      trimCollapsedText: KString.providerDetailsReadMore,
-      trimExpandedText: KString.providerDetailsReadLess,
+      trimCollapsedText: AppStrings.providerDetailsReadMore,
+      trimExpandedText: AppStrings.providerDetailsReadLess,
       style: Theme.of(context).textTheme.headlineMedium!.copyWith(
             fontSize: 12.sp,
             color: KColors.greyColorWithNotOpacityThink,

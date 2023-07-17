@@ -40,14 +40,14 @@ class ErrorShape extends StatelessWidget {
 
   Widget errorImage(BuildContext context) {
     return Image.asset(
-      KString.errorImage,
+      AppStrings.errorImage,
       fit: BoxFit.fitWidth,
     );
   }
 
   Text errorText(BuildContext context) {
     return Text(
-      KString.error404,
+      AppStrings.error404,
       style: Theme.of(context).textTheme.headlineLarge!.copyWith(
             color: KColors.babyDarkColor,
             fontSize: 26.sp,
@@ -57,7 +57,7 @@ class ErrorShape extends StatelessWidget {
 
   Text checkConnectionText(BuildContext context) {
     return Text(
-      KString.checkYourInternet,
+      AppStrings.checkYourInternet,
       textAlign: TextAlign.center,
       style: Theme.of(context).textTheme.headlineMedium!.copyWith(
             color: KColors.checkConnectionColor,
@@ -75,7 +75,7 @@ class ErrorShape extends StatelessWidget {
         child: Button(
             state: "",
             child: const Text(
-              KString.backToHome,
+              AppStrings.backToHome,
             ),
             onPressed: () {
               Navigator.pop(context);

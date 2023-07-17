@@ -25,7 +25,6 @@ class AuthenticationRepository extends BaseAuthenticationRepository {
   Future<Either<Failure, LoginModel>> loginWithEmailAndPassword(
       LoginParameter loginParameter) async {
     try {
-
       return await baseAuthenticationDataSource
           .loginWithEmailAndPassword(loginParameter);
     } on ServerException catch (failure) {

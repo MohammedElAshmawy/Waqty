@@ -6,7 +6,7 @@ import 'package:wqty/features/Authentication/presentation/Screens/sign_in_screen
 import 'package:wqty/core/utils/app_colors_white_theme.dart';
 import 'package:wqty/core/utils/app_strings.dart';
 import 'package:wqty/features/authentication/presentation/controller/authentication_cubit.dart';
-import 'package:wqty/core/network/errors_screen/error_screen.dart';
+import 'package:wqty/core/errors_and_success_response/errors_screen/error_screen.dart';
 import 'package:wqty/core/services/cache_helper.dart';
 import 'package:wqty/core/services/check_network.dart';
 import 'package:wqty/core/utils/app_constant.dart';
@@ -65,7 +65,7 @@ class RegisterScreen extends StatelessWidget {
 
    Text title(BuildContext context) {
     return Text(
-      KString.registerScreenTitle,
+      AppStrings.registerScreenTitle,
       style: Theme.of(context).textTheme.headlineLarge!.copyWith(
             fontSize: MediaQuery.of(context).size.height > 500 ? 26.sp : 20.sp,
             color: KColors.blackColorWithNotOpacity,
@@ -75,7 +75,7 @@ class RegisterScreen extends StatelessWidget {
 
   Text text(BuildContext context) {
     return Text(
-      KString.registerScreenText,
+      AppStrings.registerScreenText,
       style: Theme.of(context).textTheme.headlineMedium!.copyWith(
         fontSize: MediaQuery.of(context).size.height>500?26.sp:20.sp,
       ),
@@ -207,7 +207,7 @@ class RegisterScreen extends StatelessWidget {
                   ? "OnLoadingState"
                   : "notOnLoadingState",
               child: const Text(
-                KString.textNext,
+                AppStrings.textNext,
               ),
               onPressed: () {
                 if (MyConnectivity.isOnline()) {
@@ -256,7 +256,7 @@ class RegisterScreen extends StatelessWidget {
                       .save;
                   AuthenticationCubit.get(context).register();
                 } else {
-                  KConstant.toast(KString.errorToast);
+                  KConstant.toast(AppStrings.errorToast);
                 }
               }),
         );
@@ -268,8 +268,8 @@ class RegisterScreen extends StatelessWidget {
      return Padding(
        padding: EdgeInsets.only(bottom:MediaQuery.of(context).size.height*.03),
        child: TextSpanHaveAccount(
-         baseText: KString.registerHaveAccount,
-         otherText: KString.textSignIn,
+         baseText: AppStrings.registerHaveAccount,
+         otherText: AppStrings.textSignIn,
          onPressed: () => KConstant.navigateReplacementToNextScreen(
            context,
            const SignInScreen(),

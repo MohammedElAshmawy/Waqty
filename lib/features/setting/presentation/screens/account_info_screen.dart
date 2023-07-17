@@ -23,7 +23,7 @@ class AccountInfoScreen extends StatelessWidget {
     ToastContext().init(context);
     return Scaffold(
       backgroundColor: KColors.backgroundColor,
-      appBar: const SettingTextAppBar(title: KString.accountInfo,),
+      appBar: const SettingTextAppBar(title: AppStrings.accountInfo,),
       body: Padding(
         padding: EdgeInsets.symmetric(horizontal: 24.w),
         child: SingleChildScrollView(
@@ -137,7 +137,7 @@ class AccountInfoScreen extends StatelessWidget {
           SettingCubit.get(context).pickFile();
 
         },
-        child: Text(KString.uploadImage,
+        child: Text(AppStrings.uploadImage,
             style: GoogleFonts.ibmPlexSansKr().copyWith(
                 fontSize: 14.sp,
                 color: KColors.greenColorWithNoOpacity,
@@ -195,7 +195,7 @@ class AccountInfoScreen extends StatelessWidget {
     return Row(
       children: [
         Text(
-            KString.location,
+            AppStrings.location,
             style:Theme.of(context).textTheme.headlineMedium!.copyWith(
                 fontSize: 16.sp,
                 color: KColors.greyColorWithNotOpacityThink
@@ -219,7 +219,7 @@ class AccountInfoScreen extends StatelessWidget {
     return Row(
       children: [
         Text(
-            KString.gender,
+            AppStrings.gender,
             style:Theme.of(context).textTheme.headlineMedium!.copyWith(
                 fontSize: 16.sp,
                 color: KColors.greyColorWithNotOpacityThink
@@ -228,8 +228,8 @@ class AccountInfoScreen extends StatelessWidget {
         Expanded(
           child: Text(
             SettingCubit.get(context).userData!.message.user.gender == 0
-                ? KString.femaleGender
-                : KString.maleGender,
+                ? AppStrings.femaleGender
+                : AppStrings.maleGender,
             textAlign: TextAlign.right,
             style:Theme.of(context)
                 .textTheme
@@ -275,7 +275,7 @@ class AccountInfoScreen extends StatelessWidget {
                         SettingCubit.get(context).phoneTextEditingController.text.isEmpty)||(state is UpdateProfileLoadingState)
                     ? "OnLoadingState"
                     : "notOnLoadingState",
-                child: const Text(KString.save),
+                child: const Text(AppStrings.save),
                 onPressed: () async {
                   if (MyConnectivity.isOnline()) {
                     if (!SettingCubit.get(context).nameFromKey.currentState!.validate() ||
@@ -294,7 +294,7 @@ class AccountInfoScreen extends StatelessWidget {
                     print(34);
                     SettingCubit.get(context).getAccountInfo();
                   }else{
-                    KConstant.toast(KString.errorToast);
+                    KConstant.toast(AppStrings.errorToast);
                   }
                 }),
           ),

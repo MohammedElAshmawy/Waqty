@@ -1,4 +1,9 @@
+import 'package:http/http.dart' as http;
+
 import 'package:get_it/get_it.dart';
+import 'package:wqty/core/api/api_consumer.dart';
+import 'package:wqty/core/api/app_interceptor.dart';
+import 'package:wqty/core/api/http_consumer.dart';
 import 'package:wqty/features/authentication/data/data_source/authentication_data_source.dart';
 import 'package:wqty/features/authentication/data/repository/authentication_repository.dart';
 import 'package:wqty/features/authentication/domain/repository/base_authentication_repository.dart';
@@ -65,7 +70,12 @@ class ServicesLocator {
 
 ///
     getIt.registerLazySingleton<BaseAuthenticationDataSource>(
-        () => AuthenticationDataSource());
+        () => AuthenticationDataSource(apiConsumer: getIt()));
+    getIt.registerLazySingleton<ApiConsumer>(() => HttpConsumer(getIt()));
+    getIt.registerLazySingleton(() => http.Client());
+
+
+
     getIt.registerLazySingleton<BaseHomeDataSource>(
             () => HomeDataSource());
     getIt.registerLazySingleton<BaseScheduleDataSource>(
@@ -140,6 +150,34 @@ class ServicesLocator {
     getIt.registerLazySingleton<UpdateProfileUseCase>(() => UpdateProfileUseCase(getIt()));
     getIt.registerLazySingleton<SendFeedBackUseCase>(() => SendFeedBackUseCase(getIt()));
     getIt.registerLazySingleton<GetReviewDataUseCase>(() => GetReviewDataUseCase(getIt()));
+
+
+
+
+
+
+    ///
+    ///
+    ///
+
+
+    getIt.registerLazySingleton<AppInterceptor>(() => AppInterceptor());
+
+    // getIt.registerLazySingleton<LogInterceptor>(() => LogInterceptor(
+    //       request: true,
+    //       requestHeader: true,
+    //       requestBody: true,
+    //       responseHeader: true,
+    //       responseBody: true,
+    //       error: true,
+    //     ));
+
+
+
+
+
+
+
 
 
   }

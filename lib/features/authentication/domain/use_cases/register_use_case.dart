@@ -6,7 +6,7 @@ import 'package:wqty/core/exceptions/failure.dart';
 import 'package:wqty/core/use_case/base_use_case.dart';
 
 class RegisterUseCase
-    extends BaseUseCase<Failure, DataRegister, RegisterParameter> {
+    extends BaseUseCase< DataRegister, RegisterParameter> {
   final BaseAuthenticationRepository baseAuthenticationRepository;
 
   RegisterUseCase(this.baseAuthenticationRepository);

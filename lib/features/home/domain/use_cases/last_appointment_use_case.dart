@@ -5,7 +5,7 @@ import 'package:wqty/features/home/domain/entities/Last_appointment/Last_appoint
 import 'package:wqty/features/home/domain/repository/base_home_repository.dart';
 
 class LastAppointmentUseCase
-    extends BaseUseCase<Failure, LastAppointment, NoParameter> {
+    extends BaseUseCase< LastAppointment, NoParameter> {
   final BaseHomeRepository baseHomeRepository;
 
   LastAppointmentUseCase(this.baseHomeRepository);

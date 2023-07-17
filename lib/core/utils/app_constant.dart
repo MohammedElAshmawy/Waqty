@@ -57,19 +57,19 @@ enum EnumTextField {
 class KConstant {
   static List onBoardingList = const [
     CustomOnBoarding(
-      title: KString.onBoarding1Title,
-      image: KString.onBoarding1Image,
-      description: KString.onBoarding1Description,
+      title: AppStrings.onBoarding1Title,
+      image: AppStrings.onBoarding1Image,
+      description: AppStrings.onBoarding1Description,
     ),
     CustomOnBoarding(
-      title: KString.onBoarding2Title,
-      image: KString.onBoarding2Image,
-      description: KString.onBoarding2Description,
+      title: AppStrings.onBoarding2Title,
+      image: AppStrings.onBoarding2Image,
+      description: AppStrings.onBoarding2Description,
     ),
     CustomOnBoarding(
-      title: KString.onBoarding3Title,
-      image: KString.onBoarding3Image,
-      description: KString.onBoarding3Description,
+      title: AppStrings.onBoarding3Title,
+      image: AppStrings.onBoarding3Image,
+      description: AppStrings.onBoarding3Description,
     ),
   ];
   static String userName = CacheHelper.getStringDataFromShared("name")??"";
@@ -116,7 +116,7 @@ class KConstant {
         if (placeMarks != null && placeMarks.isNotEmpty) {
           Placemark placeMark = placeMarks[0];
           String address = '${placeMark.administrativeArea!.replaceAll("Governorate","")},${placeMark.country!}';
-          KString.address= address;
+          AppStrings.address= address;
           return  address;
         }
       }
@@ -130,9 +130,9 @@ class KConstant {
   static String getDaysOrMonthsLeft(String date) {
     int daysLeft = DateTime.now().difference(DateTime.parse(date)).inDays;
     if (daysLeft == 0) {
-      return KString.allReviewsTodayText;
+      return AppStrings.allReviewsTodayText;
     } else if (daysLeft <= 30) {
-      return "$daysLeft ${KString.allReviewsDaysAgoText}";
+      return "$daysLeft ${AppStrings.allReviewsDaysAgoText}";
     } else {
       return '${daysLeft ~/ 30} months left';
     }
@@ -171,19 +171,19 @@ class KConstant {
   static List<TabItem> bottomNavBarItemsList = const[
     TabItem(
       icon: Icons.home,
-      title:KString.bottomNavigationHome,
+      title:AppStrings.bottomNavigationHome,
     ),
     TabItem(
       icon: Icons.calendar_month,
-      title: KString.bottomNavigationSchedule,
+      title: AppStrings.bottomNavigationSchedule,
     ),
     TabItem(
       icon: Icons.location_on,
-      title: KString.bottomNavigationNearby,
+      title: AppStrings.bottomNavigationNearby,
     ),
     TabItem(
       icon: Icons.settings,
-      title: KString.bottomNavigationSettings,
+      title: AppStrings.bottomNavigationSettings,
     ),
   ];
 

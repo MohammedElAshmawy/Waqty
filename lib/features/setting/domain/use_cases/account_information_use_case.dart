@@ -4,7 +4,7 @@ import 'package:wqty/features/setting/domain/entities/account_information/accoun
 import 'package:wqty/features/setting/domain/repository/base_setting_repository.dart';
 import 'package:wqty/core/use_case/base_use_case.dart';
 
-class GetUserDtaUseCase extends BaseUseCase<Failure,AccountInformationResponse,NoParameter>{
+class GetUserDtaUseCase extends BaseUseCase<AccountInformationResponse,NoParameter>{
  final BaseSettingRepository baseSettingRepository;
   GetUserDtaUseCase(this.baseSettingRepository);
 

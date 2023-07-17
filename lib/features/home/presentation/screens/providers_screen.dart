@@ -61,13 +61,13 @@ class ProvidersScreen extends StatelessWidget {
                 child: Row(
                   children: [
                     Image.asset(
-                      KString.homePopularImage,
+                      AppStrings.homePopularImage,
                     ),
                     SizedBox(
                       width: 8.w,
                     ),
                     Text(
-                      "${KString.homePopularText} $majorName",
+                      "${AppStrings.homePopularText} $majorName",
                       style:
                           Theme.of(context).textTheme.displayMedium!.copyWith(
                                 fontSize: 20.sp,
@@ -82,13 +82,13 @@ class ProvidersScreen extends StatelessWidget {
           : Row(
               children: [
                 Image.asset(
-                  KString.homePopularImage,
+                  AppStrings.homePopularImage,
                 ),
                 SizedBox(
                   width: 8.w,
                 ),
                 Text(
-                  "${KString.homePopularText} $majorName",
+                  "${AppStrings.homePopularText} $majorName",
                   style: Theme.of(context).textTheme.displayMedium!.copyWith(
                         fontSize: 20.sp,
                         color: KColors.blackColorWithNotOpacity,

@@ -83,15 +83,15 @@ class ScheduleDetailsScreen extends StatelessWidget {
         SizedBox(height: 5.h),
         providerMajorWidget(context),
         SizedBox(height: 30.h),
-        rowOfDataWidget(context, KString.scheduleDetailsDate, ScheduleCubit.get(context).scheduleDetails.appointment.date),
+        rowOfDataWidget(context, AppStrings.scheduleDetailsDate, ScheduleCubit.get(context).scheduleDetails.appointment.date),
         dividerWidget(),
-        rowOfDataWidget(context, KString.scheduleDetailsSlots, KConstant.getTimeOfDay(int.parse(ScheduleCubit.get(context).scheduleDetails.appointment.time.split(":")[0]))),
+        rowOfDataWidget(context, AppStrings.scheduleDetailsSlots, KConstant.getTimeOfDay(int.parse(ScheduleCubit.get(context).scheduleDetails.appointment.time.split(":")[0]))),
         dividerWidget(),
-        rowOfDataWidget(context, KString.scheduleDetailsTime, ScheduleCubit.get(context).scheduleDetails.appointment.time),
+        rowOfDataWidget(context, AppStrings.scheduleDetailsTime, ScheduleCubit.get(context).scheduleDetails.appointment.time),
         dividerWidget(),
-        rowOfDataWidget(context, KString.scheduleDetailsTurn, ScheduleCubit.get(context).scheduleDetails.appointment.rank.toString()),
+        rowOfDataWidget(context, AppStrings.scheduleDetailsTurn, ScheduleCubit.get(context).scheduleDetails.appointment.rank.toString()),
         dividerWidget(),
-        rowOfDataWidget(context, KString.scheduleDetailsCurrentAppointment, ScheduleCubit.get(context).scheduleDetails.appointment.current.toString()),
+        rowOfDataWidget(context, AppStrings.scheduleDetailsCurrentAppointment, ScheduleCubit.get(context).scheduleDetails.appointment.current.toString()),
         dividerWidget(),
         SizedBox(height: 30.h),
         waitingTimeTextWidget(context),
@@ -156,7 +156,7 @@ class ScheduleDetailsScreen extends StatelessWidget {
   }
 
   Text waitingTimeTextWidget(BuildContext context) => Text(
-        KString.scheduleDetailsWaitingTime,
+        AppStrings.scheduleDetailsWaitingTime,
         style: Theme.of(context).textTheme.headlineMedium!.copyWith(
               fontSize: 16.sp,
               color: KColors.greyColorWithNotOpacityThink,

@@ -6,7 +6,7 @@ import 'package:wqty/features/Authentication/presentation/Widgets/app_bar_authen
 import 'package:wqty/core/services/check_network.dart';
 import 'package:wqty/core/widgets/text_field.dart';
 import 'package:wqty/features/authentication/presentation/controller/authentication_cubit.dart';
-import 'package:wqty/core/network/errors_screen/error_screen.dart';
+import 'package:wqty/core/errors_and_success_response/errors_screen/error_screen.dart';
 import 'package:wqty/core/utils/app_colors_white_theme.dart';
 import 'package:wqty/core/utils/app_strings.dart';
 import 'package:wqty/core/utils/app_constant.dart';
@@ -68,7 +68,7 @@ class ResetPasswordScreen extends StatelessWidget {
 
   Text title(BuildContext context) {
     return Text(
-      KString.resetPasswordTitle,
+      AppStrings.resetPasswordTitle,
       style: Theme.of(context).textTheme.headlineLarge!.copyWith(
         fontSize: MediaQuery.of(context).size.height>500?26.sp:20.sp,
           color: KColors.blackColorWithNotOpacity,
@@ -78,7 +78,7 @@ class ResetPasswordScreen extends StatelessWidget {
 
   Text text(BuildContext context,String name) {
     return Text(
-      KString.resetPasswordText(name),
+      AppStrings.resetPasswordText(name),
       style: Theme.of(context).textTheme.headlineMedium!.copyWith(
             fontSize: MediaQuery.of(context).size.height>500?26.sp:20.sp,
             color: KColors.blackColorWithNotOpacity,
@@ -180,7 +180,7 @@ class ResetPasswordScreen extends StatelessWidget {
           child: Button(
               state: state is OnLoadingResetPasswordState ? "OnLoadingState":"notOnLoadingState",
               child:const Text(
-                KString.textConfirm,
+                AppStrings.textConfirm,
               ),
               onPressed: () {
                 if (MyConnectivity.isOnline()) {
@@ -199,7 +199,7 @@ class ResetPasswordScreen extends StatelessWidget {
                       .save;
                   AuthenticationCubit.get(context).resetPassword(email);
                 } else {
-                  KConstant.toast(KString.errorToast);
+                  KConstant.toast(AppStrings.errorToast);
                 }
 
               }),

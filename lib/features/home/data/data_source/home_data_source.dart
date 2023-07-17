@@ -1,11 +1,11 @@
 import 'dart:convert';
 import 'package:http/http.dart' as http;
 import 'package:dartz/dartz.dart';
+import 'package:wqty/core/errors_and_success_response/errors_model/message_error.dart';
+import 'package:wqty/core/errors_and_success_response/errors_model/time_error.dart';
+import 'package:wqty/core/errors_and_success_response/success/success_response.dart';
 import 'package:wqty/core/exceptions/exceptions.dart';
 import 'package:wqty/core/exceptions/failure.dart';
-import 'package:wqty/core/network/errors/message_error.dart';
-import 'package:wqty/core/network/errors/time_error.dart';
-import 'package:wqty/core/network/success/success_response.dart';
 import 'package:wqty/core/use_case/base_use_case.dart';
 import 'package:wqty/core/utils/api_constant.dart';
 import 'package:wqty/features/home/data/models/Last_appointment_model/Last_appointment_model.dart';

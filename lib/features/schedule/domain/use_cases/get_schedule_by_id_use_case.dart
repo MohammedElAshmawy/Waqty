@@ -5,7 +5,7 @@ import 'package:wqty/core/use_case/base_use_case.dart';
 import 'package:wqty/features/schedule/domain/entities/schedule_details_response.dart';
 import 'package:wqty/features/schedule/domain/repository/base_schedule_repository.dart';
 
-class GetScheduleDetailsByIdUseCase extends BaseUseCase<Failure,
+class GetScheduleDetailsByIdUseCase extends BaseUseCase<
     ScheduleDetailsResponse, ScheduleDetailsParameter> {
   final BaseScheduleRepository baseScheduleRepository;
 

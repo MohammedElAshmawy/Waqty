@@ -52,7 +52,7 @@ class BoardingScreen extends StatelessWidget {
     return Expanded(
       flex: 14,
       child: Image.asset(
-        KString.boardingImage,
+        AppStrings.boardingImage,
         fit: BoxFit.fitWidth,
       ),
     );
@@ -60,7 +60,7 @@ class BoardingScreen extends StatelessWidget {
 
   Text title(BuildContext context) {
     return Text(
-      KString.textTitleBoarding,
+      AppStrings.textTitleBoarding,
       textAlign: TextAlign.center,
       style: Theme.of(context).textTheme.displayLarge!.copyWith(
             fontSize: MediaQuery.of(context).size.height>500?36.sp:25.sp,
@@ -71,7 +71,7 @@ class BoardingScreen extends StatelessWidget {
 
   Widget text(BuildContext context) {
     return Text(
-      KString.textForBoarding,
+      AppStrings.textForBoarding,
       textAlign: TextAlign.center,
       style: Theme.of(context).textTheme.headlineMedium!.copyWith(
             fontSize: MediaQuery.of(context).size.height>500?14.sp:10.sp,
@@ -118,7 +118,7 @@ class BoardingScreen extends StatelessWidget {
         KConstant.navigateToNextScreen(context, const SignInScreen());
       },
       child: Text(
-        KString.textSignIn,
+        AppStrings.textSignIn,
         textAlign: TextAlign.right,
         style: Theme.of(context).textTheme.displayMedium!.copyWith(
               fontSize: MediaQuery.of(context).size.height>500?14.sp:8.sp,
@@ -149,7 +149,7 @@ class BoardingScreen extends StatelessWidget {
         KConstant.navigateToNextScreen(context, const RegisterScreen());
       },
       child: Text(
-        KString.textRegister,
+        AppStrings.textRegister,
         style: Theme.of(context).textTheme.displayMedium!.copyWith(
               fontSize: MediaQuery.of(context).size.height>500?14.sp:8.sp,
               color: KColors.blackColorWithNotOpacity,
@@ -169,7 +169,7 @@ class BoardingScreen extends StatelessWidget {
 
   TextSpan textSpan(BuildContext context) {
     return TextSpan(
-      text: KString.textSearchNow,
+      text: AppStrings.textSearchNow,
       style: Theme.of(context).textTheme.headlineMedium!.copyWith(
             fontSize: 14.sp,
             color: KColors.greenColor,
@@ -184,7 +184,7 @@ class BoardingScreen extends StatelessWidget {
 
   TextSpan baseTextSpan(BuildContext context) {
     return TextSpan(
-      text: KString.textStartSearch,
+      text: AppStrings.textStartSearch,
       style: Theme.of(context).textTheme.headlineMedium!.copyWith(
             color: KColors.startColorBlack,
             fontSize: 14.sp,

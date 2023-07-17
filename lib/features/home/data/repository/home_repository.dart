@@ -1,7 +1,7 @@
 import 'package:dartz/dartz.dart';
+import 'package:wqty/core/errors_and_success_response/success/success_response.dart';
 import 'package:wqty/core/exceptions/exceptions.dart';
 import 'package:wqty/core/exceptions/failure.dart';
-import 'package:wqty/core/network/success/success_response.dart';
 import 'package:wqty/core/use_case/base_use_case.dart';
 import 'package:wqty/features/home/data/data_source/home_data_source.dart';
 import 'package:wqty/features/home/data/models/appointment_models/appointment_response_model.dart';

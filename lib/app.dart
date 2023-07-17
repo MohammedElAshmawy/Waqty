@@ -2,7 +2,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:wqty/config/theme/themes/app_white_theme.dart';
+import 'package:wqty/config/themes/app_white_theme.dart';
 import 'package:wqty/core/services/services_locator.dart';
 import 'package:wqty/core/utils/app_strings.dart';
 import 'package:wqty/features/authentication/presentation/controller/authentication_cubit.dart';
@@ -46,7 +46,8 @@ class WaqtyApp extends StatelessWidget {
           builder: (context, snapshot) {
             return MaterialApp(
               debugShowCheckedModeBanner: false,
-              title: KString.appName,
+              title: AppStrings.appName,
+
               theme: themeData(),
               home:  const SplashScreen(),
             );

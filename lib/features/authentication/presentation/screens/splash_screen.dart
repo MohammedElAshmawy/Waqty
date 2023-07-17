@@ -19,7 +19,7 @@ class SplashScreen extends StatelessWidget {
       body: SafeArea(
         child: AnimatedSplashScreen(
           duration: 900,
-          splash: Image.asset(KString.splashImage),
+          splash: Image.asset(AppStrings.splashImage),
           nextScreen:
           CacheHelper.getBoolDataFromShared("boarding") == null
               ? const OnBoardingScreen()

@@ -1,4 +1,5 @@
 import 'package:dartz/dartz.dart';
+import 'package:wqty/core/errors_and_success_response/success/success_response.dart';
 import 'package:wqty/core/exceptions/failure.dart';
 import 'package:wqty/core/use_case/base_use_case.dart';
 import 'package:wqty/features/home/domain/entities/Last_appointment/Last_appointment.dart';
@@ -10,7 +11,6 @@ import 'package:wqty/features/home/domain/entities/providers/provider_response.d
 import 'package:wqty/features/home/domain/entities/providers_details/provide_details_response.dart';
 import 'package:wqty/features/home/domain/entities/search/search_response.dart';
 import 'package:wqty/features/home/domain/entities/sub_categories/sub_categories_response.dart';
-import 'package:wqty/core/network/success/success_response.dart';
 import 'package:wqty/features/home/domain/use_cases/add_appointment_use_case.dart';
 import 'package:wqty/features/home/domain/use_cases/add_review_use_case.dart';
 import 'package:wqty/features/home/domain/use_cases/get_provider_times_use_case.dart';

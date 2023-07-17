@@ -6,7 +6,7 @@ import 'package:wqty/core/exceptions/failure.dart';
 import 'package:wqty/core/use_case/base_use_case.dart';
 
 class VerifyCodeUseCAse
-    extends BaseUseCase<Failure, VerifyCodeResponse, VerifyCodeParameter> {
+    extends BaseUseCase< VerifyCodeResponse, VerifyCodeParameter> {
   final BaseAuthenticationRepository baseAuthenticationRepository;
 
   VerifyCodeUseCAse(this.baseAuthenticationRepository);

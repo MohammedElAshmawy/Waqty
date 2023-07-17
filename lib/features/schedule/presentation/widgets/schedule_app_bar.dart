@@ -21,7 +21,7 @@ class ScheduleAppBar extends StatelessWidget implements PreferredSizeWidget {
         onTap: () {},
       ),
       title: Text(
-        KString.bottomNavigationSchedule,
+        AppStrings.bottomNavigationSchedule,
         style: Theme.of(context).textTheme.displayMedium!.copyWith(
           fontSize: 16.sp,
           color: KColors.blackColorWithNotOpacity,

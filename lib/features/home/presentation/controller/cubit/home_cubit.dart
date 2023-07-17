@@ -231,19 +231,19 @@ class HomeCubit extends Cubit<HomeState> {
         timeEveningData.clear();
 
         if(r.data.evening != null){
-          slotsChosenName=KString.appointmentEveningText;
-          slotsData.add(KString.appointmentEveningText);
+          slotsChosenName=AppStrings.appointmentEveningText;
+          slotsData.add(AppStrings.appointmentEveningText);
           timeEveningData.addAll(r.data.evening!.map((time) =>time).toList());
         }
         if(r.data.afternoon != null){
-          slotsChosenName=KString.appointmentAfternoonText;
-          slotsData.add(KString.appointmentAfternoonText);
+          slotsChosenName=AppStrings.appointmentAfternoonText;
+          slotsData.add(AppStrings.appointmentAfternoonText);
           timeAfternoonData.addAll(r.data.afternoon!.map((time) =>time).toList());
 
         }
           if(r.data.morning != null){
-            slotsChosenName=KString.appointmentMorningText;
-            slotsData.add(KString.appointmentMorningText);
+            slotsChosenName=AppStrings.appointmentMorningText;
+            slotsData.add(AppStrings.appointmentMorningText);
             timeMorningData.addAll(r.data.morning!.map((time) =>time).toList());
 
           }

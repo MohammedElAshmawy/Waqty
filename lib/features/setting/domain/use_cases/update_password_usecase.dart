@@ -5,7 +5,7 @@ import 'package:wqty/features/setting/domain/entities/update_password/update_pas
 import 'package:wqty/features/setting/domain/repository/base_setting_repository.dart';
 import 'package:wqty/core/use_case/base_use_case.dart';
 
-class UpdatePasswordUseCase extends BaseUseCase<Failure,UpdatePasswordResponse,UpdatePasswordParameter>{
+class UpdatePasswordUseCase extends BaseUseCase<UpdatePasswordResponse,UpdatePasswordParameter>{
   final BaseSettingRepository baseSettingRepository;
   UpdatePasswordUseCase(this.baseSettingRepository);
 

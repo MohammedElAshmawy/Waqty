@@ -3,7 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_rating_bar/flutter_rating_bar.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:toast/toast.dart';
-import 'package:wqty/core/network/errors_screen/error_screen.dart';
+import 'package:wqty/core/errors_and_success_response/errors_screen/error_screen.dart';
 import 'package:wqty/core/services/check_network.dart';
 import 'package:wqty/core/utils/app_colors_white_theme.dart';
 import 'package:wqty/core/utils/app_constant.dart';
@@ -109,7 +109,7 @@ class WriteReviewScreen extends StatelessWidget {
 
   Text recommendedTextWidget(BuildContext context) {
     return Text(
-      KString.writeReviewsRecommendText,
+      AppStrings.writeReviewsRecommendText,
       style: Theme.of(context).textTheme.headlineMedium!.copyWith(
             fontSize: 15.sp,
             color: KColors.blackColorWithNotOpacity,
@@ -178,7 +178,7 @@ class WriteReviewScreen extends StatelessWidget {
 
   Text yesOrNoTextWidget(bool isTrue, BuildContext context) {
     return Text(
-      isTrue ? KString.writeReviewsYesText : KString.writeReviewsNoText,
+      isTrue ? AppStrings.writeReviewsYesText : AppStrings.writeReviewsNoText,
       style: Theme.of(context).textTheme.headlineMedium!.copyWith(
             fontSize: 14.sp,
             color: KColors.blackColorWithNotOpacity,
@@ -188,7 +188,7 @@ class WriteReviewScreen extends StatelessWidget {
 
   Text rateTextWidget(BuildContext context) {
     return Text(
-      KString.writeReviewsRateText,
+      AppStrings.writeReviewsRateText,
       style: Theme.of(context).textTheme.headlineMedium!.copyWith(
             fontSize: 15.sp,
             color: KColors.blackColorWithNotOpacity,
@@ -246,7 +246,7 @@ class WriteReviewScreen extends StatelessWidget {
                 state: state is OnAddReviewLoadingState
                     ? "OnLoadingState"
                     : "notOnLoadingState",
-                child: const Text(KString.writeReviewsButtonText),
+                child: const Text(AppStrings.writeReviewsButtonText),
                 onPressed: (){
                   if(MyConnectivity.isOnline()){
                     if (!HomeCubit.get(context)
@@ -263,7 +263,7 @@ class WriteReviewScreen extends StatelessWidget {
                     HomeCubit.get(context)
                         .addReview(HomeCubit.get(context).providerDetails.id);
                   }else{
-                    KConstant.toast(KString.errorToast);
+                    KConstant.toast(AppStrings.errorToast);
                   }
                 }),
           ),

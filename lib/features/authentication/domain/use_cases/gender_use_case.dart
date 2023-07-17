@@ -5,7 +5,7 @@ import 'package:wqty/features/authentication/domain/repository/base_authenticati
 import 'package:wqty/core/exceptions/failure.dart';
 import 'package:wqty/core/use_case/base_use_case.dart';
 
-class GenderMaleOrFemaleUseCase extends BaseUseCase<Failure,GenderResponse,GenderParameter> {
+class GenderMaleOrFemaleUseCase extends BaseUseCase<GenderResponse,GenderParameter> {
   final BaseAuthenticationRepository baseAuthenticationRepository;
 
   GenderMaleOrFemaleUseCase(this.baseAuthenticationRepository);

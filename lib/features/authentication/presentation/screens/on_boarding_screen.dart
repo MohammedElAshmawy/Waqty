@@ -112,7 +112,7 @@ class OnBoardingScreen extends StatelessWidget {
             context, const BoardingScreen());
       },
       child: Text(
-        KString.textSkipOnBoarding,
+        AppStrings.textSkipOnBoarding,
         style: Theme.of(context)
             .textTheme
             .displayMedium!

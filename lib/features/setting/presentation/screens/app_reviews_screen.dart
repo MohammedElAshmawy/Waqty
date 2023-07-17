@@ -68,7 +68,7 @@ class AppReviewsScreen extends StatelessWidget {
   }
   Text allReviewMethod(BuildContext context) {
     return Text(
-      KString.allReviewsText,
+      AppStrings.allReviewsText,
       style: Theme.of(context).textTheme.headlineLarge!.copyWith(
         fontSize: 24.sp,
         color: KColors.blackColorWithNotOpacity,
@@ -101,7 +101,7 @@ class AppReviewsScreen extends StatelessWidget {
               padding: EdgeInsets.only(bottom: 30.h),
               child: ButtonSetting(
                 state: "",
-                child: const Text(KString.allReviewsButtonAgoText),
+                child: const Text(AppStrings.allReviewsButtonAgoText),
                 onPressed: () {
                   SettingCubit.get(context).clearFeedBack();
                   KConstant.navigateToNextScreen(context, const FeedbackScreen());

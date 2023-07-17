@@ -29,7 +29,7 @@ class SubCategoryDesign extends StatelessWidget {
               width:30.r,
                 )
               : Image.asset(
-                  KString.subCategoryComingSoonImage,
+                  AppStrings.subCategoryComingSoonImage,
                   color: KColors.blackColorWithNotOpacity,
           width: 30.r,
           ),
@@ -37,7 +37,7 @@ class SubCategoryDesign extends StatelessWidget {
           Text(
             subCategory != null
                 ? subCategory!.title
-                : KString.subCategoryComingSoonText,
+                : AppStrings.subCategoryComingSoonText,
             style: Theme.of(context).textTheme.headlineMedium!.copyWith(
                   fontSize:
                       MediaQuery.of(context).size.width > 100 ? 20.sp : 18.sp,

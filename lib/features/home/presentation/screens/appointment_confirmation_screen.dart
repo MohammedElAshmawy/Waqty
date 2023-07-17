@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:toast/toast.dart';
-import 'package:wqty/core/network/errors_screen/error_screen.dart';
 import 'package:wqty/core/services/check_network.dart';
 import 'package:wqty/core/utils/app_colors_white_theme.dart';
 import 'package:wqty/core/utils/app_constant.dart';
@@ -24,7 +23,7 @@ class AppointmentConfirmation extends StatelessWidget {
     ToastContext().init(context);
     return Scaffold(
       backgroundColor: KColors.backgroundColor,
-      appBar: const EmptyAppBar(title: KString.confirmAppointmentConfirmation,),
+      appBar: const EmptyAppBar(title: AppStrings.confirmAppointmentConfirmation,),
       body: Padding(
         padding: EdgeInsets.symmetric(horizontal: 26.w),
         child: Stack(
@@ -145,7 +144,7 @@ class AppointmentConfirmation extends StatelessWidget {
           },
         ),
         Text(
-          KString.confirmAppointmentAnotherOne,
+          AppStrings.confirmAppointmentAnotherOne,
           style: Theme.of(context).textTheme.headlineLarge!.copyWith(
                 fontSize: 14.sp,
                 color: KColors.blackColor,
@@ -212,7 +211,7 @@ class AppointmentConfirmation extends StatelessWidget {
                 dropdownColor: KColors.backgroundColor,
                 isExpanded: true,
                 hint: Text(
-                  KString.confirmAppointmentGender,
+                  AppStrings.confirmAppointmentGender,
                   style: Theme.of(context).textTheme.headlineMedium!.copyWith(
                         fontSize: 16.sp,
                         color: KColors.greyColorWithNotOpacityThink,
@@ -284,7 +283,7 @@ class AppointmentConfirmation extends StatelessWidget {
 
   Text bookingDetailsWidget(BuildContext context) {
     return Text(
-      KString.confirmAppointmentBookingDetails,
+      AppStrings.confirmAppointmentBookingDetails,
       textAlign: TextAlign.start,
       style: Theme.of(context).textTheme.headlineMedium!.copyWith(
             fontSize: 16.sp,
@@ -322,7 +321,7 @@ class AppointmentConfirmation extends StatelessWidget {
 
   Text appointmentTypeWidget(BuildContext context) {
     return Text(
-      KString.confirmAppointmentTypes,
+      AppStrings.confirmAppointmentTypes,
       textAlign: TextAlign.start,
       style: Theme.of(context).textTheme.headlineMedium!.copyWith(
             fontSize: 16.sp,
@@ -351,7 +350,7 @@ class AppointmentConfirmation extends StatelessWidget {
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
         Text(
-          isAllPrice ? KString.confirmAppointmentPrice : name,
+          isAllPrice ? AppStrings.confirmAppointmentPrice : name,
           textAlign: TextAlign.start,
           style: Theme.of(context).textTheme.headlineMedium!.copyWith(
                 fontSize: isAllPrice ? 16.sp : 10.sp,
@@ -362,8 +361,8 @@ class AppointmentConfirmation extends StatelessWidget {
         ),
         Text(
           isAllPrice
-              ? "$price ${KString.confirmAppointmentPriceEGP}"
-              : "$price ${KString.confirmAppointmentPriceEGP}",
+              ? "$price ${AppStrings.confirmAppointmentPriceEGP}"
+              : "$price ${AppStrings.confirmAppointmentPriceEGP}",
           style: Theme.of(context).textTheme.headlineLarge!.copyWith(
             fontSize: isAllPrice ? 16.sp : 10.sp,
                 color: isAllPrice
@@ -410,7 +409,7 @@ class AppointmentConfirmation extends StatelessWidget {
               state: state is OnAddAppointmentLoadingState
                   ? "OnLoadingState"
                   : "notOnLoadingState",
-              child: const Text(KString.makeAppointmentButtonText),
+              child: const Text(AppStrings.makeAppointmentButtonText),
               onPressed: () {
                 if(MyConnectivity.isOnline()){
                   if (HomeCubit.get(context).bookForAnother &&
@@ -422,7 +421,7 @@ class AppointmentConfirmation extends StatelessWidget {
                         (HomeCubit.get(context).nameGlobalKey.currentState!.validate() &&
                             HomeCubit.get(context).phoneGlobalKey.currentState!.validate() &&
                             HomeCubit.get(context).ageGlobalKey.currentState!.validate())) {
-                      KConstant.toast(KString.confirmAppointmentChooseGender);
+                      KConstant.toast(AppStrings.confirmAppointmentChooseGender);
                     }
                     return;
                   } else if (HomeCubit.get(context).bookForAnother &&
@@ -440,7 +439,7 @@ class AppointmentConfirmation extends StatelessWidget {
                     HomeCubit.get(context).confirmAppointment();
                   }
                 }else{
-                  KConstant.toast(KString.errorToast);
+                  KConstant.toast(AppStrings.errorToast);
                 }
               },
             );

@@ -1,8 +1,9 @@
 import 'package:dartz/dartz.dart';
 import 'package:equatable/equatable.dart';
+import 'package:wqty/core/exceptions/failure.dart';
 
-abstract class BaseUseCase<Error,Type,Parameter> {
-  Future<Either<Error, Type>> call(Parameter parameter);
+abstract class BaseUseCase<Type,Parameter> {
+  Future<Either<Failure,Type>> call(Parameter parameter);
 }
 
 class NoParameter extends Equatable {

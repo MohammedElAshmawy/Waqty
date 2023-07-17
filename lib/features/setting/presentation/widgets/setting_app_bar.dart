@@ -21,7 +21,7 @@ class SettingAppBar extends StatelessWidget implements PreferredSizeWidget {
         onTap: () {},
       ),
       title: Text(
-        KString.bottomNavigationSettings,
+        AppStrings.bottomNavigationSettings,
         style: Theme.of(context).textTheme.displayMedium!.copyWith(
           fontSize: 16.sp,
           color: KColors.blackColorWithNotOpacity,

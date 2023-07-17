@@ -21,7 +21,7 @@ class ProviderDesign extends StatelessWidget {
            HomeCubit.get(context).getProviderDetails(provider.id);
           KConstant.navigateToNextScreen(context, const ProviderDetailsScreen());
         }else{
-          KConstant.toast(KString.errorToast);
+          KConstant.toast(AppStrings.errorToast);
         }
 
       },
@@ -70,7 +70,7 @@ class ProviderDesign extends StatelessWidget {
         providerData(context),
         const Spacer(),
         moneyText(context,
-            "${provider.budget!.split(".")[0]} ${KString.confirmAppointmentPriceEGP}"),
+            "${provider.budget!.split(".")[0]} ${AppStrings.confirmAppointmentPriceEGP}"),
       ],
     );
   }
@@ -144,8 +144,8 @@ class ProviderDesign extends StatelessWidget {
         SizedBox(width: 8.w),
         Text(
           provider.clientTime == null
-              ? "0 ${KString.providerWaitingMin}"
-              : "${provider.clientTime} ${KString.providerWaitingMin}",
+              ? "0 ${AppStrings.providerWaitingMin}"
+              : "${provider.clientTime} ${AppStrings.providerWaitingMin}",
           style: Theme.of(context).textTheme.headlineMedium!.copyWith(
                 fontSize: 10.sp,
                 color: KConstant.getColorOfWaitingTime(provider.clientTime??0),
@@ -178,7 +178,7 @@ class ProviderDesign extends StatelessWidget {
                 ),
           ),
           TextSpan(
-            text: KString.providersTextFee,
+            text: AppStrings.providersTextFee,
             style: Theme.of(context).textTheme.headlineMedium!.copyWith(
                   color: KColors.greyColorWithNotOpacityThink,
                   fontSize: 14.sp,

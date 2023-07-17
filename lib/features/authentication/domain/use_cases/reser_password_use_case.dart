@@ -6,7 +6,7 @@ import 'package:wqty/core/exceptions/failure.dart';
 import 'package:wqty/core/use_case/base_use_case.dart';
 
 class ResetPasswordUseCase
-    extends BaseUseCase<Failure, ResetPasswordResponse, ResetParameter> {
+    extends BaseUseCase< ResetPasswordResponse, ResetParameter> {
   final BaseAuthenticationRepository baseAuthenticationRepository;
 
   ResetPasswordUseCase(this.baseAuthenticationRepository);

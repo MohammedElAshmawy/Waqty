@@ -44,7 +44,7 @@ class AppointmentApprovedScreen extends StatelessWidget {
 
   Text appointmentApprovedTextWidget(BuildContext context) {
     return Text(
-      KString.approvedConfirmAppointment,
+      AppStrings.approvedConfirmAppointment,
       textAlign: TextAlign.center,
       style: Theme.of(context).textTheme.headlineLarge!.copyWith(
         fontSize: 26.sp,
@@ -62,7 +62,7 @@ class AppointmentApprovedScreen extends StatelessWidget {
         textAlign: TextAlign.center,
         text: TextSpan(children: [
           TextSpan(
-            text: KString.approvedConfirmAppointmentId,
+            text: AppStrings.approvedConfirmAppointmentId,
             style: Theme.of(context).textTheme.headlineMedium!.copyWith(
                 fontSize: 14.sp, color: KColors.appointmentColor, height: 1.3),
           ),
@@ -82,7 +82,7 @@ class AppointmentApprovedScreen extends StatelessWidget {
     return Expanded(
       flex: 4,
       child: Image.asset(
-        KString.approvedConfirmAppointmentImage,
+        AppStrings.approvedConfirmAppointmentImage,
         fit: BoxFit.fitWidth,
       ),
     );
@@ -95,7 +95,7 @@ class AppointmentApprovedScreen extends StatelessWidget {
         padding: EdgeInsets.only(bottom: 30.h),
         child: ButtonHome(
             state: "",
-            child: const Text(KString.approvedConfirmAppointmentButton),
+            child: const Text(AppStrings.approvedConfirmAppointmentButton),
             onPressed: ()async {
               if(newAppointmentId != null){
                 ScheduleCubit.get(context).cancelSchedule(newAppointmentId!);

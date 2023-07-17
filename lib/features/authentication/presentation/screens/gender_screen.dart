@@ -2,11 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:toast/toast.dart';
+import 'package:wqty/core/errors_and_success_response/errors_screen/error_screen.dart';
 import 'package:wqty/features/authentication/presentation/Widgets/button.dart';
 import 'package:wqty/core/utils/app_strings.dart';
 import 'package:wqty/features/authentication/presentation/controller/authentication_cubit.dart';
 import 'package:wqty/features/authentication/presentation/screens/verification_screen.dart';
-import 'package:wqty/core/network/errors_screen/error_screen.dart';
 import 'package:wqty/core/services/check_network.dart';
 import 'package:wqty/core/utils/app_colors_white_theme.dart';
 import 'package:wqty/core/utils/app_constant.dart';
@@ -56,7 +56,7 @@ class GenderScreen extends StatelessWidget {
 
   Text title(BuildContext context) {
     return Text(
-      KString.genderTitle,
+      AppStrings.genderTitle,
       style: Theme.of(context).textTheme.headlineLarge!.copyWith(
             fontSize: MediaQuery.of(context).size.height > 500 ? 26.sp : 20.sp,
             color: KColors.blackColorWithNotOpacity,
@@ -127,8 +127,8 @@ class GenderScreen extends StatelessWidget {
                       decoration:  BoxDecoration(
                         image: DecorationImage(
                   image: AssetImage(isMale
-                      ? KString.maleGenderImage
-                      : KString.femaleGenderImage),
+                      ? AppStrings.maleGenderImage
+                      : AppStrings.femaleGenderImage),
                   fit: BoxFit.fitWidth,
                         ),
                         shape: BoxShape.circle,
@@ -137,7 +137,7 @@ class GenderScreen extends StatelessWidget {
                     SizedBox(
                       height: MediaQuery.of(context).size.height*.06,
                     ),
-                    FittedBox(child: text(context,isMale? KString.maleGender:KString.femaleGender)),
+                    FittedBox(child: text(context,isMale? AppStrings.maleGender:AppStrings.femaleGender)),
                   ],
                 ),
               ),
@@ -198,17 +198,17 @@ class GenderScreen extends StatelessWidget {
                   ? "OnLoadingState"
                   : "notOnLoadingState",
               child: const Text(
-                KString.textRegister,
+                AppStrings.textRegister,
               ),
               onPressed: () {
                 if (MyConnectivity.isOnline()) {
                   if (AuthenticationCubit.get(context).gender == null) {
-                    KConstant.toast(KString.genderChoose);
+                    KConstant.toast(AppStrings.genderChoose);
                     return;
                   }
                   AuthenticationCubit.get(context).setGenderMaleOrFemale();
                 } else {
-                  KConstant.toast(KString.errorToast);
+                  KConstant.toast(AppStrings.errorToast);
                 }
               },
             ),

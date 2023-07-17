@@ -38,7 +38,7 @@ class SearchScreen extends StatelessWidget {
           },
         ),
         title: Text(
-          KString.homeSearch,
+          AppStrings.homeSearch,
           style: Theme.of(context).textTheme.displayMedium!.copyWith(
                 fontSize: 16.sp,
                 color: KColors.blackColorWithNotOpacity,
@@ -59,7 +59,7 @@ class SearchScreen extends StatelessWidget {
                   if (MyConnectivity.isOnline()) {
                     HomeCubit.get(context).search();
                   } else {
-                    KConstant.toast(KString.errorToast);
+                    KConstant.toast(AppStrings.errorToast);
                   }
                 }),
             SizedBox(height: 30.h),
@@ -135,7 +135,7 @@ class SearchScreen extends StatelessWidget {
                               .title,
                         ));
                   } else {
-                    KConstant.toast(KString.errorToast);
+                    KConstant.toast(AppStrings.errorToast);
                   }
                 },
                 child: SubCategoryDesign(subCategory: subCategories[index]));
@@ -165,7 +165,7 @@ class SearchScreen extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         const Spacer(),
-        Flexible(child: Image.asset(KString.noScheduleImage)),
+        Flexible(child: Image.asset(AppStrings.noScheduleImage)),
         SizedBox(height: 20.h),
         RichText(
           text: TextSpan(
@@ -179,8 +179,8 @@ class SearchScreen extends StatelessWidget {
                   color: KColors.blackColorWithNotOpacity,
                 ),
             children: [
-              textSpanWidget(KString.searchNotFoundText1, KColors.errorColor),
-              textSpanWidget(KString.searchNotFoundText2, null),
+              textSpanWidget(AppStrings.searchNotFoundText1, KColors.errorColor),
+              textSpanWidget(AppStrings.searchNotFoundText2, null),
             ],
           ),
           textAlign: TextAlign.center,

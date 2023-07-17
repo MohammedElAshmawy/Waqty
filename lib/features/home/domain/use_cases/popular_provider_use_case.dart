@@ -6,7 +6,7 @@ import 'package:wqty/features/home/domain/entities/popular_provider/popular_resp
 import 'package:wqty/features/home/domain/repository/base_home_repository.dart';
 
 class PopularProviderUseCase
-    extends BaseUseCase<Failure, PopularResponse, PopularProviderParameter> {
+    extends BaseUseCase< PopularResponse, PopularProviderParameter> {
   final BaseHomeRepository baseHomeRepository;
 
   PopularProviderUseCase(this.baseHomeRepository);

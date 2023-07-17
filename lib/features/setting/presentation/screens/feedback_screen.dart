@@ -22,7 +22,7 @@ class FeedbackScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     ToastContext().init(context);
     return Scaffold(
-      appBar: const SettingTextAppBar(title:KString.giveUsFeedback ,),
+      appBar: const SettingTextAppBar(title:AppStrings.giveUsFeedback ,),
       body: Padding(
         padding: EdgeInsets.symmetric(horizontal: 24.w),
         child: Stack(
@@ -101,7 +101,7 @@ class FeedbackScreen extends StatelessWidget {
               state: state is SendFeedbackLoadingState
                   ? "OnLoadingState"
                   : "notOnLoadingState",
-              child: const Text(KString.submit),
+              child: const Text(AppStrings.submit),
               onPressed: () async {
                 if(MyConnectivity.isOnline()){
                   if(!SettingCubit.get(context).writeReviewFromKey.currentState!.validate()){
@@ -109,7 +109,7 @@ class FeedbackScreen extends StatelessWidget {
                   }
                   SettingCubit.get(context).sendFeedback();
                 }else{
-                  KConstant.toast(KString.errorToast);
+                  KConstant.toast(AppStrings.errorToast);
                 }
 
               }),
@@ -122,7 +122,7 @@ class FeedbackScreen extends StatelessWidget {
     return Align(
       alignment: Alignment.bottomCenter,
       child: Text(
-        KString.feedbackText,
+        AppStrings.feedbackText,
         textAlign: TextAlign.center,
         style: Theme.of(context).textTheme.headlineMedium!.copyWith(
           color: KColors.blackColorWithNotOpacity,

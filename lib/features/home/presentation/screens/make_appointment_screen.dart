@@ -106,7 +106,7 @@ class MakeAppointmentScreen extends StatelessWidget {
         Center(
             child: SizedBox(
                 height: MediaQuery.of(context).size.height * .3,
-                child: Image.asset(KString.noTimesImage))),
+                child: Image.asset(AppStrings.noTimesImage))),
         SizedBox(height: 20.h),
         Center(
           child: RichText(
@@ -117,8 +117,8 @@ class MakeAppointmentScreen extends StatelessWidget {
                     color: KColors.blackColorWithNotOpacity,
                   ),
               children: [
-                textSpanWidget(KString.searchNotFoundText1, KColors.errorColor),
-                textSpanWidget(KString.noTimesFoundText1, null),
+                textSpanWidget(AppStrings.searchNotFoundText1, KColors.errorColor),
+                textSpanWidget(AppStrings.noTimesFoundText1, null),
               ],
             ),
             textAlign: TextAlign.center,
@@ -141,7 +141,7 @@ class MakeAppointmentScreen extends StatelessWidget {
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
         Text(
-          KString.appointmentScheduleText,
+          AppStrings.appointmentScheduleText,
           style: Theme.of(context).textTheme.headlineLarge!.copyWith(
             fontSize: 20.sp,
             color: KColors.blackColorWithNotOpacity,
@@ -187,7 +187,7 @@ class MakeAppointmentScreen extends StatelessWidget {
           HomeCubit.get(context).getSlotsAndTime(
               "${dateTime.year}-${dateTime.month}-${dateTime.day}");
         }else{
-          KConstant.toast(KString.errorToast);
+          KConstant.toast(AppStrings.errorToast);
         }
       },
     );
@@ -195,7 +195,7 @@ class MakeAppointmentScreen extends StatelessWidget {
 
   Text slotsTextWidget(BuildContext context) {
     return Text(
-      KString.appointmentSlotsText,
+      AppStrings.appointmentSlotsText,
       style: Theme.of(context).textTheme.headlineLarge!.copyWith(
         fontSize:20.sp,
         color: KColors.blackColorWithNotOpacity,
@@ -262,10 +262,10 @@ class MakeAppointmentScreen extends StatelessWidget {
       listener: (context, state) {},
       builder: (context, state) {
         List<Time> item = HomeCubit.get(context).slotsChosenName ==
-            KString.appointmentMorningText
+            AppStrings.appointmentMorningText
             ? HomeCubit.get(context).timeMorningData
             : HomeCubit.get(context).slotsChosenName ==
-            KString.appointmentAfternoonText
+            AppStrings.appointmentAfternoonText
             ? HomeCubit.get(context).timeAfternoonData
             : HomeCubit.get(context).timeEveningData;
         return SizedBox(
@@ -319,7 +319,7 @@ class MakeAppointmentScreen extends StatelessWidget {
 
   Text timeTextWidget(BuildContext context) {
     return Text(
-      KString.appointmentTimeText,
+      AppStrings.appointmentTimeText,
       style: Theme.of(context).textTheme.headlineLarge!.copyWith(
         fontSize: 20.sp,
         color: KColors.blackColorWithNotOpacity,
@@ -329,7 +329,7 @@ class MakeAppointmentScreen extends StatelessWidget {
 
   Text appointmentTextWidget(BuildContext context) {
     return Text(
-      KString.appointmentTypeText,
+      AppStrings.appointmentTypeText,
       style: Theme.of(context).textTheme.headlineLarge!.copyWith(
         fontSize: 20.sp,
         color: KColors.blackColorWithNotOpacity,
@@ -489,7 +489,7 @@ class MakeAppointmentScreen extends StatelessWidget {
               state: HomeCubit.get(context).slotsData.isEmpty
                   ? "OnLoadingState"
                   : "notOnLoadingState",
-              child: const Text(KString.makeAppointmentButtonText),
+              child: const Text(AppStrings.makeAppointmentButtonText),
               onPressed: () {
                 if( HomeCubit.get(context).slotsData.isNotEmpty){
                   if (HomeCubit.get(context).appointmentDate == null ||

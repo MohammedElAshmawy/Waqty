@@ -10,12 +10,12 @@ class KApiConstant {
 
  ///auth
 
- static String loginUrl()=>"${baseUrl}api/auth/login";
- static String registerUrl()=>"${baseUrl}api/auth/register";
- static String genderUrl()=>"${baseUrl}api/auth/register/final";
- static String verifyCodeUrl()=>"${baseUrl}api/auth/register/verify";
- static String forgetPasswordUrl()=>"${baseUrl}api/auth/password/forget";
- static String resetPasswordUrl()=>"${baseUrl}api/auth/password/reset";
+ // static String loginUrl()=>"${baseUrl}api/auth/login";
+ // static String registerUrl()=>"${baseUrl}api/auth/register";
+ // static String genderUrl()=>"${baseUrl}api/auth/register/final";
+ // static String verifyCodeUrl()=>"${baseUrl}api/auth/register/verify";
+ // static String forgetPasswordUrl()=>"${baseUrl}api/auth/password/forget";
+ // static String resetPasswordUrl()=>"${baseUrl}api/auth/password/reset";
 
  ///home
  static String homeCategoriesUrl()=> "${baseUrl}api/category";

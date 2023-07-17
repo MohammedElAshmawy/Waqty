@@ -57,7 +57,7 @@ class NotificationScreen extends StatelessWidget {
           color: KColors.blackColor,
         ),
       ),
-      title: Text(KString.notification,
+      title: Text(AppStrings.notification,
         style: Theme.of(context).textTheme.displayMedium!.copyWith(
             fontSize: 16.sp,
            color: KColors.babyDarkColor,
@@ -71,7 +71,7 @@ class NotificationScreen extends StatelessWidget {
     return Row(
       children: [
         Text(
-        KString.today,
+        AppStrings.today,
         style: Theme.of(context).textTheme.displayMedium!.copyWith(
           fontSize: 20.sp,
           color: KColors.babyDarkColor,
@@ -80,7 +80,7 @@ class NotificationScreen extends StatelessWidget {
         const Spacer(),
         TextButton(
             onPressed: (){},
-            child: Text(KString.deleteAll,
+            child: Text(AppStrings.deleteAll,
               style: Theme.of(context).textTheme.headlineMedium!.copyWith(
                   fontSize: 12.sp,
                   color: KColors.deleteAllRedColor,
@@ -93,7 +93,7 @@ class NotificationScreen extends StatelessWidget {
   Widget yesterdayRow(BuildContext context){
     return Row(
       children: [
-        Text(KString.yesterday,
+        Text(AppStrings.yesterday,
         style: GoogleFonts.ibmPlexSansKr().copyWith(
           fontSize: 18.sp,
           color: KColors.babyDarkColor,
@@ -103,7 +103,7 @@ class NotificationScreen extends StatelessWidget {
         const Spacer(),
         TextButton(
             onPressed: (){},
-            child: Text(KString.deleteAll,
+            child: Text(AppStrings.deleteAll,
               style: GoogleFonts.ibmPlexSansKr().copyWith(
                   fontSize: 12.sp,
                   color: KColors.deleteAllRedColor,
@@ -129,9 +129,9 @@ class NotificationScreen extends StatelessWidget {
           children: [
             Row(
               children: [
-                Image.asset(KString.reminderImage),
+                Image.asset(AppStrings.reminderImage),
                 SizedBox(width: 8.w,),
-                Text(KString.reminderForAppointment,
+                Text(AppStrings.reminderForAppointment,
                 style: GoogleFonts.ibmPlexSansKr().copyWith(
                   color: KColors.babyDarkColor,
                   fontSize: 13.sp
@@ -140,7 +140,7 @@ class NotificationScreen extends StatelessWidget {
               ],
             ),
             SizedBox(height: 6.h,),
-            Text(KString.youSetReminder,
+            Text(AppStrings.youSetReminder,
             style: GoogleFonts.ibmPlexSansKr().copyWith(
               color: KColors.greyColorWithNotOpacityThink,
               fontSize: 10.sp
@@ -166,9 +166,9 @@ class NotificationScreen extends StatelessWidget {
           children: [
             Row(
               children: [
-                Image.asset(KString.appointmentSetIcon),
+                Image.asset(AppStrings.appointmentSetIcon),
                 SizedBox(width: 8.w,),
-                Text(KString.appointmentSet,
+                Text(AppStrings.appointmentSet,
                 style: GoogleFonts.ibmPlexSansKr().copyWith(
                   color: KColors.babyDarkColor,
                   fontSize: 13.sp
@@ -177,7 +177,7 @@ class NotificationScreen extends StatelessWidget {
               ],
             ),
             SizedBox(height: 6.h,),
-            Text(KString.youSetReminder,
+            Text(AppStrings.youSetReminder,
             style: GoogleFonts.ibmPlexSansKr().copyWith(
               color: KColors.greyColorWithNotOpacityThink,
               fontSize: 10.sp
@@ -203,9 +203,9 @@ class NotificationScreen extends StatelessWidget {
           children: [
             Row(
               children: [
-                Image.asset(KString.appointmentCancelIcon),
+                Image.asset(AppStrings.appointmentCancelIcon),
                 SizedBox(width: 8.w,),
-                Text(KString.appointmentCancel,
+                Text(AppStrings.appointmentCancel,
                 style: GoogleFonts.ibmPlexSansKr().copyWith(
                   color: KColors.babyDarkColor,
                   fontSize: 13.sp
@@ -214,7 +214,7 @@ class NotificationScreen extends StatelessWidget {
               ],
             ),
             SizedBox(height: 6.h,),
-            Text(KString.youSetReminder,
+            Text(AppStrings.youSetReminder,
             style: GoogleFonts.ibmPlexSansKr().copyWith(
               color: KColors.greyColorWithNotOpacityThink,
               fontSize: 10.sp

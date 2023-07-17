@@ -5,7 +5,7 @@ import 'package:wqty/core/use_case/base_use_case.dart';
 import 'package:wqty/features/home/domain/entities/appointment/appointment_response.dart';
 import 'package:wqty/features/home/domain/repository/base_home_repository.dart';
 
-class AddAppointmentUseCase extends BaseUseCase<Failure,
+class AddAppointmentUseCase extends BaseUseCase<
     AppointmentResponse, AddAppointmentParameter> {
   final BaseHomeRepository baseHomeRepository;
 

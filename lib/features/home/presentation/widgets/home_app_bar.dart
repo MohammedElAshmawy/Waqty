@@ -64,7 +64,7 @@ class AppBarHome extends StatelessWidget implements PreferredSizeWidget {
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   Text(
-                    KString.homeAppBarLocationText,
+                    AppStrings.homeAppBarLocationText,
                     style: Theme.of(context).textTheme.headlineMedium!.copyWith(
                           fontSize: 12.sp,
                           color: KColors.greyColorWithNotOpacityThink,
@@ -86,7 +86,7 @@ class AppBarHome extends StatelessWidget implements PreferredSizeWidget {
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               Text(
-                KString.homeAppBarLocationText,
+                AppStrings.homeAppBarLocationText,
                 style: Theme.of(context).textTheme.headlineMedium!.copyWith(
                       fontSize: 12.sp,
                       color: KColors.greyColorWithNotOpacityThink,
@@ -109,7 +109,7 @@ class AppBarHome extends StatelessWidget implements PreferredSizeWidget {
         ? SizedBox(
             width: 112.w,
             child: Text(
-                KString.address,
+                AppStrings.address,
                 overflow:TextOverflow.ellipsis,
               maxLines: 1,
               style: Theme.of(context).textTheme.displayMedium!.copyWith(
@@ -119,7 +119,7 @@ class AppBarHome extends StatelessWidget implements PreferredSizeWidget {
             ),
           )
         : Text(
-      KString.address,
+      AppStrings.address,
             style: Theme.of(context).textTheme.displayMedium!.copyWith(
                   fontSize: 20.sp,
                   color: KColors.blackColorWithNotOpacity,
@@ -135,7 +135,7 @@ class AppBarHome extends StatelessWidget implements PreferredSizeWidget {
           SettingCubit.get(context).getAccountInfo();
           KConstant.navigateToNextScreen(context,const AccountInfoScreen());
         }else{
-          KConstant.toast(KString.errorToast);
+          KConstant.toast(AppStrings.errorToast);
         }
       },
       child: BlocConsumer<BottomNavBarCubit, BottomNavBarState>(

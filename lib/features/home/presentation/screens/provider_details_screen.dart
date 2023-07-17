@@ -151,7 +151,7 @@ class ProviderDetailsScreen extends StatelessWidget {
           ),
         ),
         const Spacer(),
-        moneyText(context, "${providerDetails.budget!.split(".")[0]} ${KString.confirmAppointmentPriceEGP}"),
+        moneyText(context, "${providerDetails.budget!.split(".")[0]} ${AppStrings.confirmAppointmentPriceEGP}"),
       ],
     );
   }
@@ -179,7 +179,7 @@ class ProviderDetailsScreen extends StatelessWidget {
             ),
           ),
           TextSpan(
-            text: KString.providersTextFee,
+            text: AppStrings.providersTextFee,
             style: Theme.of(context).textTheme.headlineMedium!.copyWith(
               color: KColors.greyColorWithNotOpacityThink,
               fontSize: 14.sp,
@@ -251,7 +251,7 @@ class ProviderDetailsScreen extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          isRate ? KString.providerDetailsRatingText : KString.providerDetailsClientsText,
+          isRate ? AppStrings.providerDetailsRatingText : AppStrings.providerDetailsClientsText,
           style: Theme.of(context).textTheme.headlineMedium!.copyWith(
             fontSize: 10.sp,
             color: KColors.greyColorWithNotOpacityThink,
@@ -261,7 +261,7 @@ class ProviderDetailsScreen extends StatelessWidget {
         Text(
           isRate
               ? "${providerDetails.averageRating == null ? 0.toString() :
-          providerDetails.averageRating.toDouble().toStringAsFixed(1)} ${KString.providerDetailsRating}"
+          providerDetails.averageRating.toDouble().toStringAsFixed(1)} ${AppStrings.providerDetailsRating}"
               : "${providerDetails.appointmentsCount ?? 0}+",
           style: Theme.of(context).textTheme.displayMedium!.copyWith(
                 fontSize: 12.sp,
@@ -274,7 +274,7 @@ class ProviderDetailsScreen extends StatelessWidget {
 
   Text aboutTextWidget(BuildContext context) {
     return Text(
-      KString.providerDetailsAbout,
+      AppStrings.providerDetailsAbout,
       style: Theme.of(context).textTheme.headlineLarge!.copyWith(
         fontSize: 20.sp,
         color: KColors.blackColorWithNotOpacity,
@@ -286,8 +286,8 @@ class ProviderDetailsScreen extends StatelessWidget {
     return ReadMoreText(
       providerDetails.description ?? "",
       trimMode: TrimMode.Line,
-      trimCollapsedText: KString.providerDetailsReadMore,
-      trimExpandedText: KString.providerDetailsReadLess,
+      trimCollapsedText: AppStrings.providerDetailsReadMore,
+      trimExpandedText: AppStrings.providerDetailsReadLess,
       style: Theme.of(context).textTheme.headlineMedium!.copyWith(
             fontSize: 14.sp,
             color: KColors.greyColorWithNotOpacityThink,
@@ -307,7 +307,7 @@ class ProviderDetailsScreen extends StatelessWidget {
 
   Text servicesTextWidget(BuildContext context) {
     return Text(
-      KString.providerDetailsServices,
+      AppStrings.providerDetailsServices,
       style: Theme.of(context).textTheme.headlineLarge!.copyWith(
         fontSize: 20.sp,
         color: KColors.blackColorWithNotOpacity,
@@ -346,7 +346,7 @@ class ProviderDetailsScreen extends StatelessWidget {
 
   Text locationTextWidget(BuildContext context) {
     return Text(
-      KString.providerDetailsLocation,
+      AppStrings.providerDetailsLocation,
       style: Theme.of(context).textTheme.headlineLarge!.copyWith(
         fontSize: 20.sp,
         color: KColors.blackColorWithNotOpacity,
@@ -362,7 +362,7 @@ class ProviderDetailsScreen extends StatelessWidget {
             KConstant.openGoogleMaps(double.parse(providerDetails.latitude!),
                 double.parse(providerDetails.longitude!));
         }else{
-            KConstant.toast(KString.errorToast);
+            KConstant.toast(AppStrings.errorToast);
         }
 
         }
@@ -380,7 +380,7 @@ class ProviderDetailsScreen extends StatelessWidget {
             children: [
               Positioned.fill(
                 child: Image.asset(
-                  KString.providerDetailsLocationImage,
+                  AppStrings.providerDetailsLocationImage,
                   fit: BoxFit.cover,
                 ),
               ),
@@ -434,7 +434,7 @@ class ProviderDetailsScreen extends StatelessWidget {
 
   Text reviewsTextWidget(BuildContext context) {
     return Text(
-      KString.providerDetailsReviews,
+      AppStrings.providerDetailsReviews,
       style: Theme.of(context).textTheme.headlineLarge!.copyWith(
         fontSize: 20.sp,
         color: KColors.babyDarkColor,
@@ -448,7 +448,7 @@ class ProviderDetailsScreen extends StatelessWidget {
         KConstant.navigateToNextScreen(context, const AllReviewsScreen());
       },
       child: Text(
-        KString.homeSeeAllText,
+        AppStrings.homeSeeAllText,
         style: Theme.of(context).textTheme.headlineMedium!.copyWith(
               fontSize:12.sp,
               color: KColors.blackColorWithNotOpacity,
@@ -473,7 +473,7 @@ class ProviderDetailsScreen extends StatelessWidget {
         },
         child: Center(
             child: Text(
-              KString.providerDetailsNoReviews,
+              AppStrings.providerDetailsNoReviews,
               style: Theme.of(context).textTheme.displayMedium!.copyWith(
                 fontSize:14.sp,
                 color: KColors.blackColorWithNotOpacity,
@@ -522,7 +522,7 @@ class ProviderDetailsScreen extends StatelessWidget {
         padding: EdgeInsets.only(bottom: 30.h,left: 24.w,right: 24.w),
         child: ButtonHome(
           state: "",
-          child: const Text(KString.providerDetailsButtonText),
+          child: const Text(AppStrings.providerDetailsButtonText),
           onPressed: () {
             if(MyConnectivity.isOnline()){
               HomeCubit.get(context).clearAppointmentData();
@@ -532,7 +532,7 @@ class ProviderDetailsScreen extends StatelessWidget {
               KConstant.navigateToNextScreen(
                   context, const MakeAppointmentScreen(newAppointmentID: null,));
             }else{
-              KConstant.toast(KString.errorToast);
+              KConstant.toast(AppStrings.errorToast);
             }
           },
         ),

@@ -3,7 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:toast/toast.dart';
 import 'package:wqty/features/authentication/presentation/controller/authentication_cubit.dart';
-import 'package:wqty/core/network/errors_screen/error_screen.dart';
+import 'package:wqty/core/errors_and_success_response/errors_screen/error_screen.dart';
 import 'package:wqty/core/services/cache_helper.dart';
 import 'package:wqty/core/services/check_network.dart';
 import 'package:wqty/core/utils/app_colors_white_theme.dart';
@@ -69,7 +69,7 @@ class SignInScreen extends StatelessWidget {
 
   Text title(BuildContext context) {
     return Text(
-      KString.signInScreenTitle,
+      AppStrings.signInScreenTitle,
       style: Theme.of(context).textTheme.headlineLarge!.copyWith(
             fontSize: MediaQuery.of(context).size.height>500?26.sp:20.sp,
             color: KColors.blackColorWithNotOpacity,
@@ -79,7 +79,7 @@ class SignInScreen extends StatelessWidget {
 
   Text text(BuildContext context) {
     return Text(
-      KString.signInScreenText,
+      AppStrings.signInScreenText,
       style: Theme.of(context).textTheme.headlineMedium!.copyWith(
             fontSize: MediaQuery.of(context).size.height>500?26.sp:20.sp,
            color: KColors.blackColorWithNotOpacity
@@ -139,7 +139,7 @@ class SignInScreen extends StatelessWidget {
             );
           },
           child: Text(
-            KString.signInForgetPassword,
+            AppStrings.signInForgetPassword,
             style: Theme.of(context).textTheme.headlineMedium!.copyWith(
                   fontSize: 11.sp,
                   decoration: TextDecoration.underline,
@@ -185,7 +185,7 @@ class SignInScreen extends StatelessWidget {
             ? "OnLoadingState"
             : "notOnLoadingState",
         child: const Text(
-          KString.textSignIn,
+          AppStrings.textSignIn,
         ),
         onPressed: () {
           if (MyConnectivity.isOnline()) {
@@ -211,7 +211,7 @@ class SignInScreen extends StatelessWidget {
             AuthenticationCubit.get(context)
                 .loginWithEmailAndPassword(context);
           } else {
-            KConstant.toast(KString.errorToast);
+            KConstant.toast(AppStrings.errorToast);
           }
         },
       );
@@ -222,8 +222,8 @@ class SignInScreen extends StatelessWidget {
     return Padding(
       padding: EdgeInsets.only(bottom:MediaQuery.of(context).size.height*.03),
       child: TextSpanHaveAccount(
-          baseText: KString.signInHaveAccount,
-          otherText: KString.textRegister,
+          baseText: AppStrings.signInHaveAccount,
+          otherText: AppStrings.textRegister,
           onPressed: () {
             KConstant.navigateReplacementToNextScreen(
               context,

@@ -4,7 +4,7 @@ import 'package:wqty/core/use_case/base_use_case.dart';
 import 'package:wqty/features/home/domain/entities/providers/provider_response.dart';
 import 'package:wqty/features/home/domain/repository/base_home_repository.dart';
 
-class ProvidersUseCase extends BaseUseCase<Failure,
+class ProvidersUseCase extends BaseUseCase<
     ProviderResponse, IdParameter> {
   final BaseHomeRepository baseHomeRepository;
 

@@ -1,6 +1,6 @@
 import 'package:wqty/core/utils/app_constant.dart';
 
-class KString {
+class AppStrings {
   static const appName="Waqty";
   static const textSkipOnBoarding="Skip";
 
@@ -258,6 +258,31 @@ class KString {
 
 
   static const  errorToast="check your internet connection" ;
+
+
+  ///
+///
+///
+///
+///
+
+
+
+  static const contentType = "Content-Type";
+  static const applicationJson = "application/json";
+  static const appAuthorization = "Authorization";
+  static const appBearer = "Bearer";
+
+
+
+
+
+
+
+
+
+
+
 
 
 

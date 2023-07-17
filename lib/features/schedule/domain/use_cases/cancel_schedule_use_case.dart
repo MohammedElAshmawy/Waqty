@@ -6,7 +6,7 @@ import 'package:wqty/features/schedule/domain/entities/cancel_schedule/canceled_
 import 'package:wqty/features/schedule/domain/repository/base_schedule_repository.dart';
 
 class CancelScheduleUseCase
-    extends BaseUseCase<Failure, CancelScheduleResponse, CancelScheduleParameter> {
+    extends BaseUseCase< CancelScheduleResponse, CancelScheduleParameter> {
   final BaseScheduleRepository baseScheduleRepository;
 
   CancelScheduleUseCase(this.baseScheduleRepository);

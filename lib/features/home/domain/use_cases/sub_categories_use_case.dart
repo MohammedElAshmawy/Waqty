@@ -4,7 +4,7 @@ import 'package:wqty/core/use_case/base_use_case.dart';
 import 'package:wqty/features/home/domain/entities/sub_categories/sub_categories_response.dart';
 import 'package:wqty/features/home/domain/repository/base_home_repository.dart';
 
-class SubCategoriesUseCase extends BaseUseCase<Failure,
+class SubCategoriesUseCase extends BaseUseCase<
     SubCategoriesResponse,
     IdParameter> {
   final BaseHomeRepository baseHomeRepository;

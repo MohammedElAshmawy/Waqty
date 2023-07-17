@@ -6,6 +6,7 @@ import 'package:wqty/core/utils/app_styles_white.dart';
 
 ThemeData themeData() =>
     ThemeData(
+      fontFamily: "Inter",
       useMaterial3: true,
       textTheme: TextTheme(
         displayLarge:KStyles.bold,

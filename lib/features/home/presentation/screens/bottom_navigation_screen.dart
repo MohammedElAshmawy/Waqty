@@ -81,7 +81,7 @@ class BottomNavigationScreen extends StatelessWidget {
                   }
                   BottomNavBarCubit.get(context).changeIndex(index);
                 }else{
-                  KConstant.toast(KString.errorToast);
+                  KConstant.toast(AppStrings.errorToast);
                 }
 
               },
