@@ -71,7 +71,7 @@ class ResetPasswordScreen extends StatelessWidget {
       AppStrings.resetPasswordTitle,
       style: Theme.of(context).textTheme.headlineLarge!.copyWith(
         fontSize: MediaQuery.of(context).size.height>500?26.sp:20.sp,
-          color: KColors.blackColorWithNotOpacity,
+          color: KColors.blackColorMediumSize,
       ),
     );
   }
@@ -81,7 +81,7 @@ class ResetPasswordScreen extends StatelessWidget {
       AppStrings.resetPasswordText(name),
       style: Theme.of(context).textTheme.headlineMedium!.copyWith(
             fontSize: MediaQuery.of(context).size.height>500?26.sp:20.sp,
-            color: KColors.blackColorWithNotOpacity,
+            color: KColors.blackColorMediumSize,
 
           ),
     );

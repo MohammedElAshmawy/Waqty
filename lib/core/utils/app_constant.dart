@@ -8,6 +8,7 @@ import 'package:url_launcher/url_launcher.dart';
 import 'package:wqty/core/utils/app_colors_white_theme.dart';
 import 'package:wqty/core/services/cache_helper.dart';
 import 'package:wqty/core/services/services_locator.dart';
+import 'package:wqty/core/utils/assets_manager.dart';
 import 'package:wqty/features/authentication/presentation/widgets/custom_on_boarding.dart';
 import 'package:wqty/features/home/presentation/screens/home_screen_body.dart';
 import 'package:wqty/features/home/presentation/widgets/home_app_bar.dart';
@@ -55,23 +56,13 @@ enum EnumTextField {
 // }
 
 class KConstant {
-  static List onBoardingList = const [
-    CustomOnBoarding(
-      title: AppStrings.onBoarding1Title,
-      image: AppStrings.onBoarding1Image,
-      description: AppStrings.onBoarding1Description,
-    ),
-    CustomOnBoarding(
-      title: AppStrings.onBoarding2Title,
-      image: AppStrings.onBoarding2Image,
-      description: AppStrings.onBoarding2Description,
-    ),
-    CustomOnBoarding(
-      title: AppStrings.onBoarding3Title,
-      image: AppStrings.onBoarding3Image,
-      description: AppStrings.onBoarding3Description,
-    ),
-  ];
+
+
+
+
+
+
+
   static String userName = CacheHelper.getStringDataFromShared("name")??"";
 
   static String getTimeOfDay(int hour) {
@@ -230,29 +221,35 @@ class KConstant {
     return formatter.format(DateTime.parse(date));
   }
 
-//
-//
-//   static dynamic getDataFromShared({required String key})async{
-//     SharedPreferences prefs = await SharedPreferences.getInstance();
-//     return
-//     prefs.getString(key);
-//
-// // Read an int value
-//     int? intValue = prefs.getInt('key');
-//
-// // Read a double value
-//     double? doubleValue = prefs.getDouble('key');
-//
-// // Read a bool value
-//     bool? boolValue = prefs.getBool('key');
-//     return
-//   }
-//
-//   static  dynamic deleteDataFromShared({required String key})  {
-//
-//     return getIt<SharedPreferences>().remove(key);
-//
-//   }
+///
+///
+///
+///
+
+
+
+  static List onBoardingList = const [
+    CustomOnBoarding(
+      title: AppStrings.onBoarding1Title,
+      image: ImageAsset.onBoarding1Image,
+      description: AppStrings.onBoarding1Description,
+    ),
+    CustomOnBoarding(
+      title: AppStrings.onBoarding2Title,
+      image: ImageAsset.onBoarding2Image,
+      description: AppStrings.onBoarding2Description,
+    ),
+    CustomOnBoarding(
+      title: AppStrings.onBoarding3Title,
+      image: ImageAsset.onBoarding3Image,
+      description: AppStrings.onBoarding3Description,
+    ),
+  ];
+
+
+
+
+
 
 }
 

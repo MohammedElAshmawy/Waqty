@@ -59,7 +59,7 @@ class GenderScreen extends StatelessWidget {
       AppStrings.genderTitle,
       style: Theme.of(context).textTheme.headlineLarge!.copyWith(
             fontSize: MediaQuery.of(context).size.height > 500 ? 26.sp : 20.sp,
-            color: KColors.blackColorWithNotOpacity,
+            color: KColors.blackColorMediumSize,
           ),
     );
   }
@@ -148,7 +148,7 @@ class GenderScreen extends StatelessWidget {
      return Text(
        txt,
        style: Theme.of(context).textTheme.displayMedium!.copyWith(
-         color: KColors.blackColorWithNotOpacity,
+         color: KColors.blackColorMediumSize,
          fontSize: MediaQuery.of(context).size.height > 500 ? 20.sp : 15.sp,
        ),
      );

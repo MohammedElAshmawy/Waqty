@@ -3,16 +3,16 @@ import 'package:wqty/core/utils/hex_color.dart';
 
 class KColors{
 
-  static Color whiteColor=HexColor("FFFFFF");
+
   static Color blackColor=HexColor("000000");
   static Color errorColor=HexColor("FF5263");
 
-  static Color backgroundColor=HexColor("FAFBFF");
+
   static Color checkConnectionColor=HexColor("77717D");
 
   static Color genderMaleOrFemaleSelectColor= HexColor("050505").withOpacity(0.2);
 
-  static Color greenColor = HexColor("00EBAB");
+
   static Color greenWithOpacityColor = HexColor("A0FFD7");
 
   static Color yellowColor=HexColor("FFD855");
@@ -26,17 +26,12 @@ class KColors{
   static Color blackColorWithOpacity=HexColor("111719");
 
 
-  static Color greenColorWithOpacity = HexColor("6600EBAB");
   static Color greenColorWithNoOpacity = HexColor("00EBAB");
 
-  static Color greyColorWithOpacity = HexColor("E0E0E0");
-  static Color greyColorWithNoOpacity = HexColor("828282");
+
   static Color greyColorAndOpacity = HexColor("A19FB4");
 
-  static Color blackColorWithNotOpacity = HexColor("0A2640");
-  static Color blackColorMediumSize = HexColor("0A400A");
-  static Color greyColorWithNotOpacityThink = HexColor("62627B");
-  static Color startColorBlack  = HexColor("3A4F65");
+
 
   static Color greyOfWhite = HexColor("F5F1FE");
 
@@ -55,6 +50,27 @@ class KColors{
   static Color writeReviewColor=HexColor("818385");
   static Color scheduleCancelColor=HexColor("FFF7F7");
   static Color deleteAllRedColor=HexColor("F44B4B");
+
+
+
+  ///
+///
+///
+
+
+  static Color whiteColor=HexColor("#FFFFFF");
+  static Color backgroundColor=HexColor("#FAFBFF");
+  static Color greyColorWithOpacity = HexColor("#E0E0E0");
+  static Color greenColor = HexColor("#00EBAB");
+  static Color blackColorMediumSize = HexColor("#0A2640");
+  static Color greyColorWithNoOpacity = HexColor("#828282");
+  //
+  static Color blackColorWithNotOpacity = HexColor("0A2640");
+  static Color greyColorWithNotOpacityThink = HexColor("#62627B");
+  static Color startColorBlack  = HexColor("#3A4F65");
+
+
+
 
 
 

@@ -68,7 +68,7 @@ class RegisterScreen extends StatelessWidget {
       AppStrings.registerScreenTitle,
       style: Theme.of(context).textTheme.headlineLarge!.copyWith(
             fontSize: MediaQuery.of(context).size.height > 500 ? 26.sp : 20.sp,
-            color: KColors.blackColorWithNotOpacity,
+            color: KColors.blackColorMediumSize,
           ),
     );
   }

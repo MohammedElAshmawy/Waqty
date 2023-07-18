@@ -72,7 +72,7 @@ class SignInScreen extends StatelessWidget {
       AppStrings.signInScreenTitle,
       style: Theme.of(context).textTheme.headlineLarge!.copyWith(
             fontSize: MediaQuery.of(context).size.height>500?26.sp:20.sp,
-            color: KColors.blackColorWithNotOpacity,
+            color: KColors.blackColorMediumSize,
           ),
     );
   }
@@ -82,7 +82,7 @@ class SignInScreen extends StatelessWidget {
       AppStrings.signInScreenText,
       style: Theme.of(context).textTheme.headlineMedium!.copyWith(
             fontSize: MediaQuery.of(context).size.height>500?26.sp:20.sp,
-           color: KColors.blackColorWithNotOpacity
+           color: KColors.blackColorMediumSize
           ),
     );
   }
@@ -143,7 +143,7 @@ class SignInScreen extends StatelessWidget {
             style: Theme.of(context).textTheme.headlineMedium!.copyWith(
                   fontSize: 11.sp,
                   decoration: TextDecoration.underline,
-                  color: KColors.blackColorWithNotOpacity,
+                  color: KColors.blackColorMediumSize,
                 ),
           ),
         ),

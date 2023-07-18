@@ -56,8 +56,7 @@ final getIt = GetIt.instance;
 class ServicesLocator {
   void init(){
     ///
-    getIt.registerFactory<AuthenticationCubit>(
-            () => AuthenticationCubit(getIt(),getIt(),getIt(),getIt(),getIt(),getIt()));
+
     getIt.registerFactory<HomeCubit>(
             () => HomeCubit(getIt(),getIt(),getIt(),getIt(),getIt(),getIt(),getIt(),getIt(),getIt(),getIt()));
     getIt.registerFactory<BottomNavBarCubit>(
@@ -171,6 +170,21 @@ class ServicesLocator {
     //       responseBody: true,
     //       error: true,
     //     ));
+
+
+
+    ///
+    ///
+    ///
+    ///
+    ///
+
+
+    ///auth
+
+    getIt.registerFactory<AuthenticationCubit>(
+            () => AuthenticationCubit(getIt(),getIt(),getIt(),getIt(),getIt(),getIt()));
+
 
 
 

@@ -2,6 +2,8 @@ import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:wqty/core/utils/app_strings.dart';
+import 'package:wqty/core/utils/assets_manager.dart';
+import 'package:wqty/core/utils/media_query_values.dart';
 import 'package:wqty/features/authentication/presentation/controller/authentication_cubit.dart';
 import 'package:wqty/core/utils/app_colors_white_theme.dart';
 import 'package:wqty/core/utils/app_constant.dart';
@@ -52,7 +54,7 @@ class BoardingScreen extends StatelessWidget {
     return Expanded(
       flex: 14,
       child: Image.asset(
-        AppStrings.boardingImage,
+        ImageAsset.boardingImage,
         fit: BoxFit.fitWidth,
       ),
     );
@@ -63,8 +65,8 @@ class BoardingScreen extends StatelessWidget {
       AppStrings.textTitleBoarding,
       textAlign: TextAlign.center,
       style: Theme.of(context).textTheme.displayLarge!.copyWith(
-            fontSize: MediaQuery.of(context).size.height>500?36.sp:25.sp,
-            color: KColors.blackColorWithNotOpacity,
+            fontSize: MediaQueryValues(context).height>500?36.sp:25.sp,
+            color: KColors.blackColorMediumSize,
           ),
     );
   }
@@ -74,7 +76,7 @@ class BoardingScreen extends StatelessWidget {
       AppStrings.textForBoarding,
       textAlign: TextAlign.center,
       style: Theme.of(context).textTheme.headlineMedium!.copyWith(
-            fontSize: MediaQuery.of(context).size.height>500?14.sp:10.sp,
+            fontSize: MediaQueryValues(context).height>500?14.sp:10.sp,
             color: KColors.greyColorWithNotOpacityThink,
           ),
     );
@@ -93,19 +95,19 @@ class BoardingScreen extends StatelessWidget {
   Container signInButton(BuildContext context) {
     return Container(
       padding: EdgeInsets.only(
-          left: MediaQuery.of(context).size.width > 400
+          left: MediaQueryValues(context).width > 400
               ? 120.w
               : 240.w / 2.2
       ),
-      width: MediaQuery.of(context).size.width  > 400
+      width: MediaQueryValues(context).width  > 400
           ? 266.w
           : 240.w,
-      height: MediaQuery.of(context).size.height > 600
+      height: MediaQueryValues(context).height > 600
           ? 50.h
-          : MediaQuery.of(context).size.height * .08,
+          : MediaQueryValues(context).height * .08,
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(15.r),
-        color: KColors.greenColorWithOpacity,
+        color: KColors.greenColor.withOpacity(.40),
       ),
       child: signInTextOnButton(context),
     );
@@ -121,8 +123,8 @@ class BoardingScreen extends StatelessWidget {
         AppStrings.textSignIn,
         textAlign: TextAlign.right,
         style: Theme.of(context).textTheme.displayMedium!.copyWith(
-              fontSize: MediaQuery.of(context).size.height>500?14.sp:8.sp,
-              color: KColors.blackColorWithNotOpacity,
+              fontSize: MediaQueryValues(context).height>500?14.sp:8.sp,
+              color: KColors.blackColorMediumSize,
             ),
       ),
     );
@@ -130,10 +132,10 @@ class BoardingScreen extends StatelessWidget {
 
   Container registerButton(BuildContext context) {
     return Container(
-      width: MediaQuery.of(context).size.width > 400 ? 133.w : 120.w,
-      height: MediaQuery.of(context).size.height > 600
+      width: MediaQueryValues(context).width > 400 ? 133.w : 120.w,
+      height: MediaQueryValues(context).height > 600
           ? 50.h
-          : MediaQuery.of(context).size.height * .08,
+          : MediaQueryValues(context).height * .08,
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(15.r),
         color: KColors.greenColor,
@@ -151,8 +153,8 @@ class BoardingScreen extends StatelessWidget {
       child: Text(
         AppStrings.textRegister,
         style: Theme.of(context).textTheme.displayMedium!.copyWith(
-              fontSize: MediaQuery.of(context).size.height>500?14.sp:8.sp,
-              color: KColors.blackColorWithNotOpacity,
+              fontSize: MediaQueryValues(context).height>500?14.sp:8.sp,
+              color: KColors.blackColorMediumSize,
             ),
       ),
     );
@@ -167,20 +169,7 @@ class BoardingScreen extends StatelessWidget {
     );
   }
 
-  TextSpan textSpan(BuildContext context) {
-    return TextSpan(
-      text: AppStrings.textSearchNow,
-      style: Theme.of(context).textTheme.headlineMedium!.copyWith(
-            fontSize: 14.sp,
-            color: KColors.greenColor,
-          ),
-      recognizer: TapGestureRecognizer()
-        ..onTap = () {
-        ///
-          // KConstant.navigateToNextScreen(context, BottomNavigationScreen());
-        },
-    );
-  }
+
 
   TextSpan baseTextSpan(BuildContext context) {
     return TextSpan(
@@ -189,6 +178,21 @@ class BoardingScreen extends StatelessWidget {
             color: KColors.startColorBlack,
             fontSize: 14.sp,
           ),
+    );
+  }
+
+  TextSpan textSpan(BuildContext context) {
+    return TextSpan(
+      text: AppStrings.textSearchNow,
+      style: Theme.of(context).textTheme.headlineMedium!.copyWith(
+        fontSize: 14.sp,
+        color: KColors.greenColor,
+      ),
+      recognizer: TapGestureRecognizer()
+        ..onTap = () {
+          ///
+          // KConstant.navigateToNextScreen(context, BottomNavigationScreen());
+        },
     );
   }
 }

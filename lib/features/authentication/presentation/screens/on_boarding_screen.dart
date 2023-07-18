@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:percent_indicator/circular_percent_indicator.dart';
+import 'package:wqty/core/utils/media_query_values.dart';
 import 'package:wqty/features/authentication/presentation/controller/authentication_cubit.dart';
 import 'package:wqty/core/services/cache_helper.dart';
 import 'package:wqty/core/utils/app_colors_white_theme.dart';
@@ -25,24 +26,24 @@ class OnBoardingScreen extends StatelessWidget {
             const Spacer(),
             Expanded(flex: 3, child: pageView(context)),
             SizedBox(
-                height: MediaQuery.of(context).size.height > 600
+                height: MediaQueryValues(context).height > 600
                     ? 30.h
-                    : MediaQuery.of(context).size.height > 250
+                    : MediaQueryValues(context).height > 250
                         ? 10.h
                         : 5.h),
             dotsIndicator(context),
             SizedBox(
-                height: MediaQuery.of(context).size.height > 600
+                height: MediaQueryValues(context).height > 600
                     ? 30.h
-                    : MediaQuery.of(context).size.height > 250
+                    : MediaQueryValues(context).height > 250
                         ? 10.h
                         : 0.h
             ),
             skipOrNextBoarding(context),
             SizedBox(
-                height: MediaQuery.of(context).size.height > 600
+                height: MediaQueryValues(context).height > 600
                     ? 30.h
-                    : MediaQuery.of(context).size.height > 250
+                    : MediaQueryValues(context).height > 250
                         ? 20.h
                         : 0.h),
           ],
@@ -63,7 +64,7 @@ class OnBoardingScreen extends StatelessWidget {
   }
 
   Widget dotsIndicator(BuildContext context) {
-    return BlocConsumer<AuthenticationCubit, AuthenticationState>(
+    return BlocBuilder<AuthenticationCubit, AuthenticationState>(
       buildWhen: (current, previous) {
         if (current is OnPageChangedState && previous is OnPageChangedState) {
           return current.currentPage != previous.currentPage;
@@ -71,7 +72,6 @@ class OnBoardingScreen extends StatelessWidget {
           return false;
         }
       },
-      listener: (context, state) {},
       builder: (context, state) {
         return DotsIndicator(
           mainAxisSize: MainAxisSize.min,
@@ -107,7 +107,7 @@ class OnBoardingScreen extends StatelessWidget {
   GestureDetector skipFromPageView(BuildContext context) {
     return GestureDetector(
       onTap: () {
-        CacheHelper.setDataInShared(key: "boarding", value: false);
+        CacheHelper.setDataInShared(key: AppStrings.saveIsOnBoardingToShared, value: false);
         KConstant.navigateReplacementToNextScreen(
             context, const BoardingScreen());
       },
@@ -122,7 +122,7 @@ class OnBoardingScreen extends StatelessWidget {
   }
 
   Widget circularPercentIndicator(BuildContext context) {
-    return BlocConsumer<AuthenticationCubit, AuthenticationState>(
+    return BlocBuilder<AuthenticationCubit, AuthenticationState>(
       buildWhen: (current, previous) {
         if (current is OnPageChangedState && previous is OnPageChangedState) {
           return current.currentPage != previous.currentPage;
@@ -130,14 +130,13 @@ class OnBoardingScreen extends StatelessWidget {
           return false;
         }
       },
-      listener: (context, state) {},
       builder: (context, state) {
         return GestureDetector(
           onTap: () => AuthenticationCubit.get(context)
               .nextPageViewOrNavigateToBoardingScreen(context),
           child: CircularPercentIndicator(
-            radius: (MediaQuery.of(context).size.height < 250 ||
-                    MediaQuery.of(context).size.width < 100)
+            radius: (MediaQueryValues(context).height < 250 ||
+                MediaQueryValues(context).width < 100)
                 ? 15.r
                 : 35.r,
             animation: true,
@@ -145,8 +144,8 @@ class OnBoardingScreen extends StatelessWidget {
             center: Center(
               child: Icon(
                 Icons.keyboard_arrow_right,
-                size: (MediaQuery.of(context).size.height < 250 ||
-                        MediaQuery.of(context).size.width < 100)
+                size: (MediaQueryValues(context).height < 250 ||
+                    MediaQueryValues(context).width < 100)
                     ? 15.r
                     : 35.r,
               ),

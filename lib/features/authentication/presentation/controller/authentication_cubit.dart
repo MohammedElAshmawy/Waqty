@@ -1,7 +1,9 @@
 import 'dart:async';
 
+import 'package:equatable/equatable.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:wqty/core/utils/app_strings.dart';
 import 'package:wqty/features/authentication/domain/entities/Register/data_register.dart';
 import 'package:wqty/features/authentication/domain/entities/forget_password/forget_password_or_recent_code_response.dart';
 import 'package:wqty/features/authentication/domain/entities/person_data.dart';
@@ -66,11 +68,13 @@ class AuthenticationCubit extends Cubit<AuthenticationState> {
     if (currentPage != 2) {
       nextPageView(context);
     } else if (currentPage == 2) {
-      CacheHelper.setDataInShared(key: "boarding", value: false);
+      CacheHelper.setDataInShared(key: AppStrings.saveIsOnBoardingToShared, value: false);
       KConstant.navigateReplacementToNextScreen(
           context, const BoardingScreen());
     }
   }
+
+
 
   List<bool> obscureText = [true, true, true, true];
 

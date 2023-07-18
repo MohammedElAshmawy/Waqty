@@ -30,7 +30,7 @@ class TextSpanHaveAccount extends StatelessWidget {
       text: otherText,
       style: Theme.of(context).textTheme.displayMedium!.copyWith(
             fontSize:16.sp,
-            color: KColors.blackColorWithNotOpacity,
+            color: KColors.blackColorMediumSize,
           ),
       recognizer: TapGestureRecognizer()..onTap = () => onPressed(),
     );

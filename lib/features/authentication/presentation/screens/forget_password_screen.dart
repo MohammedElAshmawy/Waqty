@@ -56,7 +56,7 @@ class ForgetPasswordScreen extends StatelessWidget {
       AppStrings.forgetPasswordTitle,
       style: Theme.of(context).textTheme.headlineLarge!.copyWith(
             fontSize: MediaQuery.of(context).size.height>500?26.sp:20.sp,
-        color: KColors.blackColorWithNotOpacity,
+        color: KColors.blackColorMediumSize,
           ),
     );
   }
@@ -66,7 +66,7 @@ class ForgetPasswordScreen extends StatelessWidget {
       AppStrings.forgetPasswordText,
       style: Theme.of(context).textTheme.headlineMedium!.copyWith(
             fontSize:MediaQuery.of(context).size.height>500?24.sp:20.sp,
-        color: KColors.blackColorWithNotOpacity,
+        color: KColors.blackColorMediumSize,
           ),
     );
   }

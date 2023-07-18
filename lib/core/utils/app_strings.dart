@@ -1,17 +1,9 @@
 import 'package:wqty/core/utils/app_constant.dart';
 
 class AppStrings {
-  static const appName="Waqty";
-  static const textSkipOnBoarding="Skip";
 
 
-  static const splashImage = 'assets/Logo/splash.png';
-  static const onBoarding1Title = "Find nearby Places";
-  static const onBoarding2Title = "Book Appointment";
-  static const onBoarding3Title = "Get notified about your visit";
-  static const onBoarding1Image = "assets/images/OnBoard1.png";
-  static const onBoarding2Image = "assets/images/OnBoard2.png";
-  static const onBoarding3Image = "assets/images/OnBoard3.png";
+
   static const errorImage=  "assets/images/error_image.png";
   static const reminderImage=  "assets/images/reminder_icon.png";
 
@@ -19,17 +11,10 @@ class AppStrings {
   static const popularImage=  "assets/images/popular_image.png";
   static const defaultImageAccountInfo=  "assets/images/male.png";
 
-  static const onBoarding1Description = "Explore Hundreds of salons, barber and clinics around you.";
-  static const onBoarding2Description = "Book free appointments and save your time.";
-  static const onBoarding3Description = "Using our application, you will never miss a booked appointment.";
 
-  static const boardingImage = "assets/images/sign_register.png";
-  static const textTitleBoarding = "Book a visit\n easy & fast";
-  static const textForBoarding = "Find best services for your best \nday routine ";
-  static const textSignIn = "Sign In";
-  static const textRegister = "Register";
-  static const textStartSearch="Or Start to ";
-  static const textSearchNow="Search Now";
+
+
+
 
   static const notification="Notifications";
   static const reminderForAppointment="Reminder for appointment";
@@ -268,6 +253,29 @@ class AppStrings {
 
 
 
+
+  ///auth
+  static const appName="Waqty";
+  static const onBoarding1Title = "Find nearby Places";
+  static const onBoarding2Title = "Book Appointment";
+  static const onBoarding3Title = "Get notified about your visit";
+  static const onBoarding1Description = "Explore Hundreds of salons, barber and clinics around you.";
+  static const onBoarding2Description = "Book free appointments and save your time.";
+  static const onBoarding3Description = "Using our application, you will never miss a booked appointment.";
+  static const textSkipOnBoarding="Skip";
+  static const textTitleBoarding = "Book a visit\n easy & fast";
+  static const textForBoarding = "Find best services for your best \nday routine ";
+  static const textSignIn = "Sign In";
+  static const textRegister = "Register";
+
+  static const textStartSearch="Or Start to\t";
+  static const textSearchNow="Search Now";
+
+
+
+
+  ///api
+
   static const contentType = "Content-Type";
   static const applicationJson = "application/json";
   static const appAuthorization = "Authorization";
@@ -277,15 +285,10 @@ class AppStrings {
 
 
 
+  /// shared
 
-
-
-
-
-
-
-
-
+  static const saveIsOnBoardingToShared = "ON_BOARDING";
+  static const saveTokenToShared = "TOKEN";
 
 
 }

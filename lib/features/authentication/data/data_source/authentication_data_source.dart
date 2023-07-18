@@ -52,7 +52,8 @@ abstract class BaseAuthenticationDataSource {
 }
 
 class AuthenticationDataSource implements BaseAuthenticationDataSource {
-  ApiConsumer apiConsumer ;
+  ApiConsumer apiConsumer;
+
   AuthenticationDataSource({required this.apiConsumer});
 
   @override
@@ -62,7 +63,8 @@ class AuthenticationDataSource implements BaseAuthenticationDataSource {
         EndPoints.loginUrl,
         LoginSendDataModel(
                 email: loginParameter.email, password: loginParameter.password)
-            .toJson(),null);
+            .toJson(),
+        null);
     if (response.statusCode == StatusCode.ok) {
       return Right(LoginModel.fromJson(jsonDecode(response.body)));
     } else if (response.statusCode == StatusCode.badRequest) {
@@ -78,14 +80,14 @@ class AuthenticationDataSource implements BaseAuthenticationDataSource {
       RegisterParameter registerParameter) async {
     final response = await apiConsumer.post(
         EndPoints.registerUrl,
-            RegisterRequestModel(
-              firstName: registerParameter.firstName,
-              lastName: registerParameter.lastName,
-              email: registerParameter.email,
-              countryCode: registerParameter.countryCode,
-              phone: registerParameter.phone,
-              password: registerParameter.password,
-            ).toJson(),
+        RegisterRequestModel(
+          firstName: registerParameter.firstName,
+          lastName: registerParameter.lastName,
+          email: registerParameter.email,
+          countryCode: registerParameter.countryCode,
+          phone: registerParameter.phone,
+          password: registerParameter.password,
+        ).toJson(),
         null);
 
     if (response.statusCode == StatusCode.ok) {
@@ -130,7 +132,8 @@ class AuthenticationDataSource implements BaseAuthenticationDataSource {
     if (response.statusCode == StatusCode.ok) {
       return Right(
           VerifyCodeResponseModel.fromJson(json.decode(response.body)));
-    } else if (response.statusCode == StatusCode.badRequest || response.statusCode == StatusCode.unauthorized) {
+    } else if (response.statusCode == StatusCode.badRequest ||
+        response.statusCode == StatusCode.unauthorized) {
       return Left(MessageError.fromJson(json.decode(response.body)));
     } else {
       throw ServerException(
@@ -146,7 +149,8 @@ class AuthenticationDataSource implements BaseAuthenticationDataSource {
         EndPoints.forgetPasswordUrl,
         ForgetPasswordOrRecentCodeRequestModel(
                 email: forgetPasswordParameter.email)
-            .toJson(),null);
+            .toJson(),
+        null);
     if (response.statusCode == StatusCode.ok) {
       return Right(
         ForgetPasswordOrRecentCodeResponseModel.fromJson(
@@ -165,13 +169,15 @@ class AuthenticationDataSource implements BaseAuthenticationDataSource {
   @override
   Future<Either<Failure, ResetPasswordResponseModel>> resetPassword(
       ResetParameter resetParameter) async {
-    final response = await apiConsumer.post(EndPoints.forgetPasswordUrl,
+    final response = await apiConsumer.post(
+        EndPoints.forgetPasswordUrl,
         ResetPasswordRequestModel(
-        email: resetParameter.email,
-        code: resetParameter.code,
-        password: resetParameter.password,
-        passwordConfirmation: resetParameter.passwordConfirmation)
-        .toJson(),null);
+                email: resetParameter.email,
+                code: resetParameter.code,
+                password: resetParameter.password,
+                passwordConfirmation: resetParameter.passwordConfirmation)
+            .toJson(),
+        null);
     if (response.statusCode == StatusCode.ok) {
       return Right(
           ResetPasswordResponseModel.fromJson(json.decode(response.body)));

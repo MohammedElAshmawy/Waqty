@@ -107,7 +107,7 @@ class VerificationScreen extends StatelessWidget {
       AppStrings.verificationTitle,
       style: Theme.of(context).textTheme.headlineLarge!.copyWith(
         fontSize: MediaQuery.of(context).size.height>500?26.sp:20.sp,
-        color: KColors.blackColorWithNotOpacity,
+        color: KColors.blackColorMediumSize,
       ),
     );
   }
@@ -117,7 +117,7 @@ class VerificationScreen extends StatelessWidget {
       txt,
       style: Theme.of(context).textTheme.headlineMedium!.copyWith(
         fontSize: MediaQuery.of(context).size.height>500?26.sp:20.sp,
-        color: KColors.blackColorWithNotOpacity,
+        color: KColors.blackColorMediumSize,
       ),
     );
   }

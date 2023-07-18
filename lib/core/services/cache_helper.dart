@@ -4,6 +4,7 @@ class CacheHelper {
   static late SharedPreferences sharedPreferences;
 
   static init() async {
+    ///save in services locator
     sharedPreferences = await SharedPreferences.getInstance();
   }
 

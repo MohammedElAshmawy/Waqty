@@ -1,4 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:wqty/core/utils/app_colors_white_theme.dart';
+import 'package:wqty/core/utils/media_query_values.dart';
 
 class CustomOnBoarding extends StatelessWidget {
   final String title;
@@ -14,7 +17,6 @@ class CustomOnBoarding extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    Size size = MediaQuery.of(context).size;
 
     return Column(
         mainAxisAlignment: MainAxisAlignment.spaceEvenly,
@@ -24,13 +26,14 @@ class CustomOnBoarding extends StatelessWidget {
             title,
             textAlign: TextAlign.center,
             style: Theme.of(context).textTheme.displayLarge!.copyWith(
-                  fontSize: (size.height > 600 && size.width > 500)
-                      ? 35
-                      : ((size.width + size.height) / 2) * .05,
+              color: KColors.blackColorMediumSize,
+                  fontSize: (MediaQueryValues(context).height > 600 && MediaQueryValues(context).width > 500)
+                      ? 35.sp
+                      : ((MediaQueryValues(context).width + MediaQueryValues(context).height) / 2) * .05.sp,
                 ),
           ),
           SizedBox(
-            height: size.height * .004,
+            height: MediaQueryValues(context).height * .004,
           ),
           Flexible(
             child: Image.asset(
@@ -39,19 +42,20 @@ class CustomOnBoarding extends StatelessWidget {
             ),
           ),
           SizedBox(
-            height: size.height * .002,
+            height: MediaQueryValues(context).height * .002,
           ),
           Text(
             description,
             textAlign: TextAlign.center,
             style: Theme.of(context).textTheme.displaySmall!.copyWith(
-                  fontSize: (size.height > 600 && size.width > 500)
-                      ? 22
-                      : ((size.width + size.height) / 2) * .03,
+              color: KColors.greyColorWithNoOpacity,
+                  fontSize: (MediaQueryValues(context).height > 600 && MediaQueryValues(context).width > 500)
+                      ? 22.sp
+                      : ((MediaQueryValues(context).width + MediaQueryValues(context).height) / 2) * .03.sp,
                 ),
           ),
           SizedBox(
-            height: size.height * .001,
+            height: MediaQueryValues(context).height * .001,
           ),
         ]);
   }
