@@ -1,11 +1,11 @@
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:wqty/core/services/services_locator.dart';
 
 class CacheHelper {
   static late SharedPreferences sharedPreferences;
 
   static init() async {
-    ///save in services locator
-    sharedPreferences = await SharedPreferences.getInstance();
+    sharedPreferences = getIt();
   }
 
   static Future<bool> setDataInShared(

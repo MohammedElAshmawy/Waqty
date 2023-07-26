@@ -9,19 +9,15 @@ ThemeData themeData() =>
       useMaterial3: true,
       textTheme: const TextTheme(
         displayLarge:  TextStyle(
-          fontFamily: "Inter",
           fontWeight: FontWeight.bold,
         ),
         displayMedium:  TextStyle(
-          fontFamily: "Inter",
           fontWeight: FontWeight.w500,
         ),
         headlineMedium:  TextStyle(
-          fontFamily: "Inter",
           fontWeight: FontWeight.w400,
         ),
         headlineLarge:  TextStyle(
-          fontFamily: "Inter",
           fontWeight: FontWeight.w600,
         ),
       ),

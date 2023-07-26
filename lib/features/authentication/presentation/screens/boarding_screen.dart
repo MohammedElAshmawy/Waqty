@@ -1,6 +1,7 @@
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:wqty/core/services/services_locator.dart';
 import 'package:wqty/core/utils/app_strings.dart';
 import 'package:wqty/core/utils/assets_manager.dart';
 import 'package:wqty/core/utils/media_query_values.dart';
@@ -117,7 +118,7 @@ class BoardingScreen extends StatelessWidget {
     return TextButton(
       onPressed: () {
         AuthenticationCubit.get(context).clearTextController();
-        KConstant.navigateToNextScreen(context, const SignInScreen());
+        KConstant.navigateToNextScreen(context,  SignInScreen(networkInfo:getIt()));
       },
       child: Text(
         AppStrings.textSignIn,

@@ -1,9 +1,12 @@
 import 'package:http/http.dart' as http;
 
 import 'package:get_it/get_it.dart';
+import 'package:internet_connection_checker/internet_connection_checker.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:wqty/core/api/api_consumer.dart';
 import 'package:wqty/core/api/app_interceptor.dart';
 import 'package:wqty/core/api/http_consumer.dart';
+import 'package:wqty/core/network/network_info.dart';
 import 'package:wqty/features/authentication/data/data_source/authentication_data_source.dart';
 import 'package:wqty/features/authentication/data/repository/authentication_repository.dart';
 import 'package:wqty/features/authentication/domain/repository/base_authentication_repository.dart';
@@ -54,7 +57,8 @@ import 'package:wqty/features/setting/presentation/controller/setting_cubit.dart
 final getIt = GetIt.instance;
 
 class ServicesLocator {
-  void init(){
+
+  static Future<void> init()async{
     ///
 
     getIt.registerFactory<HomeCubit>(
@@ -160,38 +164,27 @@ class ServicesLocator {
     ///
 
 
-    getIt.registerLazySingleton<AppInterceptor>(() => AppInterceptor());
-
-    // getIt.registerLazySingleton<LogInterceptor>(() => LogInterceptor(
-    //       request: true,
-    //       requestHeader: true,
-    //       requestBody: true,
-    //       responseHeader: true,
-    //       responseBody: true,
-    //       error: true,
-    //     ));
-
-
-
-    ///
-    ///
-    ///
-    ///
-    ///
-
-
     ///auth
-
     getIt.registerFactory<AuthenticationCubit>(
             () => AuthenticationCubit(getIt(),getIt(),getIt(),getIt(),getIt(),getIt()));
 
 
 
 
+    ///core
+    //
+
+    getIt.registerLazySingleton<AppInterceptor>(() => AppInterceptor());
+    getIt.registerLazySingleton<NetworkInfo>(() => NetworkInfoImpl(internetConnectionChecker:getIt()));
+    getIt.registerLazySingleton(() => InternetConnectionChecker());
 
 
 
 
+    ///shared
+
+    SharedPreferences sharedPreferences = await SharedPreferences.getInstance();
+    getIt.registerLazySingleton(() => sharedPreferences);
 
 
   }

@@ -15,11 +15,12 @@ import 'package:wqty/features/authentication/presentation/controller/observer.da
 Future<void> main() async {
    WidgetsFlutterBinding.ensureInitialized();
   Bloc.observer = MyBlocObserver();
+  await ServicesLocator.init();
    await CacheHelper.init();
-  ServicesLocator().init();
-  print(CacheHelper.getStringDataFromShared("token"));
-  print(CacheHelper.getStringDataFromShared("name"));
-  print(CacheHelper.getStringDataFromShared("image"));
+  print(CacheHelper.getStringDataFromShared("Token"));
+  print(CacheHelper.getStringDataFromShared("Name"));
+  print(CacheHelper.getStringDataFromShared("Image"));
+
   await YourLocation.getLocation();
    await KConstant.getLocationFromCoordinates(
        CacheHelper.getDoubleDataFromShared("latitude")??0,

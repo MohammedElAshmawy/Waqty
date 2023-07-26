@@ -4,7 +4,6 @@ class AppStrings {
 
 
 
-  static const errorImage=  "assets/images/error_image.png";
   static const reminderImage=  "assets/images/reminder_icon.png";
 
   ///
@@ -32,21 +31,11 @@ class AppStrings {
   static const backToHome="Back to Home";
   static const checkYourInternet="please check your internet connection and try again";
 
-  static const  signInScreenTitle = "Let's sign you in";
- static const  signInScreenText = "Welcome back.\nyou have been missed!";
  static const  signInFormFieldText= "Phone or email ";
  static const  signInFormFieldPassword = "Password";
- static const  signInForgetPassword = "Forget Password?";
- static const  signInHaveAccount = "Don't have an account? ";
 
- static const registerScreenTitle = "Let’s Create a account!";
- static const registerScreenText = "Hope your’re doing well!";
- static const registerFormFieldFirstName = "First Name";
- static const registerFormFieldLastName = "Last Name";
- static const registerFormFieldEmail = "email";
- static const registerFormFieldCode = "+20";
- static const registerFormFieldPhone = "phone number";
- static const registerFormFieldPassword = "Password";
+
+
  static const textNext = "Next";
  static const  registerHaveAccount = "Already have account? ";
  static const  genderChoose = "choose your gender ";
@@ -59,11 +48,9 @@ class AppStrings {
   static const verificationResendIn = "Resend in";
   static const textConfirm = "Confirm";
 
-  static const genderTitle = "What’s your gender";
-  static const maleGender = "Male";
-  static const femaleGender = "Female";
-  static const maleGenderImage = "assets/images/male.png";
-  static const femaleGenderImage = "assets/images/female.png";
+
+
+
 
   static const  forgetPasswordTitle= "Forget Password?";
   static const  forgetPasswordText= "Hello There. \nyou forget your password?";
@@ -73,7 +60,6 @@ class AppStrings {
   static const  enterRightPassword="Enter right password";
   static String resetPasswordText(String name)=>"Hey $name\nRemember this time!";
 
-  static const  confirmPassword="Confirm Password";
   static const thankYouForFeedback="Thank you for your feedback";
 
   static const  homeAppBarLocationText="LOCATION" ;
@@ -143,10 +129,7 @@ class AppStrings {
   static const  makeAppointmentButtonText="Confirm Appointment" ;
   static const  confirmAppointmentConfirmation="Confirmation" ;
   static const  confirmAppointmentAnotherOne="I book for another one" ;
-  static const  confirmAppointmentName="Name *" ;
-  static const  confirmAppointmentPhoneNumber="Phone Number *" ;
   static const  confirmAppointmentGender="Gender *" ;
-  static const  confirmAppointmentAge="Age *" ;
   static const  confirmAppointmentBookingDetails="Booking details";
   static const  confirmAppointmentTypes= "Appointment Type";
   static const  confirmAppointmentPrice= "Appointment Price";
@@ -211,7 +194,6 @@ class AppStrings {
   static const  passwordUpdatedSuccessfully="Password updated Successfully" ;
   static const  updateSuccessfully="Updated successfully";
 
-  static const  writeReviewsHintControllerText="Write review...." ;
   static const  writeReviewsRecommendText="Would you recommend Dr. Peter Wells to your friends?" ;
   static const  writeReviewsYesText="Yes" ;
   static const  writeReviewsNoText="No" ;
@@ -237,7 +219,6 @@ class AppStrings {
   static const  accountInfo="Account info" ;
   static const  changePassword="Change password" ;
   static const  logout="Log out" ;
-  static const  typeHere="Type here" ;
   static const  feedbackText="Your feedback will apper on AppStore & PlayStore feedback section" ;
 
 
@@ -255,6 +236,9 @@ class AppStrings {
 
 
   ///auth
+  static const onLoadingState = "OnLoadingState";
+  static const notOnLoadingState = "notOnLoadingState";
+
   static const appName="Waqty";
   static const onBoarding1Title = "Find nearby Places";
   static const onBoarding2Title = "Book Appointment";
@@ -271,6 +255,60 @@ class AppStrings {
   static const textStartSearch="Or Start to\t";
   static const textSearchNow="Search Now";
 
+  static const  signInScreenTitle = "Let's sign you in";
+  static const  signInScreenText = "Welcome back.\nyou have been missed!";
+  static const  signInForgetPassword = "Forget Password?";
+  static const  signInHaveAccount = "Don't have an account? ";
+
+
+  static const registerScreenTitle = "Let’s Create a account!";
+  static const registerScreenText = "Hope your’re doing well!";
+
+  static const genderTitle = "What’s your gender";
+  static const maleGender = "Male";
+  static const femaleGender = "Female";
+
+
+
+
+
+
+  ///core
+  static const netWorkErrorText = "Network Error";
+  static const checkInternetText = "Please check your internet connection and try again!";
+  static const backText = "Back";
+  static const error404Text = "Error 404";
+
+
+
+
+  ///text_field
+
+  static const registerFormFieldFirstName = "First Name";
+  static const registerFormFieldLastName = "Last Name";
+  static const registerFormFieldEmail = "email";
+  static const registerFormFieldCode = "+20";
+  static const registerFormFieldPhone = "phone number";
+  static const registerFormFieldPassword = "Password";
+  static const  confirmPassword="Confirm Password";
+  static const  confirmAppointmentPhoneNumber="Phone Number *" ;
+  static const  typeHere="Type here" ;
+  static const  underScore="_" ;
+  static const  writeReviewsHintControllerText="Write review...." ;
+  static const  confirmAppointmentName="Name *" ;
+  static const  confirmAppointmentAge="Age *" ;
+
+  static const validateTextFieldPhone = "Enter right Phone";
+  static const validateTextFieldPassword = "Password is too short";
+  static const validateTextFieldConfirmPassword = "Password not identical";
+  static const validateTextFieldFirstName = "Enter First Name";
+  static const validateTextFieldLastName = "Enter Last Name";
+  static const validateTextFieldEmail = "Enter Valid Email";
+  static const validateTextFieldCode = "Code is Wrong";
+  static const validateTextFieldReview = "you should write review";
+  static const validateTextFieldName = "Enter Name";
+  static const validateTextFieldAge = "Enter The age";
+
 
 
 
@@ -285,10 +323,16 @@ class AppStrings {
 
 
 
+
+
+
+
   /// shared
 
   static const saveIsOnBoardingToShared = "ON_BOARDING";
   static const saveTokenToShared = "TOKEN";
+  static const saveImageToShared = "Image";
+  static const saveNameToShared = "Name";
 
 
 }

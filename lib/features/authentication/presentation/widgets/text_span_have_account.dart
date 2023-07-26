@@ -28,7 +28,7 @@ class TextSpanHaveAccount extends StatelessWidget {
   TextSpan textSpanSignIn(BuildContext context) {
     return TextSpan(
       text: otherText,
-      style: Theme.of(context).textTheme.displayMedium!.copyWith(
+      style: Theme.of(context).textTheme.headlineMedium!.copyWith(
             fontSize:16.sp,
             color: KColors.blackColorMediumSize,
           ),

@@ -3,6 +3,8 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:toast/toast.dart';
 import 'package:wqty/core/errors_and_success_response/errors_screen/error_screen.dart';
+import 'package:wqty/core/utils/assets_manager.dart';
+import 'package:wqty/core/utils/media_query_values.dart';
 import 'package:wqty/features/authentication/presentation/Widgets/button.dart';
 import 'package:wqty/core/utils/app_strings.dart';
 import 'package:wqty/features/authentication/presentation/controller/authentication_cubit.dart';
@@ -18,7 +20,6 @@ class GenderScreen extends StatelessWidget {
    @override
   Widget build(BuildContext context) {
     ToastContext().init(context);
-    MediaQueryData queryData = MediaQuery.of(context);
 
     return Scaffold(
       backgroundColor: KColors.backgroundColor,
@@ -33,16 +34,12 @@ class GenderScreen extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.center,
                 children: [
-                  SizedBox(
-                    height: queryData.size.height*.07,
-                  ),
+                  SizedBox(height: MediaQueryValues(context).height*.07),
                   title(context),
-                  SizedBox(
-                    height:  queryData.size.height*.11,
-                  ),
+                  SizedBox(height:  MediaQueryValues(context).height*.11),
                   genderType(context),
                   SizedBox(
-                    height: queryData.size.height*.37,
+                    height: MediaQueryValues(context).height*.37,
                   ),
                 ],
               ),
@@ -58,7 +55,7 @@ class GenderScreen extends StatelessWidget {
     return Text(
       AppStrings.genderTitle,
       style: Theme.of(context).textTheme.headlineLarge!.copyWith(
-            fontSize: MediaQuery.of(context).size.height > 500 ? 26.sp : 20.sp,
+            fontSize: MediaQueryValues(context).height > 500 ? 26.sp : 20.sp,
             color: KColors.blackColorMediumSize,
           ),
     );
@@ -76,23 +73,17 @@ class GenderScreen extends StatelessWidget {
       builder: (context, state) {
         return Row(
           children: [
-            SizedBox(
-              width: MediaQuery.of(context).size.width*.08,
-            ),
+            SizedBox(width: MediaQueryValues(context).width*.08),
             Expanded(
               flex: 12,
               child: genderShapeWidget(context,true),
             ),
-            SizedBox(
-              width: MediaQuery.of(context).size.width*.08,
-            ),
+            SizedBox(width: MediaQueryValues(context).width*.08),
             Expanded(
               flex: 12,
               child: genderShapeWidget(context, false),
             ),
-            SizedBox(
-              width: MediaQuery.of(context).size.width*.08,
-            ),
+            SizedBox(width: MediaQueryValues(context).width*.08),
           ],
         );
       },
@@ -127,16 +118,14 @@ class GenderScreen extends StatelessWidget {
                       decoration:  BoxDecoration(
                         image: DecorationImage(
                   image: AssetImage(isMale
-                      ? AppStrings.maleGenderImage
-                      : AppStrings.femaleGenderImage),
+                      ? ImageAsset.maleGenderImage
+                      : ImageAsset.femaleGenderImage),
                   fit: BoxFit.fitWidth,
                         ),
                         shape: BoxShape.circle,
                       ),
                     ),
-                    SizedBox(
-                      height: MediaQuery.of(context).size.height*.06,
-                    ),
+                    SizedBox(height: MediaQueryValues(context).height*.06),
                     FittedBox(child: text(context,isMale? AppStrings.maleGender:AppStrings.femaleGender)),
                   ],
                 ),
@@ -149,11 +138,15 @@ class GenderScreen extends StatelessWidget {
        txt,
        style: Theme.of(context).textTheme.displayMedium!.copyWith(
          color: KColors.blackColorMediumSize,
-         fontSize: MediaQuery.of(context).size.height > 500 ? 20.sp : 15.sp,
+         fontSize: MediaQueryValues(context).height > 500 ? 20.sp : 15.sp,
        ),
      );
    }
 
+   ///
+   ///
+   ///
+   ///
   BlocConsumer<AuthenticationCubit, AuthenticationState> buttonRegister(
       BuildContext context) {
     return BlocConsumer<AuthenticationCubit, AuthenticationState>(
@@ -192,7 +185,7 @@ class GenderScreen extends StatelessWidget {
         return Align(
           alignment: Alignment.bottomCenter,
           child: Padding(
-            padding: EdgeInsets.only(bottom:MediaQuery.of(context).size.height*.02),
+            padding: EdgeInsets.only(bottom:MediaQueryValues(context).height*.02),
             child: Button(
               state: state is OnLoadingGenderState
                   ? "OnLoadingState"

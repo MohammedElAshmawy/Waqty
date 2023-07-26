@@ -1,6 +1,9 @@
 
 import 'package:awesome_bottom_bar/awesome_bottom_bar.dart';
+import 'package:date_picker_timeline/extra/color.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:geocoding/geocoding.dart';
 import 'package:intl/intl.dart';
 import 'package:toast/toast.dart';
@@ -246,7 +249,78 @@ class KConstant {
     ),
   ];
 
-
+  static void errorAlertDialog(BuildContext context,String image,String title) {
+    showDialog(
+      context: context,
+      builder: (BuildContext context) {
+        return AlertDialog(
+          backgroundColor: KColors.whiteColor,
+          contentPadding:
+              EdgeInsets.symmetric(vertical: 15.0.h, horizontal: 15.0.w),
+          content: Column(
+            crossAxisAlignment: CrossAxisAlignment.center,
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Row(
+                mainAxisAlignment: MainAxisAlignment.end,
+                children: [
+                  IconButton(
+                    icon: Icon(
+                      Icons.clear,
+                      size: 16.r,
+                      color: KColors.blackColorMediumSize,
+                    ),
+                    onPressed: () {
+                      Navigator.of(context).pop();
+                    },
+                  ),
+                ],
+              ),
+              SvgPicture.asset(
+                image,
+                width: 87.w,
+                height: 103.h,
+              ),
+              SizedBox(
+                height: 10.h,
+              ),
+              Text(
+                title,
+                style: Theme.of(context).textTheme.headlineLarge!.copyWith(
+                    fontSize: 26.sp, color: KColors.blackColorMediumSize),
+                textAlign: TextAlign.center,
+              ),
+              SizedBox(
+                height: 15.h,
+              ),
+              Text(
+                AppStrings.checkInternetText,
+                style: Theme.of(context).textTheme.headlineMedium!.copyWith(
+                    fontSize: 12.sp, color: KColors.checkConnectionColor),
+                textAlign: TextAlign.center,
+              ),
+              Container(
+                padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 15.h),
+                width: double.infinity,
+                child: ElevatedButton(
+                  style: Theme.of(context).elevatedButtonTheme.style!.copyWith(
+                      foregroundColor:
+                          MaterialStateProperty.all(KColors.whiteColor)),
+                  onPressed: () {
+                    Navigator.of(context).pop();
+                  },
+                  child: Padding(
+                    padding: EdgeInsets.symmetric(vertical: 10.0.h),
+                    child: const Text(AppStrings.backText),
+                  ),
+                ),
+              ),
+            ],
+          ),
+        );
+      },
+    );
+  }
 
 
 

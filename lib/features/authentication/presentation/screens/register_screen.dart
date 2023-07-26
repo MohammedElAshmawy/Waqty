@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:toast/toast.dart';
+import 'package:wqty/core/services/services_locator.dart';
+import 'package:wqty/core/utils/media_query_values.dart';
 import 'package:wqty/features/Authentication/presentation/Screens/sign_in_screen.dart';
 import 'package:wqty/core/utils/app_colors_white_theme.dart';
 import 'package:wqty/core/utils/app_strings.dart';
@@ -22,7 +24,6 @@ class RegisterScreen extends StatelessWidget {
    const RegisterScreen({Key? key}) : super(key: key);
   @override
   Widget build(BuildContext context) {
-    MediaQueryData queryData=MediaQuery.of(context);
     ToastContext().init(context);
 
     return Scaffold(
@@ -38,11 +39,11 @@ class RegisterScreen extends StatelessWidget {
               Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  SizedBox(height: queryData.size.height*.05),
+                  SizedBox(height: MediaQueryValues(context).height*.05),
                   title(context),
-                  SizedBox(height: queryData.size.height*.005),
+                  SizedBox(height: MediaQueryValues(context).height*.005),
                   text(context),
-                  SizedBox(height: queryData.size.height*.04),
+                  SizedBox(height: MediaQueryValues(context).height*.04),
                   firstNameAndLastName(context),
                   SizedBox(height: 10.h),
                   emailTextField(context),
@@ -50,9 +51,9 @@ class RegisterScreen extends StatelessWidget {
                   codeAndPhone(context),
                   SizedBox(height: 10.h),
                   passwordField(),
-                  SizedBox(height: queryData.size.height*.04),
+                  SizedBox(height: MediaQueryValues(context).height*.04),
                   nextButton(context),
-                  SizedBox(height: queryData.size.height*.28),
+                  SizedBox(height: MediaQueryValues(context).height*.28),
                 ],
               ),
               methodTextSpanHaveAccountOrSignIn(context),
@@ -67,7 +68,7 @@ class RegisterScreen extends StatelessWidget {
     return Text(
       AppStrings.registerScreenTitle,
       style: Theme.of(context).textTheme.headlineLarge!.copyWith(
-            fontSize: MediaQuery.of(context).size.height > 500 ? 26.sp : 20.sp,
+            fontSize: MediaQueryValues(context).height > 500 ? 26.sp : 20.sp,
             color: KColors.blackColorMediumSize,
           ),
     );
@@ -77,7 +78,7 @@ class RegisterScreen extends StatelessWidget {
     return Text(
       AppStrings.registerScreenText,
       style: Theme.of(context).textTheme.headlineMedium!.copyWith(
-        fontSize: MediaQuery.of(context).size.height>500?26.sp:20.sp,
+        fontSize: MediaQueryValues(context).height>500?26.sp:20.sp,
       ),
     );
   }
@@ -147,8 +148,8 @@ class RegisterScreen extends StatelessWidget {
     );
   }
 
-  BlocConsumer passwordField() {
-    return BlocConsumer<AuthenticationCubit, AuthenticationState>(
+   BlocBuilder passwordField() {
+    return BlocBuilder<AuthenticationCubit, AuthenticationState>(
       buildWhen: (previous,current){
         if(current is OnObscureTextChangedRegisterState){
           return true;
@@ -156,7 +157,6 @@ class RegisterScreen extends StatelessWidget {
           return false;
         }
       },
-      listener: (context, state) {},
       builder: (context, state) {
         return TextFieldWidget(
           formKey: AuthenticationCubit.get(context).passwordRegisterGlobalKey,
@@ -171,7 +171,9 @@ class RegisterScreen extends StatelessWidget {
       },
     );
   }
-
+///
+   ///
+   ///
   BlocConsumer nextButton(BuildContext context) {
     return BlocConsumer<AuthenticationCubit, AuthenticationState>(
       buildWhen: (previous, current) {
@@ -266,13 +268,13 @@ class RegisterScreen extends StatelessWidget {
 
    Padding methodTextSpanHaveAccountOrSignIn(BuildContext context) {
      return Padding(
-       padding: EdgeInsets.only(bottom:MediaQuery.of(context).size.height*.03),
+       padding: EdgeInsets.only(bottom:MediaQueryValues(context).height*.03),
        child: TextSpanHaveAccount(
          baseText: AppStrings.registerHaveAccount,
          otherText: AppStrings.textSignIn,
          onPressed: () => KConstant.navigateReplacementToNextScreen(
            context,
-           const SignInScreen(),
+            SignInScreen(networkInfo:getIt()),
          ),
        ),
      );

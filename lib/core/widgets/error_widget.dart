@@ -40,7 +40,7 @@ class ErrorShape extends StatelessWidget {
 
   Widget errorImage(BuildContext context) {
     return Image.asset(
-      AppStrings.errorImage,
+      "",
       fit: BoxFit.fitWidth,
     );
   }
