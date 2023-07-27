@@ -2,11 +2,11 @@ class ImageAsset {
 
   ///auth
 
-  static const splashImage = 'assets/Logo/splash.png';
-  static const onBoarding1Image = "assets/images/OnBoard1.png";
-  static const onBoarding2Image = "assets/images/OnBoard2.png";
-  static const onBoarding3Image = "assets/images/OnBoard3.png";
-  static const boardingImage = "assets/images/sign_register.png";
+  static const splashImage = 'assets/Logo/splash.svg';
+  static const onBoarding1Image = "assets/images/OnBoard1.svg";
+  static const onBoarding2Image = "assets/images/OnBoard2.svg";
+  static const onBoarding3Image = "assets/images/OnBoard3.svg";
+  static const boardingImage = "assets/images/sign_register.svg";
   static const maleGenderImage = "assets/images/male.png";
   static const femaleGenderImage = "assets/images/female.png";
 

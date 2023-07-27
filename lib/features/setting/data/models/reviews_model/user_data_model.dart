@@ -1,4 +1,4 @@
-import 'package:wqty/core/utils/api_constant.dart';
+import 'package:wqty/core/api/end_points.dart';
 import 'package:wqty/features/setting/domain/entities/reviews/user_data.dart';
 
 class UserDataModel extends UserData {
@@ -8,6 +8,6 @@ class UserDataModel extends UserData {
   factory UserDataModel.fromJson(Map<String, dynamic> json) => UserDataModel(
         id: json["id"],
         name: json["name"],
-        photo: KApiConstant.getImageFromApi(json["avtar"]),
+        photo: EndPoints.getImageFromApi(json["avtar"]),
       );
 }

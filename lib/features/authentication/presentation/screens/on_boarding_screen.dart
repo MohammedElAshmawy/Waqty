@@ -66,8 +66,8 @@ class OnBoardingScreen extends StatelessWidget {
   Widget dotsIndicator(BuildContext context) {
     return BlocBuilder<AuthenticationCubit, AuthenticationState>(
       buildWhen: (current, previous) {
-        if (current is OnPageChangedState && previous is OnPageChangedState) {
-          return current.currentPage != previous.currentPage;
+        if (current is OnPageChangedState || current is OnPageChangedLoadingState) {
+          return true;
         } else {
           return false;
         }
@@ -92,14 +92,26 @@ class OnBoardingScreen extends StatelessWidget {
   Widget skipOrNextBoarding(BuildContext context) {
     return SizedBox(
       height: 70.h,
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.center,
-        children: [
-          if (AuthenticationCubit.get(context).currentPage != 2)
-            skipFromPageView(context),
-          const Spacer(),
-          circularPercentIndicator(context),
-        ],
+      child: BlocBuilder<AuthenticationCubit, AuthenticationState>(
+        buildWhen: (current, previous) {
+          if (current is OnPageChangedState ||
+              current is OnPageChangedLoadingState) {
+            return true;
+          } else {
+            return false;
+          }
+        },
+        builder: (context, state) {
+          return Row(
+            crossAxisAlignment: CrossAxisAlignment.center,
+            children: [
+              if (AuthenticationCubit.get(context).currentPage != 2)
+                skipFromPageView(context),
+              const Spacer(),
+              circularPercentIndicator(context),
+            ],
+          );
+        },
       ),
     );
   }
@@ -123,13 +135,7 @@ class OnBoardingScreen extends StatelessWidget {
 
   Widget circularPercentIndicator(BuildContext context) {
     return BlocBuilder<AuthenticationCubit, AuthenticationState>(
-      buildWhen: (current, previous) {
-        if (current is OnPageChangedState && previous is OnPageChangedState) {
-          return current.currentPage != previous.currentPage;
-        } else {
-          return false;
-        }
-      },
+      
       builder: (context, state) {
         return GestureDetector(
           onTap: () => AuthenticationCubit.get(context)

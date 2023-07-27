@@ -80,7 +80,7 @@ class ServicesLocator {
 
 
     getIt.registerLazySingleton<BaseHomeDataSource>(
-            () => HomeDataSource());
+        () => HomeDataSource(apiConsumer: getIt()));
     getIt.registerLazySingleton<BaseScheduleDataSource>(
             () => ScheduleDataSource());
     getIt.registerLazySingleton<BaseNearbyDataSource>(

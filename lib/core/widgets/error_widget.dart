@@ -47,7 +47,7 @@ class ErrorShape extends StatelessWidget {
 
   Text errorText(BuildContext context) {
     return Text(
-      AppStrings.error404,
+      AppStrings.error404Text,
       style: Theme.of(context).textTheme.headlineLarge!.copyWith(
             color: KColors.babyDarkColor,
             fontSize: 26.sp,

@@ -1,6 +1,6 @@
+import 'package:wqty/core/api/end_points.dart';
 import 'package:wqty/features/authentication/data/models/token_model.dart';
 import 'package:wqty/features/authentication/domain/entities/person_data.dart';
-import 'package:wqty/core/utils/api_constant.dart';
 
 class PersonDataModel extends PersonData {
   const PersonDataModel({
@@ -23,7 +23,7 @@ class PersonDataModel extends PersonData {
         gender: json["gender"].toString(),
         phone: json["phone"],
         ///
-        image: json['avtar']==null?null:KApiConstant.getImageFromApi(json['avtar']),
+        image: json['avtar']==null?null:EndPoints.getImageFromApi(json['avtar']),
         token: TokenModel.fromJson(json["token"]),
       );
 }

@@ -43,11 +43,13 @@ class AuthenticationCubit extends Cubit<AuthenticationState> {
 
 
   void onPageChanged(int i) {
+    emit(OnPageChangedLoadingState());
     currentPage = i;
     emit(OnPageChangedState(currentPage));
   }
 
   getPercentPage() {
+    emit(OnPageChangedLoadingState());
     switch (currentPage) {
       case 0:
         return .33;
@@ -83,6 +85,7 @@ class AuthenticationCubit extends Cubit<AuthenticationState> {
       bool register = false,
       bool resetPassword = false,
       bool confirmResetPassword = false}) {
+    emit(OnObscureTextChangedLoadingState());
     if (signIn) {
       obscureText[0] = !obscureText[0];
       emit(OnObscureTextChangedSignInState(obscureText[0]));
@@ -169,6 +172,7 @@ class AuthenticationCubit extends Cubit<AuthenticationState> {
   String? gender;
 
   setGenderZeroOrOne(String genderZeroOrOne) {
+    emit(OnSetGenderZeroOrOneLoadingState());
     gender = genderZeroOrOne;
     emit(OnSetGenderZeroOrOneState());
   }
@@ -188,6 +192,7 @@ class AuthenticationCubit extends Cubit<AuthenticationState> {
       emit(OnGenderCatchErrorState());
     });
   }
+
 
   GlobalKey<FormState> globalKeyValidationRegister1 = GlobalKey();
   GlobalKey<FormState> globalKeyValidationRegister2 = GlobalKey();
@@ -213,12 +218,14 @@ class AuthenticationCubit extends Cubit<AuthenticationState> {
   Timer? timer;
 
   void startTimer() {
+    emit(OnVerifyCodeTimerLoadingState());
     second = 59;
     minutes = 01;
     const oneSec = Duration(seconds: 1);
     timer = Timer.periodic(
       oneSec,
       (Timer timer) {
+        emit(OnVerifyCodeTimerLoadingState());
         if (second == 0 && minutes != 0) {
           minutes--;
           second = 59;
@@ -246,7 +253,7 @@ class AuthenticationCubit extends Cubit<AuthenticationState> {
       value.fold((l) {
         emit(OnVerifyCodeErrorState(l.message));
       }, (r) {
-        emit(OnVerifyCodeSuccessState());
+        emit(const OnVerifyCodeSuccessState());
         // clearTextController();
       });
     }).catchError((error) {
@@ -254,6 +261,7 @@ class AuthenticationCubit extends Cubit<AuthenticationState> {
     });
     // clearTextController();
   }
+
 
   TextEditingController emailEditingControllerForgetPassword =
       TextEditingController();
@@ -276,6 +284,7 @@ int? verifyCodeOrResetCode;
       emit(OnForgetPasswordCatchErrorState());
     });
   }
+
   resendPassword() {
     emit(OnLoadingResendPasswordState());
     forgetPasswordOrRecentCodeUseCase(
@@ -326,7 +335,7 @@ int? verifyCodeOrResetCode;
               editingControllerCodeValidationResetPassword4.text) {
         emit(OnVerifyCodeSuccessState(code: verifyCodeOrResetCode!.toString()));
       } else {
-        emit(OnVerifyCodeErrorState("verification code is not valid."));
+        emit(const OnVerifyCodeErrorState(AppStrings.verificationCodeIsNotValidText));
       }
     } catch (error) {
       emit(OnVerifyCodeCatchErrorState());

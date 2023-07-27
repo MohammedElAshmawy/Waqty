@@ -1,4 +1,4 @@
-import 'package:wqty/core/utils/api_constant.dart';
+import 'package:wqty/core/api/end_points.dart';
 import 'package:wqty/features/setting/domain/entities/account_information/account_information_data.dart';
 
 class AccountInformationDataModel extends AccountInformationData {
@@ -18,7 +18,7 @@ class AccountInformationDataModel extends AccountInformationData {
           name: json["name"],
           email: json["email"],
           phone: json["phone"],
-          photo: json["avtar"] ==null? null : KApiConstant.getImageFromApi( json["avtar"]),
+          photo: json["avtar"] ==null? null : EndPoints.getImageFromApi( json["avtar"]),
           address: json["address"],
           gender: json["gender"],
       );

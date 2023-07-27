@@ -1,4 +1,4 @@
-import 'package:wqty/core/utils/api_constant.dart';
+import 'package:wqty/core/api/end_points.dart';
 import 'package:wqty/features/home/data/models/providers_details_models/review_model.dart';
 import 'package:wqty/features/home/data/models/providers_details_models/sevice_model.dart';
 import 'package:wqty/features/home/domain/entities/provider.dart';
@@ -27,7 +27,7 @@ class ProviderModel extends Provider {
         appointmentsCount: json["appointments_count"],
         averageRating: json["avg_rating"],
         ///
-        photo:KApiConstant.getImageFromApi(json["avtar"]),
+        photo:EndPoints.getImageFromApi(json["avtar"]),
         clientTime: json["client_time"],
         latitude: json["latitude"],
         longitude: json["longitude"],

@@ -1,4 +1,4 @@
-import 'package:wqty/core/utils/api_constant.dart';
+import 'package:wqty/core/api/end_points.dart';
 import 'package:wqty/features/home/domain/entities/providers_details/review_user_data.dart';
 
 class ReviewUserDataModel extends ReviewUserData {
@@ -12,6 +12,6 @@ class ReviewUserDataModel extends ReviewUserData {
       ReviewUserDataModel(
         id: json["id"],
         name: json["name"],
-        photo: KApiConstant.getImageFromApi(json["avtar"]),
+        photo: EndPoints.getImageFromApi(json["avtar"]),
       );
 }

@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:toast/toast.dart';
 import 'package:wqty/core/network/network_info.dart';
 import 'package:wqty/core/services/cache_helper.dart';
+import 'package:wqty/core/services/services_locator.dart';
 import 'package:wqty/core/utils/assets_manager.dart';
 import 'package:wqty/core/utils/media_query_values.dart';
 import 'package:wqty/features/authentication/presentation/controller/authentication_cubit.dart';
@@ -23,14 +23,13 @@ import 'register_screen.dart';
 class SignInScreen extends StatelessWidget {
   final NetworkInfo networkInfo;
 
-  const SignInScreen({required this.networkInfo, Key? key}) : super(key: key);
+  SignInScreen({super.key}) : networkInfo = getIt();
 
   @override
   Widget build(BuildContext context) {
-    ToastContext().init(context);
     return Scaffold(
       backgroundColor: KColors.backgroundColor,
-      appBar: const AppBarAuthentication(),
+      appBar:const AppBarAuthentication(),
       body: Padding(
         padding: EdgeInsets.symmetric(
           horizontal: 32.w,
@@ -97,7 +96,7 @@ class SignInScreen extends StatelessWidget {
   BlocBuilder passwordBlocBuilder() {
     return BlocBuilder<AuthenticationCubit, AuthenticationState>(
       buildWhen: (previous, current) {
-        if (current is OnObscureTextChangedSignInState) {
+        if (current is OnObscureTextChangedSignInState || current is OnObscureTextChangedLoadingState) {
           return true;
         } else {
           return false;
@@ -131,7 +130,7 @@ class SignInScreen extends StatelessWidget {
             AuthenticationCubit.get(context).clearTextController();
             KConstant.navigateToNextScreen(
               context,
-              const ForgetPasswordScreen(),
+               ForgetPasswordScreen(),
             );
           },
           child: Text(
@@ -160,8 +159,8 @@ class SignInScreen extends StatelessWidget {
         return false;
       }
     }, listener: (context, state) async {
-      if (state is OnLoginErrorState || state is OnLoginCatchErrorState) {
-        KConstant.errorAlertDialog(context,ImageAsset.errorImage,AppStrings.error404);
+      if (state is OnLoginCatchErrorState) {
+        KConstant.errorAlertDialog(context,ImageAsset.errorImage,AppStrings.error404Text,null);
       } else if (state is OnLoginSuccessState) {
         CacheHelper.setDataInShared(
             key: AppStrings.saveTokenToShared, value: state.data.token.accessToken);
@@ -174,6 +173,8 @@ class SignInScreen extends StatelessWidget {
             MaterialPageRoute(
                 builder: (context) => const BottomNavigationScreen()),
             (route) => false);
+      }else if(state is OnLoginErrorState){
+        KConstant.errorAlertDialog(context,ImageAsset.errorImage,AppStrings.errorText,state.errorMessage);
       }
     }, builder: (context, state) {
       return Button(
@@ -184,35 +185,37 @@ class SignInScreen extends StatelessWidget {
           AppStrings.textSignIn,
         ),
         onPressed: () async {
-          if (await networkInfo.isOnline) {
-            if (context.mounted) {
-              if (!AuthenticationCubit.get(context)
-                      .emailFormKeySignIn
-                      .currentState!
-                      .validate() ||
-                  !AuthenticationCubit.get(context)
-                      .passwordFormKeySignIn
-                      .currentState!
-                      .validate()) {
+          if (await networkInfo.isOnline ) {
+            if( state is! OnLoadingLoginState){
+              if (context.mounted) {
+                if (!AuthenticationCubit.get(context)
+                    .emailFormKeySignIn
+                    .currentState!
+                    .validate() ||
+                    !AuthenticationCubit.get(context)
+                        .passwordFormKeySignIn
+                        .currentState!
+                        .validate()) {
+                  return;
+                }
+                FocusScope.of(context).unfocus();
+                AuthenticationCubit.get(context)
+                    .emailFormKeySignIn
+                    .currentState!
+                    .save;
+                AuthenticationCubit.get(context)
+                    .passwordFormKeySignIn
+                    .currentState!
+                    .save;
+                AuthenticationCubit.get(context)
+                    .loginWithEmailAndPassword(context);
+              } else {
                 return;
               }
-              FocusScope.of(context).unfocus();
-              AuthenticationCubit.get(context)
-                  .emailFormKeySignIn
-                  .currentState!
-                  .save;
-              AuthenticationCubit.get(context)
-                  .passwordFormKeySignIn
-                  .currentState!
-                  .save;
-              AuthenticationCubit.get(context)
-                  .loginWithEmailAndPassword(context);
-            } else {
-              return;
             }
           } else {
             if(context.mounted){
-              KConstant.errorAlertDialog(context,ImageAsset.networkErrorImage,AppStrings.netWorkErrorText);
+              KConstant.errorAlertDialog(context,ImageAsset.networkErrorImage,AppStrings.netWorkErrorText,null);
             }else{
               return;
             }
@@ -232,7 +235,7 @@ class SignInScreen extends StatelessWidget {
           onPressed: () {
             KConstant.navigateReplacementToNextScreen(
               context,
-              const RegisterScreen(),
+               RegisterScreen(),
             );
             AuthenticationCubit.get(context).clearTextController();
           }),

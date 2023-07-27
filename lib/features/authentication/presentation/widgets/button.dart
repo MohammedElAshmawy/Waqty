@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:wqty/core/utils/app_colors_white_theme.dart';
+import 'package:wqty/core/utils/app_strings.dart';
 
 class Button extends StatelessWidget {
   final String state;
@@ -21,7 +22,7 @@ class Button extends StatelessWidget {
       width: double.infinity,
       padding: EdgeInsets.symmetric(horizontal: 8.w),
       child: ElevatedButton(
-        style: state == "OnLoadingState"
+        style: state == AppStrings.onLoadingState
             ? Theme.of(context).elevatedButtonTheme.style!.copyWith(
           backgroundColor:
           MaterialStateProperty.all(KColors.greenWithOpacityColor),

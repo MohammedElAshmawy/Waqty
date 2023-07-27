@@ -17,6 +17,7 @@ Future<void> main() async {
   Bloc.observer = MyBlocObserver();
   await ServicesLocator.init();
    await CacheHelper.init();
+   await CacheHelper.sharedPreferences.clear();
   print(CacheHelper.getStringDataFromShared("Token"));
   print(CacheHelper.getStringDataFromShared("Name"));
   print(CacheHelper.getStringDataFromShared("Image"));
@@ -40,3 +41,9 @@ Future<void> main() async {
 *
 * dialoge to you should be login
 * */
+
+
+
+
+//token
+//

@@ -40,7 +40,7 @@ class TextSpanHaveAccount extends StatelessWidget {
     return TextSpan(
       text: baseText,
       style: Theme.of(context).textTheme.headlineMedium!.copyWith(
-            color: KColors.greyColorWithNotOpacityThink,
+            color: KColors.resentInColor,
             fontSize: 16.sp,
           ),
     );

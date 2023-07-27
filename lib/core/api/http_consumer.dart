@@ -16,7 +16,7 @@ class HttpConsumer implements ApiConsumer {
   }
 
   @override
-  Future<http.Response> get(String path, Map<String, String>? parameter,
+  Future<http.Response> get(String path,
       Map<String, String>? headers) async {
     final response = await _client.get(Uri.parse(EndPoints.baseUrl + path),
         headers: headers);

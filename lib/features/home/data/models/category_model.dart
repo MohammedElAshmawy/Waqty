@@ -1,4 +1,4 @@
-import 'package:wqty/core/utils/api_constant.dart';
+import 'package:wqty/core/api/end_points.dart';
 import 'package:wqty/features/home/domain/entities/category.dart';
 
 class CategoryModel extends Category {
@@ -13,5 +13,5 @@ class CategoryModel extends Category {
       id: json["id"],
       title: json["title"],
       categoryCounts: json["cats_count"],
-      image:KApiConstant.getImageFromApi( json["image"]));
+      image:EndPoints.getImageFromApi( json["image"]));
 }

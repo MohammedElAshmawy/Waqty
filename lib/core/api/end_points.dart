@@ -11,4 +11,25 @@ class EndPoints {
   static const resetPasswordUrl = "api/auth/password/reset";
 
   ///home
+  static String homeCategoriesUrl= "api/category";
+  static String homeLastAppointmentUrl = "api/last/appointment";
+  static String homePopularProviderUrl = "api/provider/popular";
+  static String homeSubCategoriesUrl(int id)=> "api/category/sub/$id";
+  static String homeProvidersUrl(int id)=> "api/providers/$id";
+  static String homeProviderDetailsUrl(int id)=> "api/provider/details/$id";
+  static String homeAddReviewForProviderUrl = "api/feedback/provider/add";
+  static String providerTimesUrl = "api/provider/time";
+  static String searchUrl(String name) => "api/search/$name";
+  static String addAppointmentUrl = "api/request/appointment";
+
+
+
+
+
+
+  /// image
+  static String getImageFromApi(String imageUrl)=> baseUrl +imageUrl;
+
+
+
 }

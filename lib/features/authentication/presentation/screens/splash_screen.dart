@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:page_transition/page_transition.dart';
 import 'package:wqty/core/utils/app_colors_white_theme.dart';
 import 'package:wqty/core/utils/app_strings.dart';
@@ -20,7 +21,7 @@ class SplashScreen extends StatelessWidget {
       body: SafeArea(
         child: AnimatedSplashScreen(
           duration: 900,
-          splash: Image.asset(ImageAsset.splashImage),
+          splash: SvgPicture.asset(ImageAsset.splashImage),
           nextScreen:
           CacheHelper.getBoolDataFromShared(AppStrings.saveIsOnBoardingToShared) == null
               ? const OnBoardingScreen()

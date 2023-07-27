@@ -27,7 +27,7 @@ class AppStrings {
   static const appointmentCancelIcon="assets/images/appoinement_cancel.png";
 
 
-  static const error404="Error 404";
+
   static const backToHome="Back to Home";
   static const checkYourInternet="please check your internet connection and try again";
 
@@ -36,29 +36,20 @@ class AppStrings {
 
 
 
- static const textNext = "Next";
- static const  registerHaveAccount = "Already have account? ";
  static const  genderChoose = "choose your gender ";
 
 
-  static const verificationTitle = "Verification!";
-  static const verificationTextHey = "Hey ";
-  static const verificationTextVerify = "Let's verify your account!";
-  static const verificationSubTextVerification = "verification code sent on ";
-  static const verificationResendIn = "Resend in";
-  static const textConfirm = "Confirm";
 
 
 
 
 
-  static const  forgetPasswordTitle= "Forget Password?";
-  static const  forgetPasswordText= "Hello There. \nyou forget your password?";
 
 
-  static const  resetPasswordTitle="Reset Password";
+
+
+
   static const  enterRightPassword="Enter right password";
-  static String resetPasswordText(String name)=>"Hey $name\nRemember this time!";
 
   static const thankYouForFeedback="Thank you for your feedback";
 
@@ -263,10 +254,31 @@ class AppStrings {
 
   static const registerScreenTitle = "Let’s Create a account!";
   static const registerScreenText = "Hope your’re doing well!";
+  static const textNext = "Next";
+  static const  registerHaveAccount = "Already have account? ";
+
 
   static const genderTitle = "What’s your gender";
   static const maleGender = "Male";
   static const femaleGender = "Female";
+
+
+
+  static const  forgetPasswordTitle= "Forget Password?";
+  static const  forgetPasswordText= "Hello There. \nyou forget your password?";
+  static const textConfirm = "Confirm";
+
+
+  static const verificationTitle = "Verification!";
+  static const verificationTextHey = "Hey ";
+  static const verificationTextVerify = "Let's verify your account!";
+  static const verificationSubTextVerification = "verification code sent on ";
+  static const verificationResendIn = "Resend in";
+  static const verificationCodeIsNotValidText = "verification code is not valid.";
+
+
+  static const  resetPasswordTitle="Reset Password";
+  static String resetPasswordText(String name)=>"Hey $name\nRemember this time!";
 
 
 
@@ -278,6 +290,7 @@ class AppStrings {
   static const checkInternetText = "Please check your internet connection and try again!";
   static const backText = "Back";
   static const error404Text = "Error 404";
+  static const errorText = "Error";
 
 
 

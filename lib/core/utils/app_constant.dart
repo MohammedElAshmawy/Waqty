@@ -249,7 +249,7 @@ class KConstant {
     ),
   ];
 
-  static void errorAlertDialog(BuildContext context,String image,String title) {
+  static void errorAlertDialog(BuildContext context,String image,String title,String? content ) {
     showDialog(
       context: context,
       builder: (BuildContext context) {
@@ -294,7 +294,7 @@ class KConstant {
                 height: 15.h,
               ),
               Text(
-                AppStrings.checkInternetText,
+                content??AppStrings.checkInternetText,
                 style: Theme.of(context).textTheme.headlineMedium!.copyWith(
                     fontSize: 12.sp, color: KColors.checkConnectionColor),
                 textAlign: TextAlign.center,

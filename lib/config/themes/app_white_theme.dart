@@ -7,6 +7,18 @@ ThemeData themeData() =>
     ThemeData(
       fontFamily: "Inter",
       useMaterial3: true,
+      appBarTheme: AppBarTheme(
+        elevation: 0.0,
+        backgroundColor: KColors.backgroundColor,
+        surfaceTintColor: KColors.backgroundColor,
+        shadowColor: KColors.backgroundColor,
+          toolbarHeight: kToolbarHeight,
+
+
+      ),
+
+
+
       textTheme: const TextTheme(
         displayLarge:  TextStyle(
           fontWeight: FontWeight.bold,

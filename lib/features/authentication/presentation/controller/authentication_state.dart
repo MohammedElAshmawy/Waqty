@@ -9,30 +9,30 @@ abstract class AuthenticationState extends Equatable {
 
 class OnBoardingInitialState extends AuthenticationState {}
 
+
+class OnPageChangedLoadingState extends AuthenticationState {}
 class OnPageChangedState extends AuthenticationState {
   final int currentPage;
 
   const OnPageChangedState(this.currentPage);
 }
 
+class OnObscureTextChangedLoadingState extends AuthenticationState {}
 class OnObscureTextChangedSignInState extends AuthenticationState {
   final bool obscureTextSignIn;
 
   const OnObscureTextChangedSignInState(this.obscureTextSignIn);
 }
-
 class OnObscureTextChangedRegisterState extends AuthenticationState {
   final bool obscureTextRegister;
 
   const OnObscureTextChangedRegisterState(this.obscureTextRegister);
 }
-
 class OnObscureTextChangedResetPasswordState extends AuthenticationState {
   final bool obscureTextResetPassword;
 
   const OnObscureTextChangedResetPasswordState(this.obscureTextResetPassword);
 }
-
 class OnObscureTextChangedConfirmResetPasswordState
     extends AuthenticationState {
   final bool obscureTextConfirmResetPassword;
@@ -87,6 +87,7 @@ class OnGenderErrorState extends AuthenticationState {
 
 class OnGenderCatchErrorState extends AuthenticationState {}
 
+class OnSetGenderZeroOrOneLoadingState extends AuthenticationState {}
 class OnSetGenderZeroOrOneState extends AuthenticationState {}
 
 class OnLoadingVerifyCodeState extends AuthenticationState {}
@@ -100,25 +101,26 @@ class OnVerifyCodeSuccessState extends AuthenticationState {
 class OnVerifyCodeErrorState extends AuthenticationState {
   final String errorMessage;
 
-  OnVerifyCodeErrorState(this.errorMessage);
+ const OnVerifyCodeErrorState(this.errorMessage);
 }
 
 class OnVerifyCodeCatchErrorState extends AuthenticationState {}
 
+class OnVerifyCodeTimerLoadingState extends AuthenticationState {}
 class OnVerifyCodeTimerState extends AuthenticationState {}
 
 class OnLoadingForgetPasswordState extends AuthenticationState {}
 
 class OnForgetPasswordSuccessState extends AuthenticationState {
-  ForgetPasswordOrRecentCodeResponseData forgetPasswordData;
+ final  ForgetPasswordOrRecentCodeResponseData forgetPasswordData;
 
-  OnForgetPasswordSuccessState(this.forgetPasswordData);
+  const OnForgetPasswordSuccessState(this.forgetPasswordData);
 }
 
 class OnForgetPasswordErrorState extends AuthenticationState {
   final String errorMessage;
 
-  OnForgetPasswordErrorState(this.errorMessage);
+  const OnForgetPasswordErrorState(this.errorMessage);
 }
 
 class OnForgetPasswordCatchErrorState extends AuthenticationState {}
@@ -127,15 +129,15 @@ class OnForgetPasswordCatchErrorState extends AuthenticationState {}
 class OnLoadingResendPasswordState extends AuthenticationState {}
 
 class OnResendPasswordSuccessState extends AuthenticationState {
-  ForgetPasswordOrRecentCodeResponseData forgetPasswordData;
+  final ForgetPasswordOrRecentCodeResponseData forgetPasswordData;
 
-  OnResendPasswordSuccessState(this.forgetPasswordData);
+ const OnResendPasswordSuccessState(this.forgetPasswordData);
 }
 
 class OnResendPasswordErrorState extends AuthenticationState {
   final String errorMessage;
 
-  OnResendPasswordErrorState(this.errorMessage);
+  const OnResendPasswordErrorState(this.errorMessage);
 }
 
 class OnResentPasswordCatchErrorState extends AuthenticationState {}
@@ -148,7 +150,7 @@ class OnResetPasswordSuccessState extends AuthenticationState {}
 class OnResetPasswordErrorState extends AuthenticationState {
   final String errorMessage;
 
-  OnResetPasswordErrorState(this.errorMessage);
+  const OnResetPasswordErrorState(this.errorMessage);
 }
 
 class OnResetPasswordCatchErrorState extends AuthenticationState {}

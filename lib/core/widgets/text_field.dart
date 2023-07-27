@@ -61,7 +61,7 @@ class TextFieldWidget extends StatelessWidget {
         controller: controller,
         keyboardType: keyboardType(enumTextField),
         style: Theme.of(context).textTheme.headlineMedium!.copyWith(
-              color: KColors.greyColorWithNotOpacityThink,
+              color: KColors.blackColor,
               fontSize: 14.sp,
             ),
         obscureText: enumTextField == EnumTextField.password ||
@@ -71,7 +71,7 @@ class TextFieldWidget extends StatelessWidget {
         enumTextField==EnumTextField.confirmPasswordSetting
             ? obscureText
             : false,
-        cursorColor: KColors.greyColorWithNotOpacityThink,
+        cursorColor: KColors.blackColor,
         decoration: textFormFieldInputDecoration(context),
         onChanged: (String value){
           SettingCubit.get(context).changeState();
@@ -159,10 +159,10 @@ class TextFieldWidget extends StatelessWidget {
           isCircularBoarder ? null : hintTextForTextFormField(enumTextField),
       labelStyle: Theme.of(context).textTheme.headlineMedium!.copyWith(
             fontSize: 14.sp,
-            color: KColors.greyColorWithNotOpacityThink,
+            color: KColors.blackColor,
           ),
       hintStyle: Theme.of(context).textTheme.headlineMedium!.copyWith(
-        color: KColors.greyColorWithNotOpacityThink,
+        color: KColors.resentInColor,
         fontSize: 14.sp,
       ),
       contentPadding: EdgeInsets.symmetric(

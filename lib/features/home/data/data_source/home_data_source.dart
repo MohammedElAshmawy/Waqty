@@ -1,6 +1,7 @@
 import 'dart:convert';
-import 'package:http/http.dart' as http;
 import 'package:dartz/dartz.dart';
+import 'package:wqty/core/api/api_consumer.dart';
+import 'package:wqty/core/api/end_points.dart';
 import 'package:wqty/core/errors_and_success_response/errors_model/message_error.dart';
 import 'package:wqty/core/errors_and_success_response/errors_model/time_error.dart';
 import 'package:wqty/core/errors_and_success_response/success/success_response.dart';
@@ -8,6 +9,7 @@ import 'package:wqty/core/exceptions/exceptions.dart';
 import 'package:wqty/core/exceptions/failure.dart';
 import 'package:wqty/core/use_case/base_use_case.dart';
 import 'package:wqty/core/utils/api_constant.dart';
+import 'package:wqty/core/utils/app_strings.dart';
 import 'package:wqty/features/home/data/models/Last_appointment_model/Last_appointment_model.dart';
 import 'package:wqty/features/home/data/models/appointment_models/appointment_request_model.dart';
 import 'package:wqty/features/home/data/models/appointment_models/appointment_response_model.dart';
@@ -29,49 +31,52 @@ import 'package:wqty/features/home/domain/use_cases/search_use_case.dart';
 
 abstract class BaseHomeDataSource {
   Future<CategoriesResponseModel> getCategories();
+
   Future<LastAppointmentModel> lastAppointment();
-  Future<PopularResponseModel> getPopularProvider(PopularProviderParameter parameter);
+
+  Future<PopularResponseModel> getPopularProvider(
+      PopularProviderParameter parameter);
+
   Future<SubCategoriesResponseModel> getSubCategories(IdParameter idParameter);
+
   Future<ProviderResponseModel> getProviders(IdParameter idParameter);
-  Future<ProviderDetailsResponseModel> getProviderDetails(IdParameter idParameter);
-  Future<Either<Failure, SuccessResponseModel>> addReviewForProvider(AddReviewParameter addReviewParameter);
 
-  Future<Either<Failure, ProviderTimesResponseModel>> getProviderTimes(ProviderTimesParameter providerTimesParameter);
-  Future< SearchResponseModel> searchNameOrCategory(SearchParameter searchParameter);
-  Future<Either<Failure, AppointmentResponseModel>> addAppointment(AddAppointmentParameter addAppointmentParameter);
+  Future<ProviderDetailsResponseModel> getProviderDetails(
+      IdParameter idParameter);
 
+  Future<Either<Failure, SuccessResponseModel>> addReviewForProvider(
+      AddReviewParameter addReviewParameter);
 
+  Future<Either<Failure, ProviderTimesResponseModel>> getProviderTimes(
+      ProviderTimesParameter providerTimesParameter);
+
+  Future<SearchResponseModel> searchNameOrCategory(
+      SearchParameter searchParameter);
+
+  Future<Either<Failure, AppointmentResponseModel>> addAppointment(
+      AddAppointmentParameter addAppointmentParameter);
 }
 
 class HomeDataSource implements BaseHomeDataSource {
+  ApiConsumer apiConsumer;
+
+  HomeDataSource({required this.apiConsumer});
 
   @override
   Future<CategoriesResponseModel> getCategories() async {
-    final url = KApiConstant.homeCategoriesUrl();
-    final response = await http.get(
-      Uri.parse(url),
-      headers: {
-        "Content-Type": "application/json",
-      },
-    );
+    final response = await apiConsumer.get(EndPoints.homeCategoriesUrl, null);
     if (response.statusCode == 200) {
       return CategoriesResponseModel.fromJson(json.decode(response.body));
-    }  else {
+    } else {
       throw ServerException(
           serverFailure: ServerFailure.fromJson(json.decode(response.body)));
     }
   }
 
   @override
-  Future<LastAppointmentModel>lastAppointment() async {
-    final url = KApiConstant.homeLastAppointmentUrl();
-    final response = await http.get(
-      Uri.parse(url),
-      headers: {
-        "Content-Type": "application/json",
-        "Authorization": "Bearer ${KApiConstant.userToken}",
-      },
-    );
+  Future<LastAppointmentModel> lastAppointment() async {
+    final response =
+        await apiConsumer.get(EndPoints.homeLastAppointmentUrl, null);
     if (response.statusCode == 200) {
       return LastAppointmentModel.fromJson(json.decode(response.body));
     } else {
@@ -81,23 +86,18 @@ class HomeDataSource implements BaseHomeDataSource {
   }
 
   @override
-  Future<PopularResponseModel> getPopularProvider(PopularProviderParameter parameter) async {
-    final url = KApiConstant.homePopularProviderUrl();
-    final response = await http.post(
-      Uri.parse(url),
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: json.encode(
+  Future<PopularResponseModel> getPopularProvider(
+      PopularProviderParameter parameter) async {
+    final response = await apiConsumer.post(
+        EndPoints.homePopularProviderUrl,
         PopularRequestModel(
           latitude: parameter.latitude,
           longitude: parameter.longitude,
         ).toJson(),
-      ),
-    );
+        null);
+
     if (response.statusCode == 200) {
-      return
-          PopularResponseModel.fromJson(json.decode(response.body));
+      return PopularResponseModel.fromJson(json.decode(response.body));
     } else {
       throw ServerException(
           serverFailure: ServerFailure.fromJson(json.decode(response.body)));
@@ -107,16 +107,10 @@ class HomeDataSource implements BaseHomeDataSource {
   @override
   Future<SubCategoriesResponseModel> getSubCategories(
       IdParameter idParameter) async {
-    final url = KApiConstant.homeSubCategoriesUrl(idParameter.id);
-    final response = await http.get(
-      Uri.parse(url),
-      headers: {
-        "Content-Type": "application/json",
-      },
-    );
+    final response = await apiConsumer.get(
+        EndPoints.homeSubCategoriesUrl(idParameter.id), null);
     if (response.statusCode == 200) {
-      return
-          SubCategoriesResponseModel.fromJson(json.decode(response.body));
+      return SubCategoriesResponseModel.fromJson(json.decode(response.body));
     } else {
       throw ServerException(
           serverFailure: ServerFailure.fromJson(json.decode(response.body)));
@@ -125,13 +119,8 @@ class HomeDataSource implements BaseHomeDataSource {
 
   @override
   Future<ProviderResponseModel> getProviders(IdParameter idParameter) async {
-    final url = KApiConstant.homeProvidersUrl(idParameter.id);
-    final response = await http.get(
-      Uri.parse(url),
-      headers: {
-        "Content-Type": "application/json",
-      },
-    );
+    final response =
+        await apiConsumer.get(EndPoints.homeProvidersUrl(idParameter.id), null);
     if (response.statusCode == 200) {
       return ProviderResponseModel.fromJson(json.decode(response.body));
     } else {
@@ -141,43 +130,33 @@ class HomeDataSource implements BaseHomeDataSource {
   }
 
   @override
-  Future<ProviderDetailsResponseModel> getProviderDetails(IdParameter idParameter) async {
-    final url = KApiConstant.homeProviderDetailsUrl(idParameter.id);
-    final response = await http.get(
-      Uri.parse(url),
-      headers: {
-        "Content-Type": "application/json",
-      },
-    );
+  Future<ProviderDetailsResponseModel> getProviderDetails(
+      IdParameter idParameter) async {
+    final response = await apiConsumer.get(
+        EndPoints.homeProviderDetailsUrl(idParameter.id), null);
     if (response.statusCode == 200) {
-      return
-          ProviderDetailsResponseModel.fromJson(json.decode(response.body));
+      return ProviderDetailsResponseModel.fromJson(json.decode(response.body));
     } else {
       throw ServerException(
           serverFailure: ServerFailure.fromJson(json.decode(response.body)));
     }
   }
 
-
   @override
   Future<Either<Failure, SuccessResponseModel>> addReviewForProvider(
       AddReviewParameter addReviewParameter) async {
-    final url = KApiConstant.homeAddReviewForProviderUrl();
-    final response = await http.post(
-      Uri.parse(url),
-      headers: {
-        "Content-Type": "application/json",
-        "Authorization": "Bearer ${KApiConstant.userToken}",
-      },
-      body: json.encode(
+    final response = await apiConsumer.post(
+        EndPoints.homeAddReviewForProviderUrl,
         AddReviewRequestModel(
           providerId: addReviewParameter.providerId,
           rate: addReviewParameter.rate,
           review: addReviewParameter.review,
           recommended: addReviewParameter.recommended,
         ).toJson(),
-      ),
-    );
+        {
+          AppStrings.appAuthorization:
+              "${AppStrings.appBearer} ${KApiConstant.userToken}",
+        });
     if (response.statusCode == 200) {
       return Right(SuccessResponseModel.fromJson(json.decode(response.body)));
     } else if (response.statusCode == 401) {
@@ -188,26 +167,20 @@ class HomeDataSource implements BaseHomeDataSource {
     }
   }
 
-
-
-
   @override
-  Future<Either<Failure, ProviderTimesResponseModel>>
-  getProviderTimes(ProviderTimesParameter providerTimesParameter) async {
-    final url = KApiConstant.providerTimesUrl();
-    final response = await http.post(
-      Uri.parse(url),
-      headers: {
-        "Content-Type": "application/json",
-        "Authorization": "Bearer ${KApiConstant.userToken}",
-      },
-      body: json.encode(
+  Future<Either<Failure, ProviderTimesResponseModel>> getProviderTimes(
+      ProviderTimesParameter providerTimesParameter) async {
+    final response = await apiConsumer.post(
+        EndPoints.providerTimesUrl,
         ProviderTimesRequestModel(
-         providerId: providerTimesParameter.providerId,
-         date: providerTimesParameter.date,
+          providerId: providerTimesParameter.providerId,
+          date: providerTimesParameter.date,
         ).toJson(),
-      ),
-    );
+        {
+          AppStrings.appAuthorization:
+              "${AppStrings.appBearer} ${KApiConstant.userToken}",
+        });
+
     if (response.statusCode == 200) {
       return Right(
           ProviderTimesResponseModel.fromJson(json.decode(response.body)));
@@ -220,19 +193,18 @@ class HomeDataSource implements BaseHomeDataSource {
   }
 
   @override
-  Future< SearchResponseModel> searchNameOrCategory(
+  Future<SearchResponseModel> searchNameOrCategory(
       SearchParameter searchParameter) async {
-    final url = KApiConstant.searchUrl(searchParameter.name);
-    final response = await http.get(
-      Uri.parse(url),
-      headers: {
-        "Content-Type": "application/json",
-        "Authorization": "Bearer ${KApiConstant.userToken}",
+    final response = await apiConsumer.get(
+      EndPoints.searchUrl(searchParameter.name),
+      {
+        AppStrings.appAuthorization:
+            "${AppStrings.appBearer} ${KApiConstant.userToken}",
       },
     );
     if (response.statusCode == 200) {
       return SearchResponseModel.fromJson(json.decode(response.body));
-    }  else {
+    } else {
       throw ServerException(
           serverFailure: ServerFailure.fromJson(json.decode(response.body)));
     }
@@ -241,14 +213,8 @@ class HomeDataSource implements BaseHomeDataSource {
   @override
   Future<Either<Failure, AppointmentResponseModel>> addAppointment(
       AddAppointmentParameter addAppointmentParameter) async {
-    final url = KApiConstant.addAppointmentUrl();
-    final response = await http.post(
-      Uri.parse(url),
-      headers: {
-        "Content-Type": "application/json",
-        "Authorization": "Bearer ${KApiConstant.userToken}",
-      },
-      body: json.encode(
+    final response = await apiConsumer.post(
+        EndPoints.addAppointmentUrl,
         AppointmentRequestModel(
           typeOfRequest: addAppointmentParameter.typeOfRequest,
           name: addAppointmentParameter.name,
@@ -262,9 +228,11 @@ class HomeDataSource implements BaseHomeDataSource {
           slotId: addAppointmentParameter.slotId,
           serviceIds: addAppointmentParameter.serviceIds,
         ).toJson(),
-      ),
-    );
-    print(response.body);
+        {
+          AppStrings.appAuthorization:
+              "${AppStrings.appBearer} ${KApiConstant.userToken}",
+        });
+
     if (response.statusCode == 200) {
       return Right(
           AppointmentResponseModel.fromJson(json.decode(response.body)));

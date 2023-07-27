@@ -67,8 +67,9 @@ class KColors{
   static Color babyDarkColor=HexColor("#071731");
   static Color greyOfWhite = HexColor("#F5F1FE");
   static Color blackColor=HexColor("#000000");
-  static Color genderMaleOrFemaleSelectColor= HexColor("050505").withOpacity(0.2);
+  static Color genderMaleOrFemaleSelectColor= HexColor("#050505").withOpacity(0.2);
   static Color checkConnectionColor=HexColor("#77717D");
+  static Color resentInColor=HexColor("#88889D");
 
 
 

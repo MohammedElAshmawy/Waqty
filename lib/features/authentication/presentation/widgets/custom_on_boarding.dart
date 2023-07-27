@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:wqty/core/utils/app_colors_white_theme.dart';
 import 'package:wqty/core/utils/media_query_values.dart';
 
@@ -36,7 +37,7 @@ class CustomOnBoarding extends StatelessWidget {
             height: MediaQueryValues(context).height * .004,
           ),
           Flexible(
-            child: Image.asset(
+            child: SvgPicture.asset(
               image,
               fit: BoxFit.fill,
             ),
