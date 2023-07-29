@@ -29,7 +29,7 @@ import 'package:wqty/features/home/domain/use_cases/get_provider_times_use_case.
 import 'package:wqty/features/home/domain/use_cases/popular_provider_use_case.dart';
 import 'package:wqty/features/home/domain/use_cases/search_use_case.dart';
 
-abstract class BaseHomeDataSource {
+abstract class BaseHomeRemoteDataSource {
   Future<CategoriesResponseModel> getCategories();
 
   Future<LastAppointmentModel> lastAppointment();
@@ -57,10 +57,10 @@ abstract class BaseHomeDataSource {
       AddAppointmentParameter addAppointmentParameter);
 }
 
-class HomeDataSource implements BaseHomeDataSource {
+class HomeRemoteDataSource implements BaseHomeRemoteDataSource {
   ApiConsumer apiConsumer;
 
-  HomeDataSource({required this.apiConsumer});
+  HomeRemoteDataSource({required this.apiConsumer});
 
   @override
   Future<CategoriesResponseModel> getCategories() async {
@@ -75,8 +75,10 @@ class HomeDataSource implements BaseHomeDataSource {
 
   @override
   Future<LastAppointmentModel> lastAppointment() async {
-    final response =
-        await apiConsumer.get(EndPoints.homeLastAppointmentUrl, null);
+    final response = await apiConsumer.get(EndPoints.homeLastAppointmentUrl, {
+      AppStrings.appAuthorization:
+          "${AppStrings.appBearer} ${KApiConstant.userToken}",
+    });
     if (response.statusCode == 200) {
       return LastAppointmentModel.fromJson(json.decode(response.body));
     } else {
@@ -245,4 +247,5 @@ class HomeDataSource implements BaseHomeDataSource {
           serverFailure: ServerFailure.fromJson(json.decode(response.body)));
     }
   }
+
 }

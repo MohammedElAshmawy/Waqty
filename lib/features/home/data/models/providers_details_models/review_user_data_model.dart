@@ -12,6 +12,11 @@ class ReviewUserDataModel extends ReviewUserData {
       ReviewUserDataModel(
         id: json["id"],
         name: json["name"],
-        photo: EndPoints.getImageFromApi(json["avtar"]),
+        photo: EndPoints.getImageFromApi(json["avtar"])!,
       );
+  Map<String, dynamic> toJson() => {
+    "id": id,
+    "name": name,
+    "avtar": EndPoints.getImageFromShared(photo),
+  };
 }

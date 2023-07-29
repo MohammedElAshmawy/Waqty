@@ -12,7 +12,6 @@ class Category extends Equatable {
     required this.title,
     required this.categoryCounts,
     required this.image,
-
   });
 
   @override

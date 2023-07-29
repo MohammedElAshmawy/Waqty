@@ -346,6 +346,13 @@ class AppStrings {
   static const saveTokenToShared = "TOKEN";
   static const saveImageToShared = "Image";
   static const saveNameToShared = "Name";
+  static const saveGetCategoriesToShared = "GET_CATEGORIES";
+  static const saveLastAppointmentToShared = "LAST_APPOINTMENT";
+  static const savePopularProviderToShared = "POPULAR_PROVIDER";
+  static saveSubCategoriesToShared(int id) => "SUB_CATEGORIES_$id";
+  static saveGetProvidersToShared(int id) => "GET_PROVIDERS_$id";
+  static saveGetProviderDetailsToShared(int id) => "PROVIDER_DETAILS_$id";
+
 
 
 }

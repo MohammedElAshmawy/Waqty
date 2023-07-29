@@ -8,10 +8,18 @@ class ProviderServiceModel extends ProviderService {
     required super.price,
   });
 
-  factory ProviderServiceModel.fromJson(Map<String, dynamic> json) => ProviderServiceModel(
+  factory ProviderServiceModel.fromJson(Map<String, dynamic> json) =>
+      ProviderServiceModel(
         id: json["id"],
         providerId: json["provider_id"],
         title: json["title"],
         price: json["price"],
       );
+
+  Map<String, dynamic> toJson() => {
+        "id": id,
+        "provider_id": providerId,
+        "title": title,
+        "price": price,
+      };
 }

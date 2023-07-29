@@ -11,4 +11,9 @@ class SubCategoryDataModel extends SubCategoryData {
         subCategories: List<CategoryModel>.from(json["categories"]
             .map((subCategory) => CategoryModel.fromJson(subCategory))),
       );
+
+  Map<String, dynamic> toJson() => {
+        "categories": List<dynamic>.from(
+            subCategories.map((x) => (x as CategoryModel).toJson())),
+      };
 }

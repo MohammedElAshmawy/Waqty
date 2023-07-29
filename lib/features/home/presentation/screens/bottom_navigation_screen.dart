@@ -3,7 +3,6 @@ import 'package:awesome_bottom_bar/widgets/inspired/inspired.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:toast/toast.dart';
 import 'package:wqty/core/services/cache_helper.dart';
 import 'package:wqty/core/services/check_network.dart';
 import 'package:wqty/core/utils/app_colors_white_theme.dart';
@@ -16,18 +15,12 @@ import 'package:wqty/features/nearby/presentation/controller/cubit/nearby_cubit.
 import 'package:wqty/features/schedule/presentation/controller/cubit/schedule_cubit.dart';
 import 'package:wqty/features/setting/presentation/controller/setting_cubit.dart';
 
-///
-///
-///
-///
-
 
 class BottomNavigationScreen extends StatelessWidget {
   const BottomNavigationScreen({Key? key}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
-    ToastContext().init(context);
     return BlocConsumer<BottomNavBarCubit, BottomNavBarState>(
       buildWhen: (previous, current) {
         return current is OnBottomNavBarChangedState;
@@ -62,10 +55,10 @@ class BottomNavigationScreen extends StatelessWidget {
                     fontSize: 10.sp,
                   ),
               onTap: (int index) {
-                print(CacheHelper.getStringDataFromShared("token")??"jkjkjk");
-                print(CacheHelper.getStringDataFromShared("name")??"jkjkjk");
-                print(CacheHelper.getStringDataFromShared("image")??"jkjkjk");
-                if(MyConnectivity.isOnline()){
+                // print(CacheHelper.getStringDataFromShared("token")??"jkjkjk");
+                // print(CacheHelper.getStringDataFromShared("name")??"jkjkjk");
+                // print(CacheHelper.getStringDataFromShared("image")??"jkjkjk");
+                // if(MyConnectivity.isOnline()){
                   if(index ==0 ){
                     HomeCubit.get(context).getCategories();
                     HomeCubit.get(context).lastAppointment();
@@ -80,9 +73,9 @@ class BottomNavigationScreen extends StatelessWidget {
                     SettingCubit.get(context).getAccountInfo();
                   }
                   BottomNavBarCubit.get(context).changeIndex(index);
-                }else{
-                  KConstant.toast(AppStrings.errorToast);
-                }
+                // }else{
+                //   KConstant.toast(AppStrings.errorToast);
+                // }
 
               },
               chipStyle: ChipStyle(
@@ -91,8 +84,6 @@ class BottomNavigationScreen extends StatelessWidget {
               itemStyle: ItemStyle.circle,
               animated: true,
             ),
-
-
           ),
         );
       },

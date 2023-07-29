@@ -129,7 +129,7 @@ class SubCategoriesScreen extends StatelessWidget {
             itemBuilder: (context, index) {
               return InkWell(
                 onTap: () async {
-                  if(MyConnectivity.isOnline()){
+                  // if(MyConnectivity.isOnline()){
                     HomeCubit.get(context).getProviders(
                         HomeCubit.get(context).allSubCategories[index].id);
                     KConstant.navigateToNextScreen(
@@ -139,9 +139,9 @@ class SubCategoriesScreen extends StatelessWidget {
                               .allSubCategories[index]
                               .title,
                         ));
-                  }else{
-                    KConstant.toast(AppStrings.errorToast);
-                  }
+                  // }else{
+                  //   KConstant.toast(AppStrings.errorToast);
+                  // }
 
                 },
                 child: SubCategoryDesign(subCategory:HomeCubit.get(context).allSubCategories[index] ,),

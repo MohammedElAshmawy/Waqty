@@ -20,14 +20,15 @@ class ProviderModel extends Provider {
     required super.reviews,
   });
 
-  factory ProviderModel.fromJson(Map<String, dynamic> json) => ProviderModel(
+  factory ProviderModel.fromJson(Map<String, dynamic> json) {
+    return ProviderModel(
         id: json["id"],
         name: json["name"],
         specialist: json["specialist"],
         appointmentsCount: json["appointments_count"],
         averageRating: json["avg_rating"],
         ///
-        photo:EndPoints.getImageFromApi(json["avtar"]),
+        photo: EndPoints.getImageFromApi(json["avtar"]),
         clientTime: json["client_time"],
         latitude: json["latitude"],
         longitude: json["longitude"],
@@ -42,4 +43,27 @@ class ProviderModel extends Provider {
             : List<ReviewsModel>.from(
                 json["ratings"].map((x) => ReviewsModel.fromJson(x))),
       );
+  }
+
+  Map<String, dynamic> toJson() => {
+        "id": id,
+        "name": name,
+        "specialist": specialist,
+        "appointments_count": appointmentsCount,
+        "avg_rating": averageRating,
+        "avtar": EndPoints.getImageFromShared(photo),
+        "client_time": clientTime,
+        "latitude": latitude,
+        "longitude": longitude,
+        "description": description,
+        "badget": budget,
+        "services": services == null
+            ? null
+            : List<dynamic>.from(
+                services!.map((x) => (x as ProviderServiceModel).toJson())),
+        "ratings": reviews == null
+            ? null
+            : List<dynamic>.from(
+                reviews!.map((x) => (x as ReviewsModel).toJson())),
+      };
 }

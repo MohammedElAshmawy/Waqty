@@ -13,5 +13,14 @@ class CategoryModel extends Category {
       id: json["id"],
       title: json["title"],
       categoryCounts: json["cats_count"],
-      image:EndPoints.getImageFromApi( json["image"]));
+      image:EndPoints.getImageFromApi( json["image"])!);
+
+
+  Map<String, dynamic>  toJson() => {
+    "id": id,
+    "title": title,
+    "cats_count": categoryCounts,
+    "image": EndPoints.getImageFromShared(image),
+  };
+
 }

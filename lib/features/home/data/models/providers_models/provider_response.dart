@@ -13,6 +13,11 @@ class ProviderResponseModel extends ProviderResponse {
 
         data: DataModel.fromJson(json["data"]),
       );
+
+  Map<String, dynamic> toJson() => {
+    "status": status,
+    "data": (data as DataModel).toJson(),
+  };
 }
 
 class DataModel extends Data {
@@ -25,6 +30,12 @@ class DataModel extends Data {
           json["providers"].map((provider) => ProviderModel.fromJson(provider)),
         ),
       );
+
+  Map<String, dynamic> toJson() => {
+        "providers": List<dynamic>.from(
+            providers.map((x) => (x as ProviderModel).toJson())),
+      };
+
 }
 
 

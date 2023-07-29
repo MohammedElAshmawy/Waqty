@@ -2,10 +2,11 @@
 
 import 'package:wqty/core/services/cache_helper.dart';
 import 'package:wqty/core/utils/app_constant.dart';
+import 'package:wqty/core/utils/app_strings.dart';
 
 class KApiConstant {
  ///
- static String? userToken=CacheHelper.getStringDataFromShared("token");
+ static String? userToken=CacheHelper.getStringDataFromShared(AppStrings.saveTokenToShared);
   static const baseUrl="https://backend.waqty.ml/";
 
 

@@ -5,3 +5,10 @@ class ServerException implements Exception {
 
   const ServerException({required this.serverFailure});
 }
+
+class CashedException implements Exception {
+  final CashedFailure cashedFailure;
+
+  const CashedException({required this.cashedFailure});
+
+}

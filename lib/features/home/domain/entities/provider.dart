@@ -10,7 +10,7 @@ class Provider extends Equatable {
   final String? specialist;
   final int? appointmentsCount;
   final dynamic averageRating;
-  final String photo;
+  final String? photo;
   final int? clientTime ;
   final String? latitude;
   final String? longitude;

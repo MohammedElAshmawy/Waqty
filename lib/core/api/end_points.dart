@@ -28,7 +28,8 @@ class EndPoints {
 
 
   /// image
-  static String getImageFromApi(String imageUrl)=> baseUrl +imageUrl;
+  static String? getImageFromApi(String imageUrl)=> baseUrl +imageUrl;
+  static String? getImageFromShared(String? imageUrl)=> imageUrl?.replaceRange(0, baseUrl.length,"");
 
 
 

@@ -16,4 +16,11 @@ class AppointmentModel extends AppointmentData {
         time: json["time"],
         provider: ProviderModel.fromJson(json["provider"]),
       );
+
+  Map<String, dynamic> toJson() => {
+    "id": id,
+    "date": date,
+    "time": time,
+    "provider": (provider as ProviderModel).toJson(),
+  };
 }

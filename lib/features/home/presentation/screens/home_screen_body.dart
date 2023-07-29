@@ -158,7 +158,7 @@ class HomeBodyScreen extends StatelessWidget {
   Widget buildCategory(Category category, context) {
     return InkWell(
       onTap: () async {
-        if (MyConnectivity.isOnline()) {
+        // if (MyConnectivity.isOnline()) {
           if (category.categoryCounts == 0) {
             HomeCubit.get(context).getProviders(category.id);
             KConstant.navigateToNextScreen(
@@ -171,9 +171,9 @@ class HomeBodyScreen extends StatelessWidget {
             KConstant.navigateToNextScreen(
                 context, const SubCategoriesScreen());
           }
-        } else {
-          KConstant.toast(AppStrings.errorToast);
-        }
+        // } else {
+        //   KConstant.toast(AppStrings.errorToast);
+        // }
       },
       child: Container(
         width: 90.w,
@@ -453,13 +453,21 @@ class HomeBodyScreen extends StatelessWidget {
     );
   }
 
-  CircleAvatar providerImageWidget(BuildContext context) {
-    return CircleAvatar(
-      radius: 35.r,
-      backgroundColor: KColors.greenColor,
-      backgroundImage:
-          NetworkImage(
-                  HomeCubit.get(context).lastAppointmentData!.provider.photo),
+
+  Widget providerImageWidget(BuildContext context) {
+    return  ClipOval(
+      child: CachedNetworkImage(
+        width: 70.r,
+        height: 70.r,
+        fit: BoxFit.fill,
+        imageUrl: HomeCubit.get(context).lastAppointmentData!.provider.photo!,
+        placeholder: (context, url) => Center(
+          child: CircularProgressIndicator(
+            color: KColors.blackColorWithNotOpacity,
+          ),
+        ),
+        errorWidget: (context, url, error) => Container(color: KColors.greenColor,),
+      ),
     );
   }
 

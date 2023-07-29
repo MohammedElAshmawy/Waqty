@@ -14,4 +14,11 @@ class SubCategoriesResponseModel extends SubCategoriesResponse {
         message: json["message"],
         data: SubCategoryDataModel.fromJson(json["data"]),
       );
+
+  Map<String, dynamic> toJson() => {
+    "status": status,
+    "message": message,
+    "data": (data as SubCategoryDataModel).toJson(),
+  };
+
 }

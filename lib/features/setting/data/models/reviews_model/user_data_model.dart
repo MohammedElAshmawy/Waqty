@@ -8,6 +8,6 @@ class UserDataModel extends UserData {
   factory UserDataModel.fromJson(Map<String, dynamic> json) => UserDataModel(
         id: json["id"],
         name: json["name"],
-        photo: EndPoints.getImageFromApi(json["avtar"]),
+        photo: EndPoints.getImageFromApi(json["avtar"])!,
       );
 }

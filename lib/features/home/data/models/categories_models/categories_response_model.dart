@@ -14,4 +14,11 @@ class CategoriesResponseModel extends CategoriesResponse {
         message: json["message"],
         data: CategoryDataModel.fromJson(json["data"]),
       );
+
+
+  Map<String, dynamic> toJson() => {
+    "status": status,
+    "message": message,
+    "data": (data as CategoryDataModel).toJson(),
+  };
 }

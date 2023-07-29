@@ -1,3 +1,4 @@
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -24,7 +25,9 @@ class ProviderDetailsScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     ToastContext().init(context);
+
     return Scaffold(
+
       backgroundColor: KColors.backgroundColor,
       body: BlocConsumer<HomeCubit, HomeState>(
         buildWhen: (previous, current){
@@ -68,6 +71,8 @@ class ProviderDetailsScreen extends StatelessWidget {
     );
   }
   SliverAppBar providerAppBarWidget(BuildContext context) {
+    print(123);
+    print(HomeCubit.get(context).providerDetails.photo!);
     return SliverAppBar(
       backgroundColor: KColors.backgroundColor,
       surfaceTintColor: KColors.backgroundColor,
@@ -86,10 +91,17 @@ class ProviderDetailsScreen extends StatelessWidget {
       ),
       expandedHeight: 340.h,
       flexibleSpace: FlexibleSpaceBar(
-        background: Image.network(
-          HomeCubit.get(context).providerDetails.photo,
+        background:  CachedNetworkImage(
           fit: BoxFit.fill,
+          imageUrl: HomeCubit.get(context).providerDetails.photo!,
+          placeholder: (context, url) => Center(
+            child: CircularProgressIndicator(
+              color: KColors.blackColorWithNotOpacity,
+            ),
+          ),
+          errorWidget: (context, url, error) => const Icon(Icons.error),
         ),
+
       ),
     );
   }
@@ -406,7 +418,8 @@ class ProviderDetailsScreen extends StatelessWidget {
               width: 30,
               decoration: BoxDecoration(
                 image: DecorationImage(
-                    image: NetworkImage(providerDetails.photo)),
+                  ///
+                    image: NetworkImage(providerDetails.photo!)),
                 border: Border.all(
                   color: KColors.greenColor,
                   width: 2,

@@ -15,5 +15,9 @@ class LastAppointmentModel extends LastAppointment {
           : AppointmentModel.fromJson(json["data"]),
     );
   }
+  Map<String, dynamic> toJson() => {
+    "status": status,
+    "data": (appointment as AppointmentModel).toJson(),
+  };
 
 }

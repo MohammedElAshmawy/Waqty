@@ -14,6 +14,11 @@ class ProviderDetailsResponseModel extends ProviderDetailsResponse {
         status: json["status"],
         data: ProviderDetailsDataModel.fromJson(json["data"]),
       );
+  Map<String, dynamic> toJson() => {
+    "status":status ,
+    "data": (data as ProviderDetailsDataModel).toJson(),
+  };
+
 }
 
 

@@ -17,7 +17,8 @@ import 'package:wqty/features/authentication/domain/use_cases/register_use_case.
 import 'package:wqty/features/authentication/domain/use_cases/reser_password_use_case.dart';
 import 'package:wqty/features/authentication/domain/use_cases/verify_code_use_case.dart';
 import 'package:wqty/features/authentication/presentation/controller/authentication_cubit.dart';
-import 'package:wqty/features/home/data/data_source/home_data_source.dart';
+import 'package:wqty/features/home/data/data_source/home_local_data_source.dart';
+import 'package:wqty/features/home/data/data_source/home_remote_data_source.dart';
 import 'package:wqty/features/home/data/repository/home_repository.dart';
 import 'package:wqty/features/home/domain/repository/base_home_repository.dart';
 import 'package:wqty/features/home/domain/use_cases/add_appointment_use_case.dart';
@@ -79,8 +80,10 @@ class ServicesLocator {
 
 
 
-    getIt.registerLazySingleton<BaseHomeDataSource>(
-        () => HomeDataSource(apiConsumer: getIt()));
+    getIt.registerLazySingleton<BaseHomeRemoteDataSource>(
+        () => HomeRemoteDataSource(apiConsumer: getIt()));
+    getIt.registerLazySingleton<BaseHomeLocalDataSource>(
+            () => HomeLocalDataSource());
     getIt.registerLazySingleton<BaseScheduleDataSource>(
             () => ScheduleDataSource());
     getIt.registerLazySingleton<BaseNearbyDataSource>(
@@ -89,8 +92,10 @@ class ServicesLocator {
 ///
     getIt.registerLazySingleton<BaseAuthenticationRepository>(
         () => AuthenticationRepository(getIt()));
-    getIt.registerLazySingleton<BaseHomeRepository>(
-            () => HomeRepository(getIt()));
+    getIt.registerLazySingleton<BaseHomeRepository>(() => HomeRepository(
+        networkInfo: getIt(),
+        baseHomeRemoteDataSource: getIt(),
+        baseHomeLocalDataSource: getIt()));
     getIt.registerLazySingleton<BaseScheduleRepository>(
             () => ScheduleRepository(getIt()));
 

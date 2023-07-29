@@ -1,3 +1,4 @@
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:wqty/core/services/check_network.dart';
@@ -17,12 +18,12 @@ class ProviderDesign extends StatelessWidget {
   Widget build(BuildContext context) {
     return GestureDetector(
       onTap: () async {
-        if(MyConnectivity.isOnline()){
+        // if(MyConnectivity.isOnline()){
            HomeCubit.get(context).getProviderDetails(provider.id);
           KConstant.navigateToNextScreen(context, const ProviderDetailsScreen());
-        }else{
-          KConstant.toast(AppStrings.errorToast);
-        }
+        // }else{
+        //   KConstant.toast(AppStrings.errorToast);
+        // }
 
       },
       child: Container(
@@ -62,10 +63,24 @@ class ProviderDesign extends StatelessWidget {
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        CircleAvatar(
-            backgroundColor: Colors.grey[300],
-            radius: 25.r,
-            backgroundImage: NetworkImage(provider.photo)),
+        ClipOval(
+          child: CachedNetworkImage(
+            width: 50.r,
+            height: 50.r,
+            fit: BoxFit.fill,
+            imageUrl:
+            provider.photo!,
+            placeholder: (context, url) => Center(
+              child: CircularProgressIndicator(
+                color: KColors.blackColorWithNotOpacity,
+              ),
+            ),
+            errorWidget: (context, url, error) => Container(
+              color: KColors.greenColor,
+            ),
+          ),
+        ),
+
         SizedBox(width: 15.w),
         providerData(context),
         const Spacer(),
