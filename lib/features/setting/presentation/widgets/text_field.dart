@@ -34,7 +34,7 @@ class AccountInformationTextField extends StatelessWidget {
             enumTextField: enumTextField,
           ),
           style: Theme.of(context).textTheme.displayMedium!.copyWith(
-              fontSize: 16.sp, color: KColors.blackColorWithNotOpacity),
+              fontSize: 16.sp, color: KColors.blackColorMediumSize),
           decoration: InputDecoration(
             enabled: true,
             enabledBorder: borderTextField(),
@@ -47,7 +47,7 @@ class AccountInformationTextField extends StatelessWidget {
             fillColor: KColors.backgroundColor,
             hintText: hintText,
             hintStyle: Theme.of(context).textTheme.displayMedium!.copyWith(
-                fontSize: 16.sp, color: KColors.blackColorWithNotOpacity),
+                fontSize: 16.sp, color: KColors.blackColorMediumSize),
           ),
           onChanged: (String value){
             SettingCubit.get(context).changeState();

@@ -106,7 +106,7 @@ class ScheduleDetailsScreen extends StatelessWidget {
       ScheduleCubit.get(context).scheduleDetails.provider.name,
       style: Theme.of(context).textTheme.headlineLarge!.copyWith(
             fontSize: 20.sp,
-            color: KColors.blackColorWithNotOpacity,
+            color: KColors.blackColorMediumSize,
           ),
     );
   }
@@ -131,7 +131,7 @@ class ScheduleDetailsScreen extends StatelessWidget {
               title,
             style: Theme.of(context).textTheme.displayMedium!.copyWith(
                   fontSize: 18.sp,
-                  color: KColors.blackColorWithNotOpacity,
+                  color: KColors.blackColorMediumSize,
             ),
           ),
         ),
@@ -167,7 +167,7 @@ class ScheduleDetailsScreen extends StatelessWidget {
      KConstant.convertSecondsToTime(ScheduleCubit.get(context).scheduleDetails.appointment.waitingTime!),
     style: Theme.of(context).textTheme.displayMedium!.copyWith(
               fontSize: 20.sp,
-              color: KColors.blackColorWithNotOpacity,
+              color: KColors.blackColorMediumSize,
     ),
   );
 ///

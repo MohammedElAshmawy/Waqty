@@ -1,3 +1,4 @@
+import 'package:wqty/core/services/cache_helper.dart';
 import 'package:wqty/core/utils/app_constant.dart';
 
 class AppStrings {
@@ -64,70 +65,28 @@ class AppStrings {
       // KConstant.getDataFromShared(key: 'latitude'), KConstant.getDataFromShared(key: 'longitude'))}";
       // "${KConstant.getDataFromShared(key: 'latitude') ?? "empty1"},,,,,,${KConstant.getDataFromShared(key: 'longitude') ?? "empty2"}";
 
-  static String homeNameText="Good ${KConstant.getTimeOfDay(DateTime.now().hour)} ! ${KConstant.userName}";
-  static const  homeText1="How are you today?" ;
-  static const  homeCategoriesText="Categories" ;
-  static const  homeComingAppointmentText="Upcoming appointment" ;
-  static const  homeNoComingAppointmentMakeOne="make one now !" ;
-  static const  homeNoComingAppointment="No Upcoming appointment" ;
 
-  static const  homePopularText="Popular " ;
-  static const  homeSeeAllText="See all" ;
-  static const  homeSearch="Search" ;
-  static const  homePopularImage="assets/images/popular_image.png" ;
   static const  bottomNavigationHome="Home" ;
   static const  bottomNavigationSchedule="Schedule" ;
   static const  bottomNavigationNearby="Nearby Places" ;
   static const  bottomNavigationSettings="Settings" ;
 
-  static const  searchNotFoundText1="Oops! " ;
-  static const  searchNotFoundText2="It seems we couldn't find any results matching your search. Don't worry, we're here to help! Feel free to try a different search name or explore our other amazing options." ;
 
 
 
   static const  subCategoryTitle="Search for a Doctor" ;
-  static const  subCategoryMajorText="Most Chosen Majors" ;
   static const  subCategoryOtherMajorText="Other Majors" ;
-  static const  subCategoryComingSoonText="Coming Soon" ;
-  static const  subCategoryComingSoonImage="assets/images/coming_soon.png" ;
 
-  static const  providersTextFee="\n/fee";
   static const  providersDateAndTimeText="Date & Time" ;
   static const  providerWaitingMin="min" ;
 
-  static const  providerDetailsRatingText="Rating" ;
-  static const  providerDetailsClientsText="Clients" ;
-  static const  providerDetailsRating="out of 5.0" ;
-  static const  providerDetailsAbout="About" ;
-  static const  providerDetailsServices="Services" ;
-  static const  providerDetailsLocation="Location" ;
-  static const  providerDetailsReviews="Review" ;
-  static const  providerDetailsNoReviews="No Reviews Yet ! Add one " ;
 
-  static const  providerDetailsReadMore="Read more" ;
-  static const  providerDetailsReadLess="Read less" ;
-  static const  providerDetailsLocationImage="assets/images/map_img.png" ;
 
-  static const  appointmentScheduleText="Schedule" ;
-  static const  appointmentSlotsText="Slots" ;
-  static const  appointmentMorningText="Morning" ;
-  static const  appointmentAfternoonText="Afternoon" ;
-  static const  appointmentEveningText="Evening" ;
-  static const  appointmentTimeText="Time" ;
-  static const  appointmentTypeText="Appointment Type" ;
+
+
+
   static const  appointmentTypeExaminationText="Examination" ;
   static const  appointmentTypeReExaminationText="Re-Examination" ;
-  static const  makeAppointmentButtonText="Confirm Appointment" ;
-  static const  confirmAppointmentConfirmation="Confirmation" ;
-  static const  confirmAppointmentAnotherOne="I book for another one" ;
-  static const  confirmAppointmentGender="Gender *" ;
-  static const  confirmAppointmentBookingDetails="Booking details";
-  static const  confirmAppointmentTypes= "Appointment Type";
-  static const  confirmAppointmentPrice= "Appointment Price";
-  static const  confirmAppointmentPriceEGP= "EGP";
-  static const  confirmAppointmentChooseGender= "choose the gender";
-  static const  noTimesImage = "assets/images/no_available_times.png";
-  static const  noTimesFoundText1 = "It looks like the service provider is not available on this day. Please select a different date";
   static const  noPlaceText1 = " It looks like the service provider is not available on this day. Please select a different date";
 
 
@@ -145,7 +104,6 @@ class AppStrings {
   static const  noScheduleAppointment= "\tappointments yet.\n";
   static const  noScheduleStart = "Start\t";
   static const  noScheduleMakeNew = "scheduling and make the most of your time!";
-  static const  noScheduleImage = "assets/images/no_item.png";
 
 
   static const  scheduleDetailsDate= "Date";
@@ -157,15 +115,11 @@ class AppStrings {
 
 
 
-  static const  approvedConfirmAppointment= "Appointment Approved!";
-  static const  approvedConfirmAppointmentId= "Your appointment is confirmed your id is ";
-  static const  approvedConfirmAppointmentButton= "Back to home";
-  static const  approvedConfirmAppointmentImage= "assets/images/approved.png";
 
 
 
 
-  static const  providerDetailsButtonText="Make Appointment" ;
+
   ///nearby
   static const  nearByImage  ="assets/images/location.png";
 
@@ -178,18 +132,12 @@ class AppStrings {
   static const  newPassword="New Password" ;
 
 
-  static const  allReviewsText="All Review" ;
   static const  allReviewsTodayText="Today" ;
   static const  allReviewsDaysAgoText="Days Ago" ;
-  static const  allReviewsButtonAgoText="Write a Review" ;
   static const  passwordUpdatedSuccessfully="Password updated Successfully" ;
   static const  updateSuccessfully="Updated successfully";
 
-  static const  writeReviewsRecommendText="Would you recommend Dr. Peter Wells to your friends?" ;
-  static const  writeReviewsYesText="Yes" ;
-  static const  writeReviewsNoText="No" ;
-  static const  writeReviewsRateText="How would you rate your overall experience with Dr. Peter Wells service?" ;
-  static const  writeReviewsButtonText="Send Review" ;
+
   static const  giveUsFeedback="Give us Feedback" ;
   static const  submit="Submit" ;
   static const  settings="Settings" ;
@@ -281,6 +229,100 @@ class AppStrings {
   static String resetPasswordText(String name)=>"Hey $name\nRemember this time!";
 
 
+  ///home
+  static String homeNameText="Good ${KConstant.getTimeOfDay(DateTime.now().hour)} ! ${CacheHelper.getStringDataFromShared(saveNameToShared)??""}";
+  static const  homeText1="How are you today?" ;
+  static const  homeCategoriesText="Categories" ;
+  static const  homeComingAppointmentText="Upcoming appointment" ;
+  static const  homeSeeAllText="See all" ;
+  static const  homeNoComingAppointment="No Upcoming appointment" ;
+  static const  homeNoComingAppointmentMakeOne="make one now !" ;
+  static const  homePopularText="Popular" ;
+
+
+  static const  subCategoryMajorText="Most Chosen Majors" ;
+  static const  subCategoryComingSoonText="Coming Soon" ;
+
+
+  static const  writeReviewsRecommendText="Would you recommend Dr. Peter Wells to your friends?" ;
+  static const  writeReviewsYesText="Yes" ;
+  static const  writeReviewsNoText="No" ;
+  static const  writeReviewsRateText="How would you rate your overall experience with Dr. Peter Wells service?" ;
+  static const  writeReviewsButtonText="Send Review" ;
+
+
+  static const  homeSearch="Search" ;
+  static const  searchNotFoundText2="It seems we couldn't find any results matching your search. Don't worry, we're here to help! Feel free to try a different search name or explore our other amazing options." ;
+
+
+  static const  allReviewsText="All Review" ;
+  static const  allReviewsButtonAgoText="Write a Review" ;
+
+
+  static const  providersTextFee="\n/fee";
+  static const  providerDetailsRatingText="Rating" ;
+  static const  providerDetailsClientsText="Clients" ;
+  static const  providerDetailsRating="out of 5.0" ;
+  static const  providerDetailsPlus="+";
+  static const  providerDetailsAbout="About" ;
+  static const  providerDetailsReadMore="Read more" ;
+  static const  providerDetailsReadLess="Read less" ;
+  static const  providerDetailsServices="Services" ;
+  static const  providerDetailsLocation="Location" ;
+  static const  providerDetailsReviews="Reviews" ;
+  static const  providerDetailsNoReviews="No Reviews Yet ! Add one " ;
+  static const  providerDetailsButtonText="Make Appointment" ;
+
+
+
+  static const  searchNotFoundText1="Oops! " ;
+  static const  noTimesFoundText1 = "It looks like the service provider is not available on this day. Please select a different date";
+  static const  appointmentScheduleText="Schedule" ;
+  static const  appointmentSlotsText="Slots" ;
+  static const  appointmentMorningText="Morning" ;
+  static const  appointmentAfternoonText="Afternoon" ;
+  static const  appointmentEveningText="Evening" ;
+  static const  appointmentTimeText="Time" ;
+  static const  appointmentTypeText="Appointment Type" ;
+  static const  examineText="EXAMINE" ;
+  static const  reExamineText="REEXAMINE" ;
+  static const  makeAppointmentButtonText="Confirm Appointment" ;
+  static const  fillAllFieldsText="fill all fields" ;
+
+
+  static const  confirmAppointmentConfirmation="Confirmation" ;
+  static const  confirmAppointmentAnotherOne="I book for another one" ;
+  static const  confirmAppointmentGender="Gender *" ;
+  static const  confirmAppointmentBookingDetails="Booking details";
+  static const  confirmAppointmentTypes= "Appointment Type";
+  static const  confirmAppointmentPrice= "Appointment Price";
+  static const  confirmAppointmentPriceEGP= "EGP";
+  static const  confirmAppointmentChooseGender= "choose the gender";
+
+
+
+  static const  approvedConfirmAppointment= "Appointment Approved!";
+  static const  approvedConfirmAppointmentId= "Your appointment is confirmed your id is ";
+  static const  approvedConfirmAppointmentButton= "Back to home";
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -344,8 +386,8 @@ class AppStrings {
 
   static const saveIsOnBoardingToShared = "ON_BOARDING";
   static const saveTokenToShared = "TOKEN";
-  static const saveImageToShared = "Image";
-  static const saveNameToShared = "Name";
+  static const saveImageToShared = "IMAGE";
+  static const saveNameToShared = "NAME";
   static const saveGetCategoriesToShared = "GET_CATEGORIES";
   static const saveLastAppointmentToShared = "LAST_APPOINTMENT";
   static const savePopularProviderToShared = "POPULAR_PROVIDER";

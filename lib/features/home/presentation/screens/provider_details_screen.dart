@@ -1,13 +1,15 @@
+
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:readmore/readmore.dart';
-import 'package:toast/toast.dart';
 import 'package:wqty/core/services/check_network.dart';
 import 'package:wqty/core/utils/app_colors_white_theme.dart';
 import 'package:wqty/core/utils/app_constant.dart';
 import 'package:wqty/core/utils/app_strings.dart';
+import 'package:wqty/core/utils/assets_manager.dart';
+import 'package:wqty/core/utils/media_query_values.dart';
 import 'package:wqty/features/home/domain/entities/provider.dart';
 import 'package:wqty/features/home/presentation/controller/cubit/home_cubit.dart';
 import 'package:wqty/features/home/presentation/controller/state/home_state.dart';
@@ -24,12 +26,11 @@ class ProviderDetailsScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    ToastContext().init(context);
 
     return Scaffold(
 
       backgroundColor: KColors.backgroundColor,
-      body: BlocConsumer<HomeCubit, HomeState>(
+      body: BlocBuilder<HomeCubit, HomeState>(
         buildWhen: (previous, current){
           if(current is OnGetProviderDetailsLoadingState ||
               current is OnGetProviderDetailsErrorState ||
@@ -41,12 +42,11 @@ class ProviderDetailsScreen extends StatelessWidget {
             return false;
           }
         },
-        listener: (context, state) {},
         builder: (context, state) {
           if (state is OnGetProviderDetailsLoadingState) {
             return Center(
               child: CircularProgressIndicator(
-                color: KColors.blackColorWithNotOpacity,
+                color: KColors.blackColorMediumSize,
               ),
             );
           }else  if (state is OnGetProviderDetailsErrorState || state is OnGetProviderDetailsCatchErrorState) {
@@ -71,8 +71,7 @@ class ProviderDetailsScreen extends StatelessWidget {
     );
   }
   SliverAppBar providerAppBarWidget(BuildContext context) {
-    print(123);
-    print(HomeCubit.get(context).providerDetails.photo!);
+
     return SliverAppBar(
       backgroundColor: KColors.backgroundColor,
       surfaceTintColor: KColors.backgroundColor,
@@ -96,7 +95,7 @@ class ProviderDetailsScreen extends StatelessWidget {
           imageUrl: HomeCubit.get(context).providerDetails.photo!,
           placeholder: (context, url) => Center(
             child: CircularProgressIndicator(
-              color: KColors.blackColorWithNotOpacity,
+              color: KColors.blackColorMediumSize,
             ),
           ),
           errorWidget: (context, url, error) => const Icon(Icons.error),
@@ -132,7 +131,7 @@ class ProviderDetailsScreen extends StatelessWidget {
                 SizedBox(height: 30.h),
                 locationTextWidget(context),
                 SizedBox(height: 20.h),
-                locationOfProviderWidget(providerDetails),
+                locationOfProviderWidget(context,providerDetails),
                 SizedBox(height: 30.h),
                 reviewAndSeeAllWidget(context, providerDetails),
                 SizedBox(height: 20.h),
@@ -151,14 +150,14 @@ class ProviderDetailsScreen extends StatelessWidget {
     return Row(
       children: [
         SizedBox(
-          width: MediaQuery.of(context).size.width * .44,
+          width: MediaQueryValues(context).width * .44,
           child: Text(
             providerDetails.name,
             maxLines: 3,
             overflow: TextOverflow.ellipsis,
             style: Theme.of(context).textTheme.headlineLarge!.copyWith(
               fontSize: 20.sp,
-              color: KColors.blackColorWithNotOpacity,
+              color: KColors.blackColorMediumSize,
             ),
           ),
         ),
@@ -171,7 +170,7 @@ class ProviderDetailsScreen extends StatelessWidget {
   SizedBox moneyText(BuildContext context, String text) {
     return SizedBox(
       width: 56.w,
-      child: MediaQuery.of(context).size.width > 500
+      child: MediaQueryValues(context).width > 500
           ? moneyPoundTextWidget(text, context)
           : FittedBox(
         child: moneyPoundTextWidget(text, context),
@@ -186,14 +185,14 @@ class ProviderDetailsScreen extends StatelessWidget {
           TextSpan(
             text: text,
             style: Theme.of(context).textTheme.headlineLarge!.copyWith(
-              color: KColors.blackColorWithNotOpacity,
+              color: KColors.blackColorMediumSize,
               fontSize: 18.sp,
             ),
           ),
           TextSpan(
             text: AppStrings.providersTextFee,
             style: Theme.of(context).textTheme.headlineMedium!.copyWith(
-              color: KColors.greyColorWithNotOpacityThink,
+              color: KColors.resentInColor,
               fontSize: 14.sp,
             ),
           ),
@@ -210,7 +209,7 @@ class ProviderDetailsScreen extends StatelessWidget {
       providerDetails.specialist ?? "",
       style: Theme.of(context).textTheme.headlineMedium!.copyWith(
         fontSize: 16.sp,
-        color: KColors.greyColorWithNotOpacityThink,
+        color: KColors.resentInColor,
       ),
     );
   }
@@ -228,7 +227,7 @@ class ProviderDetailsScreen extends StatelessWidget {
 
   SizedBox rateAndUsers(BuildContext context, bool isRate, Provider providerDetails) {
     return SizedBox(
-      width: MediaQuery.of(context).size.width * .35,
+      width: MediaQueryValues(context).width * .35,
       child: Row(
         mainAxisAlignment: MainAxisAlignment.start,
         crossAxisAlignment: CrossAxisAlignment.center,
@@ -266,7 +265,7 @@ class ProviderDetailsScreen extends StatelessWidget {
           isRate ? AppStrings.providerDetailsRatingText : AppStrings.providerDetailsClientsText,
           style: Theme.of(context).textTheme.headlineMedium!.copyWith(
             fontSize: 10.sp,
-            color: KColors.greyColorWithNotOpacityThink,
+            color: KColors.resentInColor,
           ),
         ),
         SizedBox(height: 5.h),
@@ -274,22 +273,23 @@ class ProviderDetailsScreen extends StatelessWidget {
           isRate
               ? "${providerDetails.averageRating == null ? 0.toString() :
           providerDetails.averageRating.toDouble().toStringAsFixed(1)} ${AppStrings.providerDetailsRating}"
-              : "${providerDetails.appointmentsCount ?? 0}+",
+              : "${providerDetails.appointmentsCount ?? 0} ${AppStrings.providerDetailsPlus}",
           style: Theme.of(context).textTheme.displayMedium!.copyWith(
                 fontSize: 12.sp,
-                color: KColors.blackColorWithNotOpacity,
+                color: KColors.blackColorMediumSize,
               ),
         ),
       ],
     );
   }
 
+
   Text aboutTextWidget(BuildContext context) {
     return Text(
       AppStrings.providerDetailsAbout,
       style: Theme.of(context).textTheme.headlineLarge!.copyWith(
         fontSize: 20.sp,
-        color: KColors.blackColorWithNotOpacity,
+        color: KColors.blackColorMediumSize,
       ),
     );
   }
@@ -302,16 +302,16 @@ class ProviderDetailsScreen extends StatelessWidget {
       trimExpandedText: AppStrings.providerDetailsReadLess,
       style: Theme.of(context).textTheme.headlineMedium!.copyWith(
             fontSize: 14.sp,
-            color: KColors.greyColorWithNotOpacityThink,
+            color: KColors.resentInColor,
           ),
       moreStyle: Theme.of(context).textTheme.displayMedium!.copyWith(
             fontSize: 14.sp,
-            color: KColors.blackColorWithNotOpacity,
+            color: KColors.blackColorMediumSize,
             decoration: TextDecoration.underline,
           ),
       lessStyle: Theme.of(context).textTheme.displayMedium!.copyWith(
             fontSize: 14.sp,
-            color: KColors.blackColorWithNotOpacity,
+            color: KColors.blackColorMediumSize,
             decoration: TextDecoration.underline,
           ),
     );
@@ -322,10 +322,11 @@ class ProviderDetailsScreen extends StatelessWidget {
       AppStrings.providerDetailsServices,
       style: Theme.of(context).textTheme.headlineLarge!.copyWith(
         fontSize: 20.sp,
-        color: KColors.blackColorWithNotOpacity,
+        color: KColors.blackColorMediumSize,
       ),
     );
   }
+
 
   Wrap servicesDataWidget(Provider providerDetails, BuildContext context) {
     return Wrap(
@@ -343,11 +344,12 @@ class ProviderDetailsScreen extends StatelessWidget {
       label: Text(
         text,
         style: Theme.of(context).textTheme.headlineLarge!.copyWith(
+          color: KColors.blackColorMediumSize,
               fontSize: 14.sp,
             ),
       ),
       side: BorderSide(
-        color: KColors.servicesBoarderColor,
+        color: KColors.servicesBorderColor,
       ),
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(40.r),
@@ -361,21 +363,23 @@ class ProviderDetailsScreen extends StatelessWidget {
       AppStrings.providerDetailsLocation,
       style: Theme.of(context).textTheme.headlineLarge!.copyWith(
         fontSize: 20.sp,
-        color: KColors.blackColorWithNotOpacity,
+        color: KColors.blackColorMediumSize,
       ),
     );
   }
 
-  GestureDetector locationOfProviderWidget(Provider providerDetails) {
+
+
+  GestureDetector locationOfProviderWidget(BuildContext context,Provider providerDetails) {
     return GestureDetector(
       onTap: () {
-        if(MyConnectivity.isOnline()){
+        // if(MyConnectivity.isOnline()){
           if(providerDetails.longitude !=null &&providerDetails.latitude !=null){
             KConstant.openGoogleMaps(double.parse(providerDetails.latitude!),
                 double.parse(providerDetails.longitude!));
-        }else{
-            KConstant.toast(AppStrings.errorToast);
-        }
+        // }else{
+        //     KConstant.toast(AppStrings.errorToast);
+        // }
 
         }
       },
@@ -392,11 +396,11 @@ class ProviderDetailsScreen extends StatelessWidget {
             children: [
               Positioned.fill(
                 child: Image.asset(
-                  AppStrings.providerDetailsLocationImage,
+                  ImageAsset.providerDetailsLocationImage,
                   fit: BoxFit.cover,
                 ),
               ),
-              locationImageShapeWidget(providerDetails),
+              locationImageShapeWidget(context,providerDetails),
             ],
           ),
         ),
@@ -404,7 +408,7 @@ class ProviderDetailsScreen extends StatelessWidget {
     );
   }
 
-  SizedBox locationImageShapeWidget(Provider providerDetails) {
+  SizedBox locationImageShapeWidget(BuildContext context,Provider providerDetails) {
     return SizedBox(
       height: 42,
       width: 42,
@@ -417,15 +421,23 @@ class ProviderDetailsScreen extends StatelessWidget {
               height: 30,
               width: 30,
               decoration: BoxDecoration(
-                image: DecorationImage(
-                  ///
-                    image: NetworkImage(providerDetails.photo!)),
                 border: Border.all(
                   color: KColors.greenColor,
                   width: 2,
                 ),
                 shape: BoxShape.circle,
               ),
+              child:  CachedNetworkImage(
+                fit: BoxFit.contain,
+                imageUrl: providerDetails.photo!,
+                placeholder: (context, url) => Center(
+                  child: CircularProgressIndicator(
+                    color: KColors.blackColorMediumSize,
+                  ),
+                ),
+                errorWidget: (context, url, error) => const Icon(Icons.error),
+              ),
+
             ),
           ],
         ),
@@ -450,7 +462,7 @@ class ProviderDetailsScreen extends StatelessWidget {
       AppStrings.providerDetailsReviews,
       style: Theme.of(context).textTheme.headlineLarge!.copyWith(
         fontSize: 20.sp,
-        color: KColors.babyDarkColor,
+        color: KColors.blackColorMediumSize,
       ),
     );
   }
@@ -464,11 +476,21 @@ class ProviderDetailsScreen extends StatelessWidget {
         AppStrings.homeSeeAllText,
         style: Theme.of(context).textTheme.headlineMedium!.copyWith(
               fontSize:12.sp,
-              color: KColors.blackColorWithNotOpacity,
+              color: KColors.blackColorMediumSize,
             ),
       ),
     );
   }
+
+
+
+
+
+
+
+
+
+
 
 
   Widget buildAllReviews(Provider providerDetails,context) {
@@ -489,22 +511,22 @@ class ProviderDetailsScreen extends StatelessWidget {
               AppStrings.providerDetailsNoReviews,
               style: Theme.of(context).textTheme.displayMedium!.copyWith(
                 fontSize:14.sp,
-                color: KColors.blackColorWithNotOpacity,
+                color: KColors.blackColorMediumSize,
               ),
             ),));
   }
 
   SizedBox reviewsWidget(Provider providerDetails, context) {
     return SizedBox(
-      height: MediaQuery.of(context).size.width < 80
+      height: MediaQueryValues(context).width < 80
           ? 60.h
-          : MediaQuery.of(context).size.width < 150
+          : MediaQueryValues(context).width < 150
               ? 70.h
-              : MediaQuery.of(context).size.width < 200
+              : MediaQueryValues(context).width < 200
                   ? 80.h
-                  : MediaQuery.of(context).size.width < 250
+                  : MediaQueryValues(context).width < 250
                       ? 90.h
-                      : MediaQuery.of(context).size.width < 310
+                      : MediaQueryValues(context).width < 310
                           ? 100.h
                           : 110.h,
       child: ListView.separated(
@@ -537,16 +559,16 @@ class ProviderDetailsScreen extends StatelessWidget {
           state: "",
           child: const Text(AppStrings.providerDetailsButtonText),
           onPressed: () {
-            if(MyConnectivity.isOnline()){
+            // if(MyConnectivity.isOnline()){
               HomeCubit.get(context).clearAppointmentData();
               HomeCubit.get(context).changeMonthOnSelectedDay(DateTime.now());
               HomeCubit.get(context).getSlotsAndTime(
                   "${DateTime.now().year}-${DateTime.now().month}-${DateTime.now().day}");
               KConstant.navigateToNextScreen(
                   context, const MakeAppointmentScreen(newAppointmentID: null,));
-            }else{
-              KConstant.toast(AppStrings.errorToast);
-            }
+            // }else{
+            //   KConstant.toast(AppStrings.errorToast);
+            // }
           },
         ),
       ),

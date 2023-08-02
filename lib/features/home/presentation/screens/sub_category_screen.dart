@@ -1,8 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:toast/toast.dart';
-import 'package:wqty/core/services/check_network.dart';
 import 'package:wqty/core/utils/app_colors_white_theme.dart';
 import 'package:wqty/core/utils/app_constant.dart';
 import 'package:wqty/core/utils/app_strings.dart';
@@ -19,7 +17,7 @@ class SubCategoriesScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    ToastContext().init(context);
+
     return Scaffold(
       backgroundColor: KColors.backgroundColor,
       appBar: subCategoryAppBar(context),
@@ -66,7 +64,7 @@ class SubCategoriesScreen extends StatelessWidget {
         AppStrings.subCategoryTitle,
         style: Theme.of(context).textTheme.displayMedium!.copyWith(
               fontSize: 20.sp,
-              color: KColors.blackColorWithNotOpacity,
+              color: KColors.blackColorMediumSize,
             ),
         // style: TextStyle(color: Colors.black),
       ),
@@ -91,13 +89,13 @@ class SubCategoriesScreen extends StatelessWidget {
       text,
       style: Theme.of(context).textTheme.headlineLarge!.copyWith(
             fontSize: 20.sp,
-            color: KColors.blackColorWithNotOpacity,
+            color: KColors.blackColorMediumSize,
           ),
     );
   }
 
-  BlocConsumer<HomeCubit, HomeState> subCategoriesMethod() {
-    return BlocConsumer<HomeCubit, HomeState>(
+  BlocBuilder subCategoriesMethod() {
+    return BlocBuilder<HomeCubit, HomeState>(
       buildWhen: (previous, current) {
         if (current is OnGetSubCategoriesLoadingState ||
             current is OnGetSubCategoriesSuccessState ||
@@ -108,12 +106,11 @@ class SubCategoriesScreen extends StatelessWidget {
           return false;
         }
       },
-      listener: (context, state) {},
       builder: (context, state) {
         if (state is OnGetSubCategoriesLoadingState) {
           return Center(
             child: CircularProgressIndicator(
-              color: KColors.blackColorWithNotOpacity,
+              color: KColors.blackColorMediumSize,
             ),
           );
         } else if (state is OnGetSubCategoriesErrorState || state is OnGetSubCategoriesCatchErrorState) {
@@ -124,7 +121,7 @@ class SubCategoriesScreen extends StatelessWidget {
             physics: const BouncingScrollPhysics(),
             shrinkWrap: true,
             separatorBuilder: (context, index) {
-              return Divider(color: Colors.grey.withOpacity(.4));
+              return Divider(color: KColors.dividerColor);
             },
             itemBuilder: (context, index) {
               return InkWell(

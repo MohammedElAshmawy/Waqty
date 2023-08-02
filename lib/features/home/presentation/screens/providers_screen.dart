@@ -4,6 +4,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:wqty/core/utils/app_colors_white_theme.dart';
 import 'package:wqty/core/utils/app_constant.dart';
 import 'package:wqty/core/utils/app_strings.dart';
+import 'package:wqty/core/utils/assets_manager.dart';
 import 'package:wqty/features/home/domain/entities/provider.dart';
 import 'package:wqty/features/home/presentation/controller/cubit/home_cubit.dart';
 import 'package:wqty/features/home/presentation/controller/state/home_state.dart';
@@ -61,7 +62,7 @@ class ProvidersScreen extends StatelessWidget {
                 child: Row(
                   children: [
                     Image.asset(
-                      AppStrings.homePopularImage,
+                      ImageAsset.homePopularImage,
                     ),
                     SizedBox(
                       width: 8.w,
@@ -71,7 +72,7 @@ class ProvidersScreen extends StatelessWidget {
                       style:
                           Theme.of(context).textTheme.displayMedium!.copyWith(
                                 fontSize: 20.sp,
-                                color: KColors.blackColorWithNotOpacity,
+                                color: KColors.blackColorMediumSize,
                               ),
                       // style: TextStyle(color: Colors.black),
                     ),
@@ -82,7 +83,7 @@ class ProvidersScreen extends StatelessWidget {
           : Row(
               children: [
                 Image.asset(
-                  AppStrings.homePopularImage,
+                  ImageAsset.homePopularImage,
                 ),
                 SizedBox(
                   width: 8.w,
@@ -91,7 +92,7 @@ class ProvidersScreen extends StatelessWidget {
                   "${AppStrings.homePopularText} $majorName",
                   style: Theme.of(context).textTheme.displayMedium!.copyWith(
                         fontSize: 20.sp,
-                        color: KColors.blackColorWithNotOpacity,
+                        color: KColors.blackColorMediumSize,
                       ),
                   // style: TextStyle(color: Colors.black),
                 ),
@@ -113,8 +114,8 @@ class ProvidersScreen extends StatelessWidget {
     );
   }
 
-  BlocConsumer<HomeCubit, HomeState> showProviders() {
-    return BlocConsumer<HomeCubit, HomeState>(
+  BlocBuilder showProviders() {
+    return BlocBuilder<HomeCubit, HomeState>(
       buildWhen: (previous, current) {
         if (current is OnGetProvidersLoadingState ||
             current is OnGetProvidersErrorState ||
@@ -125,13 +126,12 @@ class ProvidersScreen extends StatelessWidget {
           return false;
         }
       },
-      listener: (context, state) {},
       builder: (context, state) {
         List<Provider> providers = HomeCubit.get(context).allProviders;
         if (state is OnGetProvidersLoadingState) {
           return Center(
               child: CircularProgressIndicator(
-            color: KColors.blackColorWithNotOpacity,
+            color: KColors.blackColorMediumSize,
           ));
         } else if (state is OnGetProvidersErrorState ||state is OnGetProviderCatchErrorState) {
           return const ErrorShape();

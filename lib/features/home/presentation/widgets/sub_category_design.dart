@@ -3,6 +3,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:wqty/core/utils/app_colors_white_theme.dart';
 import 'package:wqty/core/utils/app_strings.dart';
+import 'package:wqty/core/utils/assets_manager.dart';
+import 'package:wqty/core/utils/media_query_values.dart';
 import 'package:wqty/features/home/domain/entities/category.dart';
 
 class SubCategoryDesign extends StatelessWidget {
@@ -22,15 +24,15 @@ class SubCategoryDesign extends StatelessWidget {
               ? CachedNetworkImage(
                   imageUrl: subCategory!.image,
                   placeholder: (context, url) => CircularProgressIndicator(
-                    color: KColors.blackColorWithNotOpacity,
+                    color: KColors.blackColorMediumSize,
                   ),
                   errorWidget: (context, url, error) => const Icon(Icons.error),
                   fit:BoxFit.fitWidth,
               width:30.r,
                 )
               : Image.asset(
-                  AppStrings.subCategoryComingSoonImage,
-                  color: KColors.blackColorWithNotOpacity,
+            ImageAsset.subCategoryComingSoonImage,
+                  color: KColors.blackColorMediumSize,
           width: 30.r,
           ),
           SizedBox(width: 10.w),
@@ -40,15 +42,15 @@ class SubCategoryDesign extends StatelessWidget {
                 : AppStrings.subCategoryComingSoonText,
             style: Theme.of(context).textTheme.headlineMedium!.copyWith(
                   fontSize:
-                      MediaQuery.of(context).size.width > 100 ? 20.sp : 18.sp,
-                  color: KColors.blackColorWithNotOpacity,
+                      MediaQueryValues(context).width > 100 ? 20.sp : 18.sp,
+                  color: KColors.blackColorMediumSize,
                 ),
           ),
           const Spacer(),
           Icon(
             Icons.arrow_forward_ios_rounded,
             size: 14.r,
-            color: KColors.blackColorWithNotOpacity,
+            color: KColors.blackColorMediumSize,
           ),
         ],
       ),

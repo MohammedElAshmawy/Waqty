@@ -47,13 +47,13 @@ class AllReviewsScreen extends StatelessWidget {
       AppStrings.allReviewsText,
       style: Theme.of(context).textTheme.headlineLarge!.copyWith(
         fontSize: 24.sp,
-        color: KColors.blackColorWithNotOpacity,
+        color: KColors.blackColorMediumSize,
       ),
     );
   }
 
-  BlocConsumer<HomeCubit, HomeState> reviewsWidget(BuildContext context) {
-    return BlocConsumer<HomeCubit, HomeState>(
+  BlocBuilder reviewsWidget(BuildContext context) {
+    return BlocBuilder<HomeCubit, HomeState>(
       buildWhen: (previous, current) {
         if (current is OnGetProviderDetailsSuccessState) {
           return true;
@@ -61,7 +61,6 @@ class AllReviewsScreen extends StatelessWidget {
           return false;
         }
       },
-      listener: (context, state) {},
       builder: (context, state) {
         return ListView.separated(
           shrinkWrap: true,

@@ -83,7 +83,7 @@ class ProviderSearched extends StatelessWidget {
             overflow: TextOverflow.ellipsis,
             style: Theme.of(context).textTheme.headlineLarge!.copyWith(
                   fontSize: 17.sp,
-                  color: KColors.blackColorWithNotOpacity,
+                  color: KColors.blackColorMediumSize,
                 ),
           ),
         ),
@@ -128,7 +128,7 @@ class ProviderSearched extends StatelessWidget {
       item.description != null ? AppStrings.providerDetailsAbout : "",
       style: Theme.of(context).textTheme.displayMedium!.copyWith(
             fontSize: 15.sp,
-            color: KColors.blackColorWithNotOpacity,
+            color: KColors.blackColorMediumSize,
           ),
     );
   }
@@ -146,11 +146,11 @@ class ProviderSearched extends StatelessWidget {
           ),
       moreStyle: Theme.of(context).textTheme.headlineMedium!.copyWith(
             fontSize: 12.sp,
-            color: KColors.blackColorWithNotOpacity,
+            color: KColors.blackColorMediumSize,
           ),
       lessStyle: Theme.of(context).textTheme.headlineMedium!.copyWith(
             fontSize: 12.sp,
-            color: KColors.blackColorWithNotOpacity,
+            color: KColors.blackColorMediumSize,
           ),
     );
   }

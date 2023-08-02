@@ -79,7 +79,7 @@ class NearbyScreen extends StatelessWidget {
       heightFactor: 8,
       alignment: Alignment.topCenter,
       child: CircularProgressIndicator(
-        color: KColors.blackColorWithNotOpacity,
+        color: KColors.blackColorMediumSize,
       ),
     );
   }

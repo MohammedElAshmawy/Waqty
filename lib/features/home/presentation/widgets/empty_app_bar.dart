@@ -32,7 +32,7 @@ class EmptyAppBar extends StatelessWidget implements PreferredSizeWidget {
         title!,
         style: Theme.of(context).textTheme.headlineLarge!.copyWith(
           fontSize: 20.sp,
-          color: KColors.blackColorWithNotOpacity,
+          color: KColors.blackColorMediumSize,
         ),
       ),
       centerTitle: false,

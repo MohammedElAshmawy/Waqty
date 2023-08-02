@@ -11,6 +11,17 @@ class ImageAsset {
   static const femaleGenderImage = "assets/images/female.png";
 
 
+  ///home
+  ///svg
+  static const  homePopularImage="assets/images/popular_image.png" ;
+  static const  subCategoryComingSoonImage="assets/images/coming_soon.png" ;
+  static const  noScheduleImage = "assets/images/no_item.png";
+  static const  providerDetailsLocationImage="assets/images/map_img.png" ;
+  static const  noTimesImage = "assets/images/no_available_times.png";
+  static const  approvedConfirmAppointmentImage= "assets/images/approved.png";
+
+
+
 
 
 

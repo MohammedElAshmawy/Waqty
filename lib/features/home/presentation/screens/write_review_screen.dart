@@ -2,9 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_rating_bar/flutter_rating_bar.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:toast/toast.dart';
 import 'package:wqty/core/errors_and_success_response/errors_screen/error_screen.dart';
-import 'package:wqty/core/services/check_network.dart';
 import 'package:wqty/core/utils/app_colors_white_theme.dart';
 import 'package:wqty/core/utils/app_constant.dart';
 import 'package:wqty/core/utils/app_strings.dart';
@@ -19,7 +17,6 @@ class WriteReviewScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    ToastContext().init(context);
     return Scaffold(
       backgroundColor: KColors.backgroundColor,
       appBar: const EmptyAppBar(title: null,),
@@ -82,7 +79,7 @@ class WriteReviewScreen extends StatelessWidget {
       textAlign: TextAlign.center,
       style: Theme.of(context).textTheme.headlineLarge!.copyWith(
             fontSize: 18.sp,
-            color: KColors.blackColorWithNotOpacity,
+            color: KColors.blackColorMediumSize,
           ),
     );
   }
@@ -93,7 +90,7 @@ class WriteReviewScreen extends StatelessWidget {
       textAlign: TextAlign.center,
       style: Theme.of(context).textTheme.headlineMedium!.copyWith(
             fontSize: 14.sp,
-            color: KColors.writeReviewColor,
+            color: KColors.resentInColor,
           ),
     );
   }
@@ -112,7 +109,7 @@ class WriteReviewScreen extends StatelessWidget {
       AppStrings.writeReviewsRecommendText,
       style: Theme.of(context).textTheme.headlineMedium!.copyWith(
             fontSize: 15.sp,
-            color: KColors.blackColorWithNotOpacity,
+            color: KColors.blackColorMediumSize,
           ),
     );
   }
@@ -147,8 +144,8 @@ class WriteReviewScreen extends StatelessWidget {
     );
   }
 
-  BlocConsumer<HomeCubit, HomeState> shapeOfYesOrNoWidget(bool isTrue) {
-    return BlocConsumer<HomeCubit, HomeState>(
+  BlocBuilder shapeOfYesOrNoWidget(bool isTrue) {
+    return BlocBuilder<HomeCubit, HomeState>(
       buildWhen: (previous, current) {
         if (current is OnChangeRecommendedYesOrNotState) {
           return true;
@@ -156,7 +153,6 @@ class WriteReviewScreen extends StatelessWidget {
           return false;
         }
       },
-      listener: (context, state) {},
       builder: (context, state) {
         return Container(
           child: (isTrue && HomeCubit.get(context).recommendedOrNot == 1) ||
@@ -164,12 +160,12 @@ class WriteReviewScreen extends StatelessWidget {
               ? Icon(
                   Icons.check_circle,
                   size: 30.r,
-                  color: Colors.greenAccent,
+                  color: KColors.greenColor,
                 )
               : Icon(
                   Icons.circle_outlined,
                   size: 30.r,
-                  color: Colors.grey.withOpacity(.5),
+                  color: KColors.greyOfWhite,
                 ),
         );
       },
@@ -181,7 +177,7 @@ class WriteReviewScreen extends StatelessWidget {
       isTrue ? AppStrings.writeReviewsYesText : AppStrings.writeReviewsNoText,
       style: Theme.of(context).textTheme.headlineMedium!.copyWith(
             fontSize: 14.sp,
-            color: KColors.blackColorWithNotOpacity,
+            color: KColors.blackColorMediumSize,
           ),
     );
   }
@@ -191,7 +187,7 @@ class WriteReviewScreen extends StatelessWidget {
       AppStrings.writeReviewsRateText,
       style: Theme.of(context).textTheme.headlineMedium!.copyWith(
             fontSize: 15.sp,
-            color: KColors.blackColorWithNotOpacity,
+            color: KColors.blackColorMediumSize,
           ),
     );
   }
@@ -205,9 +201,9 @@ class WriteReviewScreen extends StatelessWidget {
       itemCount: 5,
       itemPadding: EdgeInsets.symmetric(horizontal: 5.0.w),
       itemSize: 40.r,
-      itemBuilder: (context, _) => const Icon(
+      itemBuilder: (context, _) => Icon(
         Icons.star,
-        color: Colors.amber,
+        color: KColors.yellowColor,
       ),
       onRatingUpdate: (rating) {
         HomeCubit.get(context).changeRate(rating.toInt());
@@ -244,11 +240,11 @@ class WriteReviewScreen extends StatelessWidget {
             padding: EdgeInsets.only(bottom: 30.h),
             child: ButtonHome(
                 state: state is OnAddReviewLoadingState
-                    ? "OnLoadingState"
-                    : "notOnLoadingState",
+                    ? AppStrings.onLoadingState
+                    : AppStrings.notOnLoadingState,
                 child: const Text(AppStrings.writeReviewsButtonText),
                 onPressed: (){
-                  if(MyConnectivity.isOnline()){
+                  // if(MyConnectivity.isOnline()){
                     if (!HomeCubit.get(context)
                         .writeReviewGlobalKey
                         .currentState!
@@ -262,9 +258,9 @@ class WriteReviewScreen extends StatelessWidget {
                         .save;
                     HomeCubit.get(context)
                         .addReview(HomeCubit.get(context).providerDetails.id);
-                  }else{
-                    KConstant.toast(AppStrings.errorToast);
-                  }
+                  // }else{
+                  //   KConstant.toast(AppStrings.errorToast);
+                  // }
                 }),
           ),
         );

@@ -72,7 +72,7 @@ class ProviderDesign extends StatelessWidget {
             provider.photo!,
             placeholder: (context, url) => Center(
               child: CircularProgressIndicator(
-                color: KColors.blackColorWithNotOpacity,
+                color: KColors.blackColorMediumSize,
               ),
             ),
             errorWidget: (context, url, error) => Container(
@@ -112,7 +112,7 @@ class ProviderDesign extends StatelessWidget {
         overflow: TextOverflow.ellipsis,
         style: Theme.of(context).textTheme.headlineLarge!.copyWith(
               fontSize: 18.sp,
-              color: KColors.blackColorWithNotOpacity,
+              color: KColors.blackColorMediumSize,
             ),
       ),
     );
@@ -188,7 +188,7 @@ class ProviderDesign extends StatelessWidget {
           TextSpan(
             text: text,
             style: Theme.of(context).textTheme.headlineLarge!.copyWith(
-                  color: KColors.blackColorWithNotOpacity,
+                  color: KColors.blackColorMediumSize,
                   fontSize: 16.sp,
                 ),
           ),

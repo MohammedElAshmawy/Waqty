@@ -2,11 +2,12 @@ import 'package:date_picker_timeline/date_picker_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:toast/toast.dart';
 import 'package:wqty/core/services/check_network.dart';
 import 'package:wqty/core/utils/app_colors_white_theme.dart';
 import 'package:wqty/core/utils/app_constant.dart';
 import 'package:wqty/core/utils/app_strings.dart';
+import 'package:wqty/core/utils/assets_manager.dart';
+import 'package:wqty/core/utils/media_query_values.dart';
 import 'package:wqty/features/home/domain/entities/provider_times/provider_times_response.dart';
 import 'package:wqty/features/home/domain/entities/providers_details/service.dart';
 import 'package:wqty/features/home/presentation/controller/cubit/home_cubit.dart';
@@ -21,7 +22,6 @@ class MakeAppointmentScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    ToastContext().init(context);
     return Scaffold(
       backgroundColor: KColors.backgroundColor,
       appBar: const EmptyAppBar(title: null,),
@@ -40,7 +40,7 @@ class MakeAppointmentScreen extends StatelessWidget {
                   SizedBox(height: 20.h,),
                   buildDatePicker(context),
                   SizedBox(height: 30.h,),
-                  BlocConsumer<HomeCubit, HomeState>(
+                  BlocBuilder<HomeCubit, HomeState>(
                     buildWhen: (previous, current){
                       if(current is OnGetProviderTimesLoadingState ||
                           current is OnGetProviderTimesErrorState ||
@@ -51,8 +51,7 @@ class MakeAppointmentScreen extends StatelessWidget {
                       }else{
                         return false;
                       }
-                    } ,
-                    listener: (context, state) {},
+                    },
                     builder: (context, state) {
                       return HomeCubit.get(context).slotsData.isEmpty
                           ? noDatesFind(context)
@@ -105,8 +104,8 @@ class MakeAppointmentScreen extends StatelessWidget {
       children: [
         Center(
             child: SizedBox(
-                height: MediaQuery.of(context).size.height * .3,
-                child: Image.asset(AppStrings.noTimesImage))),
+                height: MediaQueryValues(context).height * .3,
+                child: Image.asset(ImageAsset.noTimesImage))),
         SizedBox(height: 20.h),
         Center(
           child: RichText(
@@ -114,7 +113,7 @@ class MakeAppointmentScreen extends StatelessWidget {
               style: Theme.of(context).textTheme.headlineLarge!.copyWith(
                     fontSize: 12.sp,
                     height: 1.2.h,
-                    color: KColors.blackColorWithNotOpacity,
+                    color: KColors.blackColorMediumSize,
                   ),
               children: [
                 textSpanWidget(AppStrings.searchNotFoundText1, KColors.errorColor),
@@ -144,14 +143,13 @@ class MakeAppointmentScreen extends StatelessWidget {
           AppStrings.appointmentScheduleText,
           style: Theme.of(context).textTheme.headlineLarge!.copyWith(
             fontSize: 20.sp,
-            color: KColors.blackColorWithNotOpacity,
+            color: KColors.blackColorMediumSize,
           ),
         ),
-        BlocConsumer<HomeCubit, HomeState>(
+        BlocBuilder<HomeCubit, HomeState>(
           buildWhen: (previous, current) {
             return current is OnSelectedDayState;
           },
-          listener: (context, state) {},
           builder: (context, state) {
             return Text(
               KConstant.monthName(int.parse(HomeCubit.get(context).monthValue)),
@@ -172,23 +170,23 @@ class MakeAppointmentScreen extends StatelessWidget {
       height: 100.h,
       width: 62.w,
       initialSelectedDate: DateTime.now(),
-      selectionColor: KColors.blackColorWithNotOpacity,
+      selectionColor: KColors.blackColorMediumSize,
       dayTextStyle: Theme.of(context).textTheme.headlineMedium!.copyWith(
         fontSize: 14.sp,
-        color: KColors.greyColorWithNotOpacityThink,
+        color: KColors.resentInColor,
       ),
       dateTextStyle: Theme.of(context).textTheme.headlineLarge!.copyWith(
         fontSize: 18.sp,
-        color: KColors.blackColorWithNotOpacity,
+        color: KColors.blackColorMediumSize,
       ),
       onDateChange: (DateTime dateTime) {
-        if(MyConnectivity.isOnline()){
+        // if(MyConnectivity.isOnline()){
           HomeCubit.get(context).changeMonthOnSelectedDay(dateTime);
           HomeCubit.get(context).getSlotsAndTime(
               "${dateTime.year}-${dateTime.month}-${dateTime.day}");
-        }else{
-          KConstant.toast(AppStrings.errorToast);
-        }
+        // }else{
+        //   KConstant.toast(AppStrings.errorToast);
+        // }
       },
     );
   }
@@ -198,23 +196,22 @@ class MakeAppointmentScreen extends StatelessWidget {
       AppStrings.appointmentSlotsText,
       style: Theme.of(context).textTheme.headlineLarge!.copyWith(
         fontSize:20.sp,
-        color: KColors.blackColorWithNotOpacity,
+        color: KColors.blackColorMediumSize,
       ),
     );
   }
 
   Widget slotsContainers(context) {
-    return BlocConsumer<HomeCubit, HomeState>(
+    return BlocBuilder<HomeCubit, HomeState>(
       buildWhen: (previous, current) {
         return current is OnGetProviderTimesSuccessState ||
             current is OnChangeSlotsNameState;
       },
-      listener: (context, state) {},
       builder: (context, state) {
         if (state is OnGetProviderTimesLoadingState) {
           return Center(
             child: CircularProgressIndicator(
-              color: KColors.blackColorWithNotOpacity,
+              color: KColors.blackColorMediumSize,
             ),
           );
         } else {
@@ -249,7 +246,7 @@ class MakeAppointmentScreen extends StatelessWidget {
   }
 
   Widget timeContainers() {
-    return BlocConsumer<HomeCubit, HomeState>(
+    return BlocBuilder<HomeCubit, HomeState>(
       buildWhen: (previous, current) {
         if (current is OnChangeTimeNameState ||
             current is OnChangeSlotsNameState ||
@@ -259,7 +256,6 @@ class MakeAppointmentScreen extends StatelessWidget {
           return false;
         }
       },
-      listener: (context, state) {},
       builder: (context, state) {
         List<Time> item = HomeCubit.get(context).slotsChosenName ==
             AppStrings.appointmentMorningText
@@ -297,7 +293,7 @@ class MakeAppointmentScreen extends StatelessWidget {
       padding:  EdgeInsets.symmetric(horizontal: 20.w, vertical: 10.h),
       decoration: BoxDecoration(
         color: text == selectedName
-            ? KColors.blackColorWithNotOpacity
+            ? KColors.blackColorMediumSize
             : KColors.whiteColor,
         borderRadius: BorderRadius.circular(12.r),
       ),
@@ -310,7 +306,7 @@ class MakeAppointmentScreen extends StatelessWidget {
                 ? text == selectedName
                 ? KColors.whiteColor
                 : KColors.blackColor
-                : KColors.blackColorWithNotOpacity.withOpacity(.5),
+                : KColors.resentInColor,
           ),
         ),
       ),
@@ -322,7 +318,7 @@ class MakeAppointmentScreen extends StatelessWidget {
       AppStrings.appointmentTimeText,
       style: Theme.of(context).textTheme.headlineLarge!.copyWith(
         fontSize: 20.sp,
-        color: KColors.blackColorWithNotOpacity,
+        color: KColors.blackColorMediumSize,
       ),
     );
   }
@@ -332,14 +328,23 @@ class MakeAppointmentScreen extends StatelessWidget {
       AppStrings.appointmentTypeText,
       style: Theme.of(context).textTheme.headlineLarge!.copyWith(
         fontSize: 20.sp,
-        color: KColors.blackColorWithNotOpacity,
+        color: KColors.blackColorMediumSize,
       ),
     );
   }
 
 
+
+  ///
+  ///
+  ///
+  ///
+
+
+
+
   Widget appointmentTypeContainers(context) {
-    return BlocConsumer<HomeCubit, HomeState>(
+    return BlocBuilder<HomeCubit, HomeState>(
       buildWhen: (previous, current) {
         if (current is OnChangeTimeNameState ||
             current is OnChangeSlotsNameState ||
@@ -350,7 +355,6 @@ class MakeAppointmentScreen extends StatelessWidget {
           return false;
         }
       },
-      listener: (context, state) {},
       builder: (context, state) {
         return SizedBox(
           height: 40.h,
@@ -370,10 +374,10 @@ class MakeAppointmentScreen extends StatelessWidget {
                                   .services![index]);
                         }
                         else {
-                          if(HomeCubit.get(context).providerDetails.services![index].title.toUpperCase() =="EXAMINE"){
+                          if(HomeCubit.get(context).providerDetails.services![index].title.toUpperCase() ==AppStrings.examineText){
                               bool isAdded=true;
                             for(ProviderService providerService in HomeCubit.get(context).appointmentData){
-                              if(providerService.title.toUpperCase() =="REEXAMINE"){
+                              if(providerService.title.toUpperCase() ==AppStrings.reExamineText){
                                 isAdded=false;
                                 break;
                               }
@@ -386,11 +390,11 @@ class MakeAppointmentScreen extends StatelessWidget {
                                       .services![index]);
                             }
                           }
-                          else if(HomeCubit.get(context).providerDetails.services![index].title.toUpperCase() =="REEXAMINE"){
+                          else if(HomeCubit.get(context).providerDetails.services![index].title.toUpperCase() ==AppStrings.reExamineText){
 
                             bool isAdded=true;
                             for(ProviderService providerService in HomeCubit.get(context).appointmentData){
-                              if(providerService.title.toUpperCase() =="EXAMINE"){
+                              if(providerService.title.toUpperCase() ==AppStrings.examineText){
                                 isAdded=false;
                                 break;
                               }
@@ -423,10 +427,10 @@ class MakeAppointmentScreen extends StatelessWidget {
                                   .providerDetails
                                   .services![index]),
 
-                          (HomeCubit.get(context).providerDetails.services![index].title.toUpperCase()=="REEXAMINE"
-                              && HomeCubit.get(context).checkIsShadedOrNot("EXAMINE")) ||
-                              (HomeCubit.get(context).providerDetails.services![index].title.toUpperCase()=="EXAMINE"
-                                  && HomeCubit.get(context).checkIsShadedOrNot("REEXAMINE"))
+                          (HomeCubit.get(context).providerDetails.services![index].title.toUpperCase()==AppStrings.reExamineText
+                              && HomeCubit.get(context).checkIsShadedOrNot(AppStrings.examineText)) ||
+                              (HomeCubit.get(context).providerDetails.services![index].title.toUpperCase()==AppStrings.examineText
+                                  && HomeCubit.get(context).checkIsShadedOrNot(AppStrings.reExamineText))
                               ? true
                               : false
                       ),
@@ -445,13 +449,14 @@ class MakeAppointmentScreen extends StatelessWidget {
     );
   }
 
+
   Container appointmentTypeContainer
       (BuildContext context, String text, bool isFound ,bool isShaded) {
     return Container(
         padding:  EdgeInsets.symmetric(horizontal: 20.w, vertical: 10.h),
         decoration: BoxDecoration(
           color:
-          isFound ? KColors.blackColorWithNotOpacity : KColors.whiteColor,
+          isFound ? KColors.blackColorMediumSize : KColors.whiteColor,
           borderRadius: BorderRadius.circular(10.r),
         ),
         child: Center(
@@ -460,8 +465,8 @@ class MakeAppointmentScreen extends StatelessWidget {
               style: Theme.of(context).textTheme.displayMedium!.copyWith(
                 fontSize: 14.sp,
                     color:isShaded?
-                        KColors.blackColorWithNotOpacity.withOpacity(.5):isFound?
-                KColors.whiteColor : KColors.blackColor,
+                        KColors.resentInColor:isFound?
+                KColors.whiteColor : KColors.blackColorMediumSize,
               )),
         ));
   }
@@ -471,7 +476,7 @@ class MakeAppointmentScreen extends StatelessWidget {
       alignment: Alignment.bottomCenter,
       child: Padding(
         padding: EdgeInsets.only(bottom: 30.h),
-        child: BlocConsumer<HomeCubit, HomeState>(
+        child: BlocBuilder<HomeCubit, HomeState>(
           buildWhen: (previous, current){
             if(current is OnGetProviderTimesLoadingState ||
                 current is OnGetProviderTimesErrorState ||
@@ -483,12 +488,11 @@ class MakeAppointmentScreen extends StatelessWidget {
               return false;
             }
           } ,
-          listener: (context, state) {},
           builder: (context, state) {
             return ButtonHome(
               state: HomeCubit.get(context).slotsData.isEmpty
-                  ? "OnLoadingState"
-                  : "notOnLoadingState",
+                  ? AppStrings.onLoadingState
+                  : AppStrings.notOnLoadingState,
               child: const Text(AppStrings.makeAppointmentButtonText),
               onPressed: () {
                 if( HomeCubit.get(context).slotsData.isNotEmpty){
@@ -496,7 +500,7 @@ class MakeAppointmentScreen extends StatelessWidget {
                       HomeCubit.get(context).timeChosenName == "" ||
                       HomeCubit.get(context).slotsChosenName == "" ||
                       HomeCubit.get(context).appointmentData.isEmpty) {
-                    KConstant.toast("fill all fields");
+                    KConstant.toast(AppStrings.fillAllFieldsText);
                   } else {
                     KConstant.navigateToNextScreen(
                         context,

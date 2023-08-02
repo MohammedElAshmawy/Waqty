@@ -36,7 +36,7 @@ class AppReviewsScreen extends StatelessWidget {
             return state is GetReviewDataLoadingState
             ? Center(
               child: CircularProgressIndicator(
-                color: KColors.blackColorWithNotOpacity,
+                color: KColors.blackColorMediumSize,
               ),
             ):
             state is GetReviewDataSuccessState?
@@ -71,7 +71,7 @@ class AppReviewsScreen extends StatelessWidget {
       AppStrings.allReviewsText,
       style: Theme.of(context).textTheme.headlineLarge!.copyWith(
         fontSize: 24.sp,
-        color: KColors.blackColorWithNotOpacity,
+        color: KColors.blackColorMediumSize,
       ),
     );
   }

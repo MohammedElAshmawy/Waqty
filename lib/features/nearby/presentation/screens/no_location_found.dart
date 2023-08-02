@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:wqty/core/utils/app_colors_white_theme.dart';
 import 'package:wqty/core/utils/app_strings.dart';
+import 'package:wqty/core/utils/assets_manager.dart';
 import 'package:wqty/features/authentication/presentation/Widgets/button.dart';
 
 class NoLocationFoundScreen extends StatelessWidget {
@@ -36,7 +37,7 @@ class NoLocationFoundScreen extends StatelessWidget {
                   Expanded(
                     flex: 4,
                     child: Image.asset(
-                      AppStrings.noTimesImage,
+                      ImageAsset.noTimesImage,
                       fit: BoxFit.fitWidth,
                     ),
                   ),
@@ -48,7 +49,7 @@ class NoLocationFoundScreen extends StatelessWidget {
                             Theme.of(context).textTheme.headlineLarge!.copyWith(
                                   fontSize: 12.sp,
                                   height: 1.2.h,
-                                  color: KColors.blackColorWithNotOpacity,
+                                  color: KColors.blackColorMediumSize,
                                 ),
                         children: [
                           textSpanWidget(

@@ -125,7 +125,7 @@ class FeedbackScreen extends StatelessWidget {
         AppStrings.feedbackText,
         textAlign: TextAlign.center,
         style: Theme.of(context).textTheme.headlineMedium!.copyWith(
-          color: KColors.blackColorWithNotOpacity,
+          color: KColors.blackColorMediumSize,
           fontSize: 14.sp,
         ),
       ),

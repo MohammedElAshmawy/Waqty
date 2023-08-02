@@ -23,7 +23,7 @@ class AppBarNearby extends StatelessWidget implements PreferredSizeWidget {
         child: Icon(
           Icons.location_on,
           size: 30.r,
-          color: KColors.blackColorWithNotOpacity,
+          color: KColors.blackColorMediumSize,
         ),
       ),
       title: Text(
@@ -38,7 +38,7 @@ class AppBarNearby extends StatelessWidget implements PreferredSizeWidget {
           icon: Icon(
             Icons.notifications,
             size: 25.r,
-            color: KColors.blackColorWithNotOpacity,
+            color: KColors.blackColorMediumSize,
           ),
           onPressed: () {
             ///

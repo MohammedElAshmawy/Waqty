@@ -170,15 +170,12 @@ class TextFieldWidget extends StatelessWidget {
           vertical: enumTextField == EnumTextField.writeReview ? 20.h : 5.h),
       filled: true,
       fillColor: isCircularBoarder?KColors.whiteColor:KColors.backgroundColor,
-     ///
-      ///
-      ///
       enabledBorder: isCircularBoarder
           ? textFormFieldCircularBorder(KColors.greyOfWhite, 14.r)
-          : textFormFieldBorder(KColors.blackColor),
+          : textFormFieldBorder(KColors.resentInColor),
       focusedBorder: isCircularBoarder
           ? textFormFieldCircularBorder(KColors.greyOfWhite, 14.r)
-          : textFormFieldBorder(KColors.blackColor),
+          : textFormFieldBorder(KColors.resentInColor),
       focusedErrorBorder: isCircularBoarder
           ? textFormFieldCircularBorder(KColors.errorColor, 14.r)
           : textFormFieldBorder(KColors.errorColor),
@@ -276,7 +273,7 @@ class TextFieldWidget extends StatelessWidget {
   UnderlineInputBorder textFormFieldBorder(Color color) {
     return UnderlineInputBorder(
         borderSide: BorderSide(
-      color: color.withOpacity(.12),
+      color: color
     ));
   }
 

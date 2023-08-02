@@ -21,11 +21,10 @@ class BottomNavigationScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return BlocConsumer<BottomNavBarCubit, BottomNavBarState>(
+    return BlocBuilder<BottomNavBarCubit, BottomNavBarState>(
       buildWhen: (previous, current) {
         return current is OnBottomNavBarChangedState;
       },
-      listener: (context, state) {},
       builder: (context, state) {
         return WillPopScope(
           onWillPop: () async {
@@ -80,7 +79,7 @@ class BottomNavigationScreen extends StatelessWidget {
               },
               chipStyle: ChipStyle(
                   convexBridge: true,
-                  background: KColors.blackColorWithNotOpacity),
+                  background: KColors.blackColorMediumSize),
               itemStyle: ItemStyle.circle,
               animated: true,
             ),

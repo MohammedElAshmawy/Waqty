@@ -29,7 +29,7 @@ class AppBarHome extends StatelessWidget implements PreferredSizeWidget {
         icon: Icon(
           Icons.notifications,
           size: 25.r,
-          color: KColors.blackColorWithNotOpacity,
+          color: KColors.blackColorMediumSize,
         ),
         onPressed: () {
           ///
@@ -114,7 +114,7 @@ class AppBarHome extends StatelessWidget implements PreferredSizeWidget {
               maxLines: 1,
               style: Theme.of(context).textTheme.displayMedium!.copyWith(
                     fontSize: 20.sp,
-                    color: KColors.blackColorWithNotOpacity,
+                    color: KColors.blackColorMediumSize,
                   ),
             ),
           )
@@ -122,7 +122,7 @@ class AppBarHome extends StatelessWidget implements PreferredSizeWidget {
       AppStrings.address,
             style: Theme.of(context).textTheme.displayMedium!.copyWith(
                   fontSize: 20.sp,
-                  color: KColors.blackColorWithNotOpacity,
+                  color: KColors.blackColorMediumSize,
                 ),
           );
   }

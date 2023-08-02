@@ -5,6 +5,7 @@ import 'package:wqty/core/services/check_network.dart';
 import 'package:wqty/core/utils/app_colors_white_theme.dart';
 import 'package:wqty/core/utils/app_constant.dart';
 import 'package:wqty/core/utils/app_strings.dart';
+import 'package:wqty/core/utils/assets_manager.dart';
 import 'package:wqty/features/home/presentation/controller/cubit/home_cubit.dart';
 import 'package:wqty/features/home/presentation/screens/make_appointment_screen.dart';
 import 'package:wqty/features/home/presentation/screens/write_review_screen.dart';
@@ -122,7 +123,7 @@ class ScheduleBody extends StatelessWidget {
       padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 10.h),
       decoration: BoxDecoration(
         color:
-            isSelected ? KColors.blackColorWithNotOpacity : KColors.whiteColor,
+            isSelected ? KColors.blackColorMediumSize : KColors.whiteColor,
         borderRadius: BorderRadius.circular(10.r),
       ),
       child: Center(
@@ -210,7 +211,7 @@ class ScheduleBody extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         const Spacer(),
-        Flexible(child: Image.asset(AppStrings.noScheduleImage)),
+        Flexible(child: Image.asset(ImageAsset.noScheduleImage)),
         SizedBox(height: 20.h),
         RichText(
           text: TextSpan(
@@ -221,7 +222,7 @@ class ScheduleBody extends StatelessWidget {
                           ? 5.sp
                           : 3.sp,
                   height: 1.4.h,
-                  color: KColors.blackColorWithNotOpacity,
+                  color: KColors.blackColorMediumSize,
                 ),
             children: [
               textSpanWidget(AppStrings.noScheduleReady, KColors.greenColor),
@@ -336,7 +337,7 @@ class ScheduleBody extends StatelessWidget {
         overflow: TextOverflow.ellipsis,
         style: Theme.of(context).textTheme.headlineLarge!.copyWith(
               fontSize: 18.sp,
-              color: KColors.blackColorWithNotOpacity,
+              color: KColors.blackColorMediumSize,
             ),
       ),
     );
@@ -388,7 +389,7 @@ class ScheduleBody extends StatelessWidget {
           textAlign: TextAlign.center,
           style: Theme.of(context).textTheme.headlineLarge!.copyWith(
                 fontSize: 16.sp,
-                color: KColors.blackColorWithNotOpacity,
+                color: KColors.blackColorMediumSize,
               ),
         ),
       ),
@@ -400,7 +401,7 @@ class ScheduleBody extends StatelessWidget {
       AppStrings.providersDateAndTimeText,
       style: Theme.of(context).textTheme.displayMedium!.copyWith(
             fontSize: 16.sp,
-            color: KColors.blackColorWithNotOpacity,
+            color: KColors.blackColorMediumSize,
           ),
     );
   }
@@ -557,7 +558,7 @@ class ScheduleBody extends StatelessWidget {
                         : AppStrings.scheduleButtonRebook,
             style: Theme.of(context).textTheme.displayMedium!.copyWith(
                   fontSize: 14.sp,
-                  color: KColors.blackColorWithNotOpacity,
+                  color: KColors.blackColorMediumSize,
                 ),
           ),
         ),

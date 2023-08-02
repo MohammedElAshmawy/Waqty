@@ -38,7 +38,7 @@ ThemeData themeData() =>
       elevatedButtonTheme: ElevatedButtonThemeData(
         style: ButtonStyle(
           backgroundColor: MaterialStateProperty.all(KColors.greenColor),
-          foregroundColor: MaterialStateProperty.all(KColors.blackColorWithNotOpacity),
+          foregroundColor: MaterialStateProperty.all(KColors.blackColorMediumSize),
           textStyle: MaterialStateProperty.all(
             TextStyle(
               fontSize: 14.sp,

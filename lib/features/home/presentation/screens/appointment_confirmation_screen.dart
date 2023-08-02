@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:toast/toast.dart';
 import 'package:wqty/core/services/check_network.dart';
 import 'package:wqty/core/utils/app_colors_white_theme.dart';
 import 'package:wqty/core/utils/app_constant.dart';
@@ -20,7 +19,6 @@ class AppointmentConfirmation extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    ToastContext().init(context);
     return Scaffold(
       backgroundColor: KColors.backgroundColor,
       appBar: const EmptyAppBar(title: AppStrings.confirmAppointmentConfirmation,),
@@ -76,6 +74,7 @@ class AppointmentConfirmation extends StatelessWidget {
     );
   }
 
+
   Container providerImageWidget(BuildContext context) {
     return Container(
       height: 90.r,
@@ -99,7 +98,7 @@ class AppointmentConfirmation extends StatelessWidget {
       textAlign: TextAlign.center,
       style: Theme.of(context).textTheme.headlineLarge!.copyWith(
             fontSize: 20.sp,
-            color: KColors.blackColorWithNotOpacity,
+            color: KColors.blackColorMediumSize,
           ),
     );
   }
@@ -110,7 +109,7 @@ class AppointmentConfirmation extends StatelessWidget {
       textAlign: TextAlign.center,
       style: Theme.of(context).textTheme.headlineMedium!.copyWith(
             fontSize: 16.sp,
-            color: KColors.writeReviewColor,
+            color: KColors.resentInColor,
           ),
     );
   }
@@ -119,11 +118,10 @@ class AppointmentConfirmation extends StatelessWidget {
     return Row(
       mainAxisAlignment: MainAxisAlignment.start,
       children: [
-        BlocConsumer<HomeCubit, HomeState>(
+        BlocBuilder<HomeCubit, HomeState>(
           buildWhen: (previous, current) {
             return current is OnChangeBookForMeState;
           },
-          listener: (context, state) {},
           builder: (context, state) {
             return Container(
               height: 28,
@@ -147,19 +145,18 @@ class AppointmentConfirmation extends StatelessWidget {
           AppStrings.confirmAppointmentAnotherOne,
           style: Theme.of(context).textTheme.headlineLarge!.copyWith(
                 fontSize: 14.sp,
-                color: KColors.blackColor,
+                color: KColors.blackColorMediumSize,
               ),
         ),
       ],
     );
   }
 
-  BlocConsumer<HomeCubit, HomeState> nameTextFieldForOther() {
-    return BlocConsumer<HomeCubit, HomeState>(
+  Widget nameTextFieldForOther() {
+    return BlocBuilder<HomeCubit, HomeState>(
         buildWhen: (previous, current) {
           return current is OnChangeBookForMeState;
         },
-        listener: (context, state) {},
         builder: (context, state) {
           return HomeCubit.get(context).bookForAnother
               ? Padding(
@@ -176,12 +173,11 @@ class AppointmentConfirmation extends StatelessWidget {
         });
   }
 
-  BlocConsumer<HomeCubit, HomeState> phoneTextFieldForOther() {
-    return BlocConsumer<HomeCubit, HomeState>(
+  Widget phoneTextFieldForOther() {
+    return BlocBuilder<HomeCubit, HomeState>(
         buildWhen: (previous, current) {
           return current is OnChangeBookForMeState;
         },
-        listener: (context, state) {},
         builder: (context, state) {
           return HomeCubit.get(context).bookForAnother
               ? Padding(
@@ -198,13 +194,12 @@ class AppointmentConfirmation extends StatelessWidget {
         });
   }
 
-  BlocConsumer<HomeCubit, HomeState> genderDropdownButton() {
-    return BlocConsumer<HomeCubit, HomeState>(
+  Widget genderDropdownButton() {
+    return BlocBuilder<HomeCubit, HomeState>(
       buildWhen: (previous, current) {
         return current is OnChangeBookForMeState ||
             current is OnChangeGenderState;
       },
-      listener: (context, state) {},
       builder: (context, state) {
         return HomeCubit.get(context).bookForAnother
             ? DropdownButton<String>(
@@ -214,12 +209,12 @@ class AppointmentConfirmation extends StatelessWidget {
                   AppStrings.confirmAppointmentGender,
                   style: Theme.of(context).textTheme.headlineMedium!.copyWith(
                         fontSize: 16.sp,
-                        color: KColors.greyColorWithNotOpacityThink,
+                        color: KColors.resentInColor,
                       ),
                 ),
                 value: HomeCubit.get(context).gender,
                 underline: const SizedBox(),
-                icon:  Icon(Icons.arrow_drop_down,size: 20.r,),
+                icon:  Icon(Icons.arrow_drop_down,size: 20.r,color: KColors.blackColorMediumSize,),
                 items: HomeCubit.get(context).genders.map((gender) {
                   return DropdownMenuItem(
                     value: gender,
@@ -230,7 +225,7 @@ class AppointmentConfirmation extends StatelessWidget {
                           .headlineMedium!
                           .copyWith(
                             fontSize: 16.sp,
-                            color: KColors.greyColorWithNotOpacityThink,
+                            color: KColors.blackColorMediumSize,
                           ),
                     ),
                   );
@@ -243,28 +238,26 @@ class AppointmentConfirmation extends StatelessWidget {
     );
   }
 
-  BlocConsumer<HomeCubit, HomeState> makeDividerWidget() {
-    return BlocConsumer<HomeCubit, HomeState>(
+ Widget makeDividerWidget() {
+    return BlocBuilder<HomeCubit, HomeState>(
       buildWhen: (previous, current) {
         return current is OnChangeBookForMeState;
       },
-      listener: (context, state) {},
       builder: (context, state) {
         return HomeCubit.get(context).bookForAnother
             ? Divider(
-          color: Colors.grey.withOpacity(.6),
+          color: KColors.resentInColor,
         )
             : Container();
       },
     );
   }
 
-  BlocConsumer<HomeCubit, HomeState> ageTextFieldForOther() {
-    return BlocConsumer<HomeCubit, HomeState>(
+  Widget ageTextFieldForOther() {
+    return BlocBuilder<HomeCubit, HomeState>(
         buildWhen: (previous, current) {
           return current is OnChangeBookForMeState;
         },
-        listener: (context, state) {},
         builder: (context, state) {
           return HomeCubit.get(context).bookForAnother
               ? Padding(
@@ -281,16 +274,19 @@ class AppointmentConfirmation extends StatelessWidget {
         });
   }
 
+
+
   Text bookingDetailsWidget(BuildContext context) {
     return Text(
       AppStrings.confirmAppointmentBookingDetails,
       textAlign: TextAlign.start,
       style: Theme.of(context).textTheme.headlineMedium!.copyWith(
             fontSize: 16.sp,
-            color: KColors.blackColorWithNotOpacity,
+            color: KColors.blackColorMediumSize,
           ),
     );
   }
+
 
   Row bookingDetailsTimeAndDateWidget(BuildContext context, bool isDate) {
     return Row(
@@ -301,7 +297,7 @@ class AppointmentConfirmation extends StatelessWidget {
               ? Icons.calendar_month_rounded
               : Icons.access_time_filled_outlined,
           size: 20.r,
-          color: KColors.greyColorWithNotOpacityThink,
+          color: KColors.resentInColor,
         ),
         SizedBox(
           width: 8.w,
@@ -311,7 +307,7 @@ class AppointmentConfirmation extends StatelessWidget {
               ? HomeCubit.get(context).appointmentDate!
               : "${HomeCubit.get(context).timeChosenName}-${HomeCubit.get(context).chooseToTime}",
           style: Theme.of(context).textTheme.headlineMedium!.copyWith(
-                color: KColors.greyColorWithNotOpacityThink,
+                color: KColors.resentInColor,
                 fontSize: 10.sp,
               ),
         ),
@@ -325,7 +321,7 @@ class AppointmentConfirmation extends StatelessWidget {
       textAlign: TextAlign.start,
       style: Theme.of(context).textTheme.headlineMedium!.copyWith(
             fontSize: 16.sp,
-            color: KColors.blackColorWithNotOpacity,
+            color: KColors.blackColorMediumSize,
           ),
     );
   }
@@ -354,20 +350,14 @@ class AppointmentConfirmation extends StatelessWidget {
           textAlign: TextAlign.start,
           style: Theme.of(context).textTheme.headlineMedium!.copyWith(
                 fontSize: isAllPrice ? 16.sp : 10.sp,
-                color: isAllPrice
-                    ? KColors.blackColorWithNotOpacity
-                    : KColors.appointmentConfirmationColor,
+                color: KColors.resentInColor
               ),
         ),
         Text(
-          isAllPrice
-              ? "$price ${AppStrings.confirmAppointmentPriceEGP}"
-              : "$price ${AppStrings.confirmAppointmentPriceEGP}",
+           "$price ${AppStrings.confirmAppointmentPriceEGP}",
           style: Theme.of(context).textTheme.headlineLarge!.copyWith(
             fontSize: isAllPrice ? 16.sp : 10.sp,
-                color: isAllPrice
-                    ? KColors.blackColor
-                    : KColors.appointmentConfirmationColor,
+                color: KColors.blackColorMediumSize
               ),
         ),
       ],
@@ -407,11 +397,11 @@ class AppointmentConfirmation extends StatelessWidget {
           builder: (context, state) {
             return ButtonHome(
               state: state is OnAddAppointmentLoadingState
-                  ? "OnLoadingState"
-                  : "notOnLoadingState",
+                  ? AppStrings.onLoadingState
+                  : AppStrings.notOnLoadingState,
               child: const Text(AppStrings.makeAppointmentButtonText),
               onPressed: () {
-                if(MyConnectivity.isOnline()){
+                // if(MyConnectivity.isOnline()){
                   if (HomeCubit.get(context).bookForAnother &&
                       (!HomeCubit.get(context).nameGlobalKey.currentState!.validate() ||
                           !HomeCubit.get(context).phoneGlobalKey.currentState!.validate() ||
@@ -424,6 +414,9 @@ class AppointmentConfirmation extends StatelessWidget {
                       KConstant.toast(AppStrings.confirmAppointmentChooseGender);
                     }
                     return;
+                    ///
+                    ///
+                    ///
                   } else if (HomeCubit.get(context).bookForAnother &&
                       (HomeCubit.get(context).nameGlobalKey.currentState!.validate() ||
                           HomeCubit.get(context).phoneGlobalKey.currentState!.validate() ||
@@ -438,9 +431,9 @@ class AppointmentConfirmation extends StatelessWidget {
                   } else if (!HomeCubit.get(context).bookForAnother) {
                     HomeCubit.get(context).confirmAppointment();
                   }
-                }else{
-                  KConstant.toast(AppStrings.errorToast);
-                }
+                // }else{
+                //   KConstant.toast(AppStrings.errorToast);
+                // }
               },
             );
           },

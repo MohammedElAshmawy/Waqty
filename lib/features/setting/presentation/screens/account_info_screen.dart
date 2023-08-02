@@ -43,7 +43,7 @@ class AccountInfoScreen extends StatelessWidget {
               return state is GetAccountInfoLoadingState
                   ? Center(
                       child: CircularProgressIndicator(
-                        color: KColors.blackColorWithNotOpacity,
+                        color: KColors.blackColorMediumSize,
                       ),
                     )
                   : SettingCubit.get(context).userData != null
@@ -208,7 +208,7 @@ class AccountInfoScreen extends StatelessWidget {
               style:Theme.of(context)
                   .textTheme
                   .displayMedium!
-                  .copyWith(fontSize: 16.sp, color: KColors.blackColorWithNotOpacity),
+                  .copyWith(fontSize: 16.sp, color: KColors.blackColorMediumSize),
           ),
         ),
       ],
@@ -234,7 +234,7 @@ class AccountInfoScreen extends StatelessWidget {
             style:Theme.of(context)
                 .textTheme
                 .displayMedium!
-                .copyWith(fontSize: 16.sp, color: KColors.blackColorWithNotOpacity),
+                .copyWith(fontSize: 16.sp, color: KColors.blackColorMediumSize),
           ),
         ),
       ],

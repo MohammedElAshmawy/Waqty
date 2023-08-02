@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:wqty/core/utils/app_colors_white_theme.dart';
 import 'package:wqty/core/utils/app_strings.dart';
+import 'package:wqty/core/utils/assets_manager.dart';
 import 'package:wqty/features/home/presentation/controller/cubit/home_cubit.dart';
 import 'package:wqty/features/home/presentation/widgets/button.dart';
 import 'package:wqty/features/schedule/presentation/controller/cubit/schedule_cubit.dart';
@@ -48,7 +49,7 @@ class AppointmentApprovedScreen extends StatelessWidget {
       textAlign: TextAlign.center,
       style: Theme.of(context).textTheme.headlineLarge!.copyWith(
         fontSize: 26.sp,
-        color: KColors.blackColorWithNotOpacity,
+        color: KColors.blackColorMediumSize,
       ),
     );
   }
@@ -64,13 +65,13 @@ class AppointmentApprovedScreen extends StatelessWidget {
           TextSpan(
             text: AppStrings.approvedConfirmAppointmentId,
             style: Theme.of(context).textTheme.headlineMedium!.copyWith(
-                fontSize: 14.sp, color: KColors.appointmentColor, height: 1.3),
+                fontSize: 14.sp, color: KColors.resentInColor, height: 1.3),
           ),
           TextSpan(
             text: appointmentId.toStringAsFixed(0),
             style: Theme.of(context).textTheme.displayMedium!.copyWith(
                 fontSize: 14.sp,
-                color: KColors.blackColorWithNotOpacity,
+                color: KColors.blackColorMediumSize,
                 height: 1.7),
           )
         ]),
@@ -82,7 +83,7 @@ class AppointmentApprovedScreen extends StatelessWidget {
     return Expanded(
       flex: 4,
       child: Image.asset(
-        AppStrings.approvedConfirmAppointmentImage,
+        ImageAsset.approvedConfirmAppointmentImage,
         fit: BoxFit.fitWidth,
       ),
     );

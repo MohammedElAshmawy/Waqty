@@ -1,10 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:wqty/core/services/check_network.dart';
 import 'package:wqty/core/utils/app_colors_white_theme.dart';
 import 'package:wqty/core/utils/app_constant.dart';
 import 'package:wqty/core/utils/app_strings.dart';
+import 'package:wqty/core/utils/assets_manager.dart';
+import 'package:wqty/core/utils/media_query_values.dart';
 import 'package:wqty/features/home/domain/entities/category.dart';
 import 'package:wqty/features/home/domain/entities/provider.dart';
 import 'package:wqty/features/home/presentation/controller/cubit/home_cubit.dart';
@@ -41,7 +42,7 @@ class SearchScreen extends StatelessWidget {
           AppStrings.homeSearch,
           style: Theme.of(context).textTheme.displayMedium!.copyWith(
                 fontSize: 16.sp,
-                color: KColors.blackColorWithNotOpacity,
+                color: KColors.blackColorMediumSize,
               ),
         ),
         centerTitle: true,
@@ -56,11 +57,11 @@ class SearchScreen extends StatelessWidget {
                 globalKey: HomeCubit.get(context).searchGlobalKey,
                 isSearch: true,
                 onSubmitted: (String? value) {
-                  if (MyConnectivity.isOnline()) {
+                  // if (MyConnectivity.isOnline()) {
                     HomeCubit.get(context).search();
-                  } else {
-                    KConstant.toast(AppStrings.errorToast);
-                  }
+                  // } else {
+                  //   KConstant.toast(AppStrings.errorToast);
+                  // }
                 }),
             SizedBox(height: 30.h),
             Expanded(child: providerSearchedWidget())
@@ -70,15 +71,15 @@ class SearchScreen extends StatelessWidget {
     );
   }
 
-  BlocConsumer<HomeCubit, HomeState> providerSearchedWidget() {
-    return BlocConsumer<HomeCubit, HomeState>(
+  BlocBuilder providerSearchedWidget() {
+    return BlocBuilder<HomeCubit, HomeState>(
         buildWhen: (previous, current) {
           return current is OnSearchLoadingState ||
               current is OnSearchErrorState ||
               current is OnSearchSuccessState ||
               current is OnSearchCatchErrorState;
         },
-        listener: (context, state) {},
+
         builder: (context, state) {
           List<Provider> providers = HomeCubit.get(context).searchProviders;
           List<Category> categories = HomeCubit.get(context).searchCategories;
@@ -124,7 +125,7 @@ class SearchScreen extends StatelessWidget {
           itemBuilder: (context, index) {
             return InkWell(
                 onTap: () {
-                  if (MyConnectivity.isOnline()) {
+                  // if (MyConnectivity.isOnline()) {
                     HomeCubit.get(context).getProviders(
                         HomeCubit.get(context).allSubCategories[index].id);
                     KConstant.navigateToNextScreen(
@@ -134,18 +135,18 @@ class SearchScreen extends StatelessWidget {
                               .allSubCategories[index]
                               .title,
                         ));
-                  } else {
-                    KConstant.toast(AppStrings.errorToast);
-                  }
+                  // } else {
+                  //   KConstant.toast(AppStrings.errorToast);
+                  // }
                 },
                 child: SubCategoryDesign(subCategory: subCategories[index]));
           },
           separatorBuilder: (context, index) {
-            return Divider(color: Colors.grey.withOpacity(.4));
+            return Divider(color: KColors.greyOfWhite);
           },
           itemCount: HomeCubit.get(context).searchCategories.length,
         ),
-        Divider(color: Colors.grey.withOpacity(.4)),
+        Divider(color: KColors.greyOfWhite),
       ],
     );
   }
@@ -155,7 +156,7 @@ class SearchScreen extends StatelessWidget {
       height: 200.h,
       alignment: Alignment.bottomCenter,
       child: CircularProgressIndicator(
-        color: KColors.blackColor,
+        color: KColors.blackColorMediumSize,
       ),
     );
   }
@@ -165,18 +166,18 @@ class SearchScreen extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         const Spacer(),
-        Flexible(child: Image.asset(AppStrings.noScheduleImage)),
+        Flexible(child: Image.asset(ImageAsset.noScheduleImage)),
         SizedBox(height: 20.h),
         RichText(
           text: TextSpan(
             style: Theme.of(context).textTheme.displayMedium!.copyWith(
-                  fontSize: MediaQuery.of(context).size.height > 280
+                  fontSize: MediaQueryValues(context).height > 280
                       ? 12.sp
-                      : MediaQuery.of(context).size.height > 260
+                      : MediaQueryValues(context).height > 260
                           ? 5.sp
                           : 3.sp,
                   height: 1.4.h,
-                  color: KColors.blackColorWithNotOpacity,
+                  color: KColors.blackColorMediumSize,
                 ),
             children: [
               textSpanWidget(AppStrings.searchNotFoundText1, KColors.errorColor),
