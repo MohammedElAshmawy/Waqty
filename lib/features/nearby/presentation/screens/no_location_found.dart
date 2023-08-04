@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:wqty/core/utils/app_colors_white_theme.dart';
 import 'package:wqty/core/utils/app_strings.dart';
 import 'package:wqty/core/utils/assets_manager.dart';
@@ -36,7 +37,7 @@ class NoLocationFoundScreen extends StatelessWidget {
                   ),
                   Expanded(
                     flex: 4,
-                    child: Image.asset(
+                    child: SvgPicture.asset(
                       ImageAsset.noTimesImage,
                       fit: BoxFit.fitWidth,
                     ),

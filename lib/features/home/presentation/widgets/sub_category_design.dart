@@ -1,6 +1,7 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:wqty/core/utils/app_colors_white_theme.dart';
 import 'package:wqty/core/utils/app_strings.dart';
 import 'package:wqty/core/utils/assets_manager.dart';
@@ -30,7 +31,7 @@ class SubCategoryDesign extends StatelessWidget {
                   fit:BoxFit.fitWidth,
               width:30.r,
                 )
-              : Image.asset(
+              : SvgPicture.asset(
             ImageAsset.subCategoryComingSoonImage,
                   color: KColors.blackColorMediumSize,
           width: 30.r,

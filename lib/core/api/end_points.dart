@@ -23,6 +23,9 @@ class EndPoints {
   static String addAppointmentUrl = "api/request/appointment";
 
 
+  ///schedule
+
+
 
 
 
