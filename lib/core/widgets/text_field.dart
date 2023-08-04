@@ -172,7 +172,7 @@ class TextFieldWidget extends StatelessWidget {
       fillColor: isCircularBoarder?KColors.whiteColor:KColors.backgroundColor,
       enabledBorder: isCircularBoarder
           ? textFormFieldCircularBorder(KColors.greyOfWhite, 14.r)
-          : textFormFieldBorder(KColors.resentInColor),
+          : textFormFieldBorder(KColors.dividerColor),
       focusedBorder: isCircularBoarder
           ? textFormFieldCircularBorder(KColors.greyOfWhite, 14.r)
           : textFormFieldBorder(KColors.resentInColor),

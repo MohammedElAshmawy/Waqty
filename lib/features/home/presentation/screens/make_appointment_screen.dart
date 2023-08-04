@@ -2,14 +2,15 @@ import 'package:date_picker_timeline/date_picker_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:wqty/core/services/check_network.dart';
+import 'package:toast/toast.dart';
+import 'package:wqty/core/network/network_info.dart';
+import 'package:wqty/core/services/services_locator.dart';
 import 'package:wqty/core/utils/app_colors_white_theme.dart';
 import 'package:wqty/core/utils/app_constant.dart';
 import 'package:wqty/core/utils/app_strings.dart';
 import 'package:wqty/core/utils/assets_manager.dart';
 import 'package:wqty/core/utils/media_query_values.dart';
 import 'package:wqty/features/home/domain/entities/provider_times/provider_times_response.dart';
-import 'package:wqty/features/home/domain/entities/providers_details/service.dart';
 import 'package:wqty/features/home/presentation/controller/cubit/home_cubit.dart';
 import 'package:wqty/features/home/presentation/controller/state/home_state.dart';
 import 'package:wqty/features/home/presentation/screens/appointment_confirmation_screen.dart';
@@ -17,11 +18,13 @@ import 'package:wqty/features/home/presentation/widgets/button.dart';
 import 'package:wqty/features/home/presentation/widgets/empty_app_bar.dart';
 
 class MakeAppointmentScreen extends StatelessWidget {
+  final NetworkInfo networkInfo;
   final int? newAppointmentID;
-  const MakeAppointmentScreen({this.newAppointmentID,Key? key}) : super(key: key);
+  MakeAppointmentScreen({this.newAppointmentID,super.key}) :networkInfo = getIt();
 
   @override
   Widget build(BuildContext context) {
+    ToastContext().init(context);
     return Scaffold(
       backgroundColor: KColors.backgroundColor,
       appBar: const EmptyAppBar(title: null,),
@@ -53,9 +56,8 @@ class MakeAppointmentScreen extends StatelessWidget {
                       }
                     },
                     builder: (context, state) {
-                      return HomeCubit.get(context).slotsData.isEmpty
-                          ? noDatesFind(context)
-                          : Column(
+                      return HomeCubit.get(context).slotsData.isNotEmpty
+                          ? Column(
                               crossAxisAlignment: CrossAxisAlignment.stretch,
                               children: [
                                 slotsTextWidget(context),
@@ -80,7 +82,8 @@ class MakeAppointmentScreen extends StatelessWidget {
                                 ),
                                 appointmentTypeContainers(context),
                               ],
-                            );
+                            )
+                          :noDatesFind(context);
                     },
                   ),
                   SizedBox(
@@ -135,6 +138,7 @@ class MakeAppointmentScreen extends StatelessWidget {
       ),
     );
   }
+
   Row monthAndScheduleWidget(BuildContext context) {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -179,14 +183,15 @@ class MakeAppointmentScreen extends StatelessWidget {
         fontSize: 18.sp,
         color: KColors.blackColorMediumSize,
       ),
-      onDateChange: (DateTime dateTime) {
-        // if(MyConnectivity.isOnline()){
+      onDateChange: (DateTime dateTime)async {
+        if(await networkInfo.isOnline){
           HomeCubit.get(context).changeMonthOnSelectedDay(dateTime);
           HomeCubit.get(context).getSlotsAndTime(
               "${dateTime.year}-${dateTime.month}-${dateTime.day}");
-        // }else{
-        //   KConstant.toast(AppStrings.errorToast);
-        // }
+        }else{
+          KConstant.errorAlertDialog(context, ImageAsset.networkErrorImage,
+              AppStrings.netWorkErrorText, null);
+        }
       },
     );
   }
@@ -272,7 +277,6 @@ class MakeAppointmentScreen extends StatelessWidget {
                 ? slotsContainer(context, item[index].timeFrom, null)
                 : InkWell(
                 onTap: () {
-                  print(HomeCubit.get(context).choseSlotId(item[index].slotId));
                   HomeCubit.get(context).choseTime(item[index].timeFrom,item[index].timeTo);
                   HomeCubit.get(context).choseSlotId(item[index].slotId);
                 },
@@ -333,16 +337,6 @@ class MakeAppointmentScreen extends StatelessWidget {
     );
   }
 
-
-
-  ///
-  ///
-  ///
-  ///
-
-
-
-
   Widget appointmentTypeContainers(context) {
     return BlocBuilder<HomeCubit, HomeState>(
       buildWhen: (previous, current) {
@@ -366,8 +360,9 @@ class MakeAppointmentScreen extends StatelessWidget {
                   itemBuilder: (context, index) {
                     return InkWell(
                       onTap: () {
+
                         if (HomeCubit.get(context).appointmentData.contains(
-                            HomeCubit.get(context).providerDetails.services![index])) {
+                            HomeCubit.get(context).providerDetails.services![index])){
                           HomeCubit.get(context).deleteItemFromAppointmentData(
                               HomeCubit.get(context)
                                   .providerDetails
@@ -375,14 +370,8 @@ class MakeAppointmentScreen extends StatelessWidget {
                         }
                         else {
                           if(HomeCubit.get(context).providerDetails.services![index].title.toUpperCase() ==AppStrings.examineText){
-                              bool isAdded=true;
-                            for(ProviderService providerService in HomeCubit.get(context).appointmentData){
-                              if(providerService.title.toUpperCase() ==AppStrings.reExamineText){
-                                isAdded=false;
-                                break;
-                              }
-                            }
-                            if (isAdded) {
+
+                            if (!HomeCubit.get(context).checkIsShadedOrNot(AppStrings.reExamineText)) {
                               HomeCubit.get(context).addItemToAppointmentData(
                                   HomeCubit
                                       .get(context)
@@ -392,14 +381,8 @@ class MakeAppointmentScreen extends StatelessWidget {
                           }
                           else if(HomeCubit.get(context).providerDetails.services![index].title.toUpperCase() ==AppStrings.reExamineText){
 
-                            bool isAdded=true;
-                            for(ProviderService providerService in HomeCubit.get(context).appointmentData){
-                              if(providerService.title.toUpperCase() ==AppStrings.examineText){
-                                isAdded=false;
-                                break;
-                              }
-                            }
-                            if (isAdded) {
+
+                            if (!HomeCubit.get(context).checkIsShadedOrNot(AppStrings.examineText)) {
                               HomeCubit.get(context).addItemToAppointmentData(
                                   HomeCubit
                                       .get(context)
@@ -448,7 +431,6 @@ class MakeAppointmentScreen extends StatelessWidget {
       },
     );
   }
-
 
   Container appointmentTypeContainer
       (BuildContext context, String text, bool isFound ,bool isShaded) {

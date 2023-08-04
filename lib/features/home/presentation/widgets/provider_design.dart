@@ -1,30 +1,45 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:wqty/core/services/check_network.dart';
+import 'package:wqty/core/network/network_info.dart';
+import 'package:wqty/core/services/cache_helper.dart';
+import 'package:wqty/core/services/services_locator.dart';
 import 'package:wqty/core/utils/app_colors_white_theme.dart';
 import 'package:wqty/core/utils/app_constant.dart';
 import 'package:wqty/core/utils/app_strings.dart';
+import 'package:wqty/core/utils/assets_manager.dart';
 import 'package:wqty/features/home/domain/entities/provider.dart';
 import 'package:wqty/features/home/presentation/controller/cubit/home_cubit.dart';
 import 'package:wqty/features/home/presentation/screens/provider_details_screen.dart';
 
 class ProviderDesign extends StatelessWidget {
+  final NetworkInfo networkInfo;
   final Provider provider;
 
-  const ProviderDesign({required this.provider, Key? key}) : super(key: key);
+   ProviderDesign({required this.provider, super.key}) : networkInfo = getIt();
 
   @override
   Widget build(BuildContext context) {
     return GestureDetector(
       onTap: () async {
-        // if(MyConnectivity.isOnline()){
-           HomeCubit.get(context).getProviderDetails(provider.id);
-          KConstant.navigateToNextScreen(context, const ProviderDetailsScreen());
-        // }else{
-        //   KConstant.toast(AppStrings.errorToast);
-        // }
-
+        if (await networkInfo.isOnline == false &&
+            CacheHelper.getStringDataFromShared(AppStrings.saveGetProviderDetailsToShared(provider.id)) == null)
+        {
+          if(context.mounted) {
+            KConstant.errorAlertDialog(context, ImageAsset.networkErrorImage,
+                AppStrings.netWorkErrorText, null);
+          }else{
+            return;
+          }
+        } else {
+          if (context.mounted) {
+            HomeCubit.get(context).getProviderDetails(provider.id);
+            KConstant.navigateToNextScreen(
+                context,  ProviderDetailsScreen());
+          } else {
+            return;
+          }
+        }
       },
       child: Container(
         padding: EdgeInsets.only(
@@ -226,6 +241,8 @@ class ProviderDesign extends StatelessWidget {
           ),
           SizedBox(width: 10.w),
           Text(
+            ///
+            ///
             ///
             isDate ? "20 Dec 2022" : "12pm-5pm",
             style: Theme.of(context).textTheme.headlineMedium!.copyWith(

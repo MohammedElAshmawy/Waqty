@@ -119,18 +119,18 @@ class KConstant {
     }
     return 'Location not found';
   }
-
-
-  static String getDaysOrMonthsLeft(String date) {
-    int daysLeft = DateTime.now().difference(DateTime.parse(date)).inDays;
-    if (daysLeft == 0) {
+  static String getDaysOrMonthsLeft(String date,String time) {
+    var dateLeft = DateTime.now().difference(DateTime.parse("$date $time"));
+    if (dateLeft.inDays == 0  && dateLeft.inHours <24) {
       return AppStrings.allReviewsTodayText;
-    } else if (daysLeft <= 30) {
-      return "$daysLeft ${AppStrings.allReviewsDaysAgoText}";
+    } else if (dateLeft.inDays <= 30) {
+      return "${dateLeft.inDays} ${AppStrings.allReviewsDaysAgoText}";
     } else {
-      return '${daysLeft ~/ 30} months left';
+      return '${dateLeft.inDays ~/ 30} ${AppStrings.allReviewsMonthsLeftText}';
     }
   }
+
+
 
   static String convertSecondsToTime(int seconds) {
     int hours = seconds ~/ 3600;
@@ -144,11 +144,11 @@ class KConstant {
     AppBarNearby(),
     SettingAppBar()
   ];
-  static List bottomNavBarBodyList = const [
+  static List bottomNavBarBodyList = [
     HomeBodyScreen(),
-    ScheduleBody(),
-    NearbyScreen(),
-    SettingBodyScreen(),
+    const ScheduleBody(),
+    const  NearbyScreen(),
+    const SettingBodyScreen(),
   ];
   // static List<String> bottomNavBarLabelsList = const [
   //   KString.bottomNavigationHome,

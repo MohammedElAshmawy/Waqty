@@ -7,6 +7,7 @@ import 'package:wqty/core/services/check_network.dart';
 import 'package:wqty/core/services/location.dart';
 import 'package:wqty/core/services/services_locator.dart';
 import 'package:wqty/core/utils/app_constant.dart';
+import 'package:wqty/core/utils/app_strings.dart';
 import 'package:wqty/features/authentication/data/data_source/authentication_data_source.dart';
 import 'package:wqty/features/authentication/domain/use_cases/login_use_case.dart';
 import 'package:wqty/features/authentication/presentation/controller/observer.dart';
@@ -24,8 +25,8 @@ Future<void> main() async {
 
   await YourLocation.getLocation();
    await KConstant.getLocationFromCoordinates(
-       CacheHelper.getDoubleDataFromShared("latitude")??0,
-       CacheHelper.getDoubleDataFromShared("longitude")??0);
+       CacheHelper.getDoubleDataFromShared(AppStrings.saveLatitudeToShared)??0,
+       CacheHelper.getDoubleDataFromShared(AppStrings.saveLongitudeToShared)??0);
    connectivity.initialise();
 
   runApp(const WaqtyApp());

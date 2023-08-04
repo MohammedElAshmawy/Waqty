@@ -92,9 +92,7 @@ class AppStrings {
 
 
   ///schedule
-  static const  scheduleUpcoming= "Upcoming";
-  static const  scheduleCompleted= "Completed";
-  static const  scheduleCanceled= "Canceled";
+
   static const  scheduleButtonCancel= "Cancel";
   static const  scheduleButtonReschedule= "Reschedule";
   static const  scheduleButtonWriteReview= "Write a Review";
@@ -133,7 +131,9 @@ class AppStrings {
 
 
   static const  allReviewsTodayText="Today" ;
-  static const  allReviewsDaysAgoText="Days Ago" ;
+  static const  allReviewsDaysAgoText="Days Ago";
+  static const  allReviewsMonthsLeftText="months left";
+
   static const  passwordUpdatedSuccessfully="Password updated Successfully" ;
   static const  updateSuccessfully="Updated successfully";
 
@@ -269,6 +269,7 @@ class AppStrings {
   static const  providerDetailsReadLess="Read less" ;
   static const  providerDetailsServices="Services" ;
   static const  providerDetailsLocation="Location" ;
+  static const  providerDetailsLocationError="No Location Found" ;
   static const  providerDetailsReviews="Reviews" ;
   static const  providerDetailsNoReviews="No Reviews Yet ! Add one " ;
   static const  providerDetailsButtonText="Make Appointment" ;
@@ -309,6 +310,11 @@ class AppStrings {
 
 
 
+
+  ///schedule
+  static const  scheduleUpcoming= "Upcoming";
+  static const  scheduleCompleted= "Completed";
+  static const  scheduleCanceled= "Canceled";
 
 
 
@@ -388,6 +394,8 @@ class AppStrings {
   static const saveTokenToShared = "TOKEN";
   static const saveImageToShared = "IMAGE";
   static const saveNameToShared = "NAME";
+  static const saveLatitudeToShared = "LATITUDE";
+  static const saveLongitudeToShared = "LONGITUDE";
   static const saveGetCategoriesToShared = "GET_CATEGORIES";
   static const saveLastAppointmentToShared = "LAST_APPOINTMENT";
   static const savePopularProviderToShared = "POPULAR_PROVIDER";

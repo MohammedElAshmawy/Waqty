@@ -1,11 +1,14 @@
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_rating_bar/flutter_rating_bar.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:wqty/core/errors_and_success_response/errors_screen/error_screen.dart';
+import 'package:wqty/core/network/network_info.dart';
+import 'package:wqty/core/services/services_locator.dart';
 import 'package:wqty/core/utils/app_colors_white_theme.dart';
 import 'package:wqty/core/utils/app_constant.dart';
 import 'package:wqty/core/utils/app_strings.dart';
+import 'package:wqty/core/utils/assets_manager.dart';
 import 'package:wqty/core/widgets/text_field.dart';
 import 'package:wqty/features/home/presentation/controller/cubit/home_cubit.dart';
 import 'package:wqty/features/home/presentation/controller/state/home_state.dart';
@@ -13,13 +16,17 @@ import 'package:wqty/features/home/presentation/widgets/button.dart';
 import 'package:wqty/features/home/presentation/widgets/empty_app_bar.dart';
 
 class WriteReviewScreen extends StatelessWidget {
-  const WriteReviewScreen({Key? key}) : super(key: key);
+  final NetworkInfo networkInfo;
+
+  WriteReviewScreen({super.key}) : networkInfo = getIt();
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: KColors.backgroundColor,
-      appBar: const EmptyAppBar(title: null,),
+      appBar: const EmptyAppBar(
+        title: null,
+      ),
       body: Padding(
         padding: EdgeInsets.symmetric(horizontal: 24.w),
         child: Stack(
@@ -56,19 +63,24 @@ class WriteReviewScreen extends StatelessWidget {
     );
   }
 
-  Container providerImageWidget(BuildContext context) {
-    return Container(
-      height: 70.r,
-      width: 70.r,
-      alignment: Alignment.center,
-      decoration: BoxDecoration(
-        color: KColors.whiteColor,
-        shape: BoxShape.circle,
-        image: DecorationImage(
-                image: NetworkImage(
-                    HomeCubit.get(context).providerDetails.photo.toString()),
-                fit: BoxFit.fitHeight,
-              ),
+  Widget providerImageWidget(BuildContext context) {
+    return CircleAvatar(
+      radius: 35.r,
+      child: ClipOval(
+        child: CachedNetworkImage(
+          width: 70.r,
+          height: 70.r,
+          fit: BoxFit.fill,
+          imageUrl: HomeCubit.get(context).providerDetails.photo.toString(),
+          placeholder: (context, url) => Center(
+            child: CircularProgressIndicator(
+              color: KColors.blackColorMediumSize,
+            ),
+          ),
+          errorWidget: (context, url, error) => Container(
+            color: KColors.whiteColor,
+          ),
+        ),
       ),
     );
   }
@@ -216,9 +228,8 @@ class WriteReviewScreen extends StatelessWidget {
       buildWhen: (previous, current) {
         if (current is OnAddReviewLoadingState ||
             current is OnAddReviewErrorState ||
-            current is OnAddReviewSuccessState||
-            current is OnAddReviewCatchErrorState
-        ) {
+            current is OnAddReviewSuccessState ||
+            current is OnAddReviewCatchErrorState) {
           return true;
         } else {
           return false;
@@ -229,8 +240,10 @@ class WriteReviewScreen extends StatelessWidget {
           HomeCubit.get(context)
               .getProviderDetails(HomeCubit.get(context).providerDetails.id);
           Navigator.of(context).pop();
-        }if(state is OnAddReviewCatchErrorState || state is OnAddReviewErrorState){
-          KConstant.navigateToNextScreen(context, const ErrorScreen());
+        }
+       else if (state is OnAddReviewCatchErrorState ||
+            state is OnAddReviewErrorState) {
+          KConstant.errorAlertDialog(context,ImageAsset.errorImage,AppStrings.error404Text,null);
         }
       },
       builder: (context, state) {
@@ -243,24 +256,36 @@ class WriteReviewScreen extends StatelessWidget {
                     ? AppStrings.onLoadingState
                     : AppStrings.notOnLoadingState,
                 child: const Text(AppStrings.writeReviewsButtonText),
-                onPressed: (){
-                  // if(MyConnectivity.isOnline()){
-                    if (!HomeCubit.get(context)
-                        .writeReviewGlobalKey
-                        .currentState!
-                        .validate()) {
+                onPressed: () async {
+                  if (await networkInfo.isOnline) {
+                    if (context.mounted) {
+                      if (!HomeCubit.get(context)
+                          .writeReviewGlobalKey
+                          .currentState!
+                          .validate()) {
+                        return;
+                      }
+                      FocusScope.of(context).unfocus();
+                      HomeCubit.get(context)
+                          .writeReviewGlobalKey
+                          .currentState!
+                          .save;
+                      HomeCubit.get(context)
+                          .addReview(HomeCubit.get(context).providerDetails.id);
+                    } else {
                       return;
                     }
-                    FocusScope.of(context).unfocus();
-                    HomeCubit.get(context)
-                        .writeReviewGlobalKey
-                        .currentState!
-                        .save;
-                    HomeCubit.get(context)
-                        .addReview(HomeCubit.get(context).providerDetails.id);
-                  // }else{
-                  //   KConstant.toast(AppStrings.errorToast);
-                  // }
+                  } else {
+                    if (context.mounted) {
+                      KConstant.errorAlertDialog(
+                          context,
+                          ImageAsset.networkErrorImage,
+                          AppStrings.netWorkErrorText,
+                          null);
+                    } else {
+                      return;
+                    }
+                  }
                 }),
           ),
         );

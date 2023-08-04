@@ -1,7 +1,9 @@
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:wqty/core/utils/app_colors_white_theme.dart';
 import 'package:wqty/core/utils/app_constant.dart';
+import 'package:wqty/core/utils/media_query_values.dart';
 import 'package:wqty/features/home/domain/entities/providers_details/review.dart';
 
 class ReviewDesign extends StatelessWidget {
@@ -12,7 +14,7 @@ class ReviewDesign extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      width: !details? MediaQuery.of(context).size.width * .8:null,
+      width: !details? MediaQueryValues(context).width * .8:null,
       padding: EdgeInsets.symmetric(
         horizontal: 14.w,
         vertical: 14.h,
@@ -38,10 +40,21 @@ class ReviewDesign extends StatelessWidget {
     return Row(
       crossAxisAlignment: CrossAxisAlignment.center,
       children: [
-        CircleAvatar(
-          backgroundColor: Colors.grey[300],
-          radius: 25.r,
-          backgroundImage:NetworkImage(review.user.photo),
+        ClipOval(
+          child: CachedNetworkImage(
+            width: 50.r,
+            height: 50.r,
+            fit: BoxFit.fill,
+            imageUrl: review.user.photo,
+            placeholder: (context, url) => Center(
+              child: CircularProgressIndicator(
+                color: KColors.blackColorMediumSize,
+              ),
+            ),
+            errorWidget: (context, url, error) => Container(
+              color: KColors.greenColor,
+            ),
+          ),
         ),
         SizedBox(width: 10.w),
         Column(
@@ -67,7 +80,7 @@ class ReviewDesign extends StatelessWidget {
         overflow: TextOverflow.ellipsis,
         style: Theme.of(context).textTheme.headlineLarge!.copyWith(
           fontSize: 14.sp,
-          color: KColors.babyDarkColor,
+          color: KColors.blackColorMediumSize,
         ),
       ),
     );
@@ -75,7 +88,9 @@ class ReviewDesign extends StatelessWidget {
 
   Text reviewDaysLeftWidget(BuildContext context) {
     return Text(
-      KConstant.getDaysOrMonthsLeft(review.createdAt.substring(0,review.createdAt.indexOf("T"))),
+      KConstant.getDaysOrMonthsLeft(
+          review.createdAt.substring(0,review.createdAt.indexOf("T")),
+          review.createdAt.substring(review.createdAt.indexOf("T")+1,review.createdAt.indexOf("."))),
       style: Theme.of(context).textTheme.headlineMedium!.copyWith(
         fontSize: 10.sp,
         color: KColors.writeReviewColor,
@@ -119,7 +134,7 @@ class ReviewDesign extends StatelessWidget {
       style: Theme.of(context).textTheme.headlineMedium!.copyWith(
         height: 1.5,
         fontSize: 12.sp,
-        color: KColors.greyColorWithNotOpacityThink,
+        color: KColors.resentInColor,
       ),
     );
   }

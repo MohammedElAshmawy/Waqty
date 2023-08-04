@@ -23,7 +23,7 @@ class ProviderSearched extends StatelessWidget {
           HomeCubit.get(context).getProviderDetails(item.id);
           KConstant.navigateToNextScreen(
               context,
-              const ProviderDetailsScreen());
+               ProviderDetailsScreen());
         }else{
           KConstant.toast(AppStrings.errorToast);
         }

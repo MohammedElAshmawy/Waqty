@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:wqty/core/network/network_info.dart';
+import 'package:wqty/core/services/services_locator.dart';
 import 'package:wqty/core/utils/app_colors_white_theme.dart';
 import 'package:wqty/core/utils/app_constant.dart';
 import 'package:wqty/core/utils/app_strings.dart';
@@ -16,9 +18,11 @@ import 'package:wqty/features/home/presentation/widgets/search_by_name.dart';
 import 'package:wqty/features/home/presentation/widgets/sub_category_design.dart';
 
 class SearchScreen extends StatelessWidget {
+  final NetworkInfo networkInfo;
+
   final bool isName;
 
-  const SearchScreen({required this.isName, Key? key}) : super(key: key);
+  SearchScreen({required this.isName, super.key}) : networkInfo = getIt();
 
   @override
   Widget build(BuildContext context) {
@@ -56,12 +60,24 @@ class SearchScreen extends StatelessWidget {
                 textController: HomeCubit.get(context).searchTextController,
                 globalKey: HomeCubit.get(context).searchGlobalKey,
                 isSearch: true,
-                onSubmitted: (String? value) {
-                  // if (MyConnectivity.isOnline()) {
-                    HomeCubit.get(context).search();
-                  // } else {
-                  //   KConstant.toast(AppStrings.errorToast);
-                  // }
+                onSubmitted: (String? value)async {
+                  if (await networkInfo.isOnline) {
+                    if(context.mounted){
+                      HomeCubit.get(context).search();
+                    }else{
+                      return;
+                    }
+                  } else {
+                    if (context.mounted) {
+                      KConstant.errorAlertDialog(
+                          context,
+                          ImageAsset.networkErrorImage,
+                          AppStrings.netWorkErrorText,
+                          null);
+                    } else {
+                      return;
+                    }
+                  }
                 }),
             SizedBox(height: 30.h),
             Expanded(child: providerSearchedWidget())
@@ -83,20 +99,25 @@ class SearchScreen extends StatelessWidget {
         builder: (context, state) {
           List<Provider> providers = HomeCubit.get(context).searchProviders;
           List<Category> categories = HomeCubit.get(context).searchCategories;
-          return state is OnSearchLoadingState
-              ? (Center(child: onLoadingWidget()))
-              : (HomeCubit.get(context).searchTextController.text.isEmpty)
-                  ? Container()
-                  : state is OnSearchSuccessState
-                      ? ((providers.isNotEmpty && isName)
-                          ? searchDataWidget(providers, context)
-                          : (categories.isNotEmpty && !isName)
-                              ? searchSubCategoryDataWidget(context, categories)
-                              : Center(
-                                  child: noProviderSearchedWidget(context)))
-                      : Center(child: noProviderSearchedWidget(context));
+           if(state is OnSearchLoadingState){
+            return Center(child: onLoadingWidget());
+          }else if(HomeCubit.get(context).searchTextController.text.isEmpty){
+             return Container();
+           }else if(state is OnSearchSuccessState){
+             if((providers.isNotEmpty && isName)){
+               return searchDataWidget(providers, context);
+             }else if(categories.isNotEmpty && !isName){
+               return searchSubCategoryDataWidget(context, categories);
+             }else{
+               return Center(
+                   child: noProviderSearchedWidget(context));
+             }
+           }else{
+             return Center(child: noProviderSearchedWidget(context));
+           }
         });
   }
+
 
   Widget searchDataWidget(List<Provider> providers, BuildContext context) {
     return ListView.separated(
@@ -124,29 +145,41 @@ class SearchScreen extends StatelessWidget {
           physics: const BouncingScrollPhysics(),
           itemBuilder: (context, index) {
             return InkWell(
-                onTap: () {
-                  // if (MyConnectivity.isOnline()) {
-                    HomeCubit.get(context).getProviders(
-                        HomeCubit.get(context).allSubCategories[index].id);
-                    KConstant.navigateToNextScreen(
-                        context,
-                        ProvidersScreen(
-                          majorName: HomeCubit.get(context)
-                              .allSubCategories[index]
-                              .title,
-                        ));
-                  // } else {
-                  //   KConstant.toast(AppStrings.errorToast);
-                  // }
+                onTap: () async{
+                  if (await networkInfo.isOnline) {
+                    if(context.mounted){
+                      HomeCubit.get(context).getProviders(
+                          HomeCubit.get(context).allSubCategories[index].id);
+                      KConstant.navigateToNextScreen(
+                          context,
+                          ProvidersScreen(
+                            majorName: HomeCubit.get(context)
+                                .allSubCategories[index]
+                                .title,
+                          ));
+                    }else{
+                      return;
+                    }
+                  } else {
+                    if(context.mounted){
+                      KConstant.errorAlertDialog(
+                          context,
+                          ImageAsset.networkErrorImage,
+                          AppStrings.netWorkErrorText,
+                          null);
+                    }else{
+                      return;
+                    }
+                  }
                 },
                 child: SubCategoryDesign(subCategory: subCategories[index]));
           },
           separatorBuilder: (context, index) {
-            return Divider(color: KColors.greyOfWhite);
+            return Divider(color: KColors.dividerColor);
           },
           itemCount: HomeCubit.get(context).searchCategories.length,
         ),
-        Divider(color: KColors.greyOfWhite),
+        Divider(color: KColors.dividerColor),
       ],
     );
   }

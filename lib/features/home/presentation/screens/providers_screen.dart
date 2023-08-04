@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:wqty/core/network/network_info.dart';
+import 'package:wqty/core/services/services_locator.dart';
 import 'package:wqty/core/utils/app_colors_white_theme.dart';
 import 'package:wqty/core/utils/app_constant.dart';
 import 'package:wqty/core/utils/app_strings.dart';
@@ -9,14 +11,14 @@ import 'package:wqty/features/home/domain/entities/provider.dart';
 import 'package:wqty/features/home/presentation/controller/cubit/home_cubit.dart';
 import 'package:wqty/features/home/presentation/controller/state/home_state.dart';
 import 'package:wqty/features/home/presentation/screens/search_screen.dart';
-import 'package:wqty/core/widgets/error_widget.dart';
 import 'package:wqty/features/home/presentation/widgets/provider_design.dart';
 import 'package:wqty/features/home/presentation/widgets/search_by_name.dart';
 
 class ProvidersScreen extends StatelessWidget {
+  final NetworkInfo networkInfo;
   final String majorName;
 
-  const ProvidersScreen({required this.majorName, Key? key}) : super(key: key);
+  ProvidersScreen({required this.majorName,super.key}) : networkInfo = getIt();
 
   @override
   Widget build(BuildContext context) {
@@ -106,7 +108,7 @@ class ProvidersScreen extends StatelessWidget {
     return GestureDetector(
       onTap: () {
         HomeCubit.get(context).clearSearchBar();
-        KConstant.navigateToNextScreen(context, const SearchScreen(isName:true));
+        KConstant.navigateToNextScreen(context,  SearchScreen(isName:true));
       },
       child: const SearchByNameOrCategory(
         isSearch: false,
@@ -134,7 +136,19 @@ class ProvidersScreen extends StatelessWidget {
             color: KColors.blackColorMediumSize,
           ));
         } else if (state is OnGetProvidersErrorState ||state is OnGetProviderCatchErrorState) {
-          return const ErrorShape();
+          return Center(
+            child: Icon(
+              Icons.network_check_outlined,
+              color: KColors.blackColorMediumSize,
+            ),
+          );
+        }else if (providers.isEmpty) {
+          return Center(
+            child: Icon(
+              Icons.people_alt_outlined,
+              color: KColors.blackColorMediumSize,
+            ),
+          );
         }else {
           return ListView.separated(
               shrinkWrap: true,

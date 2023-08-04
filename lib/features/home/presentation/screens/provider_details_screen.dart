@@ -4,7 +4,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:readmore/readmore.dart';
-import 'package:wqty/core/services/check_network.dart';
+import 'package:toast/toast.dart';
+import 'package:wqty/core/network/network_info.dart';
+import 'package:wqty/core/services/services_locator.dart';
 import 'package:wqty/core/utils/app_colors_white_theme.dart';
 import 'package:wqty/core/utils/app_constant.dart';
 import 'package:wqty/core/utils/app_strings.dart';
@@ -17,18 +19,18 @@ import 'package:wqty/features/home/presentation/screens/make_appointment_screen.
 import 'package:wqty/features/home/presentation/screens/reviews_screen.dart';
 import 'package:wqty/features/home/presentation/screens/write_review_screen.dart';
 import 'package:wqty/features/home/presentation/widgets/button.dart';
-import 'package:wqty/core/widgets/error_widget.dart';
 import 'package:wqty/features/home/presentation/widgets/location_paint.dart';
 import 'package:wqty/features/home/presentation/widgets/review_design.dart';
 
 class ProviderDetailsScreen extends StatelessWidget {
-  const ProviderDetailsScreen({Key? key}) : super(key: key);
+  final NetworkInfo networkInfo;
+
+   ProviderDetailsScreen({super.key}) :networkInfo = getIt();
 
   @override
   Widget build(BuildContext context) {
-
+    ToastContext().init(context);
     return Scaffold(
-
       backgroundColor: KColors.backgroundColor,
       body: BlocBuilder<HomeCubit, HomeState>(
         buildWhen: (previous, current){
@@ -50,7 +52,12 @@ class ProviderDetailsScreen extends StatelessWidget {
               ),
             );
           }else  if (state is OnGetProviderDetailsErrorState || state is OnGetProviderDetailsCatchErrorState) {
-            return const ErrorShape();
+            return Center(
+              child: Icon(
+                Icons.network_check_outlined,
+                color: KColors.blackColorMediumSize,
+              ),
+            );
           }  else {
             var providerDetails = HomeCubit.get(context).providerDetails;
             return Stack(
@@ -296,6 +303,7 @@ class ProviderDetailsScreen extends StatelessWidget {
 
   ReadMoreText readMoreTextWidget(Provider providerDetails, BuildContext context) {
     return ReadMoreText(
+      ///
       providerDetails.description ?? "",
       trimMode: TrimMode.Line,
       trimCollapsedText: AppStrings.providerDetailsReadMore,
@@ -326,8 +334,7 @@ class ProviderDetailsScreen extends StatelessWidget {
       ),
     );
   }
-
-
+  
   Wrap servicesDataWidget(Provider providerDetails, BuildContext context) {
     return Wrap(
       spacing: 15.0,
@@ -367,20 +374,25 @@ class ProviderDetailsScreen extends StatelessWidget {
       ),
     );
   }
-
-
-
+  
   GestureDetector locationOfProviderWidget(BuildContext context,Provider providerDetails) {
     return GestureDetector(
-      onTap: () {
-        // if(MyConnectivity.isOnline()){
-          if(providerDetails.longitude !=null &&providerDetails.latitude !=null){
+      onTap: ()async {
+        if(await networkInfo.isOnline ==true){
+          if(providerDetails.longitude !=null && providerDetails.latitude !=null){
             KConstant.openGoogleMaps(double.parse(providerDetails.latitude!),
                 double.parse(providerDetails.longitude!));
-        // }else{
-        //     KConstant.toast(AppStrings.errorToast);
-        // }
-
+          }else{
+            KConstant.toast(AppStrings.providerDetailsLocationError);
+          }
+        }else{
+            if(context.mounted){
+              KConstant.errorAlertDialog(context, ImageAsset.networkErrorImage,
+                  AppStrings.netWorkErrorText, null);
+            }else{
+              return;
+            }
+            
         }
       },
       child: Container(
@@ -427,15 +439,17 @@ class ProviderDetailsScreen extends StatelessWidget {
                 ),
                 shape: BoxShape.circle,
               ),
-              child:  CachedNetworkImage(
-                fit: BoxFit.contain,
-                imageUrl: providerDetails.photo!,
-                placeholder: (context, url) => Center(
-                  child: CircularProgressIndicator(
-                    color: KColors.blackColorMediumSize,
+              child:  ClipOval(
+                child: CachedNetworkImage(
+                  fit: BoxFit.contain,
+                  imageUrl: providerDetails.photo!,
+                  placeholder: (context, url) => Center(
+                    child: CircularProgressIndicator(
+                      color: KColors.blackColorMediumSize,
+                    ),
                   ),
+                  errorWidget: (context, url, error) => const Icon(Icons.error),
                 ),
-                errorWidget: (context, url, error) => const Icon(Icons.error),
               ),
 
             ),
@@ -485,14 +499,6 @@ class ProviderDetailsScreen extends StatelessWidget {
 
 
 
-
-
-
-
-
-
-
-
   Widget buildAllReviews(Provider providerDetails,context) {
     return providerDetails.reviews!.isEmpty
         ? noReviewsWidget(context)
@@ -504,7 +510,7 @@ class ProviderDetailsScreen extends StatelessWidget {
         onTap: () {
           HomeCubit.get(context).clearReview();
           KConstant.navigateToNextScreen(
-              context, const WriteReviewScreen());
+              context,  WriteReviewScreen());
         },
         child: Center(
             child: Text(
@@ -558,17 +564,26 @@ class ProviderDetailsScreen extends StatelessWidget {
         child: ButtonHome(
           state: "",
           child: const Text(AppStrings.providerDetailsButtonText),
-          onPressed: () {
-            // if(MyConnectivity.isOnline()){
-              HomeCubit.get(context).clearAppointmentData();
-              HomeCubit.get(context).changeMonthOnSelectedDay(DateTime.now());
-              HomeCubit.get(context).getSlotsAndTime(
-                  "${DateTime.now().year}-${DateTime.now().month}-${DateTime.now().day}");
-              KConstant.navigateToNextScreen(
-                  context, const MakeAppointmentScreen(newAppointmentID: null,));
-            // }else{
-            //   KConstant.toast(AppStrings.errorToast);
-            // }
+          onPressed: () async{
+            if(await networkInfo.isOnline){
+              if(context.mounted){
+                HomeCubit.get(context).clearAppointmentData();
+                HomeCubit.get(context).changeMonthOnSelectedDay(DateTime.now());
+                HomeCubit.get(context).getSlotsAndTime(
+                    "${DateTime.now().year}-${DateTime.now().month}-${DateTime.now().day}");
+                KConstant.navigateToNextScreen(
+                    context,  MakeAppointmentScreen(newAppointmentID: null,));
+              }else{
+                return;
+              }
+            }else{
+              if(context.mounted){
+                KConstant.errorAlertDialog(context, ImageAsset.networkErrorImage,
+                    AppStrings.netWorkErrorText, null);
+              }else{
+                return;
+              }
+            }
           },
         ),
       ),

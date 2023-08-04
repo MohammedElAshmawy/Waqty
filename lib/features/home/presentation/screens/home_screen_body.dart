@@ -2,6 +2,9 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:wqty/core/network/network_info.dart';
+import 'package:wqty/core/services/cache_helper.dart';
+import 'package:wqty/core/services/services_locator.dart';
 import 'package:wqty/core/utils/app_colors_white_theme.dart';
 import 'package:wqty/core/utils/app_constant.dart';
 import 'package:wqty/core/utils/app_strings.dart';
@@ -20,7 +23,8 @@ import 'package:wqty/features/schedule/presentation/controller/cubit/schedule_cu
 import 'package:wqty/features/schedule/presentation/screens/schedule_details_screen.dart';
 
 class HomeBodyScreen extends StatelessWidget {
-  const HomeBodyScreen({Key? key}) : super(key: key);
+  final NetworkInfo networkInfo;
+   HomeBodyScreen({super.key}) : networkInfo = getIt();
 
   @override
   Widget build(BuildContext context) {
@@ -82,7 +86,7 @@ class HomeBodyScreen extends StatelessWidget {
     return GestureDetector(
       onTap: () {
         HomeCubit.get(context).clearSearchBar();
-        KConstant.navigateToNextScreen(context, const SearchScreen(isName: true,));
+        KConstant.navigateToNextScreen(context,  SearchScreen(isName: true,));
       },
       child: const SearchByNameOrCategory(
         isSearch: false,
@@ -123,15 +127,15 @@ class HomeBodyScreen extends StatelessWidget {
             state is OnGetCategoriesCatchErrorState) {
           return Center(
             child: Icon(
-              Icons.error,
-              color: KColors.errorColor,
+              Icons.network_check_outlined,
+              color: KColors.blackColorMediumSize,
             ),
           );
         }
         else if (HomeCubit.get(context).allCategories.isEmpty) {
           return Center(
             child: Icon(
-              Icons.category,
+              Icons.category_rounded,
               color: KColors.blackColorMediumSize,
             ),
           );
@@ -162,16 +166,24 @@ class HomeBodyScreen extends StatelessWidget {
     return InkWell(
       onTap: () async {
           if (category.categoryCounts == 0) {
-            HomeCubit.get(context).getProviders(category.id);
-            KConstant.navigateToNextScreen(
-                context,
-                ProvidersScreen(
-                  majorName: category.title,
-                ));
+            if(await networkInfo.isOnline ==false && CacheHelper.getStringDataFromShared(AppStrings.saveGetProvidersToShared(category.id)) == null){
+              KConstant.errorAlertDialog(context,ImageAsset.networkErrorImage,AppStrings.netWorkErrorText,null);
+            }else{
+              HomeCubit.get(context).getProviders(category.id);
+              KConstant.navigateToNextScreen(
+                  context,
+                  ProvidersScreen(
+                    majorName: category.title,
+                  ));
+            }
           } else {
+            if(await networkInfo.isOnline ==false && CacheHelper.getStringDataFromShared(AppStrings.saveSubCategoriesToShared(category.id)) == null){
+              KConstant.errorAlertDialog(context,ImageAsset.networkErrorImage,AppStrings.netWorkErrorText,null);
+            }else{
             HomeCubit.get(context).getSubCategories(category.id);
             KConstant.navigateToNextScreen(
-                context, const SubCategoriesScreen());
+                context,  SubCategoriesScreen());
+            }
           }
       },
       child: Container(
@@ -192,7 +204,7 @@ class HomeBodyScreen extends StatelessWidget {
                   color: KColors.blackColorMediumSize,
                 ),
               ),
-              errorWidget: (context, url, error) => const Icon(Icons.error),
+              errorWidget: (context, url, error) =>  Icon(Icons.error,color: KColors.errorColor,),
             ),
             Text(
               category.title,
@@ -206,10 +218,6 @@ class HomeBodyScreen extends StatelessWidget {
       ),
     );
   }
-
-
-
-
 
 
   Row upComingAppointmentTextWidget(BuildContext context) {
@@ -227,6 +235,8 @@ class HomeBodyScreen extends StatelessWidget {
         const Spacer(),
         InkWell(
           onTap: () {
+            ///
+            ///
             // if(MyConnectivity.isOnline()){
             //
             // }else{
@@ -245,6 +255,7 @@ class HomeBodyScreen extends StatelessWidget {
       ],
     );
   }
+
 
   Widget spaceOfUpcomingAppointment() {
     return BlocBuilder<HomeCubit, HomeState>(
@@ -273,14 +284,12 @@ class HomeBodyScreen extends StatelessWidget {
       },
     );
   }
-///
-  ///
-  ///
-  ///
-  ///
+
   Widget buildUpComingAppointmentWidget(BuildContext context) {
     return InkWell(
       onTap: () {
+        ///
+        ///
         // if (MyConnectivity.isOnline()) {
           ScheduleCubit.get(context).getScheduleDetailsById(
               HomeCubit.get(context).lastAppointmentData!.id);
@@ -418,6 +427,8 @@ class HomeBodyScreen extends StatelessWidget {
 
   Text providerMajorWidget(BuildContext context) {
     return Text(
+      ///
+      ///
       HomeCubit.get(context).lastAppointmentData!.provider.specialist ?? "",
       maxLines: 1,
       overflow: TextOverflow.ellipsis,
@@ -454,7 +465,6 @@ class HomeBodyScreen extends StatelessWidget {
     );
   }
 
-
   Widget providerImageWidget(BuildContext context) {
     return  ClipOval(
       child: CachedNetworkImage(
@@ -471,6 +481,7 @@ class HomeBodyScreen extends StatelessWidget {
       ),
     );
   }
+
 
   Widget buildNoUpComingAppointment(BuildContext context) {
     return Container(
@@ -564,7 +575,6 @@ class HomeBodyScreen extends StatelessWidget {
           onTap: () {
             ///
             ///
-            ///
           },
           child: Text(
             AppStrings.homeSeeAllText,
@@ -577,6 +587,7 @@ class HomeBodyScreen extends StatelessWidget {
       ],
     );
   }
+
 
   BlocBuilder popularProviderWidget() {
     return BlocBuilder<HomeCubit, HomeState>(
@@ -591,49 +602,58 @@ class HomeBodyScreen extends StatelessWidget {
         }
       },
       builder: (context, state) {
-        return state is OnGetPopularProvidersLoadingState
-            ? Center(
-                child: CircularProgressIndicator(
-                  color: KColors.blackColorMediumSize,
-                ),
-              )
-            : (state is OnGetPopularProvidersErrorState ||
-                    state is OnGetPopularProviderCatchErrorState)
-                ? Center(
-                    child: Icon(
-                      Icons.error,
-                      color: KColors.errorColor,
-                    ),
-                  )
-                : Column(
-                    children: HomeCubit.get(context).popularCategories.map(
+        if(state is OnGetPopularProvidersLoadingState){
+         return Center(
+            child: CircularProgressIndicator(
+              color: KColors.blackColorMediumSize,
+            ),
+          );
+        }else if((state is OnGetPopularProvidersErrorState ||
+            state is OnGetPopularProviderCatchErrorState)){
+          return Center(
+            child: Icon(
+              Icons.network_check_outlined,
+              color: KColors.blackColorMediumSize,
+            ),
+          );
+        }else if(HomeCubit.get(context).popularProviders.isEmpty){
+          return Center(
+            child: Icon(
+              Icons.people_alt_outlined,
+              color: KColors.blackColorMediumSize,
+            ),
+          );
+        }else{
+          return Column(
+              children: HomeCubit.get(context).popularProviders.map(
                     (e) {
-                      return Container(
-                        height: MediaQueryValues(context).width < 120
-                            ? 130.h
-                            : MediaQueryValues(context).width < 200
-                                ? 150.h
-                                : 180.h,
-                        margin: EdgeInsets.symmetric(vertical: 8.h),
-                        child: ListView.separated(
-                          scrollDirection: Axis.horizontal,
-                          separatorBuilder: (context, index) {
-                            return SizedBox(
-                              width: 20.w,
-                            );
-                          },
-                          itemBuilder: (context, index) {
-                            // return Text("data");
-                            return SizedBox(
-                                width:MediaQueryValues(context).width * .85,
-                                child:
-                                    ProviderDesign(provider: e.popular[index]));
-                          },
-                          itemCount: e.popular.length,
-                        ),
-                      );
-                    },
-                  ).toList());
+                  return Container(
+                    height: MediaQueryValues(context).width < 120
+                        ? 130.h
+                        : MediaQueryValues(context).width < 200
+                        ? 150.h
+                        : 180.h,
+                    margin: EdgeInsets.symmetric(vertical: 8.h),
+                    child: ListView.separated(
+                      scrollDirection: Axis.horizontal,
+                      separatorBuilder: (context, index) {
+                        return SizedBox(
+                          width: 20.w,
+                        );
+                      },
+                      itemBuilder: (context, index) {
+                        // return Text("data");
+                        return SizedBox(
+                            width:MediaQueryValues(context).width * .85,
+                            child:
+                            ProviderDesign(provider: e.popular[index]));
+                      },
+                      itemCount: e.popular.length,
+                    ),
+                  );
+                },
+              ).toList());
+        }
       },
     );
   }

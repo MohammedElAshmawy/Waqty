@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:wqty/core/network/network_info.dart';
+import 'package:wqty/core/services/services_locator.dart';
 import 'package:wqty/core/utils/app_colors_white_theme.dart';
+import 'package:wqty/core/utils/app_constant.dart';
 import 'package:wqty/core/utils/app_strings.dart';
 import 'package:wqty/core/utils/assets_manager.dart';
 import 'package:wqty/features/home/presentation/controller/cubit/home_cubit.dart';
@@ -8,11 +11,11 @@ import 'package:wqty/features/home/presentation/widgets/button.dart';
 import 'package:wqty/features/schedule/presentation/controller/cubit/schedule_cubit.dart';
 
 class AppointmentApprovedScreen extends StatelessWidget {
+  final NetworkInfo networkInfo;
   final int appointmentId;
   final int? newAppointmentId;
 
-  const AppointmentApprovedScreen({required this.appointmentId,this.newAppointmentId, Key? key})
-      : super(key: key);
+  AppointmentApprovedScreen({required this.appointmentId,this.newAppointmentId, super.key}) : networkInfo = getIt();
 
   @override
   Widget build(BuildContext context) {
@@ -98,11 +101,23 @@ class AppointmentApprovedScreen extends StatelessWidget {
             state: "",
             child: const Text(AppStrings.approvedConfirmAppointmentButton),
             onPressed: ()async {
-              if(newAppointmentId != null){
-                ScheduleCubit.get(context).cancelSchedule(newAppointmentId!);
+              if(await networkInfo.isOnline){
+                if(context.mounted){
+                  if(newAppointmentId != null){
+                    ScheduleCubit.get(context).cancelSchedule(newAppointmentId!);
+                  }
+                  HomeCubit.get(context).clearAppointmentData();
+                  Navigator.of(context).popUntil((route) => route.isFirst);
+                }else{
+                  return;
+                }
+              }else{
+                if(context.mounted){
+                  KConstant.errorAlertDialog(context,ImageAsset.networkErrorImage,AppStrings.netWorkErrorText,null);
+                }else{
+                  return;
+                }
               }
-              HomeCubit.get(context).clearAppointmentData();
-              Navigator.of(context).popUntil((route) => route.isFirst);
             }),
       ),
     );

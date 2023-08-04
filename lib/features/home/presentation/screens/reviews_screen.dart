@@ -91,7 +91,7 @@ class AllReviewsScreen extends StatelessWidget {
                 child: const Text(AppStrings.allReviewsButtonAgoText),
                 onPressed: () {
                   HomeCubit.get(context).clearReview();
-                  KConstant.navigateToNextScreen(context, const WriteReviewScreen());
+                  KConstant.navigateToNextScreen(context,  WriteReviewScreen());
                 },
               ),
             ),

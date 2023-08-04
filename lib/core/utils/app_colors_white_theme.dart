@@ -31,11 +31,9 @@ class KColors{
 
   static Color popularTimeColor=HexColor("FAFAFF");
 
-  static Color rateColor=HexColor("E9FFFC");
 
   static Color appointmentColor=HexColor("BCBCC8");
   static Color appointmentConfirmationColor=HexColor("49505B");
-  static Color writeReviewColor=HexColor("818385");
   static Color scheduleCancelColor=HexColor("FFF7F7");
   static Color deleteAllRedColor=HexColor("F44B4B");
 
@@ -47,6 +45,7 @@ class KColors{
 
 
   static Color whiteColor=HexColor("#FFFFFF");
+  static Color whiteColorWithOpacity=HexColor("#FAFAFF");
   static Color backgroundColor=HexColor("#FAFBFF");
   static Color greyColorWithOpacity = HexColor("#E0E0E0");
   static Color greenColor = HexColor("#00EBAB");
@@ -64,11 +63,13 @@ class KColors{
   static Color errorColor=HexColor("#FF5263");
   static Color whiteThinkColor=HexColor("#E4E2EA");
   static Color dividerColor=HexColor("#EAE9F2");
-  static Color yellowColor=HexColor("#FFFF00");
+  static Color yellowColor =Colors.yellow;
   static Color blueColor=HexColor("#3043E9");
   static Color servicesBorderColor=HexColor("#D6E5EA");
   static Color servicesColor=HexColor("#F2F9FB");
   static Color scheduleDaysColor=HexColor("#E1DAEF");
+  static Color writeReviewColor=HexColor("#818385");
+  static Color rateColor=HexColor("#E9FFFC");
 
 
 

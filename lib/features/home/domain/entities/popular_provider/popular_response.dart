@@ -16,7 +16,7 @@ class PopularResponse extends Equatable {
 }
 
 class PopularData extends Equatable {
-  final List<PopularCategory> categories;
+  final List<PopularProvider> categories;
 
   const PopularData({required this.categories});
 
@@ -25,13 +25,13 @@ class PopularData extends Equatable {
 
 }
 
-class PopularCategory extends Equatable {
+class PopularProvider extends Equatable {
 
   final int id;
   final String title;
   final List<Provider> popular;
 
-  const PopularCategory({
+  const PopularProvider({
     required this.id,
     required this.title,
     required this.popular,

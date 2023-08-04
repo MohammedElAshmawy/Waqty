@@ -53,10 +53,10 @@ class HomeCubit extends Cubit<HomeState> {
       ) : super(InitialState());
 
 
+
   List<category.Category> allCategories =[];
   getCategories() {
     emit(OnGetCategoriesLoadingState());
-
     categoriesUseCase(const NoParameter()).then((value) {
       value.fold((l) {
         emit(OnGetCategoriesErrorState());
@@ -78,7 +78,6 @@ class HomeCubit extends Cubit<HomeState> {
       value.fold((l) {
         emit(OnGetLastAppointmentErrorState());
       }, (r) {
-
           lastAppointmentData=r.appointment;
           emit(OnGetLastAppointmentSuccessState());
 
@@ -88,24 +87,28 @@ class HomeCubit extends Cubit<HomeState> {
     });
   }
 
-  List<PopularCategory> popularCategories =[];
+
+
+  List<PopularProvider> popularProviders =[];
 
   getPopularProviders(){
     emit(OnGetPopularProvidersLoadingState());
     popularProviderUseCase(PopularProviderParameter(
-            latitude: CacheHelper.getDoubleDataFromShared("latitude"),
-            longitude: CacheHelper.getDoubleDataFromShared("longitude")))
+            latitude: CacheHelper.getDoubleDataFromShared(AppStrings.saveLatitudeToShared),
+            longitude: CacheHelper.getDoubleDataFromShared(AppStrings.saveLongitudeToShared)))
         .then((value) {
       value.fold((l) {
         emit(OnGetPopularProvidersErrorState());
       }, (r) {
-        popularCategories=r.data.categories;
+        popularProviders=r.data.categories;
         emit(OnGetPopularProvidersSuccessState());
       });
     }).catchError(((error) {
       emit(OnGetPopularProviderCatchErrorState());
     }));
   }
+
+
 
 
   List<category.Category> allSubCategories =[];
@@ -123,8 +126,6 @@ class HomeCubit extends Cubit<HomeState> {
       emit(OnGetSubCategoriesCatchErrorState());
     });
   }
-
-
 
   List<prov.Provider> allProviders = [];
   getProviders(int id) {
@@ -158,21 +159,21 @@ class HomeCubit extends Cubit<HomeState> {
 
 
 
-
   GlobalKey<FormState> writeReviewGlobalKey = GlobalKey();
   TextEditingController writeReviewController = TextEditingController();
   int recommendedOrNot = 1;
   int rate =0;
 
   changeRecommendedYesOrNot(int value) {
+    emit(OnChangeRecommendedYesOrNotLoadingState());
     recommendedOrNot = value;
     emit(OnChangeRecommendedYesOrNotState());
   }
 
   changeRate(int value) {
     rate = value;
-
   }
+
 
   addReview(int id) {
     emit(OnAddReviewLoadingState());
@@ -192,11 +193,14 @@ class HomeCubit extends Cubit<HomeState> {
     });
   }
 
+
   clearReview(){
     writeReviewController.clear();
     recommendedOrNot = 1;
     rate =0;
   }
+
+
 
   String monthValue = DateTime.now().month.toString();
 
@@ -205,11 +209,7 @@ class HomeCubit extends Cubit<HomeState> {
     emit(OnSelectedDayState());
   }
 
-///
-  ///
-  ///
-  ///
-  ///
+
   List<String> slotsData = [];
   List<Time> timeMorningData=[];
   List<Time> timeAfternoonData=[];
@@ -248,8 +248,6 @@ class HomeCubit extends Cubit<HomeState> {
 
           }
 
-
-
         emit(OnGetProviderTimesSuccessState());
       });
     }).catchError((error){
@@ -260,7 +258,7 @@ class HomeCubit extends Cubit<HomeState> {
 
   String slotsChosenName="";
   choseSlots(String value){
-     timeChosenName="" ;
+     timeChosenName="";
     slotsChosenName=value;
     emit(OnChangeSlotsNameState());
   }
@@ -276,8 +274,8 @@ class HomeCubit extends Cubit<HomeState> {
   int? slotId;
   choseSlotId(int value){
     slotId=value;
-    print(slotId);
   }
+
 
 
   List<ProviderService> appointmentData=[];
@@ -306,6 +304,7 @@ class HomeCubit extends Cubit<HomeState> {
 
   bool bookForAnother=true;
   changeBookForAnother(bool value){
+
     clearAnotherPerson();
     bookForAnother =value;
     emit(OnChangeBookForMeState());
@@ -352,16 +351,7 @@ class HomeCubit extends Cubit<HomeState> {
   }
 
   confirmAppointment() {
-    print(bookForAnother);
-    print(providerDetails.id);
-    print(nameConfirmTextEditingController.text,);
-    print(phoneConfirmTextEditingController.text);
-    print(gender);
-    print(ageConfirmTextEditingController.text);
-    print(appointmentDate);
-    print(timeChosenName);
-    print(slotId);
-    print(appointmentData);
+
     emit(OnAddAppointmentLoadingState());
     addAppointmentUseCase(
       AddAppointmentParameter(

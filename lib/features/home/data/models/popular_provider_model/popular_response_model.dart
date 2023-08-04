@@ -24,24 +24,24 @@ class PopularDataModel extends PopularData {
 
   factory PopularDataModel.fromJson(Map<String, dynamic> json) =>
       PopularDataModel(
-          categories: List<PopularCategoryModel>.from(json["categories"]
-              .map((time) => PopularCategoryModel.fromJson(time))));
+          categories: List<PopularProviderModel>.from(json["categories"]
+              .map((time) => PopularProviderModel.fromJson(time))));
 
   Map<String, dynamic> toJson() => {
         "categories": List<dynamic>.from(
-            categories.map((x) => (x as PopularCategoryModel).toJson())),
+            categories.map((x) => (x as PopularProviderModel).toJson())),
       };
 }
 
-class PopularCategoryModel extends PopularCategory {
-  const PopularCategoryModel({
+class PopularProviderModel extends PopularProvider {
+  const PopularProviderModel({
     required super.id,
     required super.title,
     required super.popular,
   });
 
-  factory PopularCategoryModel.fromJson(Map<String, dynamic> json) =>
-      PopularCategoryModel(
+  factory PopularProviderModel.fromJson(Map<String, dynamic> json) =>
+      PopularProviderModel(
           id: json["id"],
           title: json["title"],
           popular: List<ProviderModel>.from(

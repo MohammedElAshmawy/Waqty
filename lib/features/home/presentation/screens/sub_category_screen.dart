@@ -1,23 +1,27 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:wqty/core/network/network_info.dart';
+import 'package:wqty/core/services/cache_helper.dart';
+import 'package:wqty/core/services/services_locator.dart';
 import 'package:wqty/core/utils/app_colors_white_theme.dart';
 import 'package:wqty/core/utils/app_constant.dart';
 import 'package:wqty/core/utils/app_strings.dart';
+import 'package:wqty/core/utils/assets_manager.dart';
 import 'package:wqty/features/home/presentation/controller/cubit/home_cubit.dart';
 import 'package:wqty/features/home/presentation/controller/state/home_state.dart';
 import 'package:wqty/features/home/presentation/screens/providers_screen.dart';
 import 'package:wqty/features/home/presentation/screens/search_screen.dart';
-import 'package:wqty/core/widgets/error_widget.dart';
 import 'package:wqty/features/home/presentation/widgets/search_by_name.dart';
 import 'package:wqty/features/home/presentation/widgets/sub_category_design.dart';
 
 class SubCategoriesScreen extends StatelessWidget {
-  const SubCategoriesScreen({Key? key}) : super(key: key);
+  final NetworkInfo networkInfo;
+
+  SubCategoriesScreen({super.key}) : networkInfo = getIt();
 
   @override
   Widget build(BuildContext context) {
-
     return Scaffold(
       backgroundColor: KColors.backgroundColor,
       appBar: subCategoryAppBar(context),
@@ -32,12 +36,12 @@ class SubCategoriesScreen extends StatelessWidget {
             majorsText(context, AppStrings.subCategoryMajorText),
             SizedBox(height: 20.h),
             subCategoriesMethod(),
-            Divider(color: Colors.grey.withOpacity(.4)),
+            Divider(color: KColors.dividerColor),
             SizedBox(height: 15.h),
             majorsText(context, AppStrings.subCategoryOtherMajorText),
             SizedBox(height: 10.h),
             const SubCategoryDesign(subCategory: null),
-            Divider(color: Colors.grey.withOpacity(.4)),
+            Divider(color: KColors.dividerColor),
           ],
         ),
       ),
@@ -76,7 +80,11 @@ class SubCategoriesScreen extends StatelessWidget {
     return GestureDetector(
       onTap: () {
         HomeCubit.get(context).clearSearchBar();
-        KConstant.navigateToNextScreen(context, const SearchScreen(isName: false,));
+        KConstant.navigateToNextScreen(
+            context,
+             SearchScreen(
+              isName: false,
+            ));
       },
       child: const SearchByNameOrCategory(
         isSearch: false,
@@ -113,9 +121,22 @@ class SubCategoriesScreen extends StatelessWidget {
               color: KColors.blackColorMediumSize,
             ),
           );
-        } else if (state is OnGetSubCategoriesErrorState || state is OnGetSubCategoriesCatchErrorState) {
-          return  const ErrorShape();
-        }  else {
+        } else if (state is OnGetSubCategoriesErrorState ||
+            state is OnGetSubCategoriesCatchErrorState) {
+          return Center(
+            child: Icon(
+              Icons.network_check_outlined,
+              color: KColors.blackColorMediumSize,
+            ),
+          );
+        } else if (HomeCubit.get(context).allSubCategories.isEmpty) {
+          return Center(
+            child: Icon(
+              Icons.people_alt_outlined,
+              color: KColors.blackColorMediumSize,
+            ),
+          );
+        } else {
           return ListView.separated(
             scrollDirection: Axis.vertical,
             physics: const BouncingScrollPhysics(),
@@ -126,22 +147,41 @@ class SubCategoriesScreen extends StatelessWidget {
             itemBuilder: (context, index) {
               return InkWell(
                 onTap: () async {
-                  // if(MyConnectivity.isOnline()){
-                    HomeCubit.get(context).getProviders(
-                        HomeCubit.get(context).allSubCategories[index].id);
-                    KConstant.navigateToNextScreen(
-                        context,
-                        ProvidersScreen(
-                          majorName: HomeCubit.get(context)
-                              .allSubCategories[index]
-                              .title,
-                        ));
-                  // }else{
-                  //   KConstant.toast(AppStrings.errorToast);
-                  // }
-
+                  if (await networkInfo.isOnline == false &&
+                      CacheHelper.getStringDataFromShared(
+                              AppStrings.saveGetProvidersToShared(
+                                  HomeCubit.get(context)
+                                      .allSubCategories[index]
+                                      .id)) ==
+                          null) {
+                    if (context.mounted) {
+                      KConstant.errorAlertDialog(
+                          context,
+                          ImageAsset.networkErrorImage,
+                          AppStrings.netWorkErrorText,
+                          null);
+                    } else {
+                      return;
+                    }
+                  } else {
+                    if (context.mounted) {
+                      HomeCubit.get(context).getProviders(
+                          HomeCubit.get(context).allSubCategories[index].id);
+                      KConstant.navigateToNextScreen(
+                          context,
+                          ProvidersScreen(
+                            majorName: HomeCubit.get(context)
+                                .allSubCategories[index]
+                                .title,
+                          ));
+                    } else {
+                      return;
+                    }
+                  }
                 },
-                child: SubCategoryDesign(subCategory:HomeCubit.get(context).allSubCategories[index] ,),
+                child: SubCategoryDesign(
+                  subCategory: HomeCubit.get(context).allSubCategories[index],
+                ),
               );
             },
             itemCount: HomeCubit.get(context).allSubCategories.length,

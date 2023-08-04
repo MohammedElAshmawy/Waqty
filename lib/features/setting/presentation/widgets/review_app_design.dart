@@ -75,7 +75,7 @@ class ReviewAppDesign extends StatelessWidget {
 
   Text reviewDaysLeftWidget(BuildContext context) {
     return Text(
-      KConstant.getDaysOrMonthsLeft(review.createdAt.substring(0,review.createdAt.indexOf("T"))),
+      KConstant.getDaysOrMonthsLeft(review.createdAt.substring(0,review.createdAt.indexOf("T")),review.createdAt.substring(review.createdAt.indexOf("T"))),
       style: Theme.of(context).textTheme.headlineMedium!.copyWith(
         fontSize: 10.sp,
         color: KColors.writeReviewColor,

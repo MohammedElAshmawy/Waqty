@@ -171,14 +171,6 @@ class ScheduleDetailsScreen extends StatelessWidget {
     ),
   );
 ///
-  FloatingActionButton callingProviderButtonWidget() {
-    return FloatingActionButton(
-      backgroundColor: KColors.whiteColor,
-      elevation: 10,
-      shape: const CircleBorder(),
-      child: const Icon(Icons.call),
-      onPressed: () {},
-    );
-  }
+
 
 }

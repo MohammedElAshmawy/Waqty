@@ -6,6 +6,7 @@ import 'package:wqty/core/utils/app_colors_white_theme.dart';
 import 'package:wqty/core/utils/app_constant.dart';
 import 'package:wqty/core/utils/app_strings.dart';
 import 'package:wqty/core/utils/assets_manager.dart';
+import 'package:wqty/core/utils/media_query_values.dart';
 import 'package:wqty/features/home/presentation/controller/cubit/home_cubit.dart';
 import 'package:wqty/features/home/presentation/screens/make_appointment_screen.dart';
 import 'package:wqty/features/home/presentation/screens/write_review_screen.dart';
@@ -19,6 +20,7 @@ class ScheduleBody extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+
     return Padding(
       padding: EdgeInsets.only(left: 24.0.w, right: 24.0.w, top: 30.h),
       child: Column(
@@ -53,19 +55,18 @@ class ScheduleBody extends StatelessWidget {
   GestureDetector upcomingWidget(BuildContext context) {
     return GestureDetector(
         onTap: () {
-          if(MyConnectivity.isOnline()){
+          // if(MyConnectivity.isOnline()){
             ScheduleCubit.get(context).changeStateOfAppointment(0);
             ScheduleCubit.get(context).getAllSchedules();
-          }else{
-            KConstant.toast(AppStrings.errorToast);
-          }
+          // }else{
+          //   KConstant.toast(AppStrings.errorToast);
+          // }
 
         },
-        child: BlocConsumer<ScheduleCubit, ScheduleState>(
+        child: BlocBuilder<ScheduleCubit, ScheduleState>(
           buildWhen: (previous, current) {
             return current is OnChangedStateAppointmentState;
           },
-          listener: (context, state) {},
           builder: (context, state) {
             return slotsContainer(context, AppStrings.scheduleUpcoming,
                 ScheduleCubit.get(context).numberOfState == 0);
@@ -76,18 +77,17 @@ class ScheduleBody extends StatelessWidget {
   GestureDetector completedWidget(BuildContext context) {
     return GestureDetector(
         onTap: () {
-          if (MyConnectivity.isOnline()) {
+          // if (MyConnectivity.isOnline()) {
             ScheduleCubit.get(context).changeStateOfAppointment(1);
             ScheduleCubit.get(context).getAllSchedules();
-          } else {
-            KConstant.toast(AppStrings.errorToast);
-          }
+          // } else {
+          //   KConstant.toast(AppStrings.errorToast);
+          // }
         },
-        child: BlocConsumer<ScheduleCubit, ScheduleState>(
+        child: BlocBuilder<ScheduleCubit, ScheduleState>(
           buildWhen: (previous, current) {
             return current is OnChangedStateAppointmentState;
           },
-          listener: (context, state) {},
           builder: (context, state) {
             return slotsContainer(context, AppStrings.scheduleCompleted,
                 ScheduleCubit.get(context).numberOfState == 1);
@@ -98,19 +98,18 @@ class ScheduleBody extends StatelessWidget {
   GestureDetector canceledWidget(BuildContext context) {
     return GestureDetector(
         onTap: () {
-          if (MyConnectivity.isOnline()) {
+          // if (MyConnectivity.isOnline()) {
             ScheduleCubit.get(context).changeStateOfAppointment(2);
             ScheduleCubit.get(context).getAllSchedules();
-          } else {
-            KConstant.toast(AppStrings.errorToast);
-          }
+          // } else {
+          //   KConstant.toast(AppStrings.errorToast);
+          // }
 
         },
-        child: BlocConsumer<ScheduleCubit, ScheduleState>(
+        child: BlocBuilder<ScheduleCubit, ScheduleState>(
           buildWhen: (previous, current) {
             return current is OnChangedStateAppointmentState;
           },
-          listener: (context, state) {},
           builder: (context, state) {
             return slotsContainer(context, AppStrings.scheduleCanceled,
                 ScheduleCubit.get(context).numberOfState == 2);
@@ -123,26 +122,30 @@ class ScheduleBody extends StatelessWidget {
       padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 10.h),
       decoration: BoxDecoration(
         color:
-            isSelected ? KColors.blackColorMediumSize : KColors.whiteColor,
+            isSelected ? KColors.blackColorMediumSize : KColors.whiteColorWithOpacity,
         borderRadius: BorderRadius.circular(10.r),
       ),
       child: Center(
           child: Text(text,
               style: Theme.of(context).textTheme.displayMedium!.copyWith(
                     fontSize: 14.sp,
-                    color: isSelected ? KColors.whiteColor : KColors.blackColor,
+                    color: isSelected ? KColors.whiteColor : KColors.blackColorMediumSize,
                   ))),
     );
   }
 
+
+
+
+
+  ///
   Widget scheduleDataWidget(BuildContext context) {
-    return BlocConsumer<ScheduleCubit, ScheduleState>(
+    return BlocBuilder<ScheduleCubit, ScheduleState>(
       buildWhen: (previous, current) {
         return current is OnGetAllSchedulesLoadingState ||
             current is OnGetAllSchedulesErrorState ||
             current is OnGetAllSchedulesSuccessState;
       },
-      listener: (context, state) {},
       builder: (context, state) {
         List<Schedule> items = ScheduleCubit.get(context).numberOfState == 0
             ? ScheduleCubit.get(context).upcomingSchedules
@@ -216,9 +219,9 @@ class ScheduleBody extends StatelessWidget {
         RichText(
           text: TextSpan(
             style: Theme.of(context).textTheme.displayMedium!.copyWith(
-                  fontSize: MediaQuery.of(context).size.height > 280
+                  fontSize: MediaQueryValues(context).height > 280
                       ? 12.sp
-                      : MediaQuery.of(context).size.height > 260
+                      : MediaQueryValues(context).height > 260
                           ? 5.sp
                           : 3.sp,
                   height: 1.4.h,
@@ -450,11 +453,10 @@ class ScheduleBody extends StatelessWidget {
   }
 
   Widget rowOfCanceledAndRescheduleWidget(context, Schedule item) {
-    return BlocConsumer<ScheduleCubit, ScheduleState>(
+    return BlocBuilder<ScheduleCubit, ScheduleState>(
       buildWhen: (previous, current) {
         return current is OnChangedStateAppointmentState;
       },
-      listener: (context, state) {},
       builder: (context, state) {
         return ScheduleCubit.get(context).numberOfState == 0
             ? Row(
@@ -506,7 +508,7 @@ class ScheduleBody extends StatelessWidget {
             if (isCanceled == null || (numOfState == 2 && isCanceled)) {
               HomeCubit.get(context).clearReview();
               await HomeCubit.get(context).getProviderDetails(item.provider.id);
-              KConstant.navigateToNextScreen(context, const WriteReviewScreen());
+              KConstant.navigateToNextScreen(context,  WriteReviewScreen());
             } else if (numOfState == 0 && isCanceled) {
               ScheduleCubit.get(context).cancelSchedule(item.appointment.id);
             } else if (numOfState == 0 && !isCanceled) {
