@@ -22,6 +22,8 @@ class ImageAsset {
 
 
 
+///nearby
+  static const  nearByImage  ="assets/images/location.png";
 
 
 

@@ -12,6 +12,7 @@ import 'package:wqty/features/home/presentation/controller/cubit/home_cubit.dart
 import 'package:wqty/features/home/presentation/controller/state/home_state.dart';
 import 'package:wqty/features/home/presentation/screens/providers_screen.dart';
 import 'package:wqty/features/home/presentation/screens/search_screen.dart';
+import 'package:wqty/features/home/presentation/widgets/empty_app_bar.dart';
 import 'package:wqty/features/home/presentation/widgets/search_by_name.dart';
 import 'package:wqty/features/home/presentation/widgets/sub_category_design.dart';
 
@@ -24,7 +25,16 @@ class SubCategoriesScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: KColors.backgroundColor,
-      appBar: subCategoryAppBar(context),
+      appBar: EmptyAppBar(
+        child: Text(
+          AppStrings.subCategoryTitle,
+          style: Theme.of(context).textTheme.displayMedium!.copyWith(
+                fontSize: 20.sp,
+                color: KColors.blackColorMediumSize,
+              ),
+          // style: TextStyle(color: Colors.black),
+        ),
+      ),
       body: SingleChildScrollView(
         padding: EdgeInsets.symmetric(horizontal: 24.0.w),
         child: Column(
@@ -48,34 +58,6 @@ class SubCategoriesScreen extends StatelessWidget {
     );
   }
 
-  AppBar subCategoryAppBar(BuildContext context) {
-    return AppBar(
-      backgroundColor: KColors.backgroundColor,
-      surfaceTintColor: KColors.backgroundColor,
-      shadowColor: KColors.backgroundColor,
-      elevation: 0,
-      leading: IconButton(
-        icon: Icon(
-          Icons.arrow_back,
-          size: 24.r,
-          color: KColors.blackColor,
-        ),
-        onPressed: () {
-          Navigator.of(context).pop(context);
-        },
-      ),
-      title: Text(
-        AppStrings.subCategoryTitle,
-        style: Theme.of(context).textTheme.displayMedium!.copyWith(
-              fontSize: 20.sp,
-              color: KColors.blackColorMediumSize,
-            ),
-        // style: TextStyle(color: Colors.black),
-      ),
-      centerTitle: false,
-    );
-  }
-
   Widget buildSearchWidget(context) {
     return GestureDetector(
       onTap: () {
@@ -86,7 +68,7 @@ class SubCategoriesScreen extends StatelessWidget {
               isName: false,
             ));
       },
-      child: const SearchByNameOrCategory(
+      child: SearchByNameOrCategory(
         isSearch: false,
       ),
     );

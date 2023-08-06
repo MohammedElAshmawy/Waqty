@@ -17,7 +17,7 @@ import 'package:wqty/core/exceptions/exceptions.dart';
 import 'package:wqty/core/exceptions/failure.dart';
 
 class AuthenticationRepository extends BaseAuthenticationRepository {
-  BaseAuthenticationDataSource baseAuthenticationDataSource;
+ final BaseAuthenticationDataSource baseAuthenticationDataSource;
 
   AuthenticationRepository(this.baseAuthenticationDataSource);
 

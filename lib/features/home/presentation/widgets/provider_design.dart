@@ -226,7 +226,7 @@ class ProviderDesign extends StatelessWidget {
     return Container(
       padding: EdgeInsets.symmetric(vertical: 8.h, horizontal: 10.w),
       decoration: BoxDecoration(
-        color: KColors.popularTimeColor,
+        color: KColors.whiteColorWithOpacity,
         borderRadius: BorderRadius.circular(12.r),
       ),
       child: Row(

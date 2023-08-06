@@ -28,7 +28,7 @@ class MakeAppointmentScreen extends StatelessWidget {
     ToastContext().init(context);
     return Scaffold(
       backgroundColor: KColors.backgroundColor,
-      appBar: const EmptyAppBar(title: null,),
+      appBar: const EmptyAppBar(child: null,),
       body: Padding(
         padding: EdgeInsets.symmetric(horizontal: 24.w),
         child: Stack(

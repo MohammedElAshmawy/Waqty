@@ -8,7 +8,7 @@ import 'package:wqty/features/nearby/domain/repository/base_nearby_repository.da
 import 'package:wqty/features/nearby/domain/use_cases/search_Location_use_case.dart';
 
 class NearbyRepository extends BaseNearbyRepository {
-  BaseNearbyDataSource baseNearbyDataSource;
+  final BaseNearbyDataSource baseNearbyDataSource;
 
   NearbyRepository(this.baseNearbyDataSource);
 

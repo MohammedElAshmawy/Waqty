@@ -12,4 +12,9 @@ class ScheduleModel extends Schedule {
         provider: ProviderModel.fromJson(json["provider"]),
         appointment: AppointmentModel.fromJson(json["appointment"]),
       );
+
+  Map<String, dynamic> toJson() => {
+        "provider": (provider as ProviderModel).toJson(),
+        "appointment": (appointment as AppointmentModel).toJson(),
+      };
 }

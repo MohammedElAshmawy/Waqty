@@ -1,6 +1,8 @@
 import 'dart:convert';
 import 'package:dartz/dartz.dart';
 import 'package:http/http.dart' as http;
+import 'package:wqty/core/api/api_consumer.dart';
+import 'package:wqty/core/api/end_points.dart';
 import 'package:wqty/core/errors_and_success_response/errors_model/email_error.dart';
 import 'package:wqty/core/errors_and_success_response/errors_model/message_error.dart';
 import 'package:wqty/core/errors_and_success_response/errors_model/old_password_error.dart';
@@ -8,6 +10,7 @@ import 'package:wqty/core/exceptions/exceptions.dart';
 import 'package:wqty/core/exceptions/failure.dart';
 
 import 'package:wqty/core/utils/api_constant.dart';
+import 'package:wqty/core/utils/app_strings.dart';
 import 'package:wqty/features/setting/data/models/account_information_model/account_information_response_model.dart';
 import 'package:wqty/features/setting/data/models/feedback_model/feedback_request_model.dart';
 import 'package:wqty/features/setting/data/models/feedback_model/feedback_response_model.dart';
@@ -28,14 +31,15 @@ abstract class BaseSettingRemoteDataSource{
 }
 
 class SettingRemoteDataSource implements BaseSettingRemoteDataSource{
+  ApiConsumer apiConsumer;
+  SettingRemoteDataSource({required this.apiConsumer});
   @override
   Future<Either<Failure, AccountInformationResponseModel>> getUserData() async {
-    final url = KApiConstant.settingGetUserDataUrl();
-    final response = await http.get(
-      Uri.parse(url),
-      headers: {
-        "Content-Type": "application/json",
-        "Authorization": "Bearer ${KApiConstant.userToken}",
+    final response = await apiConsumer.get(
+      EndPoints.settingGetUserDataUrl,
+      {
+        AppStrings.appAuthorization:
+        "${AppStrings.appBearer} ${KApiConstant.userToken}",
       },
     );
     if (response.statusCode == 200) {
@@ -53,14 +57,13 @@ class SettingRemoteDataSource implements BaseSettingRemoteDataSource{
   ///
   @override
   Future<Either<Failure, AllReviewsResponseModel>> getReviewData()async {
-    final url=KApiConstant.settingGetReviewsUrl();
-    final response= await http.get(Uri.parse(url),
-      headers: {
-        "Content-Type": "application/json",
-        "Authorization": "Bearer ${KApiConstant.userToken}",
+    final response = await apiConsumer.get(
+      EndPoints.settingGetReviewsUrl,
+      {
+        AppStrings.appAuthorization:
+        "${AppStrings.appBearer} ${KApiConstant.userToken}",
       },
     );
-
     if(response.statusCode==200){
       return Right(AllReviewsResponseModel.fromJson(json.decode(response.body)));
     }else {

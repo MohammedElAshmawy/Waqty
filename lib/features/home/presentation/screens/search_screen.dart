@@ -14,6 +14,7 @@ import 'package:wqty/features/home/domain/entities/provider.dart';
 import 'package:wqty/features/home/presentation/controller/cubit/home_cubit.dart';
 import 'package:wqty/features/home/presentation/controller/state/home_state.dart';
 import 'package:wqty/features/home/presentation/screens/providers_screen.dart';
+import 'package:wqty/features/home/presentation/widgets/empty_app_bar.dart';
 import 'package:wqty/features/home/presentation/widgets/provider_design.dart';
 import 'package:wqty/features/home/presentation/widgets/search_by_name.dart';
 import 'package:wqty/features/home/presentation/widgets/sub_category_design.dart';
@@ -29,28 +30,15 @@ class SearchScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: KColors.backgroundColor,
-      appBar: AppBar(
-        backgroundColor: KColors.backgroundColor,
-        surfaceTintColor: KColors.backgroundColor,
-        shadowColor: KColors.backgroundColor,
-        leading: IconButton(
-          icon: Icon(
-            Icons.arrow_back_ios_new_rounded,
-            size: 18.r,
-            color: Colors.black,
-          ),
-          onPressed: () {
-            Navigator.of(context).pop();
-          },
-        ),
-        title: Text(
+      appBar: EmptyAppBar(
+        isSearch: true,
+        child: Text(
           AppStrings.homeSearch,
           style: Theme.of(context).textTheme.displayMedium!.copyWith(
                 fontSize: 16.sp,
                 color: KColors.blackColorMediumSize,
               ),
         ),
-        centerTitle: true,
       ),
       body: Padding(
         padding: EdgeInsets.symmetric(horizontal: 24.w),
@@ -62,23 +50,7 @@ class SearchScreen extends StatelessWidget {
                 globalKey: HomeCubit.get(context).searchGlobalKey,
                 isSearch: true,
                 onSubmitted: (String? value)async {
-                  if (await networkInfo.isOnline) {
-                    if(context.mounted){
-                      HomeCubit.get(context).search();
-                    }else{
-                      return;
-                    }
-                  } else {
-                    if (context.mounted) {
-                      KConstant.errorAlertDialog(
-                          context,
-                          ImageAsset.networkErrorImage,
-                          AppStrings.netWorkErrorText,
-                          null);
-                    } else {
-                      return;
-                    }
-                  }
+                  HomeCubit.get(context).search();
                 }),
             SizedBox(height: 30.h),
             Expanded(child: providerSearchedWidget())

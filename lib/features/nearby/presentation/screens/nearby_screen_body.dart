@@ -5,6 +5,8 @@ import 'package:wqty/core/services/check_network.dart';
 import 'package:wqty/core/utils/app_colors_white_theme.dart';
 import 'package:wqty/core/utils/app_constant.dart';
 import 'package:wqty/core/utils/app_strings.dart';
+import 'package:wqty/core/utils/assets_manager.dart';
+import 'package:wqty/core/utils/media_query_values.dart';
 import 'package:wqty/features/nearby/presentation/controller/cubit/nearby_cubit.dart';
 import 'package:wqty/features/nearby/presentation/controller/state/nearby_state.dart';
 import 'package:wqty/features/nearby/presentation/screens/no_location_found.dart';
@@ -19,18 +21,18 @@ class NearbyScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      height: MediaQuery.of(context).size.height -
-          MediaQuery.of(context).padding.top -
+      height: MediaQueryValues(context).height -
+          MediaQueryValues(context).topPadding -
           kToolbarHeight -
           AppBar().preferredSize.height -
-          MediaQuery.of(context).padding.bottom,
+          MediaQueryValues(context).bottomPadding,
       padding: EdgeInsets.symmetric(
         horizontal: 24.w,
         vertical: 8.h,
       ),
       decoration: const BoxDecoration(
         image: DecorationImage(
-          image: AssetImage(AppStrings.nearByImage),
+          image: AssetImage(ImageAsset.nearByImage),
           fit: BoxFit.cover,
         ),
       ),
@@ -38,7 +40,7 @@ class NearbyScreen extends StatelessWidget {
         child: Column(
           children: [
             searchLocation(context),
-            SizedBox(height: MediaQuery.of(context).size.height*.42,),
+            SizedBox(height: MediaQueryValues(context).height*.42,),
             providersSearched(context),
             SizedBox(height: 200.h,),
 
@@ -50,6 +52,7 @@ class NearbyScreen extends StatelessWidget {
 
   Widget providersSearched(context) {
     return BlocConsumer<NearbyCubit, NearbyState>(
+      ///
       buildWhen: (previous, current) =>
           current is OnSearchLocationLoadingState ||
           (previous is OnSearchLocationLoadingState &&
@@ -107,9 +110,8 @@ class NearbyScreen extends StatelessWidget {
   }
 
   Widget searchLocation(BuildContext context) {
-    return BlocConsumer<NearbyCubit, NearbyState>(
+    return BlocBuilder<NearbyCubit, NearbyState>(
       buildWhen: (previous, current) => current is OnSearchLocationLoadingState,
-      listener: (context, state) {},
       builder: (context, state) {
         return SearchByLocation(
             textController: NearbyCubit.get(context).searchTextController,

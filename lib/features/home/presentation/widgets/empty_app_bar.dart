@@ -3,43 +3,33 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:wqty/core/utils/app_colors_white_theme.dart';
 
 class EmptyAppBar extends StatelessWidget implements PreferredSizeWidget {
-  final double height;
-  final String? title;
+  final Widget? child;
+final bool? isSearch;
   const EmptyAppBar({
+    required this.child,
+     this.isSearch,
     Key? key,
-    required this.title,
-    this.height = kToolbarHeight,
   }) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
     return AppBar(
-      backgroundColor: KColors.backgroundColor,
-      surfaceTintColor: KColors.backgroundColor,
-      shadowColor: KColors.backgroundColor,
-      elevation: 0,
       leading: IconButton(
         icon: Icon(
           Icons.arrow_back_ios_new_rounded,
           size: 18.r,
-          color: KColors.blackColor,
+          color: KColors.backButtonColor,
         ),
         onPressed: () {
           Navigator.of(context).pop(context);
         },
       ),
-      title: title==null ?null:Text(
-        title!,
-        style: Theme.of(context).textTheme.headlineLarge!.copyWith(
-          fontSize: 20.sp,
-          color: KColors.blackColorMediumSize,
-        ),
-      ),
-      centerTitle: false,
+      title: child,
+      centerTitle: isSearch != null ?true:false,
     );
   }
 
   @override
-  Size get preferredSize => Size.fromHeight(height);
+  Size get preferredSize =>const  Size.fromHeight(kToolbarHeight);
 }
 

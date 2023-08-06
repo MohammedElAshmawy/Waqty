@@ -33,8 +33,7 @@ class SubCategoryDesign extends StatelessWidget {
                 )
               : SvgPicture.asset(
             ImageAsset.subCategoryComingSoonImage,
-                  color: KColors.blackColorMediumSize,
-          width: 30.r,
+            width: 30.r,
           ),
           SizedBox(width: 10.w),
           Text(

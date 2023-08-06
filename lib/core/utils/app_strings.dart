@@ -67,7 +67,6 @@ class AppStrings {
 
 
   static const  bottomNavigationHome="Home" ;
-  static const  bottomNavigationSchedule="Schedule" ;
   static const  bottomNavigationNearby="Nearby Places" ;
   static const  bottomNavigationSettings="Settings" ;
 
@@ -75,7 +74,6 @@ class AppStrings {
 
 
   static const  subCategoryTitle="Search for a Doctor" ;
-  static const  subCategoryOtherMajorText="Other Majors" ;
 
   static const  providersDateAndTimeText="Date & Time" ;
   static const  providerWaitingMin="min" ;
@@ -93,19 +91,11 @@ class AppStrings {
 
   ///schedule
 
-  static const  scheduleButtonCancel= "Cancel";
-  static const  scheduleButtonReschedule= "Reschedule";
-  static const  scheduleButtonWriteReview= "Write a Review";
-  static const  scheduleButtonRebook= "Re-book";
 
 
 
-  static const  scheduleDetailsDate= "Date";
-  static const  scheduleDetailsSlots= "Slots";
-  static const  scheduleDetailsTime= "Time";
-  static const  scheduleDetailsTurn= "Your turn";
-  static const  scheduleDetailsCurrentAppointment= "Current appointment";
-  static const  scheduleDetailsWaitingTime= "Your approximate waiting time is";
+
+
 
 
 
@@ -115,7 +105,6 @@ class AppStrings {
 
 
   ///nearby
-  static const  nearByImage  ="assets/images/location.png";
 
 
 ///
@@ -237,6 +226,7 @@ class AppStrings {
 
 
   static const  subCategoryMajorText="Most Chosen Majors" ;
+  static const  subCategoryOtherMajorText="Other Majors" ;
   static const  subCategoryComingSoonText="Coming Soon" ;
 
 
@@ -308,16 +298,29 @@ class AppStrings {
 
 
   ///schedule
+  static const  bottomNavigationSchedule="Schedule" ;
   static const  scheduleUpcoming= "Upcoming";
   static const  scheduleCompleted= "Completed";
   static const  scheduleCanceled= "Canceled";
-
   static const  noScheduleReady= "Ready\t";
   static const  noScheduleToBook= "to book?\n\tNo\t";
   static const  noScheduleAppointment= "\tappointments yet.\n";
   static const  noScheduleStart = "Start\t";
   static const  noScheduleMakeNew = "scheduling and make the most of your time!";
+  static const  scheduleButtonCancel= "Cancel";
+  static const  scheduleButtonReschedule= "Reschedule";
+  static const  scheduleButtonWriteReview= "Write a Review";
+  static const  scheduleButtonRebook= "Re-book";
 
+
+
+
+  static const  scheduleDetailsDate= "Date";
+  static const  scheduleDetailsSlots= "Slots";
+  static const  scheduleDetailsTime= "Time";
+  static const  scheduleDetailsTurn= "Your turn";
+  static const  scheduleDetailsCurrentAppointment= "Current appointment";
+  static const  scheduleDetailsWaitingTime= "Your approximate waiting time is";
 
 
 
@@ -404,6 +407,8 @@ class AppStrings {
   static saveSubCategoriesToShared(int id) => "SUB_CATEGORIES_$id";
   static saveGetProvidersToShared(int id) => "GET_PROVIDERS_$id";
   static saveGetProviderDetailsToShared(int id) => "PROVIDER_DETAILS_$id";
+  static const saveGetAllScheduleToShared = "GET_ALL_SCHEDULE";
+  static saveGetScheduleDetailsToShared(int id) => "SCHEDULE_DETAILS_$id";
 
 
 

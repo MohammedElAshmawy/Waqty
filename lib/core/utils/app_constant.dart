@@ -146,7 +146,7 @@ class KConstant {
   ];
   static List bottomNavBarBodyList = [
     HomeBodyScreen(),
-    const ScheduleBody(),
+    ScheduleBody(),
     const  NearbyScreen(),
     const SettingBodyScreen(),
   ];

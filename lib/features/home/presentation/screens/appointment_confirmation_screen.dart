@@ -27,7 +27,15 @@ class AppointmentConfirmation extends StatelessWidget {
     ToastContext().init(context);
     return Scaffold(
       backgroundColor: KColors.backgroundColor,
-      appBar: const EmptyAppBar(title: AppStrings.confirmAppointmentConfirmation,),
+      appBar: EmptyAppBar(
+        child: Text(
+          AppStrings.confirmAppointmentConfirmation,
+          style: Theme.of(context).textTheme.headlineLarge!.copyWith(
+                fontSize: 20.sp,
+                color: KColors.blackColorMediumSize,
+              ),
+        ),
+      ),
       body: Padding(
         padding: EdgeInsets.symmetric(horizontal: 26.w),
         child: Stack(

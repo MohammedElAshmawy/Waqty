@@ -4,7 +4,6 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:wqty/core/utils/app_colors_white_theme.dart';
 import 'package:wqty/core/utils/app_constant.dart';
 import 'package:wqty/core/utils/app_strings.dart';
-import 'package:wqty/core/widgets/error_widget.dart';
 import 'package:wqty/features/schedule/presentation/controller/cubit/schedule_cubit.dart';
 import 'package:wqty/features/schedule/presentation/controller/state/schedule_state.dart';
 
@@ -15,59 +14,65 @@ class ScheduleDetailsScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: KColors.backgroundColor,
-      body: BlocConsumer<ScheduleCubit, ScheduleState>(
+      body: BlocBuilder<ScheduleCubit, ScheduleState>(
         buildWhen:(previous, current){
           return current is OnGetScheduleDetailsLoadingState ||
               current is OnGetScheduleDetailsErrorState ||
               current is OnGetScheduleDetailsSuccessState||
               current is OnGetScheduleDetailsCatchErrorState;
         } ,
-        listener: (context, state) {},
         builder: (context, state) {
-          return state is OnGetScheduleDetailsLoadingState?
-          Center(
+          if(state is OnGetScheduleDetailsLoadingState){
+            return Center(
               child: CircularProgressIndicator(
-                color: KColors.blackColor,
-              ))
-              : (state is OnGetScheduleDetailsCatchErrorState ||
-                      state is OnGetScheduleDetailsErrorState)
-                  ? const ErrorShape()
-              :
-          CustomScrollView(
-              slivers: [
-            SliverAppBar(
-              backgroundColor: KColors.backgroundColor,
-              surfaceTintColor: KColors.backgroundColor,
-              shadowColor: KColors.backgroundColor,
-              elevation: 0,
-              pinned: true,
-              leading: IconButton(
-                icon: Icon(
-                  Icons.arrow_back_ios_new_rounded,
-                  color: Colors.black,
-                  size:15.w,
-                ),
-                onPressed: () {
-                  Navigator.of(context).pop();
-                },
+                color: KColors.blackColorMediumSize,
               ),
-              expandedHeight: 300.h,
-              flexibleSpace: FlexibleSpaceBar(
-                background: Image.network(
-                  ScheduleCubit.get(context).scheduleDetails.provider.image!,
-                  fit: BoxFit.fill,
-                ),
+            );
+          }else if(state is OnGetScheduleDetailsCatchErrorState ||
+              state is OnGetScheduleDetailsErrorState){
+            return Center(
+              child: Icon(
+                Icons.network_check_outlined,
+                color: KColors.blackColorMediumSize,
               ),
-            ),
-            SliverList(
-              delegate: SliverChildBuilderDelegate(
-                (BuildContext context, index) {
-                  return scheduleDetailsWidget(context);
-                },
-                childCount: 1,
-              ),
-            )
-          ]);
+            );
+          }else{
+            return CustomScrollView(
+                slivers: [
+                  SliverAppBar(
+                    backgroundColor: KColors.backgroundColor,
+                    surfaceTintColor: KColors.backgroundColor,
+                    shadowColor: KColors.backgroundColor,
+                    elevation: 0,
+                    pinned: true,
+                    leading: IconButton(
+                      icon: Icon(
+                        Icons.arrow_back_ios_new_rounded,
+                        color: Colors.black,
+                        size:15.w,
+                      ),
+                      onPressed: () {
+                        Navigator.of(context).pop();
+                      },
+                    ),
+                    expandedHeight: 300.h,
+                    flexibleSpace: FlexibleSpaceBar(
+                      background: Image.network(
+                        ScheduleCubit.get(context).scheduleDetails.provider.image!,
+                        fit: BoxFit.fill,
+                      ),
+                    ),
+                  ),
+                  SliverList(
+                    delegate: SliverChildBuilderDelegate(
+                          (BuildContext context, index) {
+                        return scheduleDetailsWidget(context);
+                      },
+                      childCount: 1,
+                    ),
+                  )
+                ]);
+          }
         },
       ),
     );
@@ -75,7 +80,7 @@ class ScheduleDetailsScreen extends StatelessWidget {
 
   Padding scheduleDetailsWidget(BuildContext context) {
     return Padding(
-      padding: EdgeInsets.symmetric(horizontal: 24.w,vertical: 30.h),
+      padding: EdgeInsets.symmetric(horizontal: 24.w,vertical: 25.h),
       child: Column(
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
@@ -93,7 +98,7 @@ class ScheduleDetailsScreen extends StatelessWidget {
         dividerWidget(),
         rowOfDataWidget(context, AppStrings.scheduleDetailsCurrentAppointment, ScheduleCubit.get(context).scheduleDetails.appointment.current.toString()),
         dividerWidget(),
-        SizedBox(height: 30.h),
+        SizedBox(height: 20.h),
         waitingTimeTextWidget(context),
         SizedBox(height:15.h),
         waitingTimeWidget(context),
@@ -116,42 +121,45 @@ class ScheduleDetailsScreen extends StatelessWidget {
         ScheduleCubit.get(context).scheduleDetails.provider.specialist,
       style: Theme.of(context).textTheme.headlineMedium!.copyWith(
             fontSize: 16.sp,
-            color: KColors.greyColorWithNotOpacityThink,
+            color: KColors.resentInColor,
           ),
     );
   }
 
-  Row rowOfDataWidget(BuildContext context,String title,String data) {
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-      children: [
-        Flexible(
-          flex: 2,
-          child: Text(
-              title,
-            style: Theme.of(context).textTheme.displayMedium!.copyWith(
-                  fontSize: 18.sp,
-                  color: KColors.blackColorMediumSize,
+  Widget rowOfDataWidget(BuildContext context,String title,String data) {
+    return Padding(
+      padding:  EdgeInsets.symmetric(vertical: 10.h),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [
+          Flexible(
+            flex: 2,
+            child: Text(
+                title,
+              style: Theme.of(context).textTheme.displayMedium!.copyWith(
+                    fontSize: 18.sp,
+                    color: KColors.blackColorMediumSize,
+              ),
             ),
           ),
-        ),
-        Flexible(
-          child: Text(
-            data,
-            textAlign: TextAlign.end,
-            style: Theme.of(context).textTheme.headlineMedium!.copyWith(
-              fontSize: 16.sp,
-              color: KColors.greyColorWithNotOpacityThink,
+          Flexible(
+            child: Text(
+              data,
+              textAlign: TextAlign.end,
+              style: Theme.of(context).textTheme.headlineMedium!.copyWith(
+                fontSize: 16.sp,
+                color: KColors.resentInColor,
+              ),
             ),
           ),
-        ),
-      ],
+        ],
+      ),
     );
   }
 
   Divider dividerWidget() {
     return Divider(
-      color: Colors.grey.withOpacity(.4.r),
+      color: KColors.greyOfWhite,
     );
   }
 
@@ -159,7 +167,7 @@ class ScheduleDetailsScreen extends StatelessWidget {
         AppStrings.scheduleDetailsWaitingTime,
         style: Theme.of(context).textTheme.headlineMedium!.copyWith(
               fontSize: 16.sp,
-              color: KColors.greyColorWithNotOpacityThink,
+              color: KColors.resentInColor,
             ),
       );
 
@@ -170,7 +178,4 @@ class ScheduleDetailsScreen extends StatelessWidget {
               color: KColors.blackColorMediumSize,
     ),
   );
-///
-
-
 }

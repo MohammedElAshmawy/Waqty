@@ -12,6 +12,7 @@ import 'package:wqty/features/home/domain/entities/provider.dart';
 import 'package:wqty/features/home/presentation/controller/cubit/home_cubit.dart';
 import 'package:wqty/features/home/presentation/controller/state/home_state.dart';
 import 'package:wqty/features/home/presentation/screens/search_screen.dart';
+import 'package:wqty/features/home/presentation/widgets/empty_app_bar.dart';
 import 'package:wqty/features/home/presentation/widgets/provider_design.dart';
 import 'package:wqty/features/home/presentation/widgets/search_by_name.dart';
 
@@ -26,7 +27,51 @@ class ProvidersScreen extends StatelessWidget {
 
     return Scaffold(
       backgroundColor: KColors.backgroundColor,
-      appBar:providersAppBar(context),
+      appBar: EmptyAppBar(
+        child: MediaQuery.of(context).size.width < 250
+            ? SizedBox(
+                width: 200.w,
+                child: FittedBox(
+                  child: Row(
+                    children: [
+                      Image.asset(
+                        ImageAsset.homePopularImage,
+                      ),
+                      SizedBox(
+                        width: 8.w,
+                      ),
+                      Text(
+                        "${AppStrings.homePopularText} $majorName",
+                        style:
+                            Theme.of(context).textTheme.displayMedium!.copyWith(
+                                  fontSize: 20.sp,
+                                  color: KColors.blackColorMediumSize,
+                                ),
+                        // style: TextStyle(color: Colors.black),
+                      ),
+                    ],
+                  ),
+                ),
+              )
+            : Row(
+                children: [
+                  SvgPicture.asset(
+                    ImageAsset.homePopularImage,
+                  ),
+                  SizedBox(
+                    width: 8.w,
+                  ),
+                  Text(
+                    "${AppStrings.homePopularText} $majorName",
+                    style: Theme.of(context).textTheme.displayMedium!.copyWith(
+                          fontSize: 20.sp,
+                          color: KColors.blackColorMediumSize,
+                        ),
+                    // style: TextStyle(color: Colors.black),
+                  ),
+                ],
+              ),
+      ),
       body: Padding(
         padding: EdgeInsets.symmetric(horizontal: 24.w),
         child: Column(
@@ -42,76 +87,13 @@ class ProvidersScreen extends StatelessWidget {
     );
   }
 
-  AppBar providersAppBar(BuildContext context) {
-    return AppBar(
-      backgroundColor: KColors.backgroundColor,
-      surfaceTintColor: KColors.backgroundColor,
-      shadowColor: KColors.backgroundColor,
-      elevation: 0,
-      leading: IconButton(
-        icon: Icon(
-          Icons.arrow_back_ios_new_rounded,
-          size: 18.r,
-          color: KColors.blackColor,
-        ),
-        onPressed: () {
-          Navigator.of(context).pop(context);
-        },
-      ),
-      title: MediaQuery.of(context).size.width < 250
-          ? SizedBox(
-              width: 200.w,
-              child: FittedBox(
-                child: Row(
-                  children: [
-                    Image.asset(
-                      ImageAsset.homePopularImage,
-                    ),
-                    SizedBox(
-                      width: 8.w,
-                    ),
-                    Text(
-                      "${AppStrings.homePopularText} $majorName",
-                      style:
-                          Theme.of(context).textTheme.displayMedium!.copyWith(
-                                fontSize: 20.sp,
-                                color: KColors.blackColorMediumSize,
-                              ),
-                      // style: TextStyle(color: Colors.black),
-                    ),
-                  ],
-                ),
-              ),
-            )
-          : Row(
-              children: [
-                SvgPicture.asset(
-                  ImageAsset.homePopularImage,
-                ),
-                SizedBox(
-                  width: 8.w,
-                ),
-                Text(
-                  "${AppStrings.homePopularText} $majorName",
-                  style: Theme.of(context).textTheme.displayMedium!.copyWith(
-                        fontSize: 20.sp,
-                        color: KColors.blackColorMediumSize,
-                      ),
-                  // style: TextStyle(color: Colors.black),
-                ),
-              ],
-            ),
-      centerTitle: false,
-    );
-  }
-
   Widget buildSearchWidget(context) {
     return GestureDetector(
       onTap: () {
         HomeCubit.get(context).clearSearchBar();
         KConstant.navigateToNextScreen(context,  SearchScreen(isName:true));
       },
-      child: const SearchByNameOrCategory(
+      child:  SearchByNameOrCategory(
         isSearch: false,
       ),
     );

@@ -24,8 +24,22 @@ class EndPoints {
 
 
   ///schedule
+  static String schedulesUrl = "api/schedule";
+  static String scheduleDetailsUrl(int id)=> "api/schedule/details/$id";
+  static String scheduleCancelUrl = "api/schedule/cancel";
 
 
+  ///nearby
+  static String searchLocationUrl(String place)=>"api/search/location/$place";
+
+
+  /// setting
+
+  static String settingGetUserDataUrl = "api/setting/get/data";
+  static String settingUpdateDataUrl = "api/setting/update/profile";
+  static String settingUpdatePasswordDataUrl = "api/setting/update/password";
+  static String settingGiveFeedbackUrl = "api/feedback/our/add";
+  static String settingGetReviewsUrl = "api/feedback/our/get/all";
 
 
 

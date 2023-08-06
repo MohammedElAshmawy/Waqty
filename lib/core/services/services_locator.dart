@@ -39,6 +39,7 @@ import 'package:wqty/features/nearby/domain/repository/base_nearby_repository.da
 import 'package:wqty/features/nearby/domain/use_cases/search_Location_use_case.dart';
 import 'package:wqty/features/nearby/presentation/controller/cubit/nearby_cubit.dart';
 import 'package:wqty/features/schedule/data/data_source/schedule_data_source.dart';
+import 'package:wqty/features/schedule/data/data_source/schedule_local_data_source.dart';
 import 'package:wqty/features/schedule/data/repository/schedule_repository.dart';
 import 'package:wqty/features/schedule/domain/repository/base_schedule_repository.dart';
 import 'package:wqty/features/schedule/domain/use_cases/cancel_schedule_use_case.dart';
@@ -85,11 +86,15 @@ class ServicesLocator {
     getIt.registerLazySingleton<BaseHomeLocalDataSource>(
             () => HomeLocalDataSource());
     getIt.registerLazySingleton<BaseScheduleDataSource>(
-            () => ScheduleDataSource());
+            () => ScheduleDataSource(apiConsumer:getIt()));
+    getIt.registerLazySingleton<BaseScheduleLocalDataSource>(
+            () => ScheduleLocalDataSource());
     getIt.registerLazySingleton<BaseNearbyDataSource>(
-            () => NearbyDataSource());
-    getIt.registerLazySingleton<BaseSettingRemoteDataSource>(() =>SettingRemoteDataSource());
-///
+            () => NearbyDataSource(apiConsumer:getIt()));
+    getIt.registerLazySingleton<BaseSettingRemoteDataSource>(
+        () => SettingRemoteDataSource(apiConsumer: getIt()));
+
+    ///
     getIt.registerLazySingleton<BaseAuthenticationRepository>(
         () => AuthenticationRepository(getIt()));
     getIt.registerLazySingleton<BaseHomeRepository>(() => HomeRepository(
@@ -97,7 +102,7 @@ class ServicesLocator {
         baseHomeRemoteDataSource: getIt(),
         baseHomeLocalDataSource: getIt()));
     getIt.registerLazySingleton<BaseScheduleRepository>(
-            () => ScheduleRepository(getIt()));
+            () => ScheduleRepository(networkInfo:getIt(),baseScheduleDataSource:getIt(),baseScheduleLocalDataSource:getIt()));
 
     getIt.registerLazySingleton<BaseNearbyRepository>(
             () => NearbyRepository(getIt()));

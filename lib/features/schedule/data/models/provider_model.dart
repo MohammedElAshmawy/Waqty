@@ -18,4 +18,12 @@ class ProviderModel extends Provider {
         specialist: json["specialization"],
         rate: json["rating"] ?? 0,
       );
+
+  Map<String, dynamic> toJson() => {
+        "id": id,
+        "name": name,
+        "avtar": EndPoints.getImageFromShared(image),
+        "specialization": specialist,
+        "rating": rate,
+      };
 }

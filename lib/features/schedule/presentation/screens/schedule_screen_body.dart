@@ -1,8 +1,11 @@
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:wqty/core/services/check_network.dart';
+import 'package:wqty/core/network/network_info.dart';
+import 'package:wqty/core/services/cache_helper.dart';
+import 'package:wqty/core/services/services_locator.dart';
 import 'package:wqty/core/utils/app_colors_white_theme.dart';
 import 'package:wqty/core/utils/app_constant.dart';
 import 'package:wqty/core/utils/app_strings.dart';
@@ -17,7 +20,9 @@ import 'package:wqty/features/schedule/presentation/controller/state/schedule_st
 import 'package:wqty/features/schedule/presentation/screens/schedule_details_screen.dart';
 
 class ScheduleBody extends StatelessWidget {
-  const ScheduleBody({Key? key}) : super(key: key);
+  final NetworkInfo networkInfo;
+
+  ScheduleBody({super.key}) : networkInfo = getIt();
 
   @override
   Widget build(BuildContext context) {
@@ -56,13 +61,8 @@ class ScheduleBody extends StatelessWidget {
   GestureDetector upcomingWidget(BuildContext context) {
     return GestureDetector(
         onTap: () {
-          // if(MyConnectivity.isOnline()){
             ScheduleCubit.get(context).changeStateOfAppointment(0);
             ScheduleCubit.get(context).getAllSchedules();
-          // }else{
-          //   KConstant.toast(AppStrings.errorToast);
-          // }
-
         },
         child: BlocBuilder<ScheduleCubit, ScheduleState>(
           buildWhen: (previous, current) {
@@ -78,12 +78,8 @@ class ScheduleBody extends StatelessWidget {
   GestureDetector completedWidget(BuildContext context) {
     return GestureDetector(
         onTap: () {
-          // if (MyConnectivity.isOnline()) {
             ScheduleCubit.get(context).changeStateOfAppointment(1);
             ScheduleCubit.get(context).getAllSchedules();
-          // } else {
-          //   KConstant.toast(AppStrings.errorToast);
-          // }
         },
         child: BlocBuilder<ScheduleCubit, ScheduleState>(
           buildWhen: (previous, current) {
@@ -99,13 +95,8 @@ class ScheduleBody extends StatelessWidget {
   GestureDetector canceledWidget(BuildContext context) {
     return GestureDetector(
         onTap: () {
-          // if (MyConnectivity.isOnline()) {
             ScheduleCubit.get(context).changeStateOfAppointment(2);
             ScheduleCubit.get(context).getAllSchedules();
-          // } else {
-          //   KConstant.toast(AppStrings.errorToast);
-          // }
-
         },
         child: BlocBuilder<ScheduleCubit, ScheduleState>(
           buildWhen: (previous, current) {
@@ -123,7 +114,7 @@ class ScheduleBody extends StatelessWidget {
       padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 10.h),
       decoration: BoxDecoration(
         color:
-            isSelected ? KColors.blackColorMediumSize : KColors.whiteColorWithOpacity,
+            isSelected ? KColors.blackColorMediumSize : KColors.whiteColor,
         borderRadius: BorderRadius.circular(10.r),
       ),
       child: Center(
@@ -135,11 +126,6 @@ class ScheduleBody extends StatelessWidget {
     );
   }
 
-
-
-
-
-  ///
   Widget scheduleDataWidget(BuildContext context) {
     return BlocBuilder<ScheduleCubit, ScheduleState>(
       buildWhen: (previous, current) {
@@ -153,59 +139,55 @@ class ScheduleBody extends StatelessWidget {
             : ScheduleCubit.get(context).numberOfState == 1
                 ? ScheduleCubit.get(context).completedSchedules
                 : ScheduleCubit.get(context).canceledSchedules;
-        return state is OnGetAllSchedulesLoadingState
-            ? Center(
-                child: CircularProgressIndicator(
-                color: KColors.blackColor,
-              ))
-            : (state is OnGetAllSchedulesErrorState || state is OnGetAllSchedulesCatchErrorState)
-                ? noScheduleWidget(
-                    context,
-                    ScheduleCubit.get(context).numberOfState == 0
-                        ? AppStrings.scheduleUpcoming
-                        : ScheduleCubit.get(context).numberOfState == 1
-                            ? AppStrings.scheduleCompleted
-                            : AppStrings.scheduleCanceled)
-                : (ScheduleCubit.get(context).numberOfState == 0 &&
-                            ScheduleCubit.get(context)
-                                .upcomingSchedules
-                                .isEmpty) ||
-                        (ScheduleCubit.get(context).numberOfState == 1 &&
-                            ScheduleCubit.get(context)
-                                .completedSchedules
-                                .isEmpty) ||
-                        (ScheduleCubit.get(context).numberOfState == 2 &&
-                            ScheduleCubit.get(context)
-                                .canceledSchedules
-                                .isEmpty)
-                    ? noScheduleWidget(
-                        context,
-                        ScheduleCubit.get(context).numberOfState == 0
-                            ? AppStrings.scheduleUpcoming
-                            : ScheduleCubit.get(context).numberOfState == 1
-                                ? AppStrings.scheduleCompleted
-                                : AppStrings.scheduleCanceled)
-                    : ListView.separated(
-                        shrinkWrap: true,
-                        physics: const BouncingScrollPhysics(),
-                        separatorBuilder: (context, index) {
-                          if (index != 0) {
-                            return SizedBox(
-                              height: 30.h,
-                            );
-                          }
-                          return const SizedBox();
-                        },
-                        itemBuilder: (context, index) {
-                          if (index == 0) {
-                            return SizedBox(
-                              height: 30.h,
-                            );
-                          } else {
-                            return buildProvider(context, items[index - 1]);
-                          }
-                        },
-                        itemCount: items.length + 1);
+        if (state is OnGetAllSchedulesLoadingState) {
+          return Center(
+            child: CircularProgressIndicator(
+              color: KColors.blackColorMediumSize,
+            ),
+          );
+        }
+        else if(state is OnGetAllSchedulesErrorState || state is OnGetAllSchedulesCatchErrorState){
+          return noScheduleWidget(
+              context,
+              ScheduleCubit.get(context).numberOfState == 0
+                  ? AppStrings.scheduleUpcoming
+                  : ScheduleCubit.get(context).numberOfState == 1
+                  ? AppStrings.scheduleCompleted
+                  : AppStrings.scheduleCanceled);
+        }
+        else if ((ScheduleCubit.get(context).numberOfState == 0 && ScheduleCubit.get(context).upcomingSchedules.isEmpty) ||
+            (ScheduleCubit.get(context).numberOfState == 1 && ScheduleCubit.get(context).completedSchedules.isEmpty) ||
+            (ScheduleCubit.get(context).numberOfState == 2 && ScheduleCubit.get(context).canceledSchedules.isEmpty)) {
+          return noScheduleWidget(
+              context,
+              ScheduleCubit.get(context).numberOfState == 0
+                  ? AppStrings.scheduleUpcoming
+                  : ScheduleCubit.get(context).numberOfState == 1
+                  ? AppStrings.scheduleCompleted
+                  : AppStrings.scheduleCanceled);
+        }else{
+          return ListView.separated(
+              shrinkWrap: true,
+              physics: const BouncingScrollPhysics(),
+              separatorBuilder: (context, index) {
+                if (index != 0) {
+                  return SizedBox(
+                    height: 30.h,
+                  );
+                }
+                return const SizedBox();
+              },
+              itemBuilder: (context, index) {
+                if (index == 0) {
+                  return SizedBox(
+                    height: 30.h,
+                  );
+                } else {
+                  return buildProvider(context, items[index - 1]);
+                }
+              },
+              itemCount: items.length + 1);
+        }
       },
     );
   }
@@ -256,17 +238,18 @@ class ScheduleBody extends StatelessWidget {
   Widget buildProvider(context, Schedule item) {
     return GestureDetector(
       onTap: () async {
-        if (MyConnectivity.isOnline()) {
+        if(await networkInfo.isOnline == false &&
+            CacheHelper.getStringDataFromShared(AppStrings.saveGetScheduleDetailsToShared(item.appointment.id)) == null){
+          KConstant.errorAlertDialog(context, ImageAsset.networkErrorImage,
+              AppStrings.netWorkErrorText, null);
+        }else {
           if (item.appointment.status.toInt() != -1) {
             ScheduleCubit.get(context)
                 .getScheduleDetailsById(item.appointment.id);
             KConstant.navigateToNextScreen(
                 context, const ScheduleDetailsScreen());
           }
-        } else {
-          KConstant.toast(AppStrings.errorToast);
         }
-
       },
       child: Container(
         padding: EdgeInsets.symmetric(
@@ -306,12 +289,22 @@ class ScheduleBody extends StatelessWidget {
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        CircleAvatar(
-            backgroundColor: Colors.grey[300],
-            radius: 25.r,
-            backgroundImage: item.provider.image == null
-                ? null
-                : NetworkImage(item.provider.image!)),
+        ClipOval(
+          child: CachedNetworkImage(
+            width: 50.r,
+            height: 50.r,
+            fit: BoxFit.fill,
+            imageUrl: item.provider.image!,
+            placeholder: (context, url) => Center(
+              child: CircularProgressIndicator(
+                color: KColors.blackColorMediumSize,
+              ),
+            ),
+            errorWidget: (context, url, error) => Container(
+              color: KColors.greenColor,
+            ),
+          ),
+        ),
         SizedBox(width: 15.w),
         providerData(context, item),
         const Spacer(),
@@ -354,7 +347,7 @@ class ScheduleBody extends StatelessWidget {
         Text(
           item.provider.specialist,
           style: Theme.of(context).textTheme.headlineMedium!.copyWith(
-              fontSize: 14.sp, color: KColors.greyColorWithNotOpacityThink),
+              fontSize: 14.sp, color: KColors.resentInColor),
         ),
         SizedBox(width: 10.w),
         Text(
@@ -427,7 +420,7 @@ class ScheduleBody extends StatelessWidget {
     return Container(
       padding: EdgeInsets.symmetric(vertical: 8.h, horizontal: 10.w),
       decoration: BoxDecoration(
-        color: KColors.popularTimeColor,
+        color: KColors.whiteColorWithOpacity,
         borderRadius: BorderRadius.circular(12.r),
       ),
       child: Row(
@@ -438,13 +431,13 @@ class ScheduleBody extends StatelessWidget {
                 ? Icons.calendar_month_rounded
                 : Icons.access_time_filled_outlined,
             size: 12.w,
-            color: KColors.greyColorWithNotOpacityThink,
+            color: KColors.resentInColor,
           ),
           SizedBox(width: 10.w),
           Text(
             text,
             style: Theme.of(context).textTheme.headlineMedium!.copyWith(
-                  color: KColors.greyColorWithNotOpacityThink,
+                  color: KColors.resentInColor,
                   fontSize: 10.sp,
                 ),
           ),
@@ -459,41 +452,43 @@ class ScheduleBody extends StatelessWidget {
         return current is OnChangedStateAppointmentState;
       },
       builder: (context, state) {
-        return ScheduleCubit.get(context).numberOfState == 0
-            ? Row(
-                children: [
-                  Flexible(
-                    flex: 1,
-                    child: canceledOrRescheduleButtonWidget(
-                        context, true, 0, item),
-                  ),
-                  SizedBox(
-                    width: 20.w,
-                  ),
-                  Flexible(
-                      flex: 1,
-                      child: canceledOrRescheduleButtonWidget(
-                          context, false, 0, item)),
-                ],
-              )
-            : ScheduleCubit.get(context).numberOfState == 1
-                ? canceledOrRescheduleButtonWidget(context, null, 1, item)
-                : Row(
-                    children: [
-                      Flexible(
-                        flex: 1,
-                        child: canceledOrRescheduleButtonWidget(
-                            context, true, 2, item),
-                      ),
-                      SizedBox(
-                        width: 20.w,
-                      ),
-                      Flexible(
-                          flex: 1,
-                          child: canceledOrRescheduleButtonWidget(
-                              context, false, 2, item)),
-                    ],
-                  );
+        if(ScheduleCubit.get(context).numberOfState == 0){
+          return  Row(
+            children: [
+              Flexible(
+                flex: 1,
+                child: canceledOrRescheduleButtonWidget(
+                    context, true, 0, item),
+              ),
+              SizedBox(
+                width: 20.w,
+              ),
+              Flexible(
+                  flex: 1,
+                  child: canceledOrRescheduleButtonWidget(
+                      context, false, 0, item)),
+            ],
+          );
+        }else if(ScheduleCubit.get(context).numberOfState == 1){
+          return canceledOrRescheduleButtonWidget(context, null, 1, item);
+        }else{
+          return Row(
+            children: [
+              Flexible(
+                flex: 1,
+                child: canceledOrRescheduleButtonWidget(
+                    context, true, 2, item),
+              ),
+              SizedBox(
+                width: 20.w,
+              ),
+              Flexible(
+                  flex: 1,
+                  child: canceledOrRescheduleButtonWidget(
+                      context, false, 2, item)),
+            ],
+          );
+        }
       },
     );
   }
@@ -505,7 +500,7 @@ class ScheduleBody extends StatelessWidget {
       height: 40.h,
       child: ElevatedButton(
         onPressed: () async {
-          if(MyConnectivity.isOnline()){
+          if(await networkInfo.isOnline){
             if (isCanceled == null || (numOfState == 2 && isCanceled)) {
               HomeCubit.get(context).clearReview();
               await HomeCubit.get(context).getProviderDetails(item.provider.id);
@@ -534,14 +529,14 @@ class ScheduleBody extends StatelessWidget {
                   )));
             }
           }else{
-            KConstant.toast(AppStrings.errorToast);
+            KConstant.errorAlertDialog(context,ImageAsset.networkErrorImage,AppStrings.netWorkErrorText,null);
           }
 
         },
         style: ButtonStyle(
           backgroundColor: MaterialStateProperty.all<Color>(
             isCanceled == true
-                ? KColors.scheduleCancelColor
+                ? KColors.whiteColorWithOpacity
                 : KColors.greenColor,
           ),
           shape: MaterialStateProperty.all<RoundedRectangleBorder>(

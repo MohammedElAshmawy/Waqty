@@ -20,7 +20,7 @@ class AppBarAuthentication extends StatelessWidget
         icon: Icon(
           Icons.arrow_back_ios_outlined,
           size: 18.r,
-          color: KColors.blackColor,
+          color: KColors.backButtonColor,
         ),
       ),
     );

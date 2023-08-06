@@ -13,7 +13,7 @@ ThemeData themeData() =>
         surfaceTintColor: KColors.backgroundColor,
         shadowColor: KColors.backgroundColor,
           toolbarHeight: kToolbarHeight,
-
+        centerTitle: false,
 
       ),
 

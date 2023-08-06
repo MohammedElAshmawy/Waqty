@@ -21,4 +21,14 @@ class AppointmentModel extends Appointment {
         current: json["current"],
         waitingTime: json["waiting_time"],
       );
+
+  Map<String, dynamic> toJson() => {
+        "id": id,
+        "date": date,
+        "time": time,
+        "status": status,
+        "rank": rank,
+        "current": current,
+        "waiting_time": waitingTime,
+      };
 }

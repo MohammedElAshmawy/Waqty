@@ -1,5 +1,5 @@
 import 'package:wqty/features/schedule/data/models/schedule_model.dart';
-import 'package:wqty/features/schedule/domain/entities/schedules_response.dart';
+import 'package:wqty/features/schedule/domain/entities/schedules/schedules_response.dart';
 
 class SchedulesResponseModel extends SchedulesResponse {
   const SchedulesResponseModel({
@@ -13,4 +13,10 @@ class SchedulesResponseModel extends SchedulesResponse {
           data: List<ScheduleModel>.from(
             json["data"].map((schedule) => ScheduleModel.fromJson(schedule)),
           ));
+
+  Map<String, dynamic> toJson() => {
+        "status": status,
+        "data":
+            List<dynamic>.from(data.map((x) => (x as ScheduleModel).toJson())),
+      };
 }

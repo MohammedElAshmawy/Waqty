@@ -4,19 +4,13 @@ import 'package:wqty/core/utils/app_colors_white_theme.dart';
 import 'package:wqty/core/utils/app_strings.dart';
 
 class ScheduleAppBar extends StatelessWidget implements PreferredSizeWidget {
-  final double height;
   const ScheduleAppBar({
     Key? key,
-    this.height = kToolbarHeight,
   }) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
     return AppBar(
-      backgroundColor: KColors.backgroundColor,
-      surfaceTintColor: KColors.backgroundColor,
-      shadowColor: KColors.backgroundColor,
-      elevation: 0,
       leading: InkWell(
         onTap: () {},
       ),
@@ -31,6 +25,6 @@ class ScheduleAppBar extends StatelessWidget implements PreferredSizeWidget {
     );
   }
   @override
-  Size get preferredSize => Size.fromHeight(height);
+  Size get preferredSize => const Size.fromHeight(kToolbarHeight);
 }
 

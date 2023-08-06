@@ -15,9 +15,9 @@ class KApiConstant {
 
 
  /// schedule
- static String schedulesUrl()=> "${baseUrl}api/schedule";
- static String scheduleDetailsUrl(int id)=> "${baseUrl}api/schedule/details/$id";
- static String scheduleCancelUrl()=> "${baseUrl}api/schedule/cancel";
+ // static String schedulesUrl()=> "${baseUrl}api/schedule";
+ // static String scheduleDetailsUrl(int id)=> "${baseUrl}api/schedule/details/$id";
+ // static String scheduleCancelUrl()=> "${baseUrl}api/schedule/cancel";
 
 
  ///nearby

@@ -12,19 +12,13 @@ import 'package:wqty/features/setting/presentation/controller/setting_cubit.dart
 import 'package:wqty/features/setting/presentation/screens/account_info_screen.dart';
 
 class AppBarHome extends StatelessWidget implements PreferredSizeWidget {
-  final double height;
   const AppBarHome({
     Key? key,
-    this.height = kToolbarHeight,
   }) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
     return AppBar(
-      backgroundColor: KColors.backgroundColor,
-      surfaceTintColor: KColors.backgroundColor,
-      shadowColor: KColors.backgroundColor,
-      elevation: 0,
       leading: IconButton(
         icon: Icon(
           Icons.notifications,
@@ -165,6 +159,6 @@ class AppBarHome extends StatelessWidget implements PreferredSizeWidget {
   }
 
   @override
-  Size get preferredSize => Size.fromHeight(height);
+  Size get preferredSize => const Size.fromHeight(kToolbarHeight);
 }
 

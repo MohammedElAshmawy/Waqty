@@ -2,7 +2,6 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 import 'package:wqty/core/network/network_info.dart';
 import 'package:wqty/core/services/cache_helper.dart';
 import 'package:wqty/core/services/services_locator.dart';
@@ -89,7 +88,7 @@ class HomeBodyScreen extends StatelessWidget {
         HomeCubit.get(context).clearSearchBar();
         KConstant.navigateToNextScreen(context,  SearchScreen(isName: true,));
       },
-      child: const SearchByNameOrCategory(
+      child:  SearchByNameOrCategory(
         isSearch: false,
       ),
     );

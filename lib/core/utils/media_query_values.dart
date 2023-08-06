@@ -5,7 +5,7 @@ extension MediaQueryValues on BuildContext {
 
   double get width => MediaQuery.of(this).size.width;
 
-  double get topPadding => MediaQuery.of(this).viewPadding.top;
+  double get topPadding => MediaQuery.of(this).padding.top;
 
-  double get bottom => MediaQuery.of(this).viewInsets.bottom;
+  double get bottomPadding => MediaQuery.of(this).padding.bottom;
 }

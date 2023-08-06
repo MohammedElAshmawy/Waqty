@@ -25,7 +25,7 @@ class WriteReviewScreen extends StatelessWidget {
     return Scaffold(
       backgroundColor: KColors.backgroundColor,
       appBar: const EmptyAppBar(
-        title: null,
+        child: null,
       ),
       body: Padding(
         padding: EdgeInsets.symmetric(horizontal: 24.w),

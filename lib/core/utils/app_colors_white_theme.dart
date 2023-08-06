@@ -29,7 +29,6 @@ class KColors{
 
 
 
-  static Color popularTimeColor=HexColor("FAFAFF");
 
 
   static Color appointmentColor=HexColor("BCBCC8");
@@ -70,6 +69,7 @@ class KColors{
   static Color scheduleDaysColor=HexColor("#E1DAEF");
   static Color writeReviewColor=HexColor("#818385");
   static Color rateColor=HexColor("#E9FFFC");
+  static Color backButtonColor=HexColor("#312054");
 
 
 

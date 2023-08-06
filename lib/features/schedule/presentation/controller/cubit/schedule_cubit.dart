@@ -42,7 +42,6 @@ class ScheduleCubit extends Cubit<ScheduleState> {
             completedSchedules.add(element);
           } else {
             upcomingSchedules.add(element);
-
           }
         }
         upcomingSchedules = upcomingSchedules.reversed.toList();

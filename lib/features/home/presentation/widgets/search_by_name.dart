@@ -1,22 +1,26 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:wqty/core/network/network_info.dart';
+import 'package:wqty/core/services/services_locator.dart';
 import 'package:wqty/core/utils/app_colors_white_theme.dart';
+import 'package:wqty/core/utils/app_constant.dart';
 import 'package:wqty/core/utils/app_strings.dart';
+import 'package:wqty/core/utils/assets_manager.dart';
 
 class SearchByNameOrCategory extends StatelessWidget {
+  final NetworkInfo networkInfo;
+
   final TextEditingController? textController;
   final GlobalKey<FormState>? globalKey;
   final bool isSearch;
   final Function(String)? onSubmitted;
 
-  const SearchByNameOrCategory({
+   SearchByNameOrCategory({
     required this.isSearch,
-
       this.textController,
       this.globalKey,
       this.onSubmitted,
-      Key? key})
-      : super(key: key);
+  super.key}): networkInfo = getIt();
 
   @override
   Widget build(BuildContext context) {
@@ -27,18 +31,27 @@ class SearchByNameOrCategory extends StatelessWidget {
         autofocus: isSearch,
         textInputAction: TextInputAction.done,
         controller: textController,
-        cursorColor: Colors.black45,
+        cursorColor: KColors.blackColorMediumSize,
         textAlign: TextAlign.start,
         enableSuggestions: true,
         keyboardType: TextInputType.text,
         style: Theme.of(context).textTheme.headlineMedium!.copyWith(
               fontSize: 16.sp,
-              color: KColors.greyColorWithNotOpacityThink,
+              color: KColors.resentInColor,
             ),
-        onFieldSubmitted: (String? value) {
+        onFieldSubmitted: (String? value) async{
           if (isSearch) {
-            onSubmitted!(value!);
+            if(await networkInfo.isOnline){
+              onSubmitted!(value!);
+            }else{
+              if(context.mounted){
+                KConstant.errorAlertDialog(context,ImageAsset.networkErrorImage,AppStrings.netWorkErrorText,null);
+              }else{
+                return;
+              }
+            }
           }
+
         },
         decoration: searchInputDecoration(context),
       ),
@@ -53,7 +66,7 @@ class SearchByNameOrCategory extends StatelessWidget {
       hintText: AppStrings.homeSearch,
       hintStyle: Theme.of(context).textTheme.headlineMedium!.copyWith(
             fontSize: 16.sp,
-            color: KColors.greyColorWithNotOpacityThink,
+            color: KColors.resentInColor,
           ),
       contentPadding:  EdgeInsets.symmetric(horizontal: 10.w, vertical: 5.h),
       filled: true,
