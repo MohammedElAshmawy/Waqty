@@ -1,33 +1,45 @@
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:readmore/readmore.dart';
-import 'package:wqty/core/services/check_network.dart';
+import 'package:wqty/core/network/network_info.dart';
+import 'package:wqty/core/services/services_locator.dart';
 import 'package:wqty/core/utils/app_colors_white_theme.dart';
 import 'package:wqty/core/utils/app_constant.dart';
 import 'package:wqty/core/utils/app_strings.dart';
+import 'package:wqty/core/utils/assets_manager.dart';
+import 'package:wqty/core/utils/media_query_values.dart';
 import 'package:wqty/features/home/presentation/controller/cubit/home_cubit.dart';
 import 'package:wqty/features/home/presentation/screens/provider_details_screen.dart';
 import 'package:wqty/features/nearby/domain/entities/search_Location/provider.dart';
 
 class ProviderSearched extends StatelessWidget {
+  final NetworkInfo networkInfo;
   final Provider item;
-  const ProviderSearched(
+   ProviderSearched(
       this.item,
-      {Key? key}) : super(key: key);
+      {super.key}) : networkInfo = getIt();
 
   @override
   Widget build(BuildContext context) {
     return GestureDetector(
-      onTap: ()  {
-        if(MyConnectivity.isOnline()){
-          HomeCubit.get(context).getProviderDetails(item.id);
-          KConstant.navigateToNextScreen(
-              context,
-               ProviderDetailsScreen());
+      onTap: () async{
+        if(await networkInfo.isOnline){
+          if(context.mounted){
+            HomeCubit.get(context).getProviderDetails(item.id);
+            KConstant.navigateToNextScreen(
+                context,
+                ProviderDetailsScreen());
+          }else{
+            return;
+          }
         }else{
-          KConstant.toast(AppStrings.errorToast);
+          if(context.mounted){
+            KConstant.errorAlertDialog(context,ImageAsset.networkErrorImage,AppStrings.netWorkErrorText,null);
+          }else{
+            return;
+          }
         }
-
       },
       child:SingleChildScrollView(
         child: Container(
@@ -57,11 +69,24 @@ class ProviderSearched extends StatelessWidget {
   Row providerData(BuildContext context,) {
     return Row(
       children: [
-        CircleAvatar(
-            backgroundColor: Colors.grey[300],
-            radius: 25.r,
-            backgroundImage:
-            item.photo== null ? null : NetworkImage(item.photo!)),
+        ///
+        ClipOval(
+          child: CachedNetworkImage(
+            width: 50.r,
+            height: 50.r,
+            fit: BoxFit.fill,
+            imageUrl:
+            item.photo!,
+            placeholder: (context, url) => Center(
+              child: CircularProgressIndicator(
+                color: KColors.blackColorMediumSize,
+              ),
+            ),
+            errorWidget: (context, url, error) => Container(
+              color: KColors.greenColor,
+            ),
+          ),
+        ),
          SizedBox(
           width: 15.w,
         ),
@@ -76,7 +101,7 @@ class ProviderSearched extends StatelessWidget {
       mainAxisAlignment: MainAxisAlignment.spaceAround,
       children: [
         SizedBox(
-          width: MediaQuery.of(context).size.width*.4,
+          width: MediaQueryValues(context).width*.4,
           child: Text(
             item.name,
             maxLines: 1,
@@ -100,7 +125,7 @@ class ProviderSearched extends StatelessWidget {
           item.specialist,
           style: Theme.of(context).textTheme.headlineMedium!.copyWith(
               fontSize: 14.sp,
-              color: KColors.greyColorWithNotOpacityThink,
+              color: KColors.resentInColor,
           ),
         ),
          SizedBox(
@@ -142,7 +167,7 @@ class ProviderSearched extends StatelessWidget {
       trimExpandedText: AppStrings.providerDetailsReadLess,
       style: Theme.of(context).textTheme.headlineMedium!.copyWith(
             fontSize: 12.sp,
-            color: KColors.greyColorWithNotOpacityThink,
+            color: KColors.resentInColor,
           ),
       moreStyle: Theme.of(context).textTheme.headlineMedium!.copyWith(
             fontSize: 12.sp,

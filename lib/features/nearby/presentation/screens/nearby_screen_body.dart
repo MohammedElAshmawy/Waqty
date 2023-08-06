@@ -63,17 +63,21 @@ class NearbyScreen extends StatelessWidget {
         if(state is OnSearchLocationCatchErrorState ||
             state is OnSearchLocationErrorState
         ){
-          KConstant.navigateToNextScreen(context, const NoLocationFoundScreen());
+          KConstant.errorAlertDialog(context,ImageAsset.noTimesImage,AppStrings.cantFindPlaceText,AppStrings.searchNotFoundText1+AppStrings.noPlaceText1);
         }
 
       },
       builder: (context, state) {
-        return NearbyCubit.get(context).searchTextController.text.isEmpty
-            ? Container()
-            : state is OnSearchLocationLoadingState
-                ? circularIndicator()
-                : providers(context);
-      },
+        if (NearbyCubit.get(context).searchTextController.text.isEmpty) {
+          return Container();
+        } else if (state is OnSearchLocationLoadingState) {
+          return circularIndicator();
+        } else if(state is OnSearchLocationSuccessState){
+          return providers(context);
+        }else{
+          return Container();
+        }
+      }
     );
   }
 
@@ -117,12 +121,7 @@ class NearbyScreen extends StatelessWidget {
             textController: NearbyCubit.get(context).searchTextController,
             globalKey: NearbyCubit.get(context).searchGlobalKey,
             onSubmitted: (String? value) {
-              if(MyConnectivity.isOnline()){
                 NearbyCubit.get(context).searchLocation();
-              }else{
-                KConstant.toast(AppStrings.errorToast);
-              }
-
             });
       },
     );

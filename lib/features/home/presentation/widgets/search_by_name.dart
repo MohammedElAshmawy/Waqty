@@ -68,7 +68,7 @@ class SearchByNameOrCategory extends StatelessWidget {
             fontSize: 16.sp,
             color: KColors.resentInColor,
           ),
-      contentPadding:  EdgeInsets.symmetric(horizontal: 10.w, vertical: 5.h),
+      contentPadding:  EdgeInsets.symmetric(horizontal: 24.w, vertical: 15.h),
       filled: true,
       fillColor: KColors.whiteColor,
       enabledBorder: textFormFieldBorder(KColors.greyOfWhite, 12.r),

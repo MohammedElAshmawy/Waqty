@@ -344,6 +344,7 @@ class AppStrings {
   static const backText = "Back";
   static const error404Text = "Error 404";
   static const errorText = "Error";
+  static const cantFindPlaceText = "Can't find this place";
 
 
 

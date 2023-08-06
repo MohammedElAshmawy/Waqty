@@ -254,6 +254,7 @@ class KConstant {
       context: context,
       builder: (BuildContext context) {
         return AlertDialog(
+          scrollable: true,
           backgroundColor: KColors.whiteColor,
           contentPadding:
               EdgeInsets.symmetric(vertical: 15.0.h, horizontal: 15.0.w),

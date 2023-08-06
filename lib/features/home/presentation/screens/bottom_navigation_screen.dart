@@ -45,7 +45,7 @@ class BottomNavigationScreen extends StatelessWidget {
               items: KConstant.bottomNavBarItemsList,
               backgroundColor: KColors.backgroundColor,
               color: KColors.greyColorAndOpacity,
-              colorSelected: KColors.whiteColor,
+              colorSelected: KColors.backgroundColor,
               indexSelected: BottomNavBarCubit.get(context).currentIndex,
               height: 40.h,
               elevation: 5,

@@ -7,6 +7,7 @@ ThemeData themeData() =>
     ThemeData(
       fontFamily: "Inter",
       useMaterial3: true,
+      // backgroundColor:KColors.backgroundColor ,
       appBarTheme: AppBarTheme(
         elevation: 0.0,
         backgroundColor: KColors.backgroundColor,

@@ -14,10 +14,6 @@ class AppBarNearby extends StatelessWidget implements PreferredSizeWidget {
   @override
   Widget build(BuildContext context) {
     return AppBar(
-      backgroundColor: KColors.backgroundColor,
-      surfaceTintColor: KColors.backgroundColor,
-      shadowColor: KColors.backgroundColor,
-      elevation: 0.0,
       leading: Padding(
         padding:  EdgeInsets.only(left: 20.0.w),
         child: Icon(
@@ -30,7 +26,7 @@ class AppBarNearby extends StatelessWidget implements PreferredSizeWidget {
         AppStrings.address,
         style: Theme.of(context).textTheme.displayMedium!.copyWith(
           fontSize: 15.sp,
-          color: KColors.greyColorWithNotOpacityThink,
+          color: KColors.resentInColor,
         ),
       ),
       actions: [
@@ -42,11 +38,11 @@ class AppBarNearby extends StatelessWidget implements PreferredSizeWidget {
           ),
           onPressed: () {
             ///
+            ///
           },
         ),
         SizedBox(width: 10.w,),
       ],
-      centerTitle: false,
     );
   }
 

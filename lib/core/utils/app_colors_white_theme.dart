@@ -10,7 +10,6 @@ class KColors{
 
 
 
-  static Color greenWithOpacityColor = HexColor("A0FFD7");
 
   static Color redColor=HexColor("FF1A0C");
   static Color unratedStarColor=HexColor("E8E8F4");
@@ -22,7 +21,7 @@ class KColors{
   static Color greenColorWithNoOpacity = HexColor("00EBAB");
 
 
-  static Color greyColorAndOpacity = HexColor("A19FB4");
+
 
 
 
@@ -70,7 +69,8 @@ class KColors{
   static Color writeReviewColor=HexColor("#818385");
   static Color rateColor=HexColor("#E9FFFC");
   static Color backButtonColor=HexColor("#312054");
-
+  static Color greenWithOpacityColor = HexColor("#96F5DD");
+  static Color greyColorAndOpacity = HexColor("#A19FB4");
 
 
 

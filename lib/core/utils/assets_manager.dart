@@ -12,7 +12,6 @@ class ImageAsset {
 
 
   ///home
-  ///svg
   static const  homePopularImage="assets/images/popular_image.png" ;
   static const  subCategoryComingSoonImage="assets/images/coming_soon.svg" ;
   static const  noScheduleImage = "assets/images/no_item.svg";
