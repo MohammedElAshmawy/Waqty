@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:wqty/setting/presentation/controller/setting_cubit.dart';
-import '../../../core/theme/app_colors/app_colors_white_theme.dart';
+import 'package:wqty/features/setting/presentation/controller/setting_cubit.dart';
+import 'package:wqty/core/utils/app_colors_white_theme.dart';
 import '../../../core/utils/app_strings.dart';
 import '../../../core/utils/app_constant.dart';
 
@@ -60,9 +60,9 @@ class TextFieldWidget extends StatelessWidget {
         readOnly: enumTextField == EnumTextField.stateCode,
         controller: controller,
         keyboardType: keyboardType(enumTextField),
-        style: Theme.of(context).textTheme.displayMedium!.copyWith(
+        style: Theme.of(context).textTheme.headlineMedium!.copyWith(
               color: KColors.blackColor,
-              fontSize: 16.sp,
+              fontSize: 14.sp,
             ),
         obscureText: enumTextField == EnumTextField.password ||
                 enumTextField == EnumTextField.confirmPasswordAuth||
@@ -71,7 +71,7 @@ class TextFieldWidget extends StatelessWidget {
         enumTextField==EnumTextField.confirmPasswordSetting
             ? obscureText
             : false,
-        cursorColor: KColors.greyColorWithNotOpacityThink,
+        cursorColor: KColors.blackColor,
         decoration: textFormFieldInputDecoration(context),
         onChanged: (String value){
           SettingCubit.get(context).changeState();
@@ -90,52 +90,52 @@ class TextFieldWidget extends StatelessWidget {
   }) {
     if (enumTextField == EnumTextField.phone) {
       if (value!.isEmpty || (value.length != 11 && value.length != 10)) {
-        return "Enter right Phone";
+        return AppStrings.validateTextFieldPhone;
       }
       return null;
     } else if (enumTextField == EnumTextField.password ||enumTextField == EnumTextField.oldPassword) {
       if (value!.isEmpty || value.length < 8) {
-        return "Password is too short";
+        return AppStrings.validateTextFieldPassword;
       }
       return null;
     } else if ((enumTextField == EnumTextField.confirmPasswordAuth)|| (enumTextField == EnumTextField.confirmPasswordSetting)) {
       if (value!.isEmpty || value != passwordToConfirm || value.length < 8) {
-        return "Password not identical";
+        return AppStrings.validateTextFieldConfirmPassword;
       }
       return null;
     } else if (enumTextField == EnumTextField.firstName) {
       if (value!.isEmpty) {
-        return "Enter First Name";
+        return AppStrings.validateTextFieldFirstName;
       }
       return null;
     } else if (enumTextField == EnumTextField.lastName) {
       if (value!.isEmpty) {
-        return "Enter Last Name";
+        return AppStrings.validateTextFieldLastName;
       }
       return null;
     } else if (enumTextField == EnumTextField.email) {
       if (value!.isEmpty || !value!.toString().contains("@")) {
-        return "Enter Valid Email";
+        return AppStrings.validateTextFieldEmail;
       }
       return null;
     } else if (enumTextField == EnumTextField.stateCode) {
       if (value!.isEmpty || value!.length != 1) {
-        return "Code is Wrong";
+        return AppStrings.validateTextFieldCode;
       }
       return null;
     } else if (enumTextField == EnumTextField.writeReview) {
       if (value!.isEmpty) {
-        return "you should write review";
+        return AppStrings.validateTextFieldReview;
       }
       return null;
     } else if (enumTextField == EnumTextField.name) {
       if (value!.isEmpty) {
-        return "Enter Name";
+        return AppStrings.validateTextFieldName;
       }
       return null;
     } else if (enumTextField == EnumTextField.age) {
       if (value!.isEmpty) {
-        return "Enter The age";
+        return AppStrings.validateTextFieldAge;
       }
       return null;
     } else if (enumTextField == EnumTextField.oldPassword) {
@@ -144,7 +144,7 @@ class TextFieldWidget extends StatelessWidget {
       }
       else if (enumTextField==EnumTextField.newPassword){
         if (value!.isEmpty||value.length<8) {
-          return "please enter identical password";
+          return AppStrings.validateTextFieldConfirmPassword;
         }
       }
     } else {}
@@ -158,13 +158,13 @@ class TextFieldWidget extends StatelessWidget {
       labelText:
           isCircularBoarder ? null : hintTextForTextFormField(enumTextField),
       labelStyle: Theme.of(context).textTheme.headlineMedium!.copyWith(
-            fontSize: 16.sp,
-            color: KColors.greyColorWithNotOpacityThink,
+            fontSize: 14.sp,
+            color: KColors.blackColor,
           ),
       hintStyle: Theme.of(context).textTheme.headlineMedium!.copyWith(
-            fontSize: 16.sp,
-            color: KColors.greyColorWithNotOpacityThink,
-          ),
+        color: KColors.resentInColor,
+        fontSize: 14.sp,
+      ),
       contentPadding: EdgeInsets.symmetric(
           horizontal: 10.w,
           vertical: enumTextField == EnumTextField.writeReview ? 20.h : 5.h),
@@ -172,10 +172,10 @@ class TextFieldWidget extends StatelessWidget {
       fillColor: isCircularBoarder?KColors.whiteColor:KColors.backgroundColor,
       enabledBorder: isCircularBoarder
           ? textFormFieldCircularBorder(KColors.greyOfWhite, 14.r)
-          : textFormFieldBorder(KColors.blackColor),
+          : textFormFieldBorder(KColors.dividerColor),
       focusedBorder: isCircularBoarder
           ? textFormFieldCircularBorder(KColors.greyOfWhite, 14.r)
-          : textFormFieldBorder(KColors.blackColor),
+          : textFormFieldBorder(KColors.resentInColor),
       focusedErrorBorder: isCircularBoarder
           ? textFormFieldCircularBorder(KColors.errorColor, 14.r)
           : textFormFieldBorder(KColors.errorColor),
@@ -198,14 +198,14 @@ class TextFieldWidget extends StatelessWidget {
               .textTheme
               .headlineMedium!
               .copyWith(
-            fontSize: 16.sp,
-            color: KColors.blackThinkColor,
+            fontSize: 14.sp,
+            color: KColors.blackColor,
           ),
         ),
         Icon(
           Icons.arrow_drop_down,
           size: 13.r,
-          color: KColors.blackThinkColor,
+          color: KColors.blackColor,
         ),
       ],
     );
@@ -273,44 +273,44 @@ class TextFieldWidget extends StatelessWidget {
   UnderlineInputBorder textFormFieldBorder(Color color) {
     return UnderlineInputBorder(
         borderSide: BorderSide(
-      color: color.withOpacity(.12),
+      color: color
     ));
   }
 
   String hintTextForTextFormField(EnumTextField enumTextField) {
     if (enumTextField == EnumTextField.phone) {
       if(isCircularBoarder){
-        return KString.registerFormFieldPhone;
+        return AppStrings.registerFormFieldPhone;
       }else{
-        return KString.confirmAppointmentPhoneNumber;
+        return AppStrings.confirmAppointmentPhoneNumber;
       }
     } else if (enumTextField == EnumTextField.password) {
-      return KString.registerFormFieldPassword;
+      return AppStrings.registerFormFieldPassword;
     } else if (enumTextField == EnumTextField.confirmPasswordAuth) {
-      return KString.confirmPassword;
+      return AppStrings.confirmPassword;
     } else if (enumTextField == EnumTextField.oldPassword ||
         enumTextField == EnumTextField.newPassword ||
         enumTextField == EnumTextField.confirmPasswordSetting) {
-      return KString.typeHere;
+      return AppStrings.typeHere;
     } else if (enumTextField == EnumTextField.firstName) {
-      return KString.registerFormFieldFirstName;
+      return AppStrings.registerFormFieldFirstName;
     } else if (enumTextField == EnumTextField.lastName) {
-      return KString.registerFormFieldLastName;
+      return AppStrings.registerFormFieldLastName;
     } else if (enumTextField == EnumTextField.email) {
-      return KString.registerFormFieldEmail;
+      return AppStrings.registerFormFieldEmail;
     } else if (enumTextField == EnumTextField.stateCode) {
-      return KString.registerFormFieldCode;
+      return AppStrings.registerFormFieldCode;
     } else if (enumTextField == EnumTextField.verifyCode) {
-      return "_";
+      return AppStrings.underScore;
     } else if (enumTextField == EnumTextField.writeReview) {
-      return KString.writeReviewsHintControllerText;
+      return AppStrings.writeReviewsHintControllerText;
     } else if (enumTextField == EnumTextField.name) {
-      return KString.confirmAppointmentName;
+      return AppStrings.confirmAppointmentName;
     } else if (enumTextField == EnumTextField.age) {
-      return KString.confirmAppointmentAge;
+      return AppStrings.confirmAppointmentAge;
     }
     else if (enumTextField==EnumTextField.oldPassword){
-      return KString.typeHere;
+      return AppStrings.typeHere;
     }
     else {
       return "";

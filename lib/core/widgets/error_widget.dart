@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:wqty/Authentication/presentation/Widgets/button.dart';
-import 'package:wqty/core/theme/app_colors/app_colors_white_theme.dart';
+import 'package:wqty/features/authentication/presentation/Widgets/button.dart';
+import 'package:wqty/core/utils/app_colors_white_theme.dart';
 import 'package:wqty/core/utils/app_strings.dart';
 
 class ErrorShape extends StatelessWidget {
@@ -40,14 +40,14 @@ class ErrorShape extends StatelessWidget {
 
   Widget errorImage(BuildContext context) {
     return Image.asset(
-      KString.errorImage,
+      "",
       fit: BoxFit.fitWidth,
     );
   }
 
   Text errorText(BuildContext context) {
     return Text(
-      KString.error404,
+      AppStrings.error404Text,
       style: Theme.of(context).textTheme.headlineLarge!.copyWith(
             color: KColors.babyDarkColor,
             fontSize: 26.sp,
@@ -57,7 +57,7 @@ class ErrorShape extends StatelessWidget {
 
   Text checkConnectionText(BuildContext context) {
     return Text(
-      KString.checkYourInternet,
+      AppStrings.checkYourInternet,
       textAlign: TextAlign.center,
       style: Theme.of(context).textTheme.headlineMedium!.copyWith(
             color: KColors.checkConnectionColor,
@@ -75,7 +75,7 @@ class ErrorShape extends StatelessWidget {
         child: Button(
             state: "",
             child: const Text(
-              KString.backToHome,
+              AppStrings.backToHome,
             ),
             onPressed: () {
               Navigator.pop(context);

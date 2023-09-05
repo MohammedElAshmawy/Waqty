@@ -1,0 +1,48 @@
+import 'package:flutter/gestures.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:wqty/core/utils/app_colors_white_theme.dart';
+
+class TextSpanHaveAccount extends StatelessWidget {
+  final String baseText;
+  final String otherText;
+  final Function onPressed;
+
+  const TextSpanHaveAccount({
+    Key? key,
+    required this.baseText,
+    required this.otherText,
+    required this.onPressed,
+  }) : super(key: key);
+
+  @override
+  Widget build(BuildContext context) {
+    return RichText(
+      text: TextSpan(children: [
+        textSpanHaveAccount(context),
+        textSpanSignIn(context),
+      ]),
+    );
+  }
+
+  TextSpan textSpanSignIn(BuildContext context) {
+    return TextSpan(
+      text: otherText,
+      style: Theme.of(context).textTheme.headlineMedium!.copyWith(
+            fontSize:16.sp,
+            color: KColors.blackColorMediumSize,
+          ),
+      recognizer: TapGestureRecognizer()..onTap = () => onPressed(),
+    );
+  }
+
+  TextSpan textSpanHaveAccount(BuildContext context) {
+    return TextSpan(
+      text: baseText,
+      style: Theme.of(context).textTheme.headlineMedium!.copyWith(
+            color: KColors.resentInColor,
+            fontSize: 16.sp,
+          ),
+    );
+  }
+}

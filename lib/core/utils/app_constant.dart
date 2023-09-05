@@ -1,24 +1,28 @@
 
 import 'package:awesome_bottom_bar/awesome_bottom_bar.dart';
+import 'package:date_picker_timeline/extra/color.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:geocoding/geocoding.dart';
 import 'package:intl/intl.dart';
 import 'package:toast/toast.dart';
 import 'package:url_launcher/url_launcher.dart';
+import 'package:wqty/core/utils/app_colors_white_theme.dart';
 import 'package:wqty/core/services/cache_helper.dart';
 import 'package:wqty/core/services/services_locator.dart';
-import 'package:wqty/core/theme/app_colors/app_colors_white_theme.dart';
-import 'package:wqty/home/presentation/screens/home_screen_body.dart';
-import 'package:wqty/home/presentation/widgets/home_app_bar.dart';
-import 'package:wqty/nearby/presentation/screens/nearby_screen_body.dart';
-import 'package:wqty/nearby/presentation/widgets/appBar_nearby.dart';
-import 'package:wqty/schedule/presentation/screens/schedule_screen_body.dart';
+import 'package:wqty/core/utils/assets_manager.dart';
+import 'package:wqty/features/authentication/presentation/widgets/custom_on_boarding.dart';
+import 'package:wqty/features/home/presentation/screens/home_screen_body.dart';
+import 'package:wqty/features/home/presentation/widgets/home_app_bar.dart';
+import 'package:wqty/features/nearby/presentation/screens/nearby_screen_body.dart';
+import 'package:wqty/features/nearby/presentation/widgets/appBar_nearby.dart';
+import 'package:wqty/features/schedule/presentation/screens/schedule_screen_body.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:wqty/schedule/presentation/widgets/schedule_app_bar.dart';
-import 'package:wqty/setting/presentation/widgets/setting_app_bar.dart';
+import 'package:wqty/features/schedule/presentation/widgets/schedule_app_bar.dart';
+import 'package:wqty/features/setting/presentation/screens/setting_body_screen.dart';
+import 'package:wqty/features/setting/presentation/widgets/setting_app_bar.dart';
 
-import '../../Authentication/presentation/Widgets/custom_on_boarding.dart';
-import '../../setting/presentation/screens/setting_body_screen.dart';
 import 'app_strings.dart';
 
 
@@ -55,23 +59,13 @@ enum EnumTextField {
 // }
 
 class KConstant {
-  static List onBoardingList = const [
-    CustomOnBoarding(
-      title: KString.onBoarding1Title,
-      image: KString.onBoarding1Image,
-      description: KString.onBoarding1Description,
-    ),
-    CustomOnBoarding(
-      title: KString.onBoarding2Title,
-      image: KString.onBoarding2Image,
-      description: KString.onBoarding2Description,
-    ),
-    CustomOnBoarding(
-      title: KString.onBoarding3Title,
-      image: KString.onBoarding3Image,
-      description: KString.onBoarding3Description,
-    ),
-  ];
+
+
+
+
+
+
+
   static String userName = CacheHelper.getStringDataFromShared("name")??"";
 
   static String getTimeOfDay(int hour) {
@@ -116,7 +110,7 @@ class KConstant {
         if (placeMarks != null && placeMarks.isNotEmpty) {
           Placemark placeMark = placeMarks[0];
           String address = '${placeMark.administrativeArea!.replaceAll("Governorate","")},${placeMark.country!}';
-          KString.address= address;
+          AppStrings.address= address;
           return  address;
         }
       }
@@ -125,18 +119,18 @@ class KConstant {
     }
     return 'Location not found';
   }
-
-
-  static String getDaysOrMonthsLeft(String date) {
-    int daysLeft = DateTime.now().difference(DateTime.parse(date)).inDays;
-    if (daysLeft == 0) {
-      return KString.allReviewsTodayText;
-    } else if (daysLeft <= 30) {
-      return "$daysLeft ${KString.allReviewsDaysAgoText}";
+  static String getDaysOrMonthsLeft(String date,String time) {
+    var dateLeft = DateTime.now().difference(DateTime.parse("$date $time"));
+    if (dateLeft.inDays == 0  && dateLeft.inHours <24) {
+      return AppStrings.allReviewsTodayText;
+    } else if (dateLeft.inDays <= 30) {
+      return "${dateLeft.inDays} ${AppStrings.allReviewsDaysAgoText}";
     } else {
-      return '${daysLeft ~/ 30} months left';
+      return '${dateLeft.inDays ~/ 30} ${AppStrings.allReviewsMonthsLeftText}';
     }
   }
+
+
 
   static String convertSecondsToTime(int seconds) {
     int hours = seconds ~/ 3600;
@@ -150,40 +144,40 @@ class KConstant {
     AppBarNearby(),
     SettingAppBar()
   ];
-  static List bottomNavBarBodyList = const [
+  static List bottomNavBarBodyList = [
     HomeBodyScreen(),
     ScheduleBody(),
-    NearbyScreen(),
-    SettingBodyScreen(),
+    const  NearbyScreen(),
+    const SettingBodyScreen(),
   ];
-  static List<String> bottomNavBarLabelsList = const [
-    KString.bottomNavigationHome,
-    KString.bottomNavigationSchedule,
-    KString.bottomNavigationNearby,
-    KString.bottomNavigationSettings
-  ];
-  static List<IconData> bottomNavBarIconsList = const [
-    Icons.home,
-    Icons.calendar_month,
-    Icons.location_on,
-    Icons.settings
-  ];
+  // static List<String> bottomNavBarLabelsList = const [
+  //   KString.bottomNavigationHome,
+  //   KString.bottomNavigationSchedule,
+  //   KString.bottomNavigationNearby,
+  //   KString.bottomNavigationSettings
+  // ];
+  // static List<IconData> bottomNavBarIconsList = const [
+  //   Icons.home,
+  //   Icons.calendar_month,
+  //   Icons.location_on,
+  //   Icons.settings
+  // ];
   static List<TabItem> bottomNavBarItemsList = const[
     TabItem(
       icon: Icons.home,
-      title:KString.bottomNavigationHome,
+      title:AppStrings.bottomNavigationHome,
     ),
     TabItem(
       icon: Icons.calendar_month,
-      title: KString.bottomNavigationSchedule,
+      title: AppStrings.bottomNavigationSchedule,
     ),
     TabItem(
       icon: Icons.location_on,
-      title: KString.bottomNavigationNearby,
+      title: AppStrings.bottomNavigationNearby,
     ),
     TabItem(
       icon: Icons.settings,
-      title: KString.bottomNavigationSettings,
+      title: AppStrings.bottomNavigationSettings,
     ),
   ];
 
@@ -230,29 +224,107 @@ class KConstant {
     return formatter.format(DateTime.parse(date));
   }
 
-//
-//
-//   static dynamic getDataFromShared({required String key})async{
-//     SharedPreferences prefs = await SharedPreferences.getInstance();
-//     return
-//     prefs.getString(key);
-//
-// // Read an int value
-//     int? intValue = prefs.getInt('key');
-//
-// // Read a double value
-//     double? doubleValue = prefs.getDouble('key');
-//
-// // Read a bool value
-//     bool? boolValue = prefs.getBool('key');
-//     return
-//   }
-//
-//   static  dynamic deleteDataFromShared({required String key})  {
-//
-//     return getIt<SharedPreferences>().remove(key);
-//
-//   }
+///
+///
+///
+///
+
+
+
+  static List onBoardingList = const [
+    CustomOnBoarding(
+      title: AppStrings.onBoarding1Title,
+      image: ImageAsset.onBoarding1Image,
+      description: AppStrings.onBoarding1Description,
+    ),
+    CustomOnBoarding(
+      title: AppStrings.onBoarding2Title,
+      image: ImageAsset.onBoarding2Image,
+      description: AppStrings.onBoarding2Description,
+    ),
+    CustomOnBoarding(
+      title: AppStrings.onBoarding3Title,
+      image: ImageAsset.onBoarding3Image,
+      description: AppStrings.onBoarding3Description,
+    ),
+  ];
+
+  static void errorAlertDialog(BuildContext context,String image,String title,String? content ) {
+    showDialog(
+      context: context,
+      builder: (BuildContext context) {
+        return AlertDialog(
+          scrollable: true,
+          backgroundColor: KColors.whiteColor,
+          contentPadding:
+              EdgeInsets.symmetric(vertical: 15.0.h, horizontal: 15.0.w),
+          content: Column(
+            crossAxisAlignment: CrossAxisAlignment.center,
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Row(
+                mainAxisAlignment: MainAxisAlignment.end,
+                children: [
+                  IconButton(
+                    icon: Icon(
+                      Icons.clear,
+                      size: 16.r,
+                      color: KColors.blackColorMediumSize,
+                    ),
+                    onPressed: () {
+                      Navigator.of(context).pop();
+                    },
+                  ),
+                ],
+              ),
+              SvgPicture.asset(
+                image,
+                width: 87.w,
+                height: 103.h,
+              ),
+              SizedBox(
+                height: 10.h,
+              ),
+              Text(
+                title,
+                style: Theme.of(context).textTheme.headlineLarge!.copyWith(
+                    fontSize: 26.sp, color: KColors.blackColorMediumSize),
+                textAlign: TextAlign.center,
+              ),
+              SizedBox(
+                height: 15.h,
+              ),
+              Text(
+                content??AppStrings.checkInternetText,
+                style: Theme.of(context).textTheme.headlineMedium!.copyWith(
+                    fontSize: 12.sp, color: KColors.checkConnectionColor),
+                textAlign: TextAlign.center,
+              ),
+              Container(
+                padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 15.h),
+                width: double.infinity,
+                child: ElevatedButton(
+                  style: Theme.of(context).elevatedButtonTheme.style!.copyWith(
+                      foregroundColor:
+                          MaterialStateProperty.all(KColors.whiteColor)),
+                  onPressed: () {
+                    Navigator.of(context).pop();
+                  },
+                  child: Padding(
+                    padding: EdgeInsets.symmetric(vertical: 10.0.h),
+                    child: const Text(AppStrings.backText),
+                  ),
+                ),
+              ),
+            ],
+          ),
+        );
+      },
+    );
+  }
+
+
+
 
 }
 

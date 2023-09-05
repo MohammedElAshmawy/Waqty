@@ -19,4 +19,12 @@ class ServerFailure extends Failure {
       );
 }
 
+class CashedFailure extends Failure {
+  const CashedFailure({
+    required super.message,
+  });
 
+  factory CashedFailure.fromJson(Map<String, dynamic>? json) => const CashedFailure(
+    message: "not found",
+  );
+}
